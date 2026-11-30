@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syndes.example/schemas/v0.1/data.schema.json",
+  "title": "data",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "$ref": "#/$defs/ENT"
+      },
+      {
+        "$ref": "#/$defs/DATAFLOW"
+      },
+      {
+        "$ref": "#/$defs/EXEC"
+      }
+    ]
+  },
+  "$defs": {
+    "ENT": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "ENT"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "logicalType": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "constraints": {
+                "type": "string",
+                "minLength": 1
+              },
+              "classification": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "logicalType",
+              "required",
+              "constraints",
+              "classification"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "targetRef": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]*$"
+              },
+              "cardinality": {
+                "type": "string",
+                "minLength": 1
+              },
+              "meaning": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "targetRef",
+              "cardinality",
+              "meaning"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lifecycle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "invariantRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "owner",
+        "identity",
+        "attributes",
+        "relations",
+        "authority",
+        "lifecycle",
+        "retention",
+        "invariantRefs"
+      ],
+      "additionalProperties": false
+    },
+    "DATAFLOW": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "DATAFLOW"
+        },
+        "entityRef": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "sourceOfTruth": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operationRef": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "create",
+            "read",
+            "update",
+            "delete",
+            "append",
+            "none"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "entityRef",
+        "sourceOfTruth",
+        "operationRef",
+        "access",
+        "purpose",
+        "classification",
+        "retention"
+      ],
+      "additionalProperties": false
+    },
+    "EXEC": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "EXEC"
+        },
+        "journeyRef": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draft": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "businessEntity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "history": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recovery": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "journeyRef",
+        "definition",
+        "instance",
+        "draft",
+        "operation",
+        "businessEntity",
+        "history",
+        "projection",
+        "versionPolicy",
+        "recovery",
+        "retention"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syndes.example/schemas/v0.1/ui.schema.json",
+  "title": "ui",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "$ref": "#/$defs/VIEW"
+      },
+      {
+        "$ref": "#/$defs/UI"
+      },
+      {
+        "$ref": "#/$defs/WIZ"
+      },
+      {
+        "$ref": "#/$defs/DESIGN"
+      }
+    ]
+  },
+  "$defs": {
+    "VIEW": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "VIEW"
+        },
+        "actorRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elementRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "stageRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "permissionRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "accessibility": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "actorRefs",
+        "context",
+        "entry",
+        "exit",
+        "elementRefs",
+        "stageRefs",
+        "permissionRefs",
+        "accessibility"
+      ],
+      "additionalProperties": false
+    },
+    "UI": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "UI"
+        },
+        "viewRef": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "feedback": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "condition",
+              "enabled",
+              "label",
+              "feedback"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageRef": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]*$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "event",
+              "condition",
+              "action",
+              "stageRef"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "validation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "designTokenRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "viewRef",
+        "role",
+        "label",
+        "states",
+        "events",
+        "validation",
+        "accessibility",
+        "designTokenRefs"
+      ],
+      "additionalProperties": false
+    },
+    "WIZ": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "WIZ"
+        },
+        "actorRef": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "configSchema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draft": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionCheck": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publish": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rollback": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "actorRef",
+        "steps",
+        "configSchema",
+        "draft",
+        "versionCheck",
+        "publish",
+        "rollback"
+      ],
+      "additionalProperties": false
+    },
+    "DESIGN": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "DESIGN"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "usage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "accessibilityCriteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "token",
+        "value",
+        "usage",
+        "states",
+        "accessibilityCriteria"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

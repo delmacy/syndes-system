@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syndes.example/schemas/v0.1/deployment.schema.json",
+  "title": "deployment",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "$ref": "#/$defs/DEP"
+      },
+      {
+        "$ref": "#/$defs/PHY"
+      },
+      {
+        "$ref": "#/$defs/OPS"
+      }
+    ]
+  },
+  "$defs": {
+    "DEP": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "DEP"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "DEV",
+            "STG",
+            "PRD",
+            "GLOBAL"
+          ]
+        },
+        "technology": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "network": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "configuration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "secretsPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rollback": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "environment",
+        "technology",
+        "version",
+        "unit",
+        "network",
+        "dependencies",
+        "configuration",
+        "secretsPolicy",
+        "artifact",
+        "rollback"
+      ],
+      "additionalProperties": false
+    },
+    "PHY": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "PHY"
+        },
+        "entityRef": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "store": {
+          "type": "string",
+          "minLength": 1
+        },
+        "table": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "indexes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "migration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "access": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "entityRef",
+        "store",
+        "table",
+        "keys",
+        "constraints",
+        "indexes",
+        "migration",
+        "access",
+        "retention"
+      ],
+      "additionalProperties": false
+    },
+    "OPS": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposta",
+            "aprovado",
+            "substituido"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "OPS"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "correlation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alerts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "backup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "restore": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recoveryObjectives": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rollback": {
+          "type": "string",
+          "minLength": 1
+        },
+        "privacy": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "source",
+        "refs",
+        "openQuestions",
+        "kind",
+        "scope",
+        "signals",
+        "correlation",
+        "alerts",
+        "backup",
+        "restore",
+        "recoveryObjectives",
+        "rollback",
+        "privacy"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

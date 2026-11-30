@@ -1,0 +1,1041 @@
+{
+  "block": "FO-06",
+  "version": "0.1.0",
+  "status": "illustrative",
+  "source": "Syndes_FO-06_Especificacao_Piloto_v0.1.md, B02–B12; Stage Assembly v0.6. Recorte de criação de reserva, não especificação integral.",
+  "externalRefs": [
+    {
+      "id": "CORE",
+      "source": "Fundação Syndes",
+      "owner": "CORE"
+    },
+    {
+      "id": "FO-02",
+      "source": "Catálogo mestre",
+      "owner": "CRM"
+    },
+    {
+      "id": "FO-05",
+      "source": "Catálogo mestre",
+      "owner": "Catálogo"
+    }
+  ],
+  "records": {
+    "business": [
+      {
+        "id": "QST-FO-06-001",
+        "title": "Política operacional pendente",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "QST",
+        "category": "question",
+        "statement": "Determinar retenção de chave, prazo de recuperação e política de retry.",
+        "impact": "Impede aprovação do contrato operacional definitivo.",
+        "blocking": true,
+        "owner": "FO-06 + CORE",
+        "resolution": "Aprovar valores e testes de expiração/reconciliação."
+      },
+      {
+        "id": "ACT-FO-06-001",
+        "title": "Operador autorizado",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "ACT",
+        "nature": "human",
+        "responsibility": "Solicitar reserva",
+        "objective": "Reservar horário",
+        "context": "Tenant e organização autorizados"
+      },
+      {
+        "id": "NEC-FO-06-001",
+        "title": "Reservar serviço",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "NEC",
+        "actorRefs": [
+          "ACT-FO-06-001"
+        ],
+        "problem": "Organizar prestação de serviço sem duplicar recurso",
+        "outcome": "Reserva identificável",
+        "measure": "Reserva confirmada ou conflito explícito"
+      },
+      {
+        "id": "CAP-FO-06-001",
+        "title": "Criar reserva",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "CAP",
+        "needRefs": [
+          "NEC-FO-06-001"
+        ],
+        "owner": "FO-06",
+        "inputs": [
+          "Consumidor",
+          "serviço",
+          "recurso",
+          "instante"
+        ],
+        "outcomes": [
+          "Reserva confirmada",
+          "rejeição explícita"
+        ],
+        "consumers": [
+          "Shell",
+          "FO-03"
+        ],
+        "exclusions": [
+          "Pré-reserva",
+          "portal público"
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "id": "RN-FO-06-004",
+        "title": "Consulta não garante reserva",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "RN",
+        "condition": "Confirmação solicitada",
+        "obligation": "Revalidar conflitos e registrar atomicamente",
+        "scope": "FO-06",
+        "precedence": "Invariantes prevalecem"
+      },
+      {
+        "id": "INV-FO-06-001",
+        "title": "Exclusividade de recurso",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [
+          "RN-FO-06-004"
+        ],
+        "openQuestions": [],
+        "kind": "INV",
+        "predicate": "Reservas ativas de mesmo recurso exclusivo não se sobrepõem em intervalos [início,fim).",
+        "scope": "Tenant/recurso",
+        "enforcement": [
+          "Domínio",
+          "Constraint transacional a definir"
+        ],
+        "violation": "SLOT_CONFLICT"
+      },
+      {
+        "id": "AC-FO-06-001",
+        "title": "Uma reserva por intervalo conflitante",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "AC",
+        "given": "Recurso exclusivo livre",
+        "when": "Duas solicitações concorrentes para o mesmo intervalo",
+        "then": "Somente uma reserva ativa; outra recebe conflito",
+        "oracle": "Consultar registros persistidos no tenant"
+      },
+      {
+        "id": "RF-FO-06-003",
+        "title": "Criar reserva",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "RF",
+        "originRefs": [
+          "CAP-FO-06-001",
+          "RN-FO-06-004"
+        ],
+        "trigger": "Confirmar",
+        "precondition": "Ator autorizado e entradas válidas",
+        "behavior": "Validar e persistir sem sobreposição",
+        "postcondition": "Reserva identificável ou erro explícito",
+        "allocationRefs": [
+          "MOD-FO-06-03"
+        ],
+        "acceptanceRefs": [
+          "AC-FO-06-001"
+        ]
+      }
+    ],
+    "journey": [
+      {
+        "id": "SG-FO-06-01",
+        "title": "Selecionar",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SG",
+        "journeyRef": "UC-FO-06-001",
+        "actorRef": "ACT-FO-06-001",
+        "action": "Escolher serviço/recurso/horário",
+        "inputs": [],
+        "validation": "Conforme contrato e política",
+        "assembly": "draft",
+        "stateBefore": "Conforme etapa anterior",
+        "stateAfter": "Conforme resposta real",
+        "observed": "Separado do estado de negócio",
+        "operationRefs": [],
+        "decisionRefs": [],
+        "errorRefs": [],
+        "resume": "Draft substituível; não desfazer efeito real",
+        "testRefs": []
+      },
+      {
+        "id": "SG-FO-06-02",
+        "title": "Confirmar",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SG",
+        "journeyRef": "UC-FO-06-001",
+        "actorRef": "ACT-FO-06-001",
+        "action": "Solicitar criação",
+        "inputs": [],
+        "validation": "Conforme contrato e política",
+        "assembly": "explicit",
+        "stateBefore": "Conforme etapa anterior",
+        "stateAfter": "Conforme resposta real",
+        "observed": "Separado do estado de negócio",
+        "operationRefs": [
+          "OP-FO-06-001"
+        ],
+        "decisionRefs": [
+          "DEC-FO-06-001"
+        ],
+        "errorRefs": [
+          "EC-FO-06-001",
+          "EC-FO-06-002",
+          "EC-FO-06-006",
+          "EC-FO-06-POSTCOMMIT"
+        ],
+        "resume": "Draft substituível; não desfazer efeito real",
+        "testRefs": [
+          "TST-FO-06-002",
+          "TST-FO-06-003"
+        ]
+      },
+      {
+        "id": "SG-FO-06-03",
+        "title": "Confirmado",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SG",
+        "journeyRef": "UC-FO-06-001",
+        "actorRef": "ACT-FO-06-001",
+        "action": "Exibir resultado persistido",
+        "inputs": [],
+        "validation": "Conforme contrato e política",
+        "assembly": "terminal",
+        "stateBefore": "Conforme etapa anterior",
+        "stateAfter": "Conforme resposta real",
+        "observed": "Separado do estado de negócio",
+        "operationRefs": [],
+        "decisionRefs": [],
+        "errorRefs": [],
+        "resume": "Draft substituível; não desfazer efeito real",
+        "testRefs": []
+      },
+      {
+        "id": "SG-FO-06-04",
+        "title": "Conflito",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SG",
+        "journeyRef": "UC-FO-06-001",
+        "actorRef": "ACT-FO-06-001",
+        "action": "Reconsultar horários",
+        "inputs": [],
+        "validation": "Conforme contrato e política",
+        "assembly": "system",
+        "stateBefore": "Conforme etapa anterior",
+        "stateAfter": "Conforme resposta real",
+        "observed": "Separado do estado de negócio",
+        "operationRefs": [],
+        "decisionRefs": [],
+        "errorRefs": [],
+        "resume": "Draft substituível; não desfazer efeito real",
+        "testRefs": []
+      },
+      {
+        "id": "SG-FO-06-05",
+        "title": "Negado",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SG",
+        "journeyRef": "UC-FO-06-001",
+        "actorRef": "ACT-FO-06-001",
+        "action": "Exibir erro sem revelar dados",
+        "inputs": [],
+        "validation": "Conforme contrato e política",
+        "assembly": "terminal",
+        "stateBefore": "Conforme etapa anterior",
+        "stateAfter": "Conforme resposta real",
+        "observed": "Separado do estado de negócio",
+        "operationRefs": [],
+        "decisionRefs": [],
+        "errorRefs": [],
+        "resume": "Draft substituível; não desfazer efeito real",
+        "testRefs": []
+      },
+      {
+        "id": "SG-FO-06-06",
+        "title": "Resultado desconhecido",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SG",
+        "journeyRef": "UC-FO-06-001",
+        "actorRef": "ACT-FO-06-001",
+        "action": "Consultar ou repetir chave original",
+        "inputs": [],
+        "validation": "Conforme contrato e política",
+        "assembly": "system",
+        "stateBefore": "Conforme etapa anterior",
+        "stateAfter": "Conforme resposta real",
+        "observed": "Separado do estado de negócio",
+        "operationRefs": [
+          "OP-FO-06-001"
+        ],
+        "decisionRefs": [],
+        "errorRefs": [],
+        "resume": "Draft substituível; não desfazer efeito real",
+        "testRefs": []
+      },
+      {
+        "id": "SG-FO-06-07",
+        "title": "Inválido",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SG",
+        "journeyRef": "UC-FO-06-001",
+        "actorRef": "ACT-FO-06-001",
+        "action": "Corrigir entrada",
+        "inputs": [],
+        "validation": "Conforme contrato e política",
+        "assembly": "system",
+        "stateBefore": "Conforme etapa anterior",
+        "stateAfter": "Conforme resposta real",
+        "observed": "Separado do estado de negócio",
+        "operationRefs": [],
+        "decisionRefs": [],
+        "errorRefs": [],
+        "resume": "Draft substituível; não desfazer efeito real",
+        "testRefs": []
+      },
+      {
+        "id": "UC-FO-06-001",
+        "title": "Realizar reserva — recorte confirmação",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "UC",
+        "version": "0.1.0",
+        "entry": "SG-FO-06-01",
+        "stages": [
+          "SG-FO-06-01",
+          "SG-FO-06-02",
+          "SG-FO-06-03",
+          "SG-FO-06-04",
+          "SG-FO-06-05",
+          "SG-FO-06-06",
+          "SG-FO-06-07"
+        ],
+        "terminals": [
+          "SG-FO-06-03",
+          "SG-FO-06-05"
+        ],
+        "actorRefs": [
+          "ACT-FO-06-001"
+        ],
+        "capabilityRefs": [
+          "CAP-FO-06-001"
+        ],
+        "precondition": "Bloco configurado; seleção válida",
+        "postcondition": "Reserva persistida ou resultado explícito; UNKNOWN exige recuperação",
+        "transitions": [
+          {
+            "from": "SG-FO-06-01",
+            "to": "SG-FO-06-02",
+            "trigger": "confirmar",
+            "guard": "seleção preenchida",
+            "decisionRef": null,
+            "effectRefs": []
+          },
+          {
+            "from": "SG-FO-06-02",
+            "to": "SG-FO-06-03",
+            "trigger": "resposta",
+            "guard": "commit comprovado",
+            "decisionRef": null,
+            "effectRefs": [
+              "OP-FO-06-001"
+            ]
+          },
+          {
+            "from": "SG-FO-06-02",
+            "to": "SG-FO-06-04",
+            "trigger": "resposta",
+            "guard": "SLOT_CONFLICT",
+            "decisionRef": null,
+            "effectRefs": []
+          },
+          {
+            "from": "SG-FO-06-02",
+            "to": "SG-FO-06-05",
+            "trigger": "resposta",
+            "guard": "FORBIDDEN",
+            "decisionRef": null,
+            "effectRefs": []
+          },
+          {
+            "from": "SG-FO-06-02",
+            "to": "SG-FO-06-06",
+            "trigger": "timeout",
+            "guard": "resultado desconhecido",
+            "decisionRef": null,
+            "effectRefs": []
+          },
+          {
+            "from": "SG-FO-06-02",
+            "to": "SG-FO-06-07",
+            "trigger": "resposta",
+            "guard": "INVALID_INPUT",
+            "decisionRef": null,
+            "effectRefs": []
+          },
+          {
+            "from": "SG-FO-06-04",
+            "to": "SG-FO-06-01",
+            "trigger": "reconsultar",
+            "guard": "novo draft",
+            "decisionRef": null,
+            "effectRefs": []
+          },
+          {
+            "from": "SG-FO-06-07",
+            "to": "SG-FO-06-01",
+            "trigger": "corrigir",
+            "guard": "novo draft",
+            "decisionRef": null,
+            "effectRefs": []
+          },
+          {
+            "from": "SG-FO-06-06",
+            "to": "SG-FO-06-02",
+            "trigger": "retry/consulta",
+            "guard": "mesma chave, autorização atual",
+            "decisionRef": null,
+            "effectRefs": []
+          }
+        ],
+        "parallelism": "none",
+        "joins": []
+      }
+    ],
+    "decision": [
+      {
+        "id": "DEC-FO-06-001",
+        "title": "Validação de entrada para confirmação",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "DEC",
+        "inputs": [
+          {
+            "name": "authority",
+            "origin": "IAM",
+            "values": [
+              "allow",
+              "deny",
+              "missing"
+            ]
+          },
+          {
+            "name": "validity",
+            "origin": "Domínio",
+            "values": [
+              "valid",
+              "invalid",
+              "missing"
+            ]
+          }
+        ],
+        "hitPolicy": "unique",
+        "rules": [
+          {
+            "id": "D01",
+            "when": {
+              "authority": [
+                "deny",
+                "missing"
+              ]
+            },
+            "outcome": "FORBIDDEN",
+            "targetRef": "SG-FO-06-05",
+            "ruleRefs": []
+          },
+          {
+            "id": "D02",
+            "when": {
+              "authority": [
+                "allow"
+              ],
+              "validity": [
+                "invalid",
+                "missing"
+              ]
+            },
+            "outcome": "INVALID_INPUT",
+            "targetRef": "SG-FO-06-07",
+            "ruleRefs": []
+          },
+          {
+            "id": "D03",
+            "when": {
+              "authority": [
+                "allow"
+              ],
+              "validity": [
+                "valid"
+              ]
+            },
+            "outcome": "Prosseguir para operação transacional, não confirmar antecipadamente",
+            "targetRef": "SG-FO-06-02",
+            "ruleRefs": [
+              "RN-FO-06-004"
+            ]
+          }
+        ],
+        "missing": "Classe missing: negar autoridade ausente ou rejeitar entrada ausente",
+        "normalization": "Dados validados, classes finitas; condição de disponibilidade final na operação"
+      }
+    ],
+    "authority": [
+      {
+        "id": "AUTH-FO-06-001",
+        "title": "Criar reserva",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "AUTH",
+        "actorRef": "ACT-FO-06-001",
+        "operation": "scheduling.book.v1",
+        "resource": "Booking",
+        "tenantScope": "Contexto validado no backend",
+        "orgScope": "Escopo autorizado",
+        "relationship": "Operador autorizado",
+        "stateCondition": "Criação",
+        "delegation": "Nenhuma implícita",
+        "effect": "conditional",
+        "enforcement": "Backend revalida identidade e autoridade atuais"
+      }
+    ],
+    "data": [
+      {
+        "id": "ENT-FO-06-001",
+        "title": "Booking",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [
+          "QST-FO-06-001"
+        ],
+        "kind": "ENT",
+        "owner": "FO-06",
+        "identity": "bookingId estável por tenant",
+        "attributes": [
+          {
+            "name": "startInstant",
+            "logicalType": "instant",
+            "required": true,
+            "constraints": "Anterior ao fim",
+            "classification": "operacional"
+          },
+          {
+            "name": "endInstant",
+            "logicalType": "instant",
+            "required": true,
+            "constraints": "Posterior ao início",
+            "classification": "operacional"
+          },
+          {
+            "name": "revision",
+            "logicalType": "integer",
+            "required": true,
+            "constraints": "Monotônica",
+            "classification": "operacional"
+          }
+        ],
+        "relations": [
+          {
+            "targetRef": "FO-02",
+            "cardinality": "N:1",
+            "meaning": "Referência a consumidor, não duplicação de cadastro"
+          },
+          {
+            "targetRef": "FO-05",
+            "cardinality": "N:1",
+            "meaning": "Referência a serviço"
+          }
+        ],
+        "authority": "FO-06",
+        "lifecycle": "Reserva confirmada, cancelada; demais estados a elicitar",
+        "retention": "QST-FO-06-001; não decidida",
+        "invariantRefs": [
+          "INV-FO-06-001"
+        ]
+      },
+      {
+        "id": "EXEC-FO-06-001",
+        "title": "Persistência da confirmação",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [
+          "QST-FO-06-001"
+        ],
+        "kind": "EXEC",
+        "journeyRef": "UC-FO-06-001",
+        "definition": "Versão de especificação fixada",
+        "instance": "Não exigir engine durável para este comando curto; registrar tentativa",
+        "draft": "Escolhas não são reserva",
+        "operation": "Registro de chave, fingerprint, resultado e correlação",
+        "businessEntity": "Booking",
+        "history": "Revisão, ator, instante e evidência",
+        "projection": "Montagem ativa e visão de agenda",
+        "versionPolicy": "Publicações imutáveis; autorização atual",
+        "recovery": "Consultar resultado original",
+        "retention": "QST-FO-06-001"
+      }
+    ],
+    "state-machine": [
+      {
+        "id": "SM-FO-06-001",
+        "title": "Ciclo parcial da reserva",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "SM",
+        "entityRef": "ENT-FO-06-001",
+        "initial": "ST-FO-06-CONFIRMED",
+        "states": [
+          {
+            "id": "ST-FO-06-CONFIRMED",
+            "name": "Confirmada",
+            "terminal": false
+          },
+          {
+            "id": "ST-FO-06-CANCELLED",
+            "name": "Cancelada",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "TR-FO-06-CANCEL",
+            "from": "ST-FO-06-CONFIRMED",
+            "to": "ST-FO-06-CANCELLED",
+            "event": "cancelar",
+            "guard": "Conforme política de cancelamento, autorização atual",
+            "authorityRefs": [],
+            "operationRefs": []
+          }
+        ],
+        "invariantRefs": [
+          "INV-FO-06-001"
+        ]
+      }
+    ],
+    "operation": [
+      {
+        "id": "CTR-FO-06-002",
+        "title": "scheduling.book.v1",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "CTR",
+        "version": "1",
+        "provider": "FO-06",
+        "consumers": [
+          "FO-03",
+          "Shell"
+        ],
+        "transport": "Porta lógica síncrona; adaptador HTTP opcional",
+        "semantics": "Criar no máximo uma reserva por operação idempotente",
+        "input": [
+          {
+            "name": "customerId",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "serviceId",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "resourceId",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "startInstant",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "idempotencyKey",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "output": [
+          {
+            "name": "bookingId",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "startInstant",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "endInstant",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "authorityRefs": [
+          "AUTH-FO-06-001"
+        ],
+        "errorRefs": [
+          "EC-FO-06-001",
+          "EC-FO-06-002",
+          "EC-FO-06-006",
+          "EC-FO-06-POSTCOMMIT"
+        ],
+        "compatibility": "Mudança incompatível exige nova versão",
+        "delivery": "Resposta pode se perder após commit; recuperação pela chave"
+      },
+      {
+        "id": "OP-FO-06-001",
+        "title": "Persistir reserva",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [
+          "INV-FO-06-001"
+        ],
+        "openQuestions": [
+          "QST-FO-06-001"
+        ],
+        "kind": "OP",
+        "contractRef": "CTR-FO-06-002",
+        "owner": "FO-06",
+        "reads": [
+          "ENT-FO-06-001",
+          "FO-02",
+          "FO-05"
+        ],
+        "writes": [
+          "ENT-FO-06-001"
+        ],
+        "atomicBoundary": "Reserva, histórico, registro de operação e outbox no mesmo commit local",
+        "concurrency": "Proteção transacional de não sobreposição; implementação física a decidir",
+        "idempotency": {
+          "scope": "tenant + identidade/escopo de operação",
+          "key": "idempotencyKey",
+          "fingerprint": "conteúdo normalizado",
+          "retention": "QST-FO-06-001",
+          "replay": "Mesmo conteúdo recupera resultado; diferente rejeita"
+        },
+        "authorization": "Revalidar autoridade atual também em retry",
+        "externalEffects": "Outbox publica depois; notificação não é parte do commit",
+        "commitEvidence": "ID, revisão, registro de operação e correlação",
+        "rollback": "Falha confirmada antes de commit não grava reserva",
+        "reconciliation": "Consultar operação original; ausência não prova efeito externo",
+        "errorRefs": [
+          "EC-FO-06-001",
+          "EC-FO-06-002",
+          "EC-FO-06-006",
+          "EC-FO-06-POSTCOMMIT"
+        ]
+      },
+      {
+        "id": "EC-FO-06-001",
+        "title": "Concorrência",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "EC",
+        "operationRef": "OP-FO-06-001",
+        "category": "conflict",
+        "cause": "Concorrência",
+        "priorState": "Solicitação de reserva",
+        "actualState": "no_effect",
+        "observedState": "Conflito",
+        "contractError": "SLOT_CONFLICT",
+        "actorMessage": "Conflito",
+        "recovery": "Reconsultar horário",
+        "retry": "Nova chave apenas para nova intenção",
+        "compensation": "Não cancelar automaticamente; nova operação autorizada se necessário",
+        "evidence": "ID e correlação, estado e resultado sem dados sensíveis",
+        "testRefs": [
+          "TST-FO-06-002"
+        ]
+      },
+      {
+        "id": "EC-FO-06-002",
+        "title": "Timeout de resultado incerto",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "EC",
+        "operationRef": "OP-FO-06-001",
+        "category": "timeout_unknown",
+        "cause": "Timeout de resultado incerto",
+        "priorState": "Solicitação de reserva",
+        "actualState": "unknown",
+        "observedState": "UNKNOWN",
+        "contractError": "TRANSPORT_TIMEOUT",
+        "actorMessage": "UNKNOWN",
+        "recovery": "Consultar/repetir mesma chave",
+        "retry": "Mesma chave e conteúdo",
+        "compensation": "Não cancelar automaticamente; nova operação autorizada se necessário",
+        "evidence": "ID e correlação, estado e resultado sem dados sensíveis",
+        "testRefs": [
+          "TST-FO-06-003"
+        ]
+      },
+      {
+        "id": "EC-FO-06-006",
+        "title": "Acesso cruzado",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "EC",
+        "operationRef": "OP-FO-06-001",
+        "category": "forbidden",
+        "cause": "Acesso cruzado",
+        "priorState": "Solicitação de reserva",
+        "actualState": "no_effect",
+        "observedState": "Negado",
+        "contractError": "FORBIDDEN",
+        "actorMessage": "Negado",
+        "recovery": "Negar sem revelar dados",
+        "retry": "Não repetir automaticamente",
+        "compensation": "Não cancelar automaticamente; nova operação autorizada se necessário",
+        "evidence": "ID e correlação, estado e resultado sem dados sensíveis",
+        "testRefs": [
+          "TST-FO-06-005"
+        ]
+      },
+      {
+        "id": "EC-FO-06-POSTCOMMIT",
+        "title": "Resposta perdida após commit",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "EC",
+        "operationRef": "OP-FO-06-001",
+        "category": "postcommit",
+        "cause": "Resposta perdida após commit",
+        "priorState": "Solicitação de reserva",
+        "actualState": "committed",
+        "observedState": "UNKNOWN",
+        "contractError": "TRANSPORT_TIMEOUT",
+        "actorMessage": "UNKNOWN",
+        "recovery": "Recuperar resultado persistido",
+        "retry": "Mesma chave; não criar segunda reserva",
+        "compensation": "Não cancelar automaticamente; nova operação autorizada se necessário",
+        "evidence": "ID e correlação, estado e resultado sem dados sensíveis",
+        "testRefs": [
+          "TST-FO-06-003"
+        ]
+      }
+    ],
+    "component": [
+      {
+        "id": "MOD-FO-06-03",
+        "title": "Booking",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "MOD",
+        "owner": "FO-06",
+        "scope": "Criar/cancelar/reagendar",
+        "exclusions": [
+          "CRM",
+          "Catálogo"
+        ],
+        "requirementRefs": [
+          "RF-FO-06-003"
+        ],
+        "dependencies": [
+          "CORE",
+          "FO-02",
+          "FO-05"
+        ],
+        "publicContractRefs": [
+          "CTR-FO-06-002"
+        ],
+        "entityRefs": [
+          "ENT-FO-06-001"
+        ]
+      },
+      {
+        "id": "CLS-FO-06-008",
+        "title": "CreateBookingUseCase",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "CLS",
+        "moduleRef": "MOD-FO-06-03",
+        "layer": "Application",
+        "symbol": "CreateBookingUseCase.execute",
+        "responsibility": "Orquestrar validação e registro",
+        "methods": [
+          {
+            "name": "execute",
+            "input": "Entrada CTR-FO-06-002",
+            "output": "Resultado do contrato",
+            "precondition": "Contexto autenticado",
+            "postcondition": "Reserva confirmada ou erro",
+            "effects": "OP-FO-06-001",
+            "errors": "Catálogo EC"
+          }
+        ],
+        "requirementRefs": [
+          "RF-FO-06-003"
+        ],
+        "operationRefs": [
+          "OP-FO-06-001"
+        ]
+      }
+    ],
+    "traceability": [
+      {
+        "id": "TST-FO-06-002",
+        "title": "Concorrência",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "TST",
+        "obligationRefs": [
+          "RF-FO-06-003",
+          "INV-FO-06-001",
+          "EC-FO-06-001"
+        ],
+        "given": "Recurso exclusivo disponível",
+        "when": "20 solicitações conflitantes",
+        "then": "Uma reserva ativa",
+        "oracle": "Consulta a reservas persistidas",
+        "environment": "Staging ou integração isolada com dados sintéticos",
+        "method": "Teste de integração especificado, não executado"
+      },
+      {
+        "id": "TST-FO-06-003",
+        "title": "Idempotência e resposta perdida",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "TST",
+        "obligationRefs": [
+          "EC-FO-06-002",
+          "EC-FO-06-POSTCOMMIT"
+        ],
+        "given": "Commit realizado; resposta suprimida",
+        "when": "Repetir a chave original",
+        "then": "Retorna resultado original sem duplicação",
+        "oracle": "ID e contagem de reservas",
+        "environment": "Staging ou integração isolada com dados sintéticos",
+        "method": "Teste de integração especificado, não executado"
+      },
+      {
+        "id": "TST-FO-06-005",
+        "title": "Isolamento",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "TST",
+        "obligationRefs": [
+          "EC-FO-06-006"
+        ],
+        "given": "Identidade de tenant A",
+        "when": "Solicitar recurso de tenant B",
+        "then": "Negado sem exposição",
+        "oracle": "Resposta e ausência de escrita",
+        "environment": "Staging ou integração isolada com dados sintéticos",
+        "method": "Teste de integração especificado, não executado"
+      },
+      {
+        "id": "LINK-FO-06-001",
+        "title": "Alocação RF → módulo",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "LINK",
+        "from": "RF-FO-06-003",
+        "to": "MOD-FO-06-03",
+        "relation": "allocates"
+      },
+      {
+        "id": "LINK-FO-06-002",
+        "title": "Teste → invariante",
+        "status": "proposta",
+        "source": "FO-06 piloto v0.1 / exemplo de formalização V00-STD-002",
+        "refs": [],
+        "openQuestions": [],
+        "kind": "LINK",
+        "from": "TST-FO-06-002",
+        "to": "INV-FO-06-001",
+        "relation": "verifies"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1219 @@
+{
+  "id": "V00-STD-002",
+  "version": "0.1.0",
+  "status": "proposta",
+  "models": [
+    {
+      "family": "business",
+      "kind": "NEC",
+      "volume": "B01",
+      "title": "Necessidade",
+      "rule": "Cada capacidade tem uma necessidade e resultado observável.",
+      "fields": [
+        "actorRefs",
+        "problem",
+        "outcome",
+        "measure"
+      ]
+    },
+    {
+      "family": "business",
+      "kind": "ACT",
+      "volume": "B01",
+      "title": "Ator",
+      "rule": "Identificar limites de responsabilidade; ator não é automaticamente papel IAM.",
+      "fields": [
+        "nature",
+        "responsibility",
+        "objective",
+        "context"
+      ]
+    },
+    {
+      "family": "business",
+      "kind": "CAP",
+      "volume": "B01",
+      "title": "Capacidade",
+      "rule": "Capacidade independente de UI; não equivale a módulo.",
+      "fields": [
+        "needRefs",
+        "owner",
+        "inputs",
+        "outcomes",
+        "consumers",
+        "exclusions"
+      ]
+    },
+    {
+      "family": "business",
+      "kind": "SCOPE",
+      "volume": "B01",
+      "title": "Contexto e fronteiras",
+      "rule": "Responsabilidades e exclusões explícitas.",
+      "fields": [
+        "included",
+        "excluded",
+        "delegated",
+        "context",
+        "owners"
+      ]
+    },
+    {
+      "family": "business",
+      "kind": "VAR",
+      "volume": "B01",
+      "title": "Variante e contexto",
+      "rule": "Variações não enfraquecem invariantes globais.",
+      "fields": [
+        "condition",
+        "baseRef",
+        "changes",
+        "invariants"
+      ]
+    },
+    {
+      "family": "business",
+      "kind": "QST",
+      "volume": "B01/B12",
+      "title": "Questão, premissa, risco ou dispensa",
+      "rule": "Pendência não equivale a aprovado; dispensa requer justificativa e autoridade.",
+      "fields": [
+        "category",
+        "statement",
+        "impact",
+        "blocking",
+        "owner",
+        "resolution"
+      ]
+    },
+    {
+      "family": "requirements",
+      "kind": "RN",
+      "volume": "B02",
+      "title": "Regra de negócio",
+      "rule": "Definir exceções e precedência; não duplicar decisões.",
+      "fields": [
+        "condition",
+        "obligation",
+        "scope",
+        "precedence"
+      ]
+    },
+    {
+      "family": "requirements",
+      "kind": "INV",
+      "volume": "B02/B07",
+      "title": "Invariante",
+      "rule": "Proteger em todos os caminhos concorrentes.",
+      "fields": [
+        "predicate",
+        "scope",
+        "enforcement",
+        "violation"
+      ]
+    },
+    {
+      "family": "requirements",
+      "kind": "RF",
+      "volume": "B03",
+      "title": "Requisito funcional",
+      "rule": "Uma obrigação verificável; origem e alocação explícitas.",
+      "fields": [
+        "originRefs",
+        "trigger",
+        "precondition",
+        "behavior",
+        "postcondition",
+        "allocationRefs",
+        "acceptanceRefs"
+      ]
+    },
+    {
+      "family": "requirements",
+      "kind": "RNF",
+      "volume": "B04",
+      "title": "Requisito de qualidade",
+      "rule": "Medida e cenário verificável; valor pendente deve remeter a QST.",
+      "fields": [
+        "quality",
+        "stimulus",
+        "environment",
+        "response",
+        "measure",
+        "acceptanceRefs"
+      ]
+    },
+    {
+      "family": "requirements",
+      "kind": "AC",
+      "volume": "B03/B12",
+      "title": "Critério de aceite",
+      "rule": "Oráculo observável, sem confundir aceite com teste executado.",
+      "fields": [
+        "given",
+        "when",
+        "then",
+        "oracle"
+      ]
+    },
+    {
+      "family": "requirements",
+      "kind": "POL",
+      "volume": "B02/B04",
+      "title": "Política temporal, qualidade ou configuração",
+      "rule": "Explicitar vigência, zona, limites e versões quando aplicáveis.",
+      "fields": [
+        "scope",
+        "condition",
+        "rule",
+        "timezone",
+        "versioning"
+      ]
+    },
+    {
+      "family": "journey",
+      "kind": "BPM",
+      "volume": "B02",
+      "title": "Processo e raias",
+      "rule": "Processo pode ter handoffs e ciclos; referências de passo locais.",
+      "fields": [
+        "trigger",
+        "actorRefs",
+        "steps",
+        "outcomes"
+      ]
+    },
+    {
+      "family": "journey",
+      "kind": "UC",
+      "volume": "B05",
+      "title": "Jornada e grafo",
+      "rule": "Definição imutável após publicação; ciclo permitido; fork/join explícito e política de espera.",
+      "fields": [
+        "version",
+        "entry",
+        "stages",
+        "terminals",
+        "actorRefs",
+        "capabilityRefs",
+        "precondition",
+        "postcondition",
+        "transitions",
+        "parallelism",
+        "joins"
+      ]
+    },
+    {
+      "family": "journey",
+      "kind": "SG",
+      "volume": "B05",
+      "title": "Etapa Stage Assembly",
+      "rule": "Draft substituível; efeito persistido só muda com operação autorizada; estado observado separado.",
+      "fields": [
+        "journeyRef",
+        "actorRef",
+        "action",
+        "inputs",
+        "validation",
+        "assembly",
+        "stateBefore",
+        "stateAfter",
+        "observed",
+        "operationRefs",
+        "decisionRefs",
+        "errorRefs",
+        "resume",
+        "testRefs"
+      ]
+    },
+    {
+      "family": "journey",
+      "kind": "COV",
+      "volume": "B05/B12",
+      "title": "Cobertura comportamental",
+      "rule": "Cobrir transições, fronteiras, ciclos relevantes e exceções, não enumerar combinações infinitas.",
+      "fields": [
+        "journeyRef",
+        "obligations",
+        "testRefs",
+        "excluded",
+        "method"
+      ]
+    },
+    {
+      "family": "decision",
+      "kind": "DEC",
+      "volume": "B02/B05",
+      "title": "Tabela formal de decisão",
+      "rule": "Domínios finitos representam classes de equivalência; ausência precisa de classe ou tratamento explícito; first usa ordem declarada; unique não aceita sobreposição.",
+      "fields": [
+        "inputs",
+        "hitPolicy",
+        "rules",
+        "missing",
+        "normalization"
+      ]
+    },
+    {
+      "family": "state-machine",
+      "kind": "SM",
+      "volume": "B02",
+      "title": "Ciclo de vida de entidade",
+      "rule": "Estados de negócio distintos de UI/execução; terminais não têm saída; reabertura exige estado não terminal e transição autorizada.",
+      "fields": [
+        "entityRef",
+        "initial",
+        "states",
+        "transitions",
+        "invariantRefs"
+      ]
+    },
+    {
+      "family": "authority",
+      "kind": "AUTH",
+      "volume": "B02/B08",
+      "title": "Autoridade contextual",
+      "rule": "Negar por padrão; checar autorização atual no backend; UI não é controle de segurança.",
+      "fields": [
+        "actorRef",
+        "operation",
+        "resource",
+        "tenantScope",
+        "orgScope",
+        "relationship",
+        "stateCondition",
+        "delegation",
+        "effect",
+        "enforcement"
+      ]
+    },
+    {
+      "family": "data",
+      "kind": "ENT",
+      "volume": "B07",
+      "title": "Entidade e dicionário",
+      "rule": "Fonte de verdade, cardinalidades, qualidade e temporalidade explícitas.",
+      "fields": [
+        "owner",
+        "identity",
+        "attributes",
+        "relations",
+        "authority",
+        "lifecycle",
+        "retention",
+        "invariantRefs"
+      ]
+    },
+    {
+      "family": "data",
+      "kind": "DATAFLOW",
+      "volume": "B07",
+      "title": "Propriedade, linhagem e CRUD",
+      "rule": "CRUD é por operação e não concede acesso; regras de privacidade aplicáveis.",
+      "fields": [
+        "entityRef",
+        "sourceOfTruth",
+        "operationRef",
+        "access",
+        "purpose",
+        "classification",
+        "retention"
+      ]
+    },
+    {
+      "family": "data",
+      "kind": "EXEC",
+      "volume": "B07/B11",
+      "title": "Persistência de execução",
+      "rule": "Não impor event sourcing ou engine universal; justificar categorias não aplicáveis.",
+      "fields": [
+        "journeyRef",
+        "definition",
+        "instance",
+        "draft",
+        "operation",
+        "businessEntity",
+        "history",
+        "projection",
+        "versionPolicy",
+        "recovery",
+        "retention"
+      ]
+    },
+    {
+      "family": "operation",
+      "kind": "CTR",
+      "volume": "B08",
+      "title": "Contrato e evento",
+      "rule": "Semântica independe de HTTP; evento declara entrega e deduplicação; fonte executável vinculada quando existir.",
+      "fields": [
+        "version",
+        "provider",
+        "consumers",
+        "transport",
+        "semantics",
+        "input",
+        "output",
+        "authorityRefs",
+        "errorRefs",
+        "compatibility",
+        "delivery"
+      ]
+    },
+    {
+      "family": "operation",
+      "kind": "OP",
+      "volume": "B09/B11",
+      "title": "Operação e fronteira transacional",
+      "rule": "Operação externa não integra automaticamente transação local; especificar garantia e evidência.",
+      "fields": [
+        "contractRef",
+        "owner",
+        "reads",
+        "writes",
+        "atomicBoundary",
+        "concurrency",
+        "idempotency",
+        "authorization",
+        "externalEffects",
+        "commitEvidence",
+        "rollback",
+        "reconciliation",
+        "errorRefs"
+      ]
+    },
+    {
+      "family": "operation",
+      "kind": "EC",
+      "volume": "B05/B08/B11",
+      "title": "Falha e recuperação",
+      "rule": "UNKNOWN não é rollback; não emitir novo comando enquanto efeito original não for reconciliado.",
+      "fields": [
+        "operationRef",
+        "category",
+        "cause",
+        "priorState",
+        "actualState",
+        "observedState",
+        "contractError",
+        "actorMessage",
+        "recovery",
+        "retry",
+        "compensation",
+        "evidence",
+        "testRefs"
+      ]
+    },
+    {
+      "family": "operation",
+      "kind": "DEPENDS",
+      "volume": "B06/B08",
+      "title": "Dependência e compatibilidade",
+      "rule": "Contrato pertence ao provedor; ausência tem comportamento definido.",
+      "fields": [
+        "provider",
+        "consumer",
+        "contractRefs",
+        "strength",
+        "absence",
+        "compatibility"
+      ]
+    },
+    {
+      "family": "component",
+      "kind": "MOD",
+      "volume": "B09",
+      "title": "Módulo e componente",
+      "rule": "Módulo é unidade lógica, não necessariamente serviço implantável.",
+      "fields": [
+        "owner",
+        "scope",
+        "exclusions",
+        "requirementRefs",
+        "dependencies",
+        "publicContractRefs",
+        "entityRefs"
+      ]
+    },
+    {
+      "family": "component",
+      "kind": "CLS",
+      "volume": "B09",
+      "title": "Classe, interface ou operação",
+      "rule": "Símbolos candidatos não são evidência de código; não documentar getters triviais.",
+      "fields": [
+        "moduleRef",
+        "layer",
+        "symbol",
+        "responsibility",
+        "methods",
+        "requirementRefs",
+        "operationRefs"
+      ]
+    },
+    {
+      "family": "architecture",
+      "kind": "ARC",
+      "volume": "B06",
+      "title": "Contexto, domínios e componentes",
+      "rule": "Diagrama derivado das fronteiras; dependências têm dono e direção.",
+      "fields": [
+        "scope",
+        "boundaries",
+        "nodes",
+        "edges",
+        "constraints"
+      ]
+    },
+    {
+      "family": "architecture",
+      "kind": "SEQ",
+      "volume": "B06/B08",
+      "title": "Sequência e handoff",
+      "rule": "Mensagens e efeitos em ordem; distinguir chamadas e eventos assíncronos.",
+      "fields": [
+        "operationRef",
+        "participants",
+        "steps",
+        "transaction"
+      ]
+    },
+    {
+      "family": "architecture",
+      "kind": "MODE",
+      "volume": "B06",
+      "title": "Modo de operação",
+      "rule": "Modo degradado não contorna regras ou autorização.",
+      "fields": [
+        "mode",
+        "entryCondition",
+        "allowed",
+        "blocked",
+        "exitCondition",
+        "owner"
+      ]
+    },
+    {
+      "family": "architecture",
+      "kind": "ADR",
+      "volume": "B06/B12",
+      "title": "Decisão arquitetural",
+      "rule": "Registrar proposta, aprovação e substituição sem apagar histórico.",
+      "fields": [
+        "context",
+        "alternatives",
+        "decision",
+        "rationale",
+        "consequences",
+        "supersedes"
+      ]
+    },
+    {
+      "family": "security",
+      "kind": "THREAT",
+      "volume": "B04/B06",
+      "title": "Ameaça, privacidade e fronteira de confiança",
+      "rule": "Ameaças e dados sensíveis conforme contexto, sem credenciais ou dados reais.",
+      "fields": [
+        "asset",
+        "trustBoundary",
+        "threat",
+        "impact",
+        "control",
+        "residualRisk",
+        "verificationRefs"
+      ]
+    },
+    {
+      "family": "security",
+      "kind": "AI",
+      "volume": "B06",
+      "title": "Política de inteligência",
+      "rule": "IA não é autoridade sobre invariantes; fallback e delegação explícitos.",
+      "fields": [
+        "scope",
+        "allowedData",
+        "allowedActions",
+        "decisionLimits",
+        "fallback",
+        "policyVersion",
+        "audit"
+      ]
+    },
+    {
+      "family": "ui",
+      "kind": "VIEW",
+      "volume": "B10",
+      "title": "Aplicação e navegação",
+      "rule": "Jornada como navegação principal; sem novas abas obrigatórias no Explorer.",
+      "fields": [
+        "actorRefs",
+        "context",
+        "entry",
+        "exit",
+        "elementRefs",
+        "stageRefs",
+        "permissionRefs",
+        "accessibility"
+      ]
+    },
+    {
+      "family": "ui",
+      "kind": "UI",
+      "volume": "B10",
+      "title": "Componente e interação",
+      "rule": "Eventos visuais não criam etapa confirmada; acessibilidade inclui teclado, foco e feedback.",
+      "fields": [
+        "viewRef",
+        "role",
+        "label",
+        "states",
+        "events",
+        "validation",
+        "accessibility",
+        "designTokenRefs"
+      ]
+    },
+    {
+      "family": "ui",
+      "kind": "WIZ",
+      "volume": "B10",
+      "title": "Wizard e configuração",
+      "rule": "Validar antes de publicar; nenhuma publicação parcial não especificada.",
+      "fields": [
+        "actorRef",
+        "steps",
+        "configSchema",
+        "draft",
+        "versionCheck",
+        "publish",
+        "rollback"
+      ]
+    },
+    {
+      "family": "ui",
+      "kind": "DESIGN",
+      "volume": "B10",
+      "title": "Design system e acessibilidade",
+      "rule": "Tokens e componentes compartilhados; verificação contextual de contraste, foco, nome e estado.",
+      "fields": [
+        "token",
+        "value",
+        "usage",
+        "states",
+        "accessibilityCriteria"
+      ]
+    },
+    {
+      "family": "deployment",
+      "kind": "DEP",
+      "volume": "B11",
+      "title": "Stack, ambiente e topologia",
+      "rule": "Não expor valores secretos; versão e provedor não escolhidos são QST, não defaults.",
+      "fields": [
+        "environment",
+        "technology",
+        "version",
+        "unit",
+        "network",
+        "dependencies",
+        "configuration",
+        "secretsPolicy",
+        "artifact",
+        "rollback"
+      ]
+    },
+    {
+      "family": "deployment",
+      "kind": "PHY",
+      "volume": "B11",
+      "title": "Mapeamento físico de dados",
+      "rule": "Mapear ENT para armazenamento e distinguir proposta de migration aplicada.",
+      "fields": [
+        "entityRef",
+        "store",
+        "table",
+        "keys",
+        "constraints",
+        "indexes",
+        "migration",
+        "access",
+        "retention"
+      ]
+    },
+    {
+      "family": "deployment",
+      "kind": "OPS",
+      "volume": "B11",
+      "title": "Operação, observabilidade e continuidade",
+      "rule": "RPO/RTO e limites dependem de elicitação; logs não incluem dados sensíveis desnecessários.",
+      "fields": [
+        "scope",
+        "signals",
+        "correlation",
+        "alerts",
+        "backup",
+        "restore",
+        "recoveryObjectives",
+        "rollback",
+        "privacy"
+      ]
+    },
+    {
+      "family": "traceability",
+      "kind": "TST",
+      "volume": "B12",
+      "title": "Especificação de teste",
+      "rule": "Teste especificado não é teste executado; evidência vinculada a SHA.",
+      "fields": [
+        "obligationRefs",
+        "given",
+        "when",
+        "then",
+        "oracle",
+        "environment",
+        "method"
+      ]
+    },
+    {
+      "family": "traceability",
+      "kind": "LINK",
+      "volume": "B12",
+      "title": "Relação tipada",
+      "rule": "Relações muitos-para-muitos; direção explícita e IDs resolvíveis.",
+      "fields": [
+        "from",
+        "to",
+        "relation"
+      ]
+    },
+    {
+      "family": "traceability",
+      "kind": "CMPOS",
+      "volume": "B12",
+      "title": "Composição e integração",
+      "rule": "Integração tem condição e critério próprio; não inferir de build verde.",
+      "fields": [
+        "capabilityRefs",
+        "componentRefs",
+        "contractRefs",
+        "preconditions",
+        "acceptanceRefs"
+      ]
+    },
+    {
+      "family": "traceability",
+      "kind": "CONF",
+      "volume": "B12",
+      "title": "Confronto com implementação",
+      "rule": "Não declarar conformidade sem prova e revisão da baseline.",
+      "fields": [
+        "baseline",
+        "commit",
+        "requirementRefs",
+        "verdict",
+        "evidence",
+        "exception"
+      ]
+    },
+    {
+      "family": "traceability",
+      "kind": "MAP",
+      "volume": "B12",
+      "title": "Correspondência legado/nova baseline",
+      "rule": "Legado congelado preservado; substituição exige decisão explícita.",
+      "fields": [
+        "legacyPath",
+        "legacyId",
+        "newRefs",
+        "disposition",
+        "rationale"
+      ]
+    }
+  ],
+  "criteriaMapping": [
+    {
+      "criterion": "B01-C01",
+      "models": [
+        "NEC"
+      ]
+    },
+    {
+      "criterion": "B01-C02",
+      "models": [
+        "ACT"
+      ]
+    },
+    {
+      "criterion": "B01-C03",
+      "models": [
+        "SCOPE",
+        "ARC"
+      ]
+    },
+    {
+      "criterion": "B01-C04",
+      "models": [
+        "CAP",
+        "DEPENDS"
+      ]
+    },
+    {
+      "criterion": "B01-C05",
+      "models": [
+        "VAR"
+      ]
+    },
+    {
+      "criterion": "B01-C06",
+      "models": [
+        "QST"
+      ]
+    },
+    {
+      "criterion": "B02-C01",
+      "models": [
+        "BPM"
+      ]
+    },
+    {
+      "criterion": "B02-C02",
+      "models": [
+        "RN",
+        "DEC"
+      ]
+    },
+    {
+      "criterion": "B02-C03",
+      "models": [
+        "INV"
+      ]
+    },
+    {
+      "criterion": "B02-C04",
+      "models": [
+        "SM"
+      ]
+    },
+    {
+      "criterion": "B02-C05",
+      "models": [
+        "AUTH"
+      ]
+    },
+    {
+      "criterion": "B02-C06",
+      "models": [
+        "POL"
+      ]
+    },
+    {
+      "criterion": "B03-C01",
+      "models": [
+        "RF"
+      ]
+    },
+    {
+      "criterion": "B03-C02",
+      "models": [
+        "LINK",
+        "RF"
+      ]
+    },
+    {
+      "criterion": "B03-C03",
+      "models": [
+        "RF",
+        "CTR",
+        "SM"
+      ]
+    },
+    {
+      "criterion": "B03-C04",
+      "models": [
+        "LINK",
+        "MOD",
+        "CTR",
+        "UC"
+      ]
+    },
+    {
+      "criterion": "B03-C05",
+      "models": [
+        "AC"
+      ]
+    },
+    {
+      "criterion": "B04-C01",
+      "models": [
+        "RNF",
+        "THREAT"
+      ]
+    },
+    {
+      "criterion": "B04-C02",
+      "models": [
+        "RNF"
+      ]
+    },
+    {
+      "criterion": "B04-C03",
+      "models": [
+        "RNF",
+        "OPS"
+      ]
+    },
+    {
+      "criterion": "B04-C04",
+      "models": [
+        "RNF",
+        "UI",
+        "DESIGN"
+      ]
+    },
+    {
+      "criterion": "B04-C05",
+      "models": [
+        "RNF",
+        "OPS",
+        "CTR"
+      ]
+    },
+    {
+      "criterion": "B04-C06",
+      "models": [
+        "RNF",
+        "POL"
+      ]
+    },
+    {
+      "criterion": "B05-C01",
+      "models": [
+        "UC",
+        "CAP"
+      ]
+    },
+    {
+      "criterion": "B05-C02",
+      "models": [
+        "UC",
+        "SG"
+      ]
+    },
+    {
+      "criterion": "B05-C03",
+      "models": [
+        "DEC",
+        "RN",
+        "INV"
+      ]
+    },
+    {
+      "criterion": "B05-C04",
+      "models": [
+        "EC"
+      ]
+    },
+    {
+      "criterion": "B05-C05",
+      "models": [
+        "SG",
+        "EXEC",
+        "EC"
+      ]
+    },
+    {
+      "criterion": "B05-C06",
+      "models": [
+        "UC",
+        "COV",
+        "OP"
+      ]
+    },
+    {
+      "criterion": "B05-C07",
+      "models": [
+        "SG",
+        "SM",
+        "EXEC"
+      ]
+    },
+    {
+      "criterion": "B06-C01",
+      "models": [
+        "ARC"
+      ]
+    },
+    {
+      "criterion": "B06-C02",
+      "models": [
+        "ARC",
+        "MOD",
+        "DEPENDS"
+      ]
+    },
+    {
+      "criterion": "B06-C03",
+      "models": [
+        "SEQ"
+      ]
+    },
+    {
+      "criterion": "B06-C04",
+      "models": [
+        "MODE"
+      ]
+    },
+    {
+      "criterion": "B06-C05",
+      "models": [
+        "THREAT",
+        "AI"
+      ]
+    },
+    {
+      "criterion": "B06-C06",
+      "models": [
+        "ADR"
+      ]
+    },
+    {
+      "criterion": "B07-C01",
+      "models": [
+        "ENT"
+      ]
+    },
+    {
+      "criterion": "B07-C02",
+      "models": [
+        "DATAFLOW"
+      ]
+    },
+    {
+      "criterion": "B07-C03",
+      "models": [
+        "ENT",
+        "DATAFLOW",
+        "POL"
+      ]
+    },
+    {
+      "criterion": "B07-C04",
+      "models": [
+        "ENT",
+        "POL"
+      ]
+    },
+    {
+      "criterion": "B07-C05",
+      "models": [
+        "EXEC"
+      ]
+    },
+    {
+      "criterion": "B07-C06",
+      "models": [
+        "INV",
+        "OP"
+      ]
+    },
+    {
+      "criterion": "B08-C01",
+      "models": [
+        "CTR",
+        "DEPENDS"
+      ]
+    },
+    {
+      "criterion": "B08-C02",
+      "models": [
+        "CTR"
+      ]
+    },
+    {
+      "criterion": "B08-C03",
+      "models": [
+        "AUTH",
+        "CTR"
+      ]
+    },
+    {
+      "criterion": "B08-C04",
+      "models": [
+        "EC",
+        "OP"
+      ]
+    },
+    {
+      "criterion": "B08-C05",
+      "models": [
+        "CTR",
+        "OP"
+      ]
+    },
+    {
+      "criterion": "B08-C06",
+      "models": [
+        "CTR",
+        "DEPENDS"
+      ]
+    },
+    {
+      "criterion": "B09-C01",
+      "models": [
+        "MOD"
+      ]
+    },
+    {
+      "criterion": "B09-C02",
+      "models": [
+        "CLS",
+        "ARC"
+      ]
+    },
+    {
+      "criterion": "B09-C03",
+      "models": [
+        "CLS",
+        "OP"
+      ]
+    },
+    {
+      "criterion": "B09-C04",
+      "models": [
+        "MOD",
+        "ARC"
+      ]
+    },
+    {
+      "criterion": "B09-C05",
+      "models": [
+        "LINK",
+        "MOD",
+        "CLS"
+      ]
+    },
+    {
+      "criterion": "B10-C01",
+      "models": [
+        "VIEW"
+      ]
+    },
+    {
+      "criterion": "B10-C02",
+      "models": [
+        "UI",
+        "SG"
+      ]
+    },
+    {
+      "criterion": "B10-C03",
+      "models": [
+        "UI"
+      ]
+    },
+    {
+      "criterion": "B10-C04",
+      "models": [
+        "AUTH",
+        "VIEW"
+      ]
+    },
+    {
+      "criterion": "B10-C05",
+      "models": [
+        "WIZ"
+      ]
+    },
+    {
+      "criterion": "B10-C06",
+      "models": [
+        "DESIGN",
+        "UI",
+        "RNF"
+      ]
+    },
+    {
+      "criterion": "B11-C01",
+      "models": [
+        "DEP"
+      ]
+    },
+    {
+      "criterion": "B11-C02",
+      "models": [
+        "PHY",
+        "ENT"
+      ]
+    },
+    {
+      "criterion": "B11-C03",
+      "models": [
+        "OP",
+        "INV"
+      ]
+    },
+    {
+      "criterion": "B11-C04",
+      "models": [
+        "EXEC",
+        "PHY"
+      ]
+    },
+    {
+      "criterion": "B11-C05",
+      "models": [
+        "EC",
+        "OP"
+      ]
+    },
+    {
+      "criterion": "B11-C06",
+      "models": [
+        "DEP"
+      ]
+    },
+    {
+      "criterion": "B11-C07",
+      "models": [
+        "OPS"
+      ]
+    },
+    {
+      "criterion": "B12-C01",
+      "models": [
+        "CMPOS"
+      ]
+    },
+    {
+      "criterion": "B12-C02",
+      "models": [
+        "TST"
+      ]
+    },
+    {
+      "criterion": "B12-C03",
+      "models": [
+        "LINK"
+      ]
+    },
+    {
+      "criterion": "B12-C04",
+      "models": [
+        "ADR"
+      ]
+    },
+    {
+      "criterion": "B12-C05",
+      "models": [
+        "CONF"
+      ]
+    },
+    {
+      "criterion": "B12-C06",
+      "models": [
+        "QST"
+      ]
+    }
+  ]
+}

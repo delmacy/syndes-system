@@ -1,0 +1,3 @@
+# FO-06 — exemplo integrado parcial
+
+Não constitui uma nova aprovação de escopo nem substitui o piloto. Preserva os IDs existentes de RF, RN, UC, CTR, MOD, CLS, EC e TST quando reutilizados. IDs SG/ACT/INV/DEC/OP e EC-FO-06-POSTCOMMIT são candidatos. A seleção agrupa passos do Stage Assembly v0.6 apenas para demonstrar o modelo. A máquina de estados é parcial; cancelamento exige contrato e autoridade ainda não instanciados neste recorte. O caso de recuperação após commit demonstra estado real e observado distintos. Pendências numéricas mantidas como QST. Não há testes reais de aplicação, nenhum runtime foi alterado.
