@@ -1,0 +1,96 @@
+{
+  "document": "DS-SYNDES-001",
+  "version": "0.1.0",
+  "status": "proposta",
+  "themes": {
+    "light": {
+      "background": "#F5F7F6",
+      "surface": "#FFFFFF",
+      "surface-muted": "#E9EFEB",
+      "text": "#193428",
+      "text-muted": "#455C50",
+      "border": "#73877A",
+      "primary": "#28664A",
+      "on-primary": "#FFFFFF",
+      "primary-hover": "#20543D",
+      "primary-pressed": "#173F2D",
+      "focus": "#175A9C",
+      "danger": "#A52D37",
+      "on-danger": "#FFFFFF",
+      "success": "#205C39",
+      "warning": "#805100",
+      "info": "#24558A",
+      "disabled-bg": "#E1E6E2",
+      "disabled-text": "#626D65"
+    },
+    "dark": {
+      "background": "#121C17",
+      "surface": "#1D2B23",
+      "surface-muted": "#293C30",
+      "text": "#E7F0E9",
+      "text-muted": "#B6C8BA",
+      "border": "#879D8D",
+      "primary": "#8ED1A9",
+      "on-primary": "#153A29",
+      "primary-hover": "#A2E0B9",
+      "primary-pressed": "#75BB92",
+      "focus": "#9DCBFF",
+      "danger": "#FFB2B7",
+      "on-danger": "#59141C",
+      "success": "#9DE0AF",
+      "warning": "#F2CC7D",
+      "info": "#A8CDFF",
+      "disabled-bg": "#34463A",
+      "disabled-text": "#A7B7AC"
+    }
+  },
+  "typography": {
+    "family": "system-ui, sans-serif",
+    "sizePx": {
+      "caption": 12,
+      "body": 14,
+      "bodyLarge": 16,
+      "title": 20,
+      "heading": 24
+    },
+    "lineHeight": {
+      "body": 1.5,
+      "heading": 1.25
+    }
+  },
+  "spacingPx": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48
+  ],
+  "radiusPx": {
+    "small": 4,
+    "medium": 8,
+    "large": 12
+  },
+  "controlHeightPx": {
+    "small": 32,
+    "default": 40,
+    "touch": 44
+  },
+  "focusOutlinePx": 2,
+  "motionMs": {
+    "fast": 120,
+    "normal": 180
+  },
+  "breakpointsPx": {
+    "compact": 640,
+    "medium": 1024
+  },
+  "rules": [
+    "componentes usam tokens semânticos, não hex avulso",
+    "tema não modifica significado de estado, autoridade ou comportamento",
+    "respeitar prefers-reduced-motion",
+    "personalização por tenant futura e somente após validação de contraste"
+  ]
+}
