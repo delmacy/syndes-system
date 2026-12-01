@@ -44,3 +44,30 @@ Aplicar CFG-SYNDES-001 (As-Designed → As-Built). O caderno PDF de 27 páginas 
 ## Atualização de gerenciamento — 01/12/2026
 
 Consultar [Planejamento Executivo FO-06 v0.1](PLANEJAMENTO-EXECUTIVO-FO-06-v0.1.md) e [Matriz Executiva das 98 tasks](MATRIZ-EXECUTIVA-FO-06-v0.1.csv). A proposta detalha PERT, precedências, caminho crítico, sprints e gates; mantém a aprovação da baseline pendente em G00. O referencial de 16 + 2 semanas continua histórico; o cenário nivelado candidato é de 28 + 6 semanas. Não representa implementação ou homologação.
+
+## Agendas individuais e gestão multiprofissional — esclarecimento aprovado em 01/12/2026
+
+Registro incorporado à edição integrada do PDF v0.4, páginas 2, 6, 15, 54 e 57. Esclarece o recorte existente B01/B02/B06/B07/B10, ARC-FO-06-002 e VIEW-FO-06-002/005; não cria requisito, módulo, task ou gate.
+
+### Negócio, arquitetura e informação
+- O cliente da plataforma (Organization / Workspace autorizado) pode habilitar múltiplos recursos agendáveis. FO-06 é uma capacidade compartilhada no contexto autorizado, não uma instalação por profissional.
+- Resource representa um profissional ou ativo exclusivo. Cada recurso possui vínculos a serviços, disponibilidade, horários, bloqueios e reservas. Booking é autoridade da ocupação e vincula um consumidor, serviço, recurso e intervalo.
+- User é identidade de acesso (IAM); Professional é prestador de serviço, com ou sem login; Resource é a unidade agendável do FO-06; Booking é o compromisso. São responsabilidades distintas, não obrigatoriamente quatro tabelas novas. O FO-06 não duplica cadastro de pessoas; vínculos e autoridade são resolvidos pelo CORE e fontes responsáveis.
+- A agenda empresarial consolidada é uma projeção das reservas e disponibilidades individuais autorizadas, sem agenda paralela nem duplicação de reservas. Atendimentos simultâneos em recursos distintos são permitidos; sobreposição ativa no mesmo recurso exclusivo é rejeitada.
+- Consultar disponibilidade de profissional preferido ou de recursos elegíveis para o serviço; selecionar e revalidar um recurso na criação da reserva. Consulta não garante reserva.
+- Parâmetros empresariais e configuração individual coexistem. Herança, precedência e identidade do mesmo profissional entre workspaces/organizações ainda requerem definição com CORE; evitar duplicação de identidade que permita dupla ocupação. Nenhuma regra de herança foi aprovada por este esclarecimento.
+
+### Design e verificação
+VIEW-FO-06-002: alternar agenda individual e consolidada autorizada; na vista diária multiprofissional, colunas representam recursos e linhas representam horários. Exemplo sintético:
+
+| Hora | Profissional A | Profissional B | Profissional C |
+|---|---|---|---|
+| 09:00 | Consulta | Livre | Implante |
+| 09:30 | Retorno | Avaliação | Implante |
+| 10:00 | Livre | Livre | Bloqueado |
+
+VIEW-FO-06-005: configurar serviços habilitados, disponibilidade e bloqueios por recurso. Preservar validação, revisão e publicação autorizadas; interface não substitui controle no backend. Dados ilustrativos; layout sujeito à homologação na aplicação.
+Referências: RF-001/002/003/006/007, RN-FO-06-001/002, MOD-01/02/03/04/05, tasks 1.3.1-02, 1.3.3-03, 1.3.5-02/03 e 1.6.4-02. Na verificação existente, demonstrar dois recursos com reserva simultânea válida e rejeição de sobreposição no mesmo recurso; consulta filtrada e consolidação autorizada sem duplicação; profissional sem login pode receber reserva por operador autorizado. São exemplos de aceite dos requisitos existentes, não novos TST numerados ou testes executados.
+
+### Limites preservados
+Uma reserva ocupa um único recurso exclusivo. Reserva que requer simultaneamente profissional, auxiliar e equipamento, capacidade coletiva, rodízio/balanceamento automático e priorização comercial de profissionais não passam a integrar a baseline por este registro. A arquitetura não obriga a existência de profissional quando o recurso reservado for um ativo. Mantidos 9 módulos, 23 RF, 36 TST, 29 pacotes, 98 tasks, G00–G07 e planejamento por metas. G00 permanece pendente; nenhuma implementação/homologação declarada.
