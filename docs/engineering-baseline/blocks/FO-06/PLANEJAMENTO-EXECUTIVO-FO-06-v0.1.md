@@ -1,5 +1,8 @@
 # FO-06 — Planejamento executivo v0.1
 
+> **Atualização vigente (01/12/2026):** a abordagem aprovada é o [Planejamento orientado a metas FO-06 v0.2](PLANEJAMENTO-ORIENTADO-A-METAS-FO-06-v0.2.md), com a [matriz de acompanhamento por metas](MATRIZ-METAS-FO-06-v0.2.csv). As referências de 16+2 e 28+6 semanas, slots e sprints fixos são estudos históricos não vinculantes. A EAP, as precedências, os critérios de aceite e os gates permanecem. G00 não foi autorizado por essa mudança.
+
+
 01/12/2026 | Volume 05 — Gerenciamento | GES-FO-06-001 | **Proposta de baseline; não aprovada.**
 Complementa [COMPLEMENTOS-FO-06-v0.1](COMPLEMENTOS-FO-06-v0.1.md), especificação v0.4, PDC v0.2, EAP/tasks v0.2. Fonte de catálogo: PDF consolidado original de 139 páginas, fichas 83–111 e gates p.112; roteiro p.113. Base documental conhecida: 8c52abca152265365f51b0c3f5b5ee506201bce8. Não confirma que todas as fontes anteriores estão no GitHub. Preserva 29 pacotes, 98 tasks, requisitos, critérios, gates e exclusões. Não implica G00 aprovado, código ou testes executados. F07 excluída do horizonte.
 
