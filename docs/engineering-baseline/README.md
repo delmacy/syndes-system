@@ -56,3 +56,7 @@ Preservar as decisões da nova etapa de engenharia, separadamente da documentaç
 - `prototypes/`: representações interativas e demonstrações identificadas como simulações.
 
 As subpastas serão materializadas à medida que receberem arquivos. Este README é o registro inicial, não a importação integral dos artefatos produzidos nas conversas.
+
+## Melhorias futuras registradas
+
+- [EVOL-DWF-001 — Syndes Digital Workforce (Força de Trabalho Digital)](global/management/EVOLUCAO-FORCA-DE-TRABALHO-DIGITAL-v0.1.md): gestão e orquestração central de agentes pela Syndes, sustentação e melhoria supervisionadas, assistentes especializados para clientes. Concepção candidata, sem alteração do catálogo de 107 blocos ou autorização de construção.
