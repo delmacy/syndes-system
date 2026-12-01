@@ -37,3 +37,7 @@ Runbook G06: checkout SHA, lockfile, perfil lab-memory/lab-postgres, migrations 
 
 ## Governança e entregas
 Aplicar CFG-SYNDES-001 (As-Designed → As-Built). O caderno PDF de 27 páginas e pacote de fontes/CSV foram produzidos para revisão e acompanhamento físico. Este registro textual é uma síntese versionada da revisão, não upload integral dos PDFs. Não altera os arquivos anteriores ou a aplicação.
+
+## Atualização de gerenciamento — 01/12/2026
+
+Consultar [Planejamento Executivo FO-06 v0.1](PLANEJAMENTO-EXECUTIVO-FO-06-v0.1.md) e [Matriz Executiva das 98 tasks](MATRIZ-EXECUTIVA-FO-06-v0.1.csv). A proposta detalha PERT, precedências, caminho crítico, sprints e gates; mantém a aprovação da baseline pendente em G00. O referencial de 16 + 2 semanas continua histórico; o cenário nivelado candidato é de 28 + 6 semanas. Não representa implementação ou homologação.
