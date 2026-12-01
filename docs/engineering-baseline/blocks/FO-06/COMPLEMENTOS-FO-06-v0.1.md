@@ -1,5 +1,8 @@
 # FO-06 — Complementos de construção v0.1
 
+> **Atualização vigente (01/12/2026):** a abordagem aprovada é o [Planejamento orientado a metas FO-06 v0.2](PLANEJAMENTO-ORIENTADO-A-METAS-FO-06-v0.2.md), com a [matriz de acompanhamento por metas](MATRIZ-METAS-FO-06-v0.2.csv). As referências de 16+2 e 28+6 semanas, slots e sprints fixos são estudos históricos não vinculantes. A EAP, as precedências, os critérios de aceite e os gates permanecem. G00 não foi autorizado por essa mudança.
+
+
 01/12/2026. Proposta para revisão. Complementa a especificação v0.4, o Plano Diretor v0.2 e EAP/tasks v0.2 (29 pacotes, 98 tasks). Não substitui fontes nem altera metodologia, escopo, cronograma macro ou gates.
 
 ## Negócio e produto
