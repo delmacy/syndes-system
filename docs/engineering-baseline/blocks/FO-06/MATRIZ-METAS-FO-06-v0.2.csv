@@ -6,7 +6,7 @@ id,meta,gate,atividade,papel,pagina_origem,dependencias,tipo,momento_controle,es
 1.1.2-02,M01,G00,Definir premissas de execução,Gestão,84,1.1.2-01,task,Normal,NI,,,,,,,,,,,,,,
 1.1.2-03,M01,G00,Estimar e estabelecer baseline executiva,Gestão,84,1.1.2-02,task,Normal,NI,,,,,,,,,,,,,,
 1.1.3-01,M01,G00,Instalar controles de projeto,Gestão,85,1.1.2-03,task,Normal,NI,,,,,,,,,,,,,,
-1.1.3-02,M01,G00,Manter controles por incremento,Gestão,85,1.1.3-01,recorrente semanal fixo,Transversal até G06,NI,,,,,,,,,,,,,,
+1.1.3-02,M01,G00-G06,Manter controles por incremento,Gestão,85,1.1.3-01,recorrente por ciclo,Transversal até G06,NI,,,,,,,,,,,,,,
 1.1.3-03,M01,G06,Reconciliar e encerrar controles,Gestão,85,1.7.3-03;1.1.3-02,task,Encerramento G06,NI,,,,,,,,,,,,,,
 1.2.1-01,M02,G01,Criar estrutura limpa do projeto,DevOps,86,G00,task,Normal,NI,,,,,,,,,,,,,,
 1.2.1-02,M02,G01,Configurar build e ambientes,DevOps,86,1.2.1-01,task,Normal,NI,,,,,,,,,,,,,,
