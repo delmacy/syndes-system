@@ -82,8 +82,9 @@ class NavigableDoc(SimpleDocTemplate):
             self.accent=item.nav_accent
 
 def nav(item,key,title,level,part,accent):
-    item.nav_key=key; item.nav_title=title; item.nav_level=level
-    item.nav_part=part;item.nav_accent=accent
+    # ReportLab Drawing enforces an attribute map; metadata is not a graphic property.
+    for attr,val in (("nav_key",key),("nav_title",title),("nav_level",level),("nav_part",part),("nav_accent",accent)):
+        object.__setattr__(item,attr,val)
     return item
 
 def tinted(accent,amount=.08):
