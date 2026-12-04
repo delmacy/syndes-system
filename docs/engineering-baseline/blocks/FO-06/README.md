@@ -21,3 +21,11 @@ Implementar a lógica de FO-06 de verdade. Simular dependências por portas e ad
 - Novos requisitos, contratos, classes e testes permanecem especificações; nenhum teste de runtime foi executado.
 
 Conflitos entre esta baseline e documentos antigos exigem reconciliação explícita.
+
+## Revisão transversal v0.5 — 04/12/2026
+
+- [Componentização dos sete volumes e implementação técnica](COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md).
+- [Inventário modular candidato](MODULAR-REGISTRY-v0.5.json).
+- [V00-STD-003](../../standard/V00-STD-003.md).
+
+Esta revisão complementa v0.4. A fonte oficial é o repositório; PDF exclusivamente derivado. A consolidação integral está bloqueada pela importação/reconciliação do texto-base e fontes ainda ausentes. Não confundir inventário candidato com código ou release. G00 permanece pendente.
