@@ -1000,26 +1000,38 @@
   "coverage": {
     "requirements": {
       "expected": 23,
-      "fullyMapped": false
+      "allocated": 23,
+      "allocationStatus": "candidate",
+      "fullyMapped": false,
+      "source": "RASTREABILIDADE-RF-TST-v0.5.json"
     },
     "tests": {
       "expected": 36,
-      "fullyMapped": false
+      "allocated": 36,
+      "allocationStatus": "candidate",
+      "fullyMapped": false,
+      "source": "RASTREABILIDADE-RF-TST-v0.5.json"
     },
     "tasks": {
       "expected": 98,
-      "fullyMapped": false
+      "allocated": 98,
+      "allocationStatus": "candidate-impact-scope",
+      "fullyMapped": false,
+      "source": "RASTREABILIDADE-TASKS-v0.5.json"
     },
     "workPackages": {
       "expected": 29,
-      "fullyMapped": false
+      "allocated": 29,
+      "allocationStatus": "candidate-impact-scope",
+      "fullyMapped": false,
+      "source": "RASTREABILIDADE-TASKS-v0.5.json"
     }
   },
   "pending": [
-    "Importar texto-base v0.2 e fontes EAP/tasks e diagramas ausentes",
-    "Reconciliar componentes candidatos com CLS e contratos existentes",
-    "Completar propriedade de indicadores/dashboard e mapas das dez vistas",
-    "Validar paths, exports e dependências com implementação",
-    "Reconciliar todos os vínculos RF/TST/TASK em F00; nenhum gate aprovado"
+    "Reconciliar recuperação textual histórica em historical-v04; fontes editáveis originais e gráficos ainda ausentes",
+    "Reconciliar componentes candidatos com CLS e contratos existentes; detalhar paths/exports/assinaturas/migrações",
+    "Completar ownership de projeções/dashboard e indicadores, mapas gráficos e estados específicos das dez vistas",
+    "Refinar vínculos candidato por pacote/componente e validar semântica RF/TST/TASK em F00",
+    "Nenhum gate aprovado, nenhum teste de runtime executado"
   ]
 }
