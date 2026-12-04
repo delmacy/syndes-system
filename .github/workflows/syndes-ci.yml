@@ -50,6 +50,24 @@ jobs:
           test -f modules/organizations/sql/manual/activate_multiple_organizations.sql
           echo 'Physical SQL 002 safety lock is still present'
 
+      - name: Validate FO-06 documentary registry
+        if: ${{ hashFiles('docs/engineering-baseline/standard/tools/validate_modular.py') != '' }}
+        run: python3 docs/engineering-baseline/standard/tools/validate_modular.py docs/engineering-baseline/blocks/FO-06
+      - name: Generate FO-06 documentary review (no deployment)
+        if: ${{ hashFiles('docs/engineering-baseline/standard/tools/render_fo06_review.py') != '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fo06-docs-venv"
+          "$RUNNER_TEMP/fo06-docs-venv/bin/python" -m pip install --disable-pip-version-check reportlab==4.2.5
+          "$RUNNER_TEMP/fo06-docs-venv/bin/python" docs/engineering-baseline/standard/tools/render_fo06_review.py --output artifacts/Syndes_FO06_Revisao_Modular_v0.5.pdf
+      - name: Upload FO-06 documentary review
+        if: ${{ hashFiles('docs/engineering-baseline/standard/tools/render_fo06_review.py') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: FO06-document-review
+          path: artifacts/Syndes_FO06_Revisao_Modular_v0.5.pdf
+          if-no-files-found: error
+          retention-days: 90
+
   impact:
     name: Determine regression impact
     runs-on: ubuntu-latest
