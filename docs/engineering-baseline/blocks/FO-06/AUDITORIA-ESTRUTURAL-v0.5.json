@@ -4,7 +4,7 @@
   "counts": {
     "modules": 9,
     "packages": 20,
-    "components": 47,
+    "components": 56,
     "views": 10,
     "requirements": 23,
     "tests": 36,
@@ -14,12 +14,16 @@
   },
   "workPackages": 29,
   "requirementsWithTestReference": 23,
+  "detailedComponents": 56,
+  "allocatedHistoricalClasses": 28,
+  "layoutRegions": 42,
   "errors": [],
-  "method": "Read back four JSON files from the PR branch and validate local unique IDs, reference integrity, owner/package equality, view reverse links, expected counts and test status; not semantic or runtime verification.",
+  "method": "Read-back of six versioned records; uniqueness, component detail refs, owner alignment, class mapping, view coverage and grid geometry. Full Python validator runs in mainline CI. Earlier read-back at 47 components remains in git history.",
   "remaining": [
-    "unresolved real paths and exports, exact component/contract links, logical class reconciliation",
-    "visual originals and semantic review",
-    "exact package dependencies and compatibility",
-    "G00 and mainline integration pending"
+    "semantic approval of candidate contracts and allocations",
+    "historical original editable diagrams",
+    "final UI approval and responsive runtime tests",
+    "registry/tooling ADR and actual package release compatibility",
+    "G00 and mainline integration"
   ]
 }
