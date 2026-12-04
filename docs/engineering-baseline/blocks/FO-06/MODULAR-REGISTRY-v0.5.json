@@ -879,14 +879,181 @@
       "contractRefs": null,
       "testRefs": null,
       "path": null
+    },
+    {
+      "id": "UI-FO-06-03-07",
+      "symbol": "OccupancySummary",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-010",
+        "TST-FO-06-035"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-02-04",
+      "symbol": "AvailabilitySummary",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-001"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-008",
+        "TST-FO-06-011"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-07-03",
+      "symbol": "ConfirmationSummary",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-014",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-08-04",
+      "symbol": "AttendanceSummary",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-020"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-09-05",
+      "symbol": "RecoveredOccupancySummary",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-035"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-08",
+      "symbol": "BookingPartyFields",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-003"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-001",
+        "TST-FO-06-005",
+        "TST-FO-06-011"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-09",
+      "symbol": "BookingLookup",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-008"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-005",
+        "TST-FO-06-017",
+        "TST-FO-06-019"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-COMP-01",
+      "symbol": "SchedulingScopeFilters",
+      "moduleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-007",
+        "VIEW-FO-06-008",
+        "VIEW-FO-06-009",
+        "VIEW-FO-06-010"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-005",
+        "TST-FO-06-010",
+        "TST-FO-06-019",
+        "TST-FO-06-035"
+      ],
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-COMP-02",
+      "symbol": "SchedulingProjectionPanel",
+      "moduleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "contractRefs": null,
+      "testRefs": [
+        "TST-FO-06-012",
+        "TST-FO-06-020",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ],
+      "path": null
     }
   ],
   "views": [
     {
       "id": "VIEW-FO-06-001",
       "name": "Dashboard",
-      "componentIds": [],
-      "compositionStatus": "pending-projection-ownership",
+      "componentIds": [
+        "UI-FO-06-03-07",
+        "UI-FO-06-02-04",
+        "UI-FO-06-07-03",
+        "UI-FO-06-08-04",
+        "UI-FO-06-09-05",
+        "UI-FO-06-COMP-01",
+        "UI-FO-06-COMP-02"
+      ],
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
@@ -900,9 +1067,10 @@
         "UI-FO-06-03-04",
         "UI-FO-06-07-01",
         "UI-FO-06-08-01",
-        "UI-FO-06-09-03"
+        "UI-FO-06-09-03",
+        "UI-FO-06-COMP-01"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
@@ -911,9 +1079,10 @@
       "componentIds": [
         "UI-FO-06-01-01",
         "UI-FO-06-02-01",
-        "UI-FO-06-03-03"
+        "UI-FO-06-03-03",
+        "UI-FO-06-03-08"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
@@ -929,7 +1098,7 @@
         "UI-FO-06-09-03",
         "UI-FO-06-09-04"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
@@ -941,7 +1110,7 @@
         "UI-FO-06-02-02",
         "UI-FO-06-02-03"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
@@ -954,16 +1123,17 @@
         "UI-FO-06-05-02",
         "UI-FO-06-05-03"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
       "id": "VIEW-FO-06-007",
       "name": "Pré-confirmações",
       "componentIds": [
-        "UI-FO-06-07-02"
+        "UI-FO-06-07-02",
+        "UI-FO-06-COMP-01"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
@@ -971,9 +1141,11 @@
       "name": "Check-in",
       "componentIds": [
         "UI-FO-06-08-02",
-        "UI-FO-06-08-03"
+        "UI-FO-06-08-03",
+        "UI-FO-06-03-09",
+        "UI-FO-06-COMP-01"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
@@ -983,16 +1155,24 @@
         "UI-FO-06-09-01",
         "UI-FO-06-09-02",
         "UI-FO-06-09-03",
-        "UI-FO-06-09-04"
+        "UI-FO-06-09-04",
+        "UI-FO-06-COMP-01"
       ],
-      "compositionStatus": "partial-candidate",
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     },
     {
       "id": "VIEW-FO-06-010",
       "name": "Indicadores",
-      "componentIds": [],
-      "compositionStatus": "pending-projection-ownership",
+      "componentIds": [
+        "UI-FO-06-03-07",
+        "UI-FO-06-07-03",
+        "UI-FO-06-08-04",
+        "UI-FO-06-09-05",
+        "UI-FO-06-COMP-01",
+        "UI-FO-06-COMP-02"
+      ],
+      "compositionStatus": "candidate-region-mapped",
       "globalShell": true
     }
   ],
@@ -1030,7 +1210,7 @@
   "pending": [
     "Reconciliar recuperação textual histórica em historical-v04; fontes editáveis originais e gráficos ainda ausentes",
     "Reconciliar componentes candidatos com CLS e contratos existentes; detalhar paths/exports/assinaturas/migrações",
-    "Completar ownership de projeções/dashboard e indicadores, mapas gráficos e estados específicos das dez vistas",
+    "Revisar semântica e visual dos mapas completos; mockups finais e fontes editáveis históricas não recuperados",
     "Refinar vínculos candidato por pacote/componente e validar semântica RF/TST/TASK em F00",
     "Nenhum gate aprovado, nenhum teste de runtime executado"
   ]
