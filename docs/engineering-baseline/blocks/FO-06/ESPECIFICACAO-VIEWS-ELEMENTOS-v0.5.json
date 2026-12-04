@@ -1,0 +1,5633 @@
+{
+  "revision": "0.5",
+  "status": "as-designed-candidate",
+  "rule": "Elemento reutilizável tem ID por componente; ocorrência tem ID por view. Não confundir ID de instância renderizada em lista com ID de especificação. Campos, tipos de controle, bindings e rotas são candidatos; PENDING exige contrato reconciliado, não chamar endpoint fictício. SLOT candidates são sugestões, não correspondência homologada. Módulos UI em pacotes UI; processamento em server; recepção SDK/contratos e adapters do host; contexto do Block Shell. UI não acessa DB ou IAM diretamente; validação e autorização definitivas no servidor.",
+  "elements": [
+    {
+      "id": "UI-FO-06-01-01/E01",
+      "displayId": "UI-FO-06-01-01/E01:FLD-RESOURCE",
+      "componentId": "UI-FO-06-01-01",
+      "kind": "FLD",
+      "tag": "RESOURCE",
+      "label": "Profissional / recurso",
+      "binding": "resourceId",
+      "event": "onChange",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Selecionar referência elegível; mudança invalida horário anterior.",
+      "slotCandidates": [
+        "UI-FO-06-01-01/S02"
+      ],
+      "states": "lista/selecionado/vazio/indisponível",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-006"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-01/E02",
+      "displayId": "UI-FO-06-01-01/E02:LST-OPTIONS",
+      "componentId": "UI-FO-06-01-01",
+      "kind": "LST",
+      "tag": "OPTIONS",
+      "label": "Recursos elegíveis",
+      "binding": "resource options",
+      "event": "select",
+      "routes": [
+        "PENDING:resource-list"
+      ],
+      "rule": "Consulta autorizada; vazio e indisponível distintos.",
+      "slotCandidates": [],
+      "states": "lista/selecionado/vazio/indisponível",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-006"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/E01",
+      "displayId": "UI-FO-06-01-02/E01:FLD-RESOURCE-REF",
+      "componentId": "UI-FO-06-01-02",
+      "kind": "FLD",
+      "tag": "RESOURCE-REF",
+      "label": "Recurso / profissional",
+      "binding": "draft.resourceRef",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Referência externa; não duplicar identidade.",
+      "slotCandidates": [],
+      "states": "rascunho/inválido/conflito/salvo",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/E02",
+      "displayId": "UI-FO-06-01-02/E02:FLD-SERVICE-LINKS",
+      "componentId": "UI-FO-06-01-02",
+      "kind": "FLD",
+      "tag": "SERVICE-LINKS",
+      "label": "Serviços habilitados",
+      "binding": "draft.serviceRefs",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Validar referências e escopo.",
+      "slotCandidates": [],
+      "states": "rascunho/inválido/conflito/salvo",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/E03",
+      "displayId": "UI-FO-06-01-02/E03:FLD-ATTRIBUTES",
+      "componentId": "UI-FO-06-01-02",
+      "kind": "FLD",
+      "tag": "ATTRIBUTES",
+      "label": "Atributos agendáveis",
+      "binding": "draft",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Schema final pendente.",
+      "slotCandidates": [
+        "UI-FO-06-01-02/S01"
+      ],
+      "states": "rascunho/inválido/conflito/salvo",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/E04",
+      "displayId": "UI-FO-06-01-02/E04:BTN-SAVE",
+      "componentId": "UI-FO-06-01-02",
+      "kind": "BTN",
+      "tag": "SAVE",
+      "label": "Salvar recurso",
+      "binding": "draft",
+      "event": "onSave",
+      "routes": [
+        "PENDING:resource-save"
+      ],
+      "rule": "Validação e revisão no servidor; erro preserva rascunho.",
+      "slotCandidates": [
+        "UI-FO-06-01-02/S01",
+        "UI-FO-06-01-02/S03"
+      ],
+      "states": "rascunho/inválido/conflito/salvo",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/E05",
+      "displayId": "UI-FO-06-01-02/E05:MSG-ERRORS",
+      "componentId": "UI-FO-06-01-02",
+      "kind": "MSG",
+      "tag": "ERRORS",
+      "label": "Validação",
+      "binding": "errors",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Erros por campo ou conflito.",
+      "slotCandidates": [
+        "UI-FO-06-01-02/S02"
+      ],
+      "states": "rascunho/inválido/conflito/salvo",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-01/E01",
+      "displayId": "UI-FO-06-02-01/E01:LST-SLOTS",
+      "componentId": "UI-FO-06-02-01",
+      "kind": "LST",
+      "tag": "SLOTS",
+      "label": "Intervalos disponíveis",
+      "binding": "slots",
+      "event": "render",
+      "routes": [
+        "CTR-FO-06-001"
+      ],
+      "rule": "Consulta por serviço, intervalo e recurso opcional; vazio não é erro.",
+      "slotCandidates": [
+        "UI-FO-06-02-01/S01"
+      ],
+      "states": "livre/bloqueado/ocupado/desatualizado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [
+        "CMP-FO-06-01-01",
+        "CMP-FO-06-02-01",
+        "CMP-FO-06-04-01"
+      ],
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-01/E02",
+      "displayId": "UI-FO-06-02-01/E02:BTN-SELECT-SLOT",
+      "componentId": "UI-FO-06-02-01",
+      "kind": "BTN",
+      "tag": "SELECT-SLOT",
+      "label": "Selecionar intervalo",
+      "binding": "selected / startInstant",
+      "event": "onSelect",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Somente candidato livre; revalidar no commit.",
+      "slotCandidates": [
+        "UI-FO-06-02-01/S02"
+      ],
+      "states": "livre/bloqueado/ocupado/desatualizado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-01/E03",
+      "displayId": "UI-FO-06-02-01/E03:STS-SLOT-STATE",
+      "componentId": "UI-FO-06-02-01",
+      "kind": "STS",
+      "tag": "SLOT-STATE",
+      "label": "Estado do intervalo",
+      "binding": "slot state",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Livre, bloqueado, ocupado, desatualizado; texto além da cor.",
+      "slotCandidates": [],
+      "states": "livre/bloqueado/ocupado/desatualizado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02/E01",
+      "displayId": "UI-FO-06-02-02/E01:FLD-RULES",
+      "componentId": "UI-FO-06-02-02",
+      "kind": "FLD",
+      "tag": "RULES",
+      "label": "Regras de horários",
+      "binding": "draft",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Estrutura detalhada e cardinalidade pendentes.",
+      "slotCandidates": [
+        "UI-FO-06-02-02/S01"
+      ],
+      "states": "vigência/zona/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-021"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02/E02",
+      "displayId": "UI-FO-06-02-02/E02:FLD-TIMEZONE",
+      "componentId": "UI-FO-06-02-02",
+      "kind": "FLD",
+      "tag": "TIMEZONE",
+      "label": "Zona da regra",
+      "binding": "draft.timezone",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Zona IANA; tratar instantes ambíguos/inexistentes.",
+      "slotCandidates": [],
+      "states": "vigência/zona/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-021"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02/E03",
+      "displayId": "UI-FO-06-02-02/E03:BTN-APPLY",
+      "componentId": "UI-FO-06-02-02",
+      "kind": "BTN",
+      "tag": "APPLY",
+      "label": "Aplicar regras",
+      "binding": "draft",
+      "event": "onChange",
+      "routes": [
+        "PENDING:availability-rule-save"
+      ],
+      "rule": "Não sobrescrever reservas; revisão e escopo.",
+      "slotCandidates": [
+        "UI-FO-06-02-02/S01",
+        "UI-FO-06-02-02/S03"
+      ],
+      "states": "vigência/zona/inválido",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-021"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02/E04",
+      "displayId": "UI-FO-06-02-02/E04:MSG-VALIDATION",
+      "componentId": "UI-FO-06-02-02",
+      "kind": "MSG",
+      "tag": "VALIDATION",
+      "label": "Validação",
+      "binding": "validation",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Conflito e campo inválido.",
+      "slotCandidates": [
+        "UI-FO-06-02-02/S02"
+      ],
+      "states": "vigência/zona/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-021"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/E01",
+      "displayId": "UI-FO-06-02-03/E01:FLD-RESOURCE",
+      "componentId": "UI-FO-06-02-03",
+      "kind": "FLD",
+      "tag": "RESOURCE",
+      "label": "Recurso",
+      "binding": "resourceRef",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Referência válida no escopo.",
+      "slotCandidates": [
+        "UI-FO-06-02-03/S01"
+      ],
+      "states": "conflito/revisão/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/E02",
+      "displayId": "UI-FO-06-02-03/E02:FLD-START",
+      "componentId": "UI-FO-06-02-03",
+      "kind": "FLD",
+      "tag": "START",
+      "label": "Início do bloqueio",
+      "binding": "draft.start",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Instante e zona explícitos.",
+      "slotCandidates": [],
+      "states": "conflito/revisão/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/E03",
+      "displayId": "UI-FO-06-02-03/E03:FLD-END",
+      "componentId": "UI-FO-06-02-03",
+      "kind": "FLD",
+      "tag": "END",
+      "label": "Fim do bloqueio",
+      "binding": "draft.end",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Fim posterior ao início; intervalo semiaberto.",
+      "slotCandidates": [],
+      "states": "conflito/revisão/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/E04",
+      "displayId": "UI-FO-06-02-03/E04:BTN-APPLY",
+      "componentId": "UI-FO-06-02-03",
+      "kind": "BTN",
+      "tag": "APPLY",
+      "label": "Aplicar bloqueio",
+      "binding": "draft",
+      "event": "onChange",
+      "routes": [
+        "PENDING:availability-block-save"
+      ],
+      "rule": "Rejeitar bloqueio incompatível com ocupação; revisão.",
+      "slotCandidates": [
+        "UI-FO-06-02-03/S01",
+        "UI-FO-06-02-03/S03"
+      ],
+      "states": "conflito/revisão/inválido",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/E05",
+      "displayId": "UI-FO-06-02-03/E05:MSG-VALIDATION",
+      "componentId": "UI-FO-06-02-03",
+      "kind": "MSG",
+      "tag": "VALIDATION",
+      "label": "Resultado",
+      "binding": "operation state",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Sem alteração em falha.",
+      "slotCandidates": [],
+      "states": "conflito/revisão/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-01/E01",
+      "displayId": "UI-FO-06-03-01/E01:LBL-RESOURCES",
+      "componentId": "UI-FO-06-03-01",
+      "kind": "LBL",
+      "tag": "RESOURCES",
+      "label": "Profissionais",
+      "binding": "resources",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Projeção autorizada.",
+      "slotCandidates": [
+        "UI-FO-06-03-01/S01"
+      ],
+      "states": "vazio/ocupado/filtrado/revisão",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-012",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-01/E02",
+      "displayId": "UI-FO-06-03-01/E02:GRD-CALENDAR",
+      "componentId": "UI-FO-06-03-01",
+      "kind": "GRD",
+      "tag": "CALENDAR",
+      "label": "Grade temporal",
+      "binding": "period / bookings",
+      "event": "onSelect",
+      "routes": [
+        "PENDING:booking-calendar-query"
+      ],
+      "rule": "Consulta; não garante ocupação futura.",
+      "slotCandidates": [
+        "UI-FO-06-03-01/S02"
+      ],
+      "states": "vazio/ocupado/filtrado/revisão",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-012",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-02/E01",
+      "displayId": "UI-FO-06-03-02/E01:CRD-SUMMARY",
+      "componentId": "UI-FO-06-03-02",
+      "kind": "CRD",
+      "tag": "SUMMARY",
+      "label": "Resumo da reserva",
+      "binding": "bookingSummary",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Exibir somente dados autorizados.",
+      "slotCandidates": [
+        "UI-FO-06-03-02/S01"
+      ],
+      "states": "ativo/cancelado/realizado/liberado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-012",
+        "TST-FO-06-032"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-02/E02",
+      "displayId": "UI-FO-06-03-02/E02:BTN-OPEN",
+      "componentId": "UI-FO-06-03-02",
+      "kind": "BTN",
+      "tag": "OPEN",
+      "label": "Abrir detalhe",
+      "binding": "bookingId",
+      "event": "onOpen",
+      "routes": [
+        "NAV:VIEW-FO-06-004"
+      ],
+      "rule": "Navegação; leitura reautorizada.",
+      "slotCandidates": [
+        "UI-FO-06-03-02/S03"
+      ],
+      "states": "ativo/cancelado/realizado/liberado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-012",
+        "TST-FO-06-032"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-02/E03",
+      "displayId": "UI-FO-06-03-02/E03:STS-BOOKING-STATE",
+      "componentId": "UI-FO-06-03-02",
+      "kind": "STS",
+      "tag": "BOOKING-STATE",
+      "label": "Estado da reserva",
+      "binding": "booking state",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Ativo, cancelado, realizado, liberado; não confundir com presença.",
+      "slotCandidates": [],
+      "states": "ativo/cancelado/realizado/liberado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-012",
+        "TST-FO-06-032"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/E01",
+      "displayId": "UI-FO-06-03-03/E01:BTN-CONFIRM",
+      "componentId": "UI-FO-06-03-03",
+      "kind": "BTN",
+      "tag": "CONFIRM",
+      "label": "Confirmar reserva",
+      "binding": "customerId, serviceId, resourceId, startInstant, idempotencyKey",
+      "event": "onSubmit",
+      "routes": [
+        "CTR-FO-06-002"
+      ],
+      "rule": "Campos obrigatórios; chave por intenção, repetir mesma chave no UNKNOWN; revalidação atômica.",
+      "slotCandidates": [
+        "UI-FO-06-03-03/S04"
+      ],
+      "states": "rascunho/validando/conflito/UNKNOWN/confirmado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [
+        "CMP-FO-06-01-01",
+        "CMP-FO-06-03-01",
+        "CMP-FO-06-03-02",
+        "CMP-FO-06-04-01",
+        "CMP-FO-06-09-05"
+      ],
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-002",
+        "TST-FO-06-003",
+        "TST-FO-06-005",
+        "TST-FO-06-011",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/E02",
+      "displayId": "UI-FO-06-03-03/E02:BTN-CANCEL",
+      "componentId": "UI-FO-06-03-03",
+      "kind": "BTN",
+      "tag": "CANCEL",
+      "label": "Cancelar edição",
+      "binding": "draft",
+      "event": "dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Descartar/confirmar descarte; não cancela reserva existente.",
+      "slotCandidates": [
+        "UI-FO-06-03-03/S01",
+        "UI-FO-06-03-03/S02",
+        "UI-FO-06-03-03/S03",
+        "UI-FO-06-03-03/S04"
+      ],
+      "states": "rascunho/validando/conflito/UNKNOWN/confirmado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-002",
+        "TST-FO-06-003",
+        "TST-FO-06-005",
+        "TST-FO-06-011",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/E03",
+      "displayId": "UI-FO-06-03-03/E03:MSG-RESULT",
+      "componentId": "UI-FO-06-03-03",
+      "kind": "MSG",
+      "tag": "RESULT",
+      "label": "Resultado da reserva",
+      "binding": "operationState",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Rascunho, validando, conflito, UNKNOWN, confirmado; resultado após commit.",
+      "slotCandidates": [
+        "UI-FO-06-03-03/S05"
+      ],
+      "states": "rascunho/validando/conflito/UNKNOWN/confirmado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-002",
+        "TST-FO-06-003",
+        "TST-FO-06-005",
+        "TST-FO-06-011",
+        "TST-FO-06-012"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/E01",
+      "displayId": "UI-FO-06-03-04/E01:MDL-RESCHEDULE",
+      "componentId": "UI-FO-06-03-04",
+      "kind": "MDL",
+      "tag": "RESCHEDULE",
+      "label": "Reagendamento",
+      "binding": "booking",
+      "event": "open/dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Revisão vigente; foco e retorno ao acionador.",
+      "slotCandidates": [
+        "UI-FO-06-03-04/S02"
+      ],
+      "states": "rascunho/conflito/UNKNOWN/confirmado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-004",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/E02",
+      "displayId": "UI-FO-06-03-04/E02:CRD-CURRENT",
+      "componentId": "UI-FO-06-03-04",
+      "kind": "CRD",
+      "tag": "CURRENT",
+      "label": "Reserva atual",
+      "binding": "booking",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Original permanece até sucesso.",
+      "slotCandidates": [
+        "UI-FO-06-03-04/S02"
+      ],
+      "states": "rascunho/conflito/UNKNOWN/confirmado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-004",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/E03",
+      "displayId": "UI-FO-06-03-04/E03:BTN-CONFIRM",
+      "componentId": "UI-FO-06-03-04",
+      "kind": "BTN",
+      "tag": "CONFIRM",
+      "label": "Confirmar reagendamento",
+      "binding": "bookingId, novo instante, revisão, chave",
+      "event": "onSubmit",
+      "routes": [
+        "CTR-FO-06-004"
+      ],
+      "rule": "Revalidar intervalo; falha mantém original.",
+      "slotCandidates": [
+        "UI-FO-06-03-04/S04"
+      ],
+      "states": "rascunho/conflito/UNKNOWN/confirmado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [
+        "CMP-FO-06-03-01",
+        "CMP-FO-06-03-02",
+        "CMP-FO-06-04-01"
+      ],
+      "requirementIds": [
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-004",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/E04",
+      "displayId": "UI-FO-06-03-04/E04:BTN-CLOSE",
+      "componentId": "UI-FO-06-03-04",
+      "kind": "BTN",
+      "tag": "CLOSE",
+      "label": "Fechar",
+      "binding": "candidateSlot",
+      "event": "dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Sem efeito de domínio.",
+      "slotCandidates": [
+        "UI-FO-06-03-04/S03",
+        "UI-FO-06-03-04/S04"
+      ],
+      "states": "rascunho/conflito/UNKNOWN/confirmado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-004",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05/E01",
+      "displayId": "UI-FO-06-03-05/E01:MDL-CANCEL-BOOKING",
+      "componentId": "UI-FO-06-03-05",
+      "kind": "MDL",
+      "tag": "CANCEL-BOOKING",
+      "label": "Cancelar reserva",
+      "binding": "booking",
+      "event": "open/dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Não confundir fechar janela com cancelar reserva.",
+      "slotCandidates": [],
+      "states": "pendente/conflito/UNKNOWN/cancelado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-004"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05/E02",
+      "displayId": "UI-FO-06-03-05/E02:FLD-REASON",
+      "componentId": "UI-FO-06-03-05",
+      "kind": "FLD",
+      "tag": "REASON",
+      "label": "Motivo",
+      "binding": "reason",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Obrigatoriedade conforme política/contrato final; não presumir payload aprovado.",
+      "slotCandidates": [
+        "UI-FO-06-03-05/S02"
+      ],
+      "states": "pendente/conflito/UNKNOWN/cancelado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-004"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05/E03",
+      "displayId": "UI-FO-06-03-05/E03:BTN-CONFIRM",
+      "componentId": "UI-FO-06-03-05",
+      "kind": "BTN",
+      "tag": "CONFIRM",
+      "label": "Confirmar cancelamento",
+      "binding": "bookingId, revisão, chave",
+      "event": "onConfirm",
+      "routes": [
+        "CTR-FO-06-003"
+      ],
+      "rule": "Autorização e revisão; motivo a reconciliar.",
+      "slotCandidates": [
+        "UI-FO-06-03-05/S03"
+      ],
+      "states": "pendente/conflito/UNKNOWN/cancelado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [
+        "CMP-FO-06-03-01",
+        "CMP-FO-06-03-02",
+        "CMP-FO-06-04-01"
+      ],
+      "requirementIds": [
+        "RF-FO-06-004"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05/E04",
+      "displayId": "UI-FO-06-03-05/E04:BTN-CLOSE",
+      "componentId": "UI-FO-06-03-05",
+      "kind": "BTN",
+      "tag": "CLOSE",
+      "label": "Voltar",
+      "binding": "draft",
+      "event": "dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Sem efeito de domínio.",
+      "slotCandidates": [
+        "UI-FO-06-03-05/S03"
+      ],
+      "states": "pendente/conflito/UNKNOWN/cancelado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-004"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-018"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-06/E01",
+      "displayId": "UI-FO-06-03-06/E01:CRD-BOOKING",
+      "componentId": "UI-FO-06-03-06",
+      "kind": "CRD",
+      "tag": "BOOKING",
+      "label": "Dados da reserva",
+      "binding": "booking",
+      "event": "render",
+      "routes": [
+        "PENDING:booking-detail-query"
+      ],
+      "rule": "Leitura autorizada; revisão vigente.",
+      "slotCandidates": [
+        "UI-FO-06-03-06/S01"
+      ],
+      "states": "ativo/cancelado/realizado/liberado",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-032",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-06/E02",
+      "displayId": "UI-FO-06-03-06/E02:LST-HISTORY",
+      "componentId": "UI-FO-06-03-06",
+      "kind": "LST",
+      "tag": "HISTORY",
+      "label": "Histórico",
+      "binding": "history",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Não alterar histórico; minimizar dados.",
+      "slotCandidates": [
+        "UI-FO-06-03-06/S02"
+      ],
+      "states": "ativo/cancelado/realizado/liberado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-032",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-06/E03",
+      "displayId": "UI-FO-06-03-06/E03:CNT-ACTIONS",
+      "componentId": "UI-FO-06-03-06",
+      "kind": "CNT",
+      "tag": "ACTIONS",
+      "label": "Ações disponíveis",
+      "binding": "actionSlots",
+      "event": "render",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Habilitação visual não substitui autorização.",
+      "slotCandidates": [
+        "UI-FO-06-03-06/S03"
+      ],
+      "states": "ativo/cancelado/realizado/liberado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-032",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01/E01",
+      "displayId": "UI-FO-06-05-01/E01:LST-STEPS",
+      "componentId": "UI-FO-06-05-01",
+      "kind": "LST",
+      "tag": "STEPS",
+      "label": "Etapas",
+      "binding": "currentStep",
+      "event": "navigate",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Avançar apenas após validação local; rascunho não publicado.",
+      "slotCandidates": [
+        "UI-FO-06-05-01/S01"
+      ],
+      "states": "rascunho/validação/publicação parcial proibida",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01/E02",
+      "displayId": "UI-FO-06-05-01/E02:CNT-DRAFT",
+      "componentId": "UI-FO-06-05-01",
+      "kind": "CNT",
+      "tag": "DRAFT",
+      "label": "Rascunho",
+      "binding": "draft",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Versão, progresso e erros.",
+      "slotCandidates": [
+        "UI-FO-06-05-01/S02"
+      ],
+      "states": "rascunho/validação/publicação parcial proibida",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01/E03",
+      "displayId": "UI-FO-06-05-01/E03:BTN-NEXT",
+      "componentId": "UI-FO-06-05-01",
+      "kind": "BTN",
+      "tag": "NEXT",
+      "label": "Avançar",
+      "binding": "currentStep / draft",
+      "event": "onAdvance",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Não publica.",
+      "slotCandidates": [
+        "UI-FO-06-05-01/S03"
+      ],
+      "states": "rascunho/validação/publicação parcial proibida",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01/E04",
+      "displayId": "UI-FO-06-05-01/E04:BTN-SAVE",
+      "componentId": "UI-FO-06-05-01",
+      "kind": "BTN",
+      "tag": "SAVE",
+      "label": "Salvar rascunho",
+      "binding": "draft",
+      "event": "onSave",
+      "routes": [
+        "PENDING:configuration-draft"
+      ],
+      "rule": "Revisão esperada; retomar após falha.",
+      "slotCandidates": [
+        "UI-FO-06-05-01/S02",
+        "UI-FO-06-05-01/S03"
+      ],
+      "states": "rascunho/validação/publicação parcial proibida",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02/E01",
+      "displayId": "UI-FO-06-05-02/E01:FLD-CONFIRMATION",
+      "componentId": "UI-FO-06-05-02",
+      "kind": "FLD",
+      "tag": "CONFIRMATION",
+      "label": "Política de confirmação",
+      "binding": "draft.confirmationPolicy",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Parâmetros e limites a aprovar; sem valores inventados.",
+      "slotCandidates": [],
+      "states": "desativado/rascunho/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-021",
+        "TST-FO-06-022",
+        "TST-FO-06-023",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02/E02",
+      "displayId": "UI-FO-06-05-02/E02:FLD-OPTIMIZATION",
+      "componentId": "UI-FO-06-05-02",
+      "kind": "FLD",
+      "tag": "OPTIMIZATION",
+      "label": "Política de encaixe",
+      "binding": "draft.optimizationPolicy",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Desativada por padrão; parâmetros a reconciliar.",
+      "slotCandidates": [],
+      "states": "desativado/rascunho/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-021",
+        "TST-FO-06-022",
+        "TST-FO-06-023",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02/E03",
+      "displayId": "UI-FO-06-05-02/E03:MSG-ERRORS",
+      "componentId": "UI-FO-06-05-02",
+      "kind": "MSG",
+      "tag": "ERRORS",
+      "label": "Erros",
+      "binding": "errors",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Política inválida não publica.",
+      "slotCandidates": [
+        "UI-FO-06-05-02/S02"
+      ],
+      "states": "desativado/rascunho/inválido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-021",
+        "TST-FO-06-022",
+        "TST-FO-06-023",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02/E04",
+      "displayId": "UI-FO-06-05-02/E04:BTN-APPLY",
+      "componentId": "UI-FO-06-05-02",
+      "kind": "BTN",
+      "tag": "APPLY",
+      "label": "Aplicar ao rascunho",
+      "binding": "draft",
+      "event": "onChange",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Não publica.",
+      "slotCandidates": [
+        "UI-FO-06-05-02/S01",
+        "UI-FO-06-05-02/S03"
+      ],
+      "states": "desativado/rascunho/inválido",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-021",
+        "TST-FO-06-022",
+        "TST-FO-06-023",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03/E01",
+      "displayId": "UI-FO-06-05-03/E01:MDL-PUBLISH",
+      "componentId": "UI-FO-06-05-03",
+      "kind": "MDL",
+      "tag": "PUBLISH",
+      "label": "Publicar configuração",
+      "binding": "draft",
+      "event": "open/dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Revisão e resumo antes de publicar.",
+      "slotCandidates": [
+        "UI-FO-06-05-03/S02"
+      ],
+      "states": "loading/conflito/UNKNOWN/publicado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03/E02",
+      "displayId": "UI-FO-06-05-03/E02:CRD-REVIEW",
+      "componentId": "UI-FO-06-05-03",
+      "kind": "CRD",
+      "tag": "REVIEW",
+      "label": "Revisão esperada",
+      "binding": "expectedVersion",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Sem publicação parcial.",
+      "slotCandidates": [
+        "UI-FO-06-05-03/S02"
+      ],
+      "states": "loading/conflito/UNKNOWN/publicado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03/E03",
+      "displayId": "UI-FO-06-05-03/E03:BTN-PUBLISH",
+      "componentId": "UI-FO-06-05-03",
+      "kind": "BTN",
+      "tag": "PUBLISH",
+      "label": "Publicar",
+      "binding": "scope, expectedVersion, policy, key",
+      "event": "onConfirm",
+      "routes": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-012",
+        "PENDING:atomic-publication"
+      ],
+      "rule": "Coordenação atômica global pendente; não simular duas chamadas como atomicidade.",
+      "slotCandidates": [
+        "UI-FO-06-05-03/S03"
+      ],
+      "states": "loading/conflito/UNKNOWN/publicado",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [
+        "CMP-FO-06-04-01",
+        "CMP-FO-06-05-01",
+        "CMP-FO-06-05-02",
+        "CMP-FO-06-07-01",
+        "CMP-FO-06-07-02",
+        "CMP-FO-06-04-02"
+      ],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03/E04",
+      "displayId": "UI-FO-06-05-03/E04:BTN-CLOSE",
+      "componentId": "UI-FO-06-05-03",
+      "kind": "BTN",
+      "tag": "CLOSE",
+      "label": "Voltar",
+      "binding": "draft",
+      "event": "dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Preserva rascunho.",
+      "slotCandidates": [
+        "UI-FO-06-05-03/S02",
+        "UI-FO-06-05-03/S03"
+      ],
+      "states": "loading/conflito/UNKNOWN/publicado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-01/E01",
+      "displayId": "UI-FO-06-07-01/E01:STS-INTENT",
+      "componentId": "UI-FO-06-07-01",
+      "kind": "STS",
+      "tag": "INTENT",
+      "label": "Intenção",
+      "binding": "intent / revision",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Não solicitada, pendente, confirmada, recusada, expirada.",
+      "slotCandidates": [
+        "UI-FO-06-07-01/S01"
+      ],
+      "states": "não solicitada/pendente/confirmada/recusada/expirada",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-012",
+        "RF-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-01/E02",
+      "displayId": "UI-FO-06-07-01/E02:STS-DELIVERY",
+      "componentId": "UI-FO-06-07-01",
+      "kind": "STS",
+      "tag": "DELIVERY",
+      "label": "Entrega",
+      "binding": "deliveryState",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Entrega não é intenção nem presença.",
+      "slotCandidates": [
+        "UI-FO-06-07-01/S02"
+      ],
+      "states": "não solicitada/pendente/confirmada/recusada/expirada",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-012",
+        "RF-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-02/E01",
+      "displayId": "UI-FO-06-07-02/E01:LST-REQUESTS",
+      "componentId": "UI-FO-06-07-02",
+      "kind": "LST",
+      "tag": "REQUESTS",
+      "label": "Solicitações",
+      "binding": "items",
+      "event": "render",
+      "routes": [
+        "PENDING:confirmation-list"
+      ],
+      "rule": "Lista autorizada; intenção e entrega independentes.",
+      "slotCandidates": [
+        "UI-FO-06-07-02/S02"
+      ],
+      "states": "entrega e intenção separadas",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-011",
+        "RF-FO-06-012",
+        "RF-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-019",
+        "TST-FO-06-022"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-02/E02",
+      "displayId": "UI-FO-06-07-02/E02:BTN-RECONCILE",
+      "componentId": "UI-FO-06-07-02",
+      "kind": "BTN",
+      "tag": "RECONCILE",
+      "label": "Reconciliar",
+      "binding": "request reference / revision",
+      "event": "onReconcile",
+      "routes": [
+        "PENDING:confirmation-reconcile"
+      ],
+      "rule": "Verificar autorização e revisão; não registrar intenção fictícia.",
+      "slotCandidates": [
+        "UI-FO-06-07-02/S04"
+      ],
+      "states": "entrega e intenção separadas",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-011",
+        "RF-FO-06-012",
+        "RF-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-019",
+        "TST-FO-06-022"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-01/E01",
+      "displayId": "UI-FO-06-08-01/E01:STS-ATTENDANCE",
+      "componentId": "UI-FO-06-08-01",
+      "kind": "STS",
+      "tag": "ATTENDANCE",
+      "label": "Comparecimento",
+      "binding": "attendance",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Aguardando/presente/ausente; revisão vigente.",
+      "slotCandidates": [
+        "UI-FO-06-08-01/S01"
+      ],
+      "states": "aguardando/presente/ausente",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-020",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-01/E02",
+      "displayId": "UI-FO-06-08-01/E02:LBL-REVISION",
+      "componentId": "UI-FO-06-08-01",
+      "kind": "LBL",
+      "tag": "REVISION",
+      "label": "Revisão",
+      "binding": "revision",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Não projetar estado obsoleto como atual.",
+      "slotCandidates": [
+        "UI-FO-06-08-01/S02"
+      ],
+      "states": "aguardando/presente/ausente",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-020",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-02/E01",
+      "displayId": "UI-FO-06-08-02/E01:BTN-CHECK-IN",
+      "componentId": "UI-FO-06-08-02",
+      "kind": "BTN",
+      "tag": "CHECK-IN",
+      "label": "Registrar chegada",
+      "binding": "bookingId, bookingRevision, idempotencyKey",
+      "event": "onCheckIn",
+      "routes": [
+        "CTR-FO-06-008"
+      ],
+      "rule": "Autorização, revisão, idempotência; hora real do servidor.",
+      "slotCandidates": [
+        "UI-FO-06-08-02/S01"
+      ],
+      "states": "loading/conflito/UNKNOWN/presente",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [
+        "CMP-FO-06-08-02"
+      ],
+      "requirementIds": [
+        "RF-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-025"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-02/E02",
+      "displayId": "UI-FO-06-08-02/E02:MSG-RESULT",
+      "componentId": "UI-FO-06-08-02",
+      "kind": "MSG",
+      "tag": "RESULT",
+      "label": "Resultado",
+      "binding": "operation state",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Presente só após confirmação; UNKNOWN reconciliar.",
+      "slotCandidates": [
+        "UI-FO-06-08-02/S02"
+      ],
+      "states": "loading/conflito/UNKNOWN/presente",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-025"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/E01",
+      "displayId": "UI-FO-06-08-03/E01:LST-RECORDS",
+      "componentId": "UI-FO-06-08-03",
+      "kind": "LST",
+      "tag": "RECORDS",
+      "label": "Registros de presença",
+      "binding": "items / filters",
+      "event": "render",
+      "routes": [
+        "CTR-FO-06-010"
+      ],
+      "rule": "Projeção autorizada; não classificados explícitos.",
+      "slotCandidates": [],
+      "states": "não classificados explícitos",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [
+        "CMP-FO-06-07-03",
+        "CMP-FO-06-08-01"
+      ],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-020"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/E02",
+      "displayId": "UI-FO-06-08-03/E02:FLD-STATUS",
+      "componentId": "UI-FO-06-08-03",
+      "kind": "FLD",
+      "tag": "STATUS",
+      "label": "Classificação",
+      "binding": "status",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Estado permitido conforme regra.",
+      "slotCandidates": [],
+      "states": "não classificados explícitos",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-020"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/E03",
+      "displayId": "UI-FO-06-08-03/E03:FLD-REASON",
+      "componentId": "UI-FO-06-08-03",
+      "kind": "FLD",
+      "tag": "REASON",
+      "label": "Motivo de classificação/correção",
+      "binding": "reason",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Obrigatoriedade conforme regra de correção.",
+      "slotCandidates": [],
+      "states": "não classificados explícitos",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-020"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/E04",
+      "displayId": "UI-FO-06-08-03/E04:BTN-CLASSIFY",
+      "componentId": "UI-FO-06-08-03",
+      "kind": "BTN",
+      "tag": "CLASSIFY",
+      "label": "Classificar",
+      "binding": "bookingId, bookingRevision, status, reason, key",
+      "event": "onClassify",
+      "routes": [
+        "CTR-FO-06-009"
+      ],
+      "rule": "Respeitar janela/tolerância e presença.",
+      "slotCandidates": [
+        "UI-FO-06-08-03/S04"
+      ],
+      "states": "não classificados explícitos",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [
+        "CMP-FO-06-08-01"
+      ],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-020"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/E05",
+      "displayId": "UI-FO-06-08-03/E05:BTN-CORRECT",
+      "componentId": "UI-FO-06-08-03",
+      "kind": "BTN",
+      "tag": "CORRECT",
+      "label": "Corrigir",
+      "binding": "bookingId, bookingRevision, status, reason, key",
+      "event": "onCorrect",
+      "routes": [
+        "CTR-FO-06-009"
+      ],
+      "rule": "Correção auditada; contrato final a reconciliar.",
+      "slotCandidates": [
+        "UI-FO-06-08-03/S04"
+      ],
+      "states": "não classificados explícitos",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [
+        "CMP-FO-06-08-01"
+      ],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-020"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/E01",
+      "displayId": "UI-FO-06-09-01/E01:LST-ENTRIES",
+      "componentId": "UI-FO-06-09-01",
+      "kind": "LST",
+      "tag": "ENTRIES",
+      "label": "Interesses",
+      "binding": "entries",
+      "event": "render",
+      "routes": [
+        "PENDING:waitlist-query"
+      ],
+      "rule": "Lista autorizada; estados válidos.",
+      "slotCandidates": [
+        "UI-FO-06-09-01/S01"
+      ],
+      "states": "ativo/retirado/expirado/atendido",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027",
+        "TST-FO-06-028",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/E02",
+      "displayId": "UI-FO-06-09-01/E02:CRD-WINDOW",
+      "componentId": "UI-FO-06-09-01",
+      "kind": "CRD",
+      "tag": "WINDOW",
+      "label": "Janela residual",
+      "binding": "window",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Não representa reserva.",
+      "slotCandidates": [
+        "UI-FO-06-09-01/S02"
+      ],
+      "states": "ativo/retirado/expirado/atendido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027",
+        "TST-FO-06-028",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/E03",
+      "displayId": "UI-FO-06-09-01/E03:FLD-PREFERENCE",
+      "componentId": "UI-FO-06-09-01",
+      "kind": "FLD",
+      "tag": "PREFERENCE",
+      "label": "Preferência do interesse",
+      "binding": "preference",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Schema e identidade a reconciliar.",
+      "slotCandidates": [],
+      "states": "ativo/retirado/expirado/atendido",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027",
+        "TST-FO-06-028",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/E04",
+      "displayId": "UI-FO-06-09-01/E04:BTN-MANAGE",
+      "componentId": "UI-FO-06-09-01",
+      "kind": "BTN",
+      "tag": "MANAGE",
+      "label": "Gerenciar interesse",
+      "binding": "action, entryId, preference, revision, key",
+      "event": "onManage",
+      "routes": [
+        "CTR-FO-06-014"
+      ],
+      "rule": "Autorização, revisão; retirar/alterar conforme ação.",
+      "slotCandidates": [
+        "UI-FO-06-09-01/S03"
+      ],
+      "states": "ativo/retirado/expirado/atendido",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [
+        "CMP-FO-06-09-02",
+        "CMP-FO-06-09-06"
+      ],
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027",
+        "TST-FO-06-028",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/E05",
+      "displayId": "UI-FO-06-09-01/E05:BTN-SELECT",
+      "componentId": "UI-FO-06-09-01",
+      "kind": "BTN",
+      "tag": "SELECT",
+      "label": "Selecionar candidato",
+      "binding": "resourceId, window, scope",
+      "event": "onSelect",
+      "routes": [
+        "CTR-FO-06-015"
+      ],
+      "rule": "Elegibilidade e razões; seleção não ocupa.",
+      "slotCandidates": [
+        "UI-FO-06-09-01/S03"
+      ],
+      "states": "ativo/retirado/expirado/atendido",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [
+        "CMP-FO-06-09-03",
+        "CMP-FO-06-09-06"
+      ],
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027",
+        "TST-FO-06-028",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/E06",
+      "displayId": "UI-FO-06-09-01/E06:BTN-ISSUE",
+      "componentId": "UI-FO-06-09-01",
+      "kind": "BTN",
+      "tag": "ISSUE",
+      "label": "Emitir oferta",
+      "binding": "entryId, resourceId, interval, expiresAt, key",
+      "event": "onSelect",
+      "routes": [
+        "CTR-FO-06-016"
+      ],
+      "rule": "Ação candidata separada, binding final pendente; não bloqueia.",
+      "slotCandidates": [
+        "UI-FO-06-09-01/S03"
+      ],
+      "states": "ativo/retirado/expirado/atendido",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [
+        "CMP-FO-06-06-02",
+        "CMP-FO-06-09-04",
+        "CMP-FO-06-09-07"
+      ],
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027",
+        "TST-FO-06-028",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/E01",
+      "displayId": "UI-FO-06-09-02/E01:MDL-OFFER",
+      "componentId": "UI-FO-06-09-02",
+      "kind": "MDL",
+      "tag": "OFFER",
+      "label": "Oferta de horário",
+      "binding": "offer",
+      "event": "open/dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Validade e revisão atuais.",
+      "slotCandidates": [
+        "UI-FO-06-09-02/S02"
+      ],
+      "states": "pendente/aceita/recusada/expirada/invalidada/UNKNOWN",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/E02",
+      "displayId": "UI-FO-06-09-02/E02:CRD-OFFER",
+      "componentId": "UI-FO-06-09-02",
+      "kind": "CRD",
+      "tag": "OFFER",
+      "label": "Resumo da oferta",
+      "binding": "offer",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Não bloqueia janela.",
+      "slotCandidates": [
+        "UI-FO-06-09-02/S02"
+      ],
+      "states": "pendente/aceita/recusada/expirada/invalidada/UNKNOWN",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/E03",
+      "displayId": "UI-FO-06-09-02/E03:BTN-ACCEPT",
+      "componentId": "UI-FO-06-09-02",
+      "kind": "BTN",
+      "tag": "ACCEPT",
+      "label": "Aceitar",
+      "binding": "offerId, revision, intent, responseRef, key",
+      "event": "onRespond",
+      "routes": [
+        "CTR-FO-06-017"
+      ],
+      "rule": "Aceite só após commit de nova reserva.",
+      "slotCandidates": [
+        "UI-FO-06-09-02/S03"
+      ],
+      "states": "pendente/aceita/recusada/expirada/invalidada/UNKNOWN",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [
+        "CMP-FO-06-03-02",
+        "CMP-FO-06-09-05",
+        "CMP-FO-06-09-07"
+      ],
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/E04",
+      "displayId": "UI-FO-06-09-02/E04:BTN-DECLINE",
+      "componentId": "UI-FO-06-09-02",
+      "kind": "BTN",
+      "tag": "DECLINE",
+      "label": "Recusar",
+      "binding": "offerId, revision, intent, responseRef, key",
+      "event": "onRespond",
+      "routes": [
+        "CTR-FO-06-017"
+      ],
+      "rule": "Não cria reserva.",
+      "slotCandidates": [
+        "UI-FO-06-09-02/S03"
+      ],
+      "states": "pendente/aceita/recusada/expirada/invalidada/UNKNOWN",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [
+        "CMP-FO-06-03-02",
+        "CMP-FO-06-09-05",
+        "CMP-FO-06-09-07"
+      ],
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/E05",
+      "displayId": "UI-FO-06-09-02/E05:BTN-CLOSE",
+      "componentId": "UI-FO-06-09-02",
+      "kind": "BTN",
+      "tag": "CLOSE",
+      "label": "Fechar",
+      "binding": "offer",
+      "event": "dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Não equivale a recusa.",
+      "slotCandidates": [
+        "UI-FO-06-09-02/S02",
+        "UI-FO-06-09-02/S03"
+      ],
+      "states": "pendente/aceita/recusada/expirada/invalidada/UNKNOWN",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-03/E01",
+      "displayId": "UI-FO-06-09-03/E01:STS-ELIGIBILITY",
+      "componentId": "UI-FO-06-09-03",
+      "kind": "STS",
+      "tag": "ELIGIBILITY",
+      "label": "Elegibilidade",
+      "binding": "eligibility",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Protegida/sujeita a encaixe; não equivale a liberação.",
+      "slotCandidates": [
+        "UI-FO-06-09-03/S01"
+      ],
+      "states": "protegida/sujeita a encaixe",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-03/E02",
+      "displayId": "UI-FO-06-09-03/E02:LBL-REASON",
+      "componentId": "UI-FO-06-09-03",
+      "kind": "LBL",
+      "tag": "REASON",
+      "label": "Razão e prazo",
+      "binding": "reason / deadline",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Política e revisão vigentes.",
+      "slotCandidates": [
+        "UI-FO-06-09-03/S02"
+      ],
+      "states": "protegida/sujeita a encaixe",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04/E01",
+      "displayId": "UI-FO-06-09-04/E01:MDL-RELEASE",
+      "componentId": "UI-FO-06-09-04",
+      "kind": "MDL",
+      "tag": "RELEASE",
+      "label": "Liberar horário",
+      "binding": "bookingRef / revision",
+      "event": "open/dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Revalidação obrigatória.",
+      "slotCandidates": [],
+      "states": "conflito/UNKNOWN/liberado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-031",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04/E02",
+      "displayId": "UI-FO-06-09-04/E02:FLD-REASON",
+      "componentId": "UI-FO-06-09-04",
+      "kind": "FLD",
+      "tag": "REASON",
+      "label": "Motivo",
+      "binding": "reason",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Motivo e autorização; regra vigente.",
+      "slotCandidates": [
+        "UI-FO-06-09-04/S02"
+      ],
+      "states": "conflito/UNKNOWN/liberado",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-031",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04/E03",
+      "displayId": "UI-FO-06-09-04/E03:BTN-CONFIRM",
+      "componentId": "UI-FO-06-09-04",
+      "kind": "BTN",
+      "tag": "CONFIRM",
+      "label": "Confirmar liberação",
+      "binding": "bookingId, revision, key, reason",
+      "event": "onConfirm",
+      "routes": [
+        "CTR-FO-06-013"
+      ],
+      "rule": "Sem liberação antecipada; validar aviso/proteção/chegada.",
+      "slotCandidates": [
+        "UI-FO-06-09-04/S03"
+      ],
+      "states": "conflito/UNKNOWN/liberado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [
+        "CMP-FO-06-03-01",
+        "CMP-FO-06-03-02",
+        "CMP-FO-06-04-02",
+        "CMP-FO-06-08-01",
+        "CMP-FO-06-09-01"
+      ],
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-031",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04/E04",
+      "displayId": "UI-FO-06-09-04/E04:BTN-CLOSE",
+      "componentId": "UI-FO-06-09-04",
+      "kind": "BTN",
+      "tag": "CLOSE",
+      "label": "Voltar",
+      "binding": "draft",
+      "event": "dismiss",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Sem efeito de domínio.",
+      "slotCandidates": [
+        "UI-FO-06-09-04/S03"
+      ],
+      "states": "conflito/UNKNOWN/liberado",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-031",
+        "TST-FO-06-034"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-07/E01",
+      "displayId": "UI-FO-06-03-07/E01:MET-OCCUPANCY",
+      "componentId": "UI-FO-06-03-07",
+      "kind": "MET",
+      "tag": "OCCUPANCY",
+      "label": "Ocupação",
+      "binding": "metrics",
+      "event": "render",
+      "routes": [
+        "PENDING:occupancy-projection"
+      ],
+      "rule": "Só reservas e critérios válidos; N/A se denominador zero.",
+      "slotCandidates": [
+        "UI-FO-06-03-07/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-035"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-07/E02",
+      "displayId": "UI-FO-06-03-07/E02:LBL-PERIOD",
+      "componentId": "UI-FO-06-03-07",
+      "kind": "LBL",
+      "tag": "PERIOD",
+      "label": "Período e recurso",
+      "binding": "period / resourceFilter",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Escopo e unidade explícitos.",
+      "slotCandidates": [
+        "UI-FO-06-03-07/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-035"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-04/E01",
+      "displayId": "UI-FO-06-02-04/E01:MET-AVAILABILITY",
+      "componentId": "UI-FO-06-02-04",
+      "kind": "MET",
+      "tag": "AVAILABILITY",
+      "label": "Disponibilidade",
+      "binding": "availability",
+      "event": "render",
+      "routes": [
+        "PENDING:availability-projection"
+      ],
+      "rule": "Projeção; não garante reserva.",
+      "slotCandidates": [
+        "UI-FO-06-02-04/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-04/E02",
+      "displayId": "UI-FO-06-02-04/E02:LBL-PERIOD",
+      "componentId": "UI-FO-06-02-04",
+      "kind": "LBL",
+      "tag": "PERIOD",
+      "label": "Período",
+      "binding": "period",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Escopo e unidade explícitos.",
+      "slotCandidates": [
+        "UI-FO-06-02-04/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-03/E01",
+      "displayId": "UI-FO-06-07-03/E01:MET-CONFIRMATION",
+      "componentId": "UI-FO-06-07-03",
+      "kind": "MET",
+      "tag": "CONFIRMATION",
+      "label": "Confirmações",
+      "binding": "metrics",
+      "event": "render",
+      "routes": [
+        "PENDING:confirmation-projection"
+      ],
+      "rule": "Intenções válidas sobre solicitações elegíveis; N/A.",
+      "slotCandidates": [
+        "UI-FO-06-07-03/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-03/E02",
+      "displayId": "UI-FO-06-07-03/E02:LBL-REVISION",
+      "componentId": "UI-FO-06-07-03",
+      "kind": "LBL",
+      "tag": "REVISION",
+      "label": "Escopo da revisão",
+      "binding": "revisionScope",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Revisão aplicável.",
+      "slotCandidates": [
+        "UI-FO-06-07-03/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-04/E01",
+      "displayId": "UI-FO-06-08-04/E01:MET-ATTENDANCE",
+      "componentId": "UI-FO-06-08-04",
+      "kind": "MET",
+      "tag": "ATTENDANCE",
+      "label": "Comparecimento",
+      "binding": "metrics",
+      "event": "render",
+      "routes": [
+        "PENDING:attendance-projection"
+      ],
+      "rule": "Presente/ausente; não classificados separados; N/A.",
+      "slotCandidates": [
+        "UI-FO-06-08-04/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-020"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-04/E02",
+      "displayId": "UI-FO-06-08-04/E02:LBL-FILTERS",
+      "componentId": "UI-FO-06-08-04",
+      "kind": "LBL",
+      "tag": "FILTERS",
+      "label": "Filtros",
+      "binding": "filters",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Escopo autorizado.",
+      "slotCandidates": [
+        "UI-FO-06-08-04/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-020"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-05/E01",
+      "displayId": "UI-FO-06-09-05/E01:MET-RECOVERY",
+      "componentId": "UI-FO-06-09-05",
+      "kind": "MET",
+      "tag": "RECOVERY",
+      "label": "Tempo recuperado",
+      "binding": "metrics",
+      "event": "render",
+      "routes": [
+        "PENDING:recovery-projection"
+      ],
+      "rule": "Interseção ocupada da janela liberada sem dupla contagem; N/A.",
+      "slotCandidates": [
+        "UI-FO-06-09-05/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-035"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-05/E02",
+      "displayId": "UI-FO-06-09-05/E02:LBL-PERIOD",
+      "componentId": "UI-FO-06-09-05",
+      "kind": "LBL",
+      "tag": "PERIOD",
+      "label": "Período",
+      "binding": "period",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Escopo e unidade.",
+      "slotCandidates": [
+        "UI-FO-06-09-05/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-035"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-08/E01",
+      "displayId": "UI-FO-06-03-08/E01:FLD-CUSTOMER",
+      "componentId": "UI-FO-06-03-08",
+      "kind": "FLD",
+      "tag": "CUSTOMER",
+      "label": "Consumidor",
+      "binding": "customerId",
+      "event": "onChange",
+      "routes": [
+        "PENDING:customer-lookup"
+      ],
+      "rule": "Referência FO-02 autorizada; não duplicar cadastro.",
+      "slotCandidates": [
+        "UI-FO-06-03-08/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-005",
+        "TST-FO-06-011"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-08/E02",
+      "displayId": "UI-FO-06-03-08/E02:FLD-SERVICE",
+      "componentId": "UI-FO-06-03-08",
+      "kind": "FLD",
+      "tag": "SERVICE",
+      "label": "Serviço",
+      "binding": "serviceId",
+      "event": "onChange",
+      "routes": [
+        "PENDING:service-lookup"
+      ],
+      "rule": "Referência FO-05; serviço ativo; mudança invalida intervalo.",
+      "slotCandidates": [
+        "UI-FO-06-03-08/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-005",
+        "TST-FO-06-011"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-08/E03",
+      "displayId": "UI-FO-06-03-08/E03:LBL-SELECTED",
+      "componentId": "UI-FO-06-03-08",
+      "kind": "LBL",
+      "tag": "SELECTED",
+      "label": "Referências selecionadas",
+      "binding": "customerRef / serviceRef",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Somente dados autorizados.",
+      "slotCandidates": [],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-005",
+        "TST-FO-06-011"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-09/E01",
+      "displayId": "UI-FO-06-03-09/E01:FLD-QUERY",
+      "componentId": "UI-FO-06-03-09",
+      "kind": "FLD",
+      "tag": "QUERY",
+      "label": "Buscar reserva",
+      "binding": "query",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Minimizar dados e limitar escopo.",
+      "slotCandidates": [
+        "UI-FO-06-03-09/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-017",
+        "TST-FO-06-019"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-09/E02",
+      "displayId": "UI-FO-06-03-09/E02:LST-RESULTS",
+      "componentId": "UI-FO-06-03-09",
+      "kind": "LST",
+      "tag": "RESULTS",
+      "label": "Resultados",
+      "binding": "booking refs",
+      "event": "render",
+      "routes": [
+        "PENDING:booking-lookup"
+      ],
+      "rule": "Consulta autorizada; vazio/erro distintos.",
+      "slotCandidates": [
+        "UI-FO-06-03-09/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-017",
+        "TST-FO-06-019"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-09/E03",
+      "displayId": "UI-FO-06-03-09/E03:BTN-SELECT",
+      "componentId": "UI-FO-06-03-09",
+      "kind": "BTN",
+      "tag": "SELECT",
+      "label": "Selecionar reserva",
+      "binding": "bookingRef",
+      "event": "onSelect",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Selecionar revisão atual.",
+      "slotCandidates": [
+        "UI-FO-06-03-09/S03"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-017",
+        "TST-FO-06-019"
+      ]
+    },
+    {
+      "id": "UI-FO-06-COMP-01/E01",
+      "displayId": "UI-FO-06-COMP-01/E01:FLD-SCOPE",
+      "componentId": "UI-FO-06-COMP-01",
+      "kind": "FLD",
+      "tag": "SCOPE",
+      "label": "Escopo operacional",
+      "binding": "scope",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Seleção não concede acesso; validar no host.",
+      "slotCandidates": [
+        "UI-FO-06-COMP-01/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-015",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-010",
+        "TST-FO-06-019",
+        "TST-FO-06-035"
+      ]
+    },
+    {
+      "id": "UI-FO-06-COMP-01/E02",
+      "displayId": "UI-FO-06-COMP-01/E02:FLD-PERIOD",
+      "componentId": "UI-FO-06-COMP-01",
+      "kind": "FLD",
+      "tag": "PERIOD",
+      "label": "Período",
+      "binding": "period",
+      "event": "change",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Intervalo e zona válidos.",
+      "slotCandidates": [
+        "UI-FO-06-COMP-01/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-015",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-010",
+        "TST-FO-06-019",
+        "TST-FO-06-035"
+      ]
+    },
+    {
+      "id": "UI-FO-06-COMP-01/E03",
+      "displayId": "UI-FO-06-COMP-01/E03:BTN-APPLY",
+      "componentId": "UI-FO-06-COMP-01",
+      "kind": "BTN",
+      "tag": "APPLY",
+      "label": "Aplicar filtros",
+      "binding": "scope / period",
+      "event": "onChange",
+      "routes": [
+        "LOCAL"
+      ],
+      "rule": "Disparar consultas autorizadas do consumidor; não muta domínio.",
+      "slotCandidates": [
+        "UI-FO-06-COMP-01/S03"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "ownerModuleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-015",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-010",
+        "TST-FO-06-019",
+        "TST-FO-06-035"
+      ]
+    },
+    {
+      "id": "UI-FO-06-COMP-02/E01",
+      "displayId": "UI-FO-06-COMP-02/E01:CNT-PROJECTIONS",
+      "componentId": "UI-FO-06-COMP-02",
+      "kind": "CNT",
+      "tag": "PROJECTIONS",
+      "label": "Projeções",
+      "binding": "slots",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Composição; autoridade nos módulos.",
+      "slotCandidates": [
+        "UI-FO-06-COMP-02/S01"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-012",
+        "TST-FO-06-020",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ]
+    },
+    {
+      "id": "UI-FO-06-COMP-02/E02",
+      "displayId": "UI-FO-06-COMP-02/E02:LBL-PERIOD",
+      "componentId": "UI-FO-06-COMP-02",
+      "kind": "LBL",
+      "tag": "PERIOD",
+      "label": "Período",
+      "binding": "period",
+      "event": "render",
+      "routes": [
+        "OUTPUT"
+      ],
+      "rule": "Contexto dos indicadores.",
+      "slotCandidates": [
+        "UI-FO-06-COMP-02/S02"
+      ],
+      "states": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "processingCandidates": [],
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-012",
+        "TST-FO-06-020",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "viewId": "VIEW-FO-06-001",
+      "name": "Dashboard",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-01-01",
+          "label": "Contexto e filtros",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-001/E001",
+              "displayId": "VIEW-FO-06-001/E001:FLD-SCOPE",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-COMP-01/E01",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-01-01"
+            },
+            {
+              "id": "VIEW-FO-06-001/E002",
+              "displayId": "VIEW-FO-06-001/E002:FLD-PERIOD",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-COMP-01/E02",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-01-01"
+            },
+            {
+              "id": "VIEW-FO-06-001/E003",
+              "displayId": "VIEW-FO-06-001/E003:BTN-APPLY",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-COMP-01/E03",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-01-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-01-02",
+          "label": "Agenda e ocupação",
+          "rect": [
+            0,
+            2,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-03-07"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-001/E004",
+              "displayId": "VIEW-FO-06-001/E004:MET-OCCUPANCY",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-03-07/E01",
+              "componentId": "UI-FO-06-03-07",
+              "regionId": "REG-01-02"
+            },
+            {
+              "id": "VIEW-FO-06-001/E005",
+              "displayId": "VIEW-FO-06-001/E005:LBL-PERIOD",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-03-07/E02",
+              "componentId": "UI-FO-06-03-07",
+              "regionId": "REG-01-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-01-03",
+          "label": "Disponibilidade",
+          "rect": [
+            6,
+            2,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-02-04"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-001/E006",
+              "displayId": "VIEW-FO-06-001/E006:MET-AVAILABILITY",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-02-04/E01",
+              "componentId": "UI-FO-06-02-04",
+              "regionId": "REG-01-03"
+            },
+            {
+              "id": "VIEW-FO-06-001/E007",
+              "displayId": "VIEW-FO-06-001/E007:LBL-PERIOD",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-02-04/E02",
+              "componentId": "UI-FO-06-02-04",
+              "regionId": "REG-01-03"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-01-04",
+          "label": "Confirmações",
+          "rect": [
+            0,
+            5,
+            4,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-07-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-001/E008",
+              "displayId": "VIEW-FO-06-001/E008:MET-CONFIRMATION",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-07-03/E01",
+              "componentId": "UI-FO-06-07-03",
+              "regionId": "REG-01-04"
+            },
+            {
+              "id": "VIEW-FO-06-001/E009",
+              "displayId": "VIEW-FO-06-001/E009:LBL-REVISION",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-07-03/E02",
+              "componentId": "UI-FO-06-07-03",
+              "regionId": "REG-01-04"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-01-05",
+          "label": "Comparecimento",
+          "rect": [
+            4,
+            5,
+            4,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-08-04"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-001/E010",
+              "displayId": "VIEW-FO-06-001/E010:MET-ATTENDANCE",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-08-04/E01",
+              "componentId": "UI-FO-06-08-04",
+              "regionId": "REG-01-05"
+            },
+            {
+              "id": "VIEW-FO-06-001/E011",
+              "displayId": "VIEW-FO-06-001/E011:LBL-FILTERS",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-08-04/E02",
+              "componentId": "UI-FO-06-08-04",
+              "regionId": "REG-01-05"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-01-06",
+          "label": "Ocupação recuperada",
+          "rect": [
+            8,
+            5,
+            4,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-09-05"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-001/E012",
+              "displayId": "VIEW-FO-06-001/E012:MET-RECOVERY",
+              "shortCode": "E012",
+              "elementId": "UI-FO-06-09-05/E01",
+              "componentId": "UI-FO-06-09-05",
+              "regionId": "REG-01-06"
+            },
+            {
+              "id": "VIEW-FO-06-001/E013",
+              "displayId": "VIEW-FO-06-001/E013:LBL-PERIOD",
+              "shortCode": "E013",
+              "elementId": "UI-FO-06-09-05/E02",
+              "componentId": "UI-FO-06-09-05",
+              "regionId": "REG-01-06"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": "UI-FO-06-COMP-02",
+      "rootOwner": "block-shared",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-002",
+      "name": "Agenda",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-02-01",
+          "label": "Período e profissional",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-COMP-01",
+            "UI-FO-06-01-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-002/E001",
+              "displayId": "VIEW-FO-06-002/E001:FLD-SCOPE",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-COMP-01/E01",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-02-01"
+            },
+            {
+              "id": "VIEW-FO-06-002/E002",
+              "displayId": "VIEW-FO-06-002/E002:FLD-PERIOD",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-COMP-01/E02",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-02-01"
+            },
+            {
+              "id": "VIEW-FO-06-002/E003",
+              "displayId": "VIEW-FO-06-002/E003:BTN-APPLY",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-COMP-01/E03",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-02-01"
+            },
+            {
+              "id": "VIEW-FO-06-002/E004",
+              "displayId": "VIEW-FO-06-002/E004:FLD-RESOURCE",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-01-01/E01",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-02-01"
+            },
+            {
+              "id": "VIEW-FO-06-002/E005",
+              "displayId": "VIEW-FO-06-002/E005:LST-OPTIONS",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-01-01/E02",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-02-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-02-02",
+          "label": "Calendário e intervalos",
+          "rect": [
+            0,
+            2,
+            8,
+            7
+          ],
+          "componentIds": [
+            "UI-FO-06-03-01",
+            "UI-FO-06-02-01",
+            "UI-FO-06-03-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-002/E006",
+              "displayId": "VIEW-FO-06-002/E006:LBL-RESOURCES",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-03-01/E01",
+              "componentId": "UI-FO-06-03-01",
+              "regionId": "REG-02-02"
+            },
+            {
+              "id": "VIEW-FO-06-002/E007",
+              "displayId": "VIEW-FO-06-002/E007:GRD-CALENDAR",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-03-01/E02",
+              "componentId": "UI-FO-06-03-01",
+              "regionId": "REG-02-02"
+            },
+            {
+              "id": "VIEW-FO-06-002/E008",
+              "displayId": "VIEW-FO-06-002/E008:LST-SLOTS",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-02-01/E01",
+              "componentId": "UI-FO-06-02-01",
+              "regionId": "REG-02-02"
+            },
+            {
+              "id": "VIEW-FO-06-002/E009",
+              "displayId": "VIEW-FO-06-002/E009:BTN-SELECT-SLOT",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-02-01/E02",
+              "componentId": "UI-FO-06-02-01",
+              "regionId": "REG-02-02"
+            },
+            {
+              "id": "VIEW-FO-06-002/E010",
+              "displayId": "VIEW-FO-06-002/E010:STS-SLOT-STATE",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-02-01/E03",
+              "componentId": "UI-FO-06-02-01",
+              "regionId": "REG-02-02"
+            },
+            {
+              "id": "VIEW-FO-06-002/E011",
+              "displayId": "VIEW-FO-06-002/E011:CRD-SUMMARY",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-03-02/E01",
+              "componentId": "UI-FO-06-03-02",
+              "regionId": "REG-02-02"
+            },
+            {
+              "id": "VIEW-FO-06-002/E012",
+              "displayId": "VIEW-FO-06-002/E012:BTN-OPEN",
+              "shortCode": "E012",
+              "elementId": "UI-FO-06-03-02/E02",
+              "componentId": "UI-FO-06-03-02",
+              "regionId": "REG-02-02"
+            },
+            {
+              "id": "VIEW-FO-06-002/E013",
+              "displayId": "VIEW-FO-06-002/E013:STS-BOOKING-STATE",
+              "shortCode": "E013",
+              "elementId": "UI-FO-06-03-02/E03",
+              "componentId": "UI-FO-06-03-02",
+              "regionId": "REG-02-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-02-03",
+          "label": "Estados independentes",
+          "rect": [
+            8,
+            2,
+            4,
+            5
+          ],
+          "componentIds": [
+            "UI-FO-06-07-01",
+            "UI-FO-06-08-01",
+            "UI-FO-06-09-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-002/E014",
+              "displayId": "VIEW-FO-06-002/E014:STS-INTENT",
+              "shortCode": "E014",
+              "elementId": "UI-FO-06-07-01/E01",
+              "componentId": "UI-FO-06-07-01",
+              "regionId": "REG-02-03"
+            },
+            {
+              "id": "VIEW-FO-06-002/E015",
+              "displayId": "VIEW-FO-06-002/E015:STS-DELIVERY",
+              "shortCode": "E015",
+              "elementId": "UI-FO-06-07-01/E02",
+              "componentId": "UI-FO-06-07-01",
+              "regionId": "REG-02-03"
+            },
+            {
+              "id": "VIEW-FO-06-002/E016",
+              "displayId": "VIEW-FO-06-002/E016:STS-ATTENDANCE",
+              "shortCode": "E016",
+              "elementId": "UI-FO-06-08-01/E01",
+              "componentId": "UI-FO-06-08-01",
+              "regionId": "REG-02-03"
+            },
+            {
+              "id": "VIEW-FO-06-002/E017",
+              "displayId": "VIEW-FO-06-002/E017:LBL-REVISION",
+              "shortCode": "E017",
+              "elementId": "UI-FO-06-08-01/E02",
+              "componentId": "UI-FO-06-08-01",
+              "regionId": "REG-02-03"
+            },
+            {
+              "id": "VIEW-FO-06-002/E018",
+              "displayId": "VIEW-FO-06-002/E018:STS-ELIGIBILITY",
+              "shortCode": "E018",
+              "elementId": "UI-FO-06-09-03/E01",
+              "componentId": "UI-FO-06-09-03",
+              "regionId": "REG-02-03"
+            },
+            {
+              "id": "VIEW-FO-06-002/E019",
+              "displayId": "VIEW-FO-06-002/E019:LBL-REASON",
+              "shortCode": "E019",
+              "elementId": "UI-FO-06-09-03/E02",
+              "componentId": "UI-FO-06-09-03",
+              "regionId": "REG-02-03"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-02-04",
+          "label": "Reagendar",
+          "rect": [
+            8,
+            7,
+            4,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-03-04"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-002/E020",
+              "displayId": "VIEW-FO-06-002/E020:MDL-RESCHEDULE",
+              "shortCode": "E020",
+              "elementId": "UI-FO-06-03-04/E01",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-02-04"
+            },
+            {
+              "id": "VIEW-FO-06-002/E021",
+              "displayId": "VIEW-FO-06-002/E021:CRD-CURRENT",
+              "shortCode": "E021",
+              "elementId": "UI-FO-06-03-04/E02",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-02-04"
+            },
+            {
+              "id": "VIEW-FO-06-002/E022",
+              "displayId": "VIEW-FO-06-002/E022:BTN-CONFIRM",
+              "shortCode": "E022",
+              "elementId": "UI-FO-06-03-04/E03",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-02-04"
+            },
+            {
+              "id": "VIEW-FO-06-002/E023",
+              "displayId": "VIEW-FO-06-002/E023:BTN-CLOSE",
+              "shortCode": "E023",
+              "elementId": "UI-FO-06-03-04/E04",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-02-04"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-003",
+      "name": "Nova reserva",
+      "presentationCandidate": "modal",
+      "presentationNote": "Modal proposto conforme solicitação de detalhamento; não homologado.",
+      "regions": [
+        {
+          "regionId": "REG-03-01",
+          "label": "Consumidor e serviço",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-03-08"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-003/E001",
+              "displayId": "VIEW-FO-06-003/E001:FLD-CUSTOMER",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-03-08/E01",
+              "componentId": "UI-FO-06-03-08",
+              "regionId": "REG-03-01"
+            },
+            {
+              "id": "VIEW-FO-06-003/E002",
+              "displayId": "VIEW-FO-06-003/E002:FLD-SERVICE",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-03-08/E02",
+              "componentId": "UI-FO-06-03-08",
+              "regionId": "REG-03-01"
+            },
+            {
+              "id": "VIEW-FO-06-003/E003",
+              "displayId": "VIEW-FO-06-003/E003:LBL-SELECTED",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-03-08/E03",
+              "componentId": "UI-FO-06-03-08",
+              "regionId": "REG-03-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-03-02",
+          "label": "Profissional",
+          "rect": [
+            0,
+            2,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-01-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-003/E004",
+              "displayId": "VIEW-FO-06-003/E004:FLD-RESOURCE",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-01-01/E01",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-03-02"
+            },
+            {
+              "id": "VIEW-FO-06-003/E005",
+              "displayId": "VIEW-FO-06-003/E005:LST-OPTIONS",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-01-01/E02",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-03-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-03-03",
+          "label": "Horários disponíveis",
+          "rect": [
+            0,
+            4,
+            12,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-02-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-003/E006",
+              "displayId": "VIEW-FO-06-003/E006:LST-SLOTS",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-02-01/E01",
+              "componentId": "UI-FO-06-02-01",
+              "regionId": "REG-03-03"
+            },
+            {
+              "id": "VIEW-FO-06-003/E007",
+              "displayId": "VIEW-FO-06-003/E007:BTN-SELECT-SLOT",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-02-01/E02",
+              "componentId": "UI-FO-06-02-01",
+              "regionId": "REG-03-03"
+            },
+            {
+              "id": "VIEW-FO-06-003/E008",
+              "displayId": "VIEW-FO-06-003/E008:STS-SLOT-STATE",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-02-01/E03",
+              "componentId": "UI-FO-06-02-01",
+              "regionId": "REG-03-03"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-03-04",
+          "label": "Revisão e confirmação",
+          "rect": [
+            0,
+            7,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-03-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-003/E009",
+              "displayId": "VIEW-FO-06-003/E009:BTN-CONFIRM",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-03-03/E01",
+              "componentId": "UI-FO-06-03-03",
+              "regionId": "REG-03-04"
+            },
+            {
+              "id": "VIEW-FO-06-003/E010",
+              "displayId": "VIEW-FO-06-003/E010:BTN-CANCEL",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-03-03/E02",
+              "componentId": "UI-FO-06-03-03",
+              "regionId": "REG-03-04"
+            },
+            {
+              "id": "VIEW-FO-06-003/E011",
+              "displayId": "VIEW-FO-06-003/E011:MSG-RESULT",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-03-03/E03",
+              "componentId": "UI-FO-06-03-03",
+              "regionId": "REG-03-04"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-004",
+      "name": "Detalhe da reserva",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-04-01",
+          "label": "Reserva e histórico",
+          "rect": [
+            0,
+            0,
+            12,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-03-06"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-004/E001",
+              "displayId": "VIEW-FO-06-004/E001:CRD-BOOKING",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-03-06/E01",
+              "componentId": "UI-FO-06-03-06",
+              "regionId": "REG-04-01"
+            },
+            {
+              "id": "VIEW-FO-06-004/E002",
+              "displayId": "VIEW-FO-06-004/E002:LST-HISTORY",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-03-06/E02",
+              "componentId": "UI-FO-06-03-06",
+              "regionId": "REG-04-01"
+            },
+            {
+              "id": "VIEW-FO-06-004/E003",
+              "displayId": "VIEW-FO-06-004/E003:CNT-ACTIONS",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-03-06/E03",
+              "componentId": "UI-FO-06-03-06",
+              "regionId": "REG-04-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-04-02",
+          "label": "Intenção",
+          "rect": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-07-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-004/E004",
+              "displayId": "VIEW-FO-06-004/E004:STS-INTENT",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-07-01/E01",
+              "componentId": "UI-FO-06-07-01",
+              "regionId": "REG-04-02"
+            },
+            {
+              "id": "VIEW-FO-06-004/E005",
+              "displayId": "VIEW-FO-06-004/E005:STS-DELIVERY",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-07-01/E02",
+              "componentId": "UI-FO-06-07-01",
+              "regionId": "REG-04-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-04-03",
+          "label": "Presença",
+          "rect": [
+            4,
+            3,
+            4,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-08-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-004/E006",
+              "displayId": "VIEW-FO-06-004/E006:STS-ATTENDANCE",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-08-01/E01",
+              "componentId": "UI-FO-06-08-01",
+              "regionId": "REG-04-03"
+            },
+            {
+              "id": "VIEW-FO-06-004/E007",
+              "displayId": "VIEW-FO-06-004/E007:LBL-REVISION",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-08-01/E02",
+              "componentId": "UI-FO-06-08-01",
+              "regionId": "REG-04-03"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-04-04",
+          "label": "Elegibilidade",
+          "rect": [
+            8,
+            3,
+            4,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-09-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-004/E008",
+              "displayId": "VIEW-FO-06-004/E008:STS-ELIGIBILITY",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-09-03/E01",
+              "componentId": "UI-FO-06-09-03",
+              "regionId": "REG-04-04"
+            },
+            {
+              "id": "VIEW-FO-06-004/E009",
+              "displayId": "VIEW-FO-06-004/E009:LBL-REASON",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-09-03/E02",
+              "componentId": "UI-FO-06-09-03",
+              "regionId": "REG-04-04"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-04-05",
+          "label": "Cancelar / reagendar",
+          "rect": [
+            0,
+            5,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-03-05",
+            "UI-FO-06-03-04"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-004/E010",
+              "displayId": "VIEW-FO-06-004/E010:MDL-CANCEL-BOOKING",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-03-05/E01",
+              "componentId": "UI-FO-06-03-05",
+              "regionId": "REG-04-05"
+            },
+            {
+              "id": "VIEW-FO-06-004/E011",
+              "displayId": "VIEW-FO-06-004/E011:FLD-REASON",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-03-05/E02",
+              "componentId": "UI-FO-06-03-05",
+              "regionId": "REG-04-05"
+            },
+            {
+              "id": "VIEW-FO-06-004/E012",
+              "displayId": "VIEW-FO-06-004/E012:BTN-CONFIRM",
+              "shortCode": "E012",
+              "elementId": "UI-FO-06-03-05/E03",
+              "componentId": "UI-FO-06-03-05",
+              "regionId": "REG-04-05"
+            },
+            {
+              "id": "VIEW-FO-06-004/E013",
+              "displayId": "VIEW-FO-06-004/E013:BTN-CLOSE",
+              "shortCode": "E013",
+              "elementId": "UI-FO-06-03-05/E04",
+              "componentId": "UI-FO-06-03-05",
+              "regionId": "REG-04-05"
+            },
+            {
+              "id": "VIEW-FO-06-004/E014",
+              "displayId": "VIEW-FO-06-004/E014:MDL-RESCHEDULE",
+              "shortCode": "E014",
+              "elementId": "UI-FO-06-03-04/E01",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-04-05"
+            },
+            {
+              "id": "VIEW-FO-06-004/E015",
+              "displayId": "VIEW-FO-06-004/E015:CRD-CURRENT",
+              "shortCode": "E015",
+              "elementId": "UI-FO-06-03-04/E02",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-04-05"
+            },
+            {
+              "id": "VIEW-FO-06-004/E016",
+              "displayId": "VIEW-FO-06-004/E016:BTN-CONFIRM",
+              "shortCode": "E016",
+              "elementId": "UI-FO-06-03-04/E03",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-04-05"
+            },
+            {
+              "id": "VIEW-FO-06-004/E017",
+              "displayId": "VIEW-FO-06-004/E017:BTN-CLOSE",
+              "shortCode": "E017",
+              "elementId": "UI-FO-06-03-04/E04",
+              "componentId": "UI-FO-06-03-04",
+              "regionId": "REG-04-05"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-04-06",
+          "label": "Chegada / liberação",
+          "rect": [
+            6,
+            5,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-08-02",
+            "UI-FO-06-09-04"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-004/E018",
+              "displayId": "VIEW-FO-06-004/E018:BTN-CHECK-IN",
+              "shortCode": "E018",
+              "elementId": "UI-FO-06-08-02/E01",
+              "componentId": "UI-FO-06-08-02",
+              "regionId": "REG-04-06"
+            },
+            {
+              "id": "VIEW-FO-06-004/E019",
+              "displayId": "VIEW-FO-06-004/E019:MSG-RESULT",
+              "shortCode": "E019",
+              "elementId": "UI-FO-06-08-02/E02",
+              "componentId": "UI-FO-06-08-02",
+              "regionId": "REG-04-06"
+            },
+            {
+              "id": "VIEW-FO-06-004/E020",
+              "displayId": "VIEW-FO-06-004/E020:MDL-RELEASE",
+              "shortCode": "E020",
+              "elementId": "UI-FO-06-09-04/E01",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-04-06"
+            },
+            {
+              "id": "VIEW-FO-06-004/E021",
+              "displayId": "VIEW-FO-06-004/E021:FLD-REASON",
+              "shortCode": "E021",
+              "elementId": "UI-FO-06-09-04/E02",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-04-06"
+            },
+            {
+              "id": "VIEW-FO-06-004/E022",
+              "displayId": "VIEW-FO-06-004/E022:BTN-CONFIRM",
+              "shortCode": "E022",
+              "elementId": "UI-FO-06-09-04/E03",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-04-06"
+            },
+            {
+              "id": "VIEW-FO-06-004/E023",
+              "displayId": "VIEW-FO-06-004/E023:BTN-CLOSE",
+              "shortCode": "E023",
+              "elementId": "UI-FO-06-09-04/E04",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-04-06"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-005",
+      "name": "Recursos e disponibilidade",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-05-01",
+          "label": "Recursos e serviços",
+          "rect": [
+            0,
+            0,
+            5,
+            8
+          ],
+          "componentIds": [
+            "UI-FO-06-01-01",
+            "UI-FO-06-01-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-005/E001",
+              "displayId": "VIEW-FO-06-005/E001:FLD-RESOURCE",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-01-01/E01",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-05-01"
+            },
+            {
+              "id": "VIEW-FO-06-005/E002",
+              "displayId": "VIEW-FO-06-005/E002:LST-OPTIONS",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-01-01/E02",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-05-01"
+            },
+            {
+              "id": "VIEW-FO-06-005/E003",
+              "displayId": "VIEW-FO-06-005/E003:FLD-RESOURCE-REF",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-01-02/E01",
+              "componentId": "UI-FO-06-01-02",
+              "regionId": "REG-05-01"
+            },
+            {
+              "id": "VIEW-FO-06-005/E004",
+              "displayId": "VIEW-FO-06-005/E004:FLD-SERVICE-LINKS",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-01-02/E02",
+              "componentId": "UI-FO-06-01-02",
+              "regionId": "REG-05-01"
+            },
+            {
+              "id": "VIEW-FO-06-005/E005",
+              "displayId": "VIEW-FO-06-005/E005:FLD-ATTRIBUTES",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-01-02/E03",
+              "componentId": "UI-FO-06-01-02",
+              "regionId": "REG-05-01"
+            },
+            {
+              "id": "VIEW-FO-06-005/E006",
+              "displayId": "VIEW-FO-06-005/E006:BTN-SAVE",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-01-02/E04",
+              "componentId": "UI-FO-06-01-02",
+              "regionId": "REG-05-01"
+            },
+            {
+              "id": "VIEW-FO-06-005/E007",
+              "displayId": "VIEW-FO-06-005/E007:MSG-ERRORS",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-01-02/E05",
+              "componentId": "UI-FO-06-01-02",
+              "regionId": "REG-05-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-05-02",
+          "label": "Regras de horários",
+          "rect": [
+            5,
+            0,
+            7,
+            4
+          ],
+          "componentIds": [
+            "UI-FO-06-02-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-005/E008",
+              "displayId": "VIEW-FO-06-005/E008:FLD-RULES",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-02-02/E01",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-05-02"
+            },
+            {
+              "id": "VIEW-FO-06-005/E009",
+              "displayId": "VIEW-FO-06-005/E009:FLD-TIMEZONE",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-02-02/E02",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-05-02"
+            },
+            {
+              "id": "VIEW-FO-06-005/E010",
+              "displayId": "VIEW-FO-06-005/E010:BTN-APPLY",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-02-02/E03",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-05-02"
+            },
+            {
+              "id": "VIEW-FO-06-005/E011",
+              "displayId": "VIEW-FO-06-005/E011:MSG-VALIDATION",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-02-02/E04",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-05-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-05-03",
+          "label": "Bloqueios",
+          "rect": [
+            5,
+            4,
+            7,
+            4
+          ],
+          "componentIds": [
+            "UI-FO-06-02-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-005/E012",
+              "displayId": "VIEW-FO-06-005/E012:FLD-RESOURCE",
+              "shortCode": "E012",
+              "elementId": "UI-FO-06-02-03/E01",
+              "componentId": "UI-FO-06-02-03",
+              "regionId": "REG-05-03"
+            },
+            {
+              "id": "VIEW-FO-06-005/E013",
+              "displayId": "VIEW-FO-06-005/E013:FLD-START",
+              "shortCode": "E013",
+              "elementId": "UI-FO-06-02-03/E02",
+              "componentId": "UI-FO-06-02-03",
+              "regionId": "REG-05-03"
+            },
+            {
+              "id": "VIEW-FO-06-005/E014",
+              "displayId": "VIEW-FO-06-005/E014:FLD-END",
+              "shortCode": "E014",
+              "elementId": "UI-FO-06-02-03/E03",
+              "componentId": "UI-FO-06-02-03",
+              "regionId": "REG-05-03"
+            },
+            {
+              "id": "VIEW-FO-06-005/E015",
+              "displayId": "VIEW-FO-06-005/E015:BTN-APPLY",
+              "shortCode": "E015",
+              "elementId": "UI-FO-06-02-03/E04",
+              "componentId": "UI-FO-06-02-03",
+              "regionId": "REG-05-03"
+            },
+            {
+              "id": "VIEW-FO-06-005/E016",
+              "displayId": "VIEW-FO-06-005/E016:MSG-VALIDATION",
+              "shortCode": "E016",
+              "elementId": "UI-FO-06-02-03/E05",
+              "componentId": "UI-FO-06-02-03",
+              "regionId": "REG-05-03"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-006",
+      "name": "Wizard",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-06-01",
+          "label": "Etapas e rascunho",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-05-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-006/E001",
+              "displayId": "VIEW-FO-06-006/E001:LST-STEPS",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-05-01/E01",
+              "componentId": "UI-FO-06-05-01",
+              "regionId": "REG-06-01"
+            },
+            {
+              "id": "VIEW-FO-06-006/E002",
+              "displayId": "VIEW-FO-06-006/E002:CNT-DRAFT",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-05-01/E02",
+              "componentId": "UI-FO-06-05-01",
+              "regionId": "REG-06-01"
+            },
+            {
+              "id": "VIEW-FO-06-006/E003",
+              "displayId": "VIEW-FO-06-006/E003:BTN-NEXT",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-05-01/E03",
+              "componentId": "UI-FO-06-05-01",
+              "regionId": "REG-06-01"
+            },
+            {
+              "id": "VIEW-FO-06-006/E004",
+              "displayId": "VIEW-FO-06-006/E004:BTN-SAVE",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-05-01/E04",
+              "componentId": "UI-FO-06-05-01",
+              "regionId": "REG-06-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-06-02",
+          "label": "Recursos",
+          "rect": [
+            0,
+            2,
+            6,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-01-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-006/E005",
+              "displayId": "VIEW-FO-06-006/E005:FLD-RESOURCE",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-01-01/E01",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-06-02"
+            },
+            {
+              "id": "VIEW-FO-06-006/E006",
+              "displayId": "VIEW-FO-06-006/E006:LST-OPTIONS",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-01-01/E02",
+              "componentId": "UI-FO-06-01-01",
+              "regionId": "REG-06-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-06-03",
+          "label": "Disponibilidade",
+          "rect": [
+            6,
+            2,
+            6,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-02-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-006/E007",
+              "displayId": "VIEW-FO-06-006/E007:FLD-RULES",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-02-02/E01",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-06-03"
+            },
+            {
+              "id": "VIEW-FO-06-006/E008",
+              "displayId": "VIEW-FO-06-006/E008:FLD-TIMEZONE",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-02-02/E02",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-06-03"
+            },
+            {
+              "id": "VIEW-FO-06-006/E009",
+              "displayId": "VIEW-FO-06-006/E009:BTN-APPLY",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-02-02/E03",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-06-03"
+            },
+            {
+              "id": "VIEW-FO-06-006/E010",
+              "displayId": "VIEW-FO-06-006/E010:MSG-VALIDATION",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-02-02/E04",
+              "componentId": "UI-FO-06-02-02",
+              "regionId": "REG-06-03"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-06-04",
+          "label": "Políticas",
+          "rect": [
+            0,
+            4,
+            12,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-05-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-006/E011",
+              "displayId": "VIEW-FO-06-006/E011:FLD-CONFIRMATION",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-05-02/E01",
+              "componentId": "UI-FO-06-05-02",
+              "regionId": "REG-06-04"
+            },
+            {
+              "id": "VIEW-FO-06-006/E012",
+              "displayId": "VIEW-FO-06-006/E012:FLD-OPTIMIZATION",
+              "shortCode": "E012",
+              "elementId": "UI-FO-06-05-02/E02",
+              "componentId": "UI-FO-06-05-02",
+              "regionId": "REG-06-04"
+            },
+            {
+              "id": "VIEW-FO-06-006/E013",
+              "displayId": "VIEW-FO-06-006/E013:MSG-ERRORS",
+              "shortCode": "E013",
+              "elementId": "UI-FO-06-05-02/E03",
+              "componentId": "UI-FO-06-05-02",
+              "regionId": "REG-06-04"
+            },
+            {
+              "id": "VIEW-FO-06-006/E014",
+              "displayId": "VIEW-FO-06-006/E014:BTN-APPLY",
+              "shortCode": "E014",
+              "elementId": "UI-FO-06-05-02/E04",
+              "componentId": "UI-FO-06-05-02",
+              "regionId": "REG-06-04"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-06-05",
+          "label": "Revisar e publicar",
+          "rect": [
+            0,
+            7,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-05-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-006/E015",
+              "displayId": "VIEW-FO-06-006/E015:MDL-PUBLISH",
+              "shortCode": "E015",
+              "elementId": "UI-FO-06-05-03/E01",
+              "componentId": "UI-FO-06-05-03",
+              "regionId": "REG-06-05"
+            },
+            {
+              "id": "VIEW-FO-06-006/E016",
+              "displayId": "VIEW-FO-06-006/E016:CRD-REVIEW",
+              "shortCode": "E016",
+              "elementId": "UI-FO-06-05-03/E02",
+              "componentId": "UI-FO-06-05-03",
+              "regionId": "REG-06-05"
+            },
+            {
+              "id": "VIEW-FO-06-006/E017",
+              "displayId": "VIEW-FO-06-006/E017:BTN-PUBLISH",
+              "shortCode": "E017",
+              "elementId": "UI-FO-06-05-03/E03",
+              "componentId": "UI-FO-06-05-03",
+              "regionId": "REG-06-05"
+            },
+            {
+              "id": "VIEW-FO-06-006/E018",
+              "displayId": "VIEW-FO-06-006/E018:BTN-CLOSE",
+              "shortCode": "E018",
+              "elementId": "UI-FO-06-05-03/E04",
+              "componentId": "UI-FO-06-05-03",
+              "regionId": "REG-06-05"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-007",
+      "name": "Pré-confirmações",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-07-01",
+          "label": "Filtros autorizados",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-007/E001",
+              "displayId": "VIEW-FO-06-007/E001:FLD-SCOPE",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-COMP-01/E01",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-07-01"
+            },
+            {
+              "id": "VIEW-FO-06-007/E002",
+              "displayId": "VIEW-FO-06-007/E002:FLD-PERIOD",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-COMP-01/E02",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-07-01"
+            },
+            {
+              "id": "VIEW-FO-06-007/E003",
+              "displayId": "VIEW-FO-06-007/E003:BTN-APPLY",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-COMP-01/E03",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-07-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-07-02",
+          "label": "Solicitações / intenção / entrega / reconciliação",
+          "rect": [
+            0,
+            2,
+            12,
+            6
+          ],
+          "componentIds": [
+            "UI-FO-06-07-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-007/E004",
+              "displayId": "VIEW-FO-06-007/E004:LST-REQUESTS",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-07-02/E01",
+              "componentId": "UI-FO-06-07-02",
+              "regionId": "REG-07-02"
+            },
+            {
+              "id": "VIEW-FO-06-007/E005",
+              "displayId": "VIEW-FO-06-007/E005:BTN-RECONCILE",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-07-02/E02",
+              "componentId": "UI-FO-06-07-02",
+              "regionId": "REG-07-02"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-008",
+      "name": "Check-in",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-08-01",
+          "label": "Filtros e consulta de reserva",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-COMP-01",
+            "UI-FO-06-03-09"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-008/E001",
+              "displayId": "VIEW-FO-06-008/E001:FLD-SCOPE",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-COMP-01/E01",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-08-01"
+            },
+            {
+              "id": "VIEW-FO-06-008/E002",
+              "displayId": "VIEW-FO-06-008/E002:FLD-PERIOD",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-COMP-01/E02",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-08-01"
+            },
+            {
+              "id": "VIEW-FO-06-008/E003",
+              "displayId": "VIEW-FO-06-008/E003:BTN-APPLY",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-COMP-01/E03",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-08-01"
+            },
+            {
+              "id": "VIEW-FO-06-008/E004",
+              "displayId": "VIEW-FO-06-008/E004:FLD-QUERY",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-03-09/E01",
+              "componentId": "UI-FO-06-03-09",
+              "regionId": "REG-08-01"
+            },
+            {
+              "id": "VIEW-FO-06-008/E005",
+              "displayId": "VIEW-FO-06-008/E005:LST-RESULTS",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-03-09/E02",
+              "componentId": "UI-FO-06-03-09",
+              "regionId": "REG-08-01"
+            },
+            {
+              "id": "VIEW-FO-06-008/E006",
+              "displayId": "VIEW-FO-06-008/E006:BTN-SELECT",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-03-09/E03",
+              "componentId": "UI-FO-06-03-09",
+              "regionId": "REG-08-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-08-02",
+          "label": "Registrar chegada",
+          "rect": [
+            0,
+            2,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-08-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-008/E007",
+              "displayId": "VIEW-FO-06-008/E007:BTN-CHECK-IN",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-08-02/E01",
+              "componentId": "UI-FO-06-08-02",
+              "regionId": "REG-08-02"
+            },
+            {
+              "id": "VIEW-FO-06-008/E008",
+              "displayId": "VIEW-FO-06-008/E008:MSG-RESULT",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-08-02/E02",
+              "componentId": "UI-FO-06-08-02",
+              "regionId": "REG-08-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-08-03",
+          "label": "Classificação e correção",
+          "rect": [
+            0,
+            4,
+            12,
+            5
+          ],
+          "componentIds": [
+            "UI-FO-06-08-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-008/E009",
+              "displayId": "VIEW-FO-06-008/E009:LST-RECORDS",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-08-03/E01",
+              "componentId": "UI-FO-06-08-03",
+              "regionId": "REG-08-03"
+            },
+            {
+              "id": "VIEW-FO-06-008/E010",
+              "displayId": "VIEW-FO-06-008/E010:FLD-STATUS",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-08-03/E02",
+              "componentId": "UI-FO-06-08-03",
+              "regionId": "REG-08-03"
+            },
+            {
+              "id": "VIEW-FO-06-008/E011",
+              "displayId": "VIEW-FO-06-008/E011:FLD-REASON",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-08-03/E03",
+              "componentId": "UI-FO-06-08-03",
+              "regionId": "REG-08-03"
+            },
+            {
+              "id": "VIEW-FO-06-008/E012",
+              "displayId": "VIEW-FO-06-008/E012:BTN-CLASSIFY",
+              "shortCode": "E012",
+              "elementId": "UI-FO-06-08-03/E04",
+              "componentId": "UI-FO-06-08-03",
+              "regionId": "REG-08-03"
+            },
+            {
+              "id": "VIEW-FO-06-008/E013",
+              "displayId": "VIEW-FO-06-008/E013:BTN-CORRECT",
+              "shortCode": "E013",
+              "elementId": "UI-FO-06-08-03/E05",
+              "componentId": "UI-FO-06-08-03",
+              "regionId": "REG-08-03"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-009",
+      "name": "Fila e encaixe",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-09-01",
+          "label": "Filtros",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-009/E001",
+              "displayId": "VIEW-FO-06-009/E001:FLD-SCOPE",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-COMP-01/E01",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-09-01"
+            },
+            {
+              "id": "VIEW-FO-06-009/E002",
+              "displayId": "VIEW-FO-06-009/E002:FLD-PERIOD",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-COMP-01/E02",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-09-01"
+            },
+            {
+              "id": "VIEW-FO-06-009/E003",
+              "displayId": "VIEW-FO-06-009/E003:BTN-APPLY",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-COMP-01/E03",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-09-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-09-02",
+          "label": "Fila, janela, seleção",
+          "rect": [
+            0,
+            2,
+            7,
+            7
+          ],
+          "componentIds": [
+            "UI-FO-06-09-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-009/E004",
+              "displayId": "VIEW-FO-06-009/E004:LST-ENTRIES",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-09-01/E01",
+              "componentId": "UI-FO-06-09-01",
+              "regionId": "REG-09-02"
+            },
+            {
+              "id": "VIEW-FO-06-009/E005",
+              "displayId": "VIEW-FO-06-009/E005:CRD-WINDOW",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-09-01/E02",
+              "componentId": "UI-FO-06-09-01",
+              "regionId": "REG-09-02"
+            },
+            {
+              "id": "VIEW-FO-06-009/E006",
+              "displayId": "VIEW-FO-06-009/E006:FLD-PREFERENCE",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-09-01/E03",
+              "componentId": "UI-FO-06-09-01",
+              "regionId": "REG-09-02"
+            },
+            {
+              "id": "VIEW-FO-06-009/E007",
+              "displayId": "VIEW-FO-06-009/E007:BTN-MANAGE",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-09-01/E04",
+              "componentId": "UI-FO-06-09-01",
+              "regionId": "REG-09-02"
+            },
+            {
+              "id": "VIEW-FO-06-009/E008",
+              "displayId": "VIEW-FO-06-009/E008:BTN-SELECT",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-09-01/E05",
+              "componentId": "UI-FO-06-09-01",
+              "regionId": "REG-09-02"
+            },
+            {
+              "id": "VIEW-FO-06-009/E009",
+              "displayId": "VIEW-FO-06-009/E009:BTN-ISSUE",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-09-01/E06",
+              "componentId": "UI-FO-06-09-01",
+              "regionId": "REG-09-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-09-03",
+          "label": "Condição e liberação",
+          "rect": [
+            7,
+            2,
+            5,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-09-03",
+            "UI-FO-06-09-04"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-009/E010",
+              "displayId": "VIEW-FO-06-009/E010:STS-ELIGIBILITY",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-09-03/E01",
+              "componentId": "UI-FO-06-09-03",
+              "regionId": "REG-09-03"
+            },
+            {
+              "id": "VIEW-FO-06-009/E011",
+              "displayId": "VIEW-FO-06-009/E011:LBL-REASON",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-09-03/E02",
+              "componentId": "UI-FO-06-09-03",
+              "regionId": "REG-09-03"
+            },
+            {
+              "id": "VIEW-FO-06-009/E012",
+              "displayId": "VIEW-FO-06-009/E012:MDL-RELEASE",
+              "shortCode": "E012",
+              "elementId": "UI-FO-06-09-04/E01",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-09-03"
+            },
+            {
+              "id": "VIEW-FO-06-009/E013",
+              "displayId": "VIEW-FO-06-009/E013:FLD-REASON",
+              "shortCode": "E013",
+              "elementId": "UI-FO-06-09-04/E02",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-09-03"
+            },
+            {
+              "id": "VIEW-FO-06-009/E014",
+              "displayId": "VIEW-FO-06-009/E014:BTN-CONFIRM",
+              "shortCode": "E014",
+              "elementId": "UI-FO-06-09-04/E03",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-09-03"
+            },
+            {
+              "id": "VIEW-FO-06-009/E015",
+              "displayId": "VIEW-FO-06-009/E015:BTN-CLOSE",
+              "shortCode": "E015",
+              "elementId": "UI-FO-06-09-04/E04",
+              "componentId": "UI-FO-06-09-04",
+              "regionId": "REG-09-03"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-09-04",
+          "label": "Oferta e resposta",
+          "rect": [
+            7,
+            5,
+            5,
+            4
+          ],
+          "componentIds": [
+            "UI-FO-06-09-02"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-009/E016",
+              "displayId": "VIEW-FO-06-009/E016:MDL-OFFER",
+              "shortCode": "E016",
+              "elementId": "UI-FO-06-09-02/E01",
+              "componentId": "UI-FO-06-09-02",
+              "regionId": "REG-09-04"
+            },
+            {
+              "id": "VIEW-FO-06-009/E017",
+              "displayId": "VIEW-FO-06-009/E017:CRD-OFFER",
+              "shortCode": "E017",
+              "elementId": "UI-FO-06-09-02/E02",
+              "componentId": "UI-FO-06-09-02",
+              "regionId": "REG-09-04"
+            },
+            {
+              "id": "VIEW-FO-06-009/E018",
+              "displayId": "VIEW-FO-06-009/E018:BTN-ACCEPT",
+              "shortCode": "E018",
+              "elementId": "UI-FO-06-09-02/E03",
+              "componentId": "UI-FO-06-09-02",
+              "regionId": "REG-09-04"
+            },
+            {
+              "id": "VIEW-FO-06-009/E019",
+              "displayId": "VIEW-FO-06-009/E019:BTN-DECLINE",
+              "shortCode": "E019",
+              "elementId": "UI-FO-06-09-02/E04",
+              "componentId": "UI-FO-06-09-02",
+              "regionId": "REG-09-04"
+            },
+            {
+              "id": "VIEW-FO-06-009/E020",
+              "displayId": "VIEW-FO-06-009/E020:BTN-CLOSE",
+              "shortCode": "E020",
+              "elementId": "UI-FO-06-09-02/E05",
+              "componentId": "UI-FO-06-09-02",
+              "regionId": "REG-09-04"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": null,
+      "rootOwner": "composition; no new domain owner",
+      "status": "as-designed-candidate"
+    },
+    {
+      "viewId": "VIEW-FO-06-010",
+      "name": "Indicadores",
+      "presentationCandidate": "page",
+      "presentationNote": "Página candidata; diálogos internos identificados como MDL.",
+      "regions": [
+        {
+          "regionId": "REG-10-01",
+          "label": "Período e filtros",
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ],
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-010/E001",
+              "displayId": "VIEW-FO-06-010/E001:FLD-SCOPE",
+              "shortCode": "E001",
+              "elementId": "UI-FO-06-COMP-01/E01",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-10-01"
+            },
+            {
+              "id": "VIEW-FO-06-010/E002",
+              "displayId": "VIEW-FO-06-010/E002:FLD-PERIOD",
+              "shortCode": "E002",
+              "elementId": "UI-FO-06-COMP-01/E02",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-10-01"
+            },
+            {
+              "id": "VIEW-FO-06-010/E003",
+              "displayId": "VIEW-FO-06-010/E003:BTN-APPLY",
+              "shortCode": "E003",
+              "elementId": "UI-FO-06-COMP-01/E03",
+              "componentId": "UI-FO-06-COMP-01",
+              "regionId": "REG-10-01"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-10-02",
+          "label": "Ocupação",
+          "rect": [
+            0,
+            2,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-03-07"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-010/E004",
+              "displayId": "VIEW-FO-06-010/E004:MET-OCCUPANCY",
+              "shortCode": "E004",
+              "elementId": "UI-FO-06-03-07/E01",
+              "componentId": "UI-FO-06-03-07",
+              "regionId": "REG-10-02"
+            },
+            {
+              "id": "VIEW-FO-06-010/E005",
+              "displayId": "VIEW-FO-06-010/E005:LBL-PERIOD",
+              "shortCode": "E005",
+              "elementId": "UI-FO-06-03-07/E02",
+              "componentId": "UI-FO-06-03-07",
+              "regionId": "REG-10-02"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-10-03",
+          "label": "Confirmações",
+          "rect": [
+            6,
+            2,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-07-03"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-010/E006",
+              "displayId": "VIEW-FO-06-010/E006:MET-CONFIRMATION",
+              "shortCode": "E006",
+              "elementId": "UI-FO-06-07-03/E01",
+              "componentId": "UI-FO-06-07-03",
+              "regionId": "REG-10-03"
+            },
+            {
+              "id": "VIEW-FO-06-010/E007",
+              "displayId": "VIEW-FO-06-010/E007:LBL-REVISION",
+              "shortCode": "E007",
+              "elementId": "UI-FO-06-07-03/E02",
+              "componentId": "UI-FO-06-07-03",
+              "regionId": "REG-10-03"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-10-04",
+          "label": "Comparecimento",
+          "rect": [
+            0,
+            5,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-08-04"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-010/E008",
+              "displayId": "VIEW-FO-06-010/E008:MET-ATTENDANCE",
+              "shortCode": "E008",
+              "elementId": "UI-FO-06-08-04/E01",
+              "componentId": "UI-FO-06-08-04",
+              "regionId": "REG-10-04"
+            },
+            {
+              "id": "VIEW-FO-06-010/E009",
+              "displayId": "VIEW-FO-06-010/E009:LBL-FILTERS",
+              "shortCode": "E009",
+              "elementId": "UI-FO-06-08-04/E02",
+              "componentId": "UI-FO-06-08-04",
+              "regionId": "REG-10-04"
+            }
+          ]
+        },
+        {
+          "regionId": "REG-10-05",
+          "label": "Encaixes e tempo recuperado",
+          "rect": [
+            6,
+            5,
+            6,
+            3
+          ],
+          "componentIds": [
+            "UI-FO-06-09-05"
+          ],
+          "occurrences": [
+            {
+              "id": "VIEW-FO-06-010/E010",
+              "displayId": "VIEW-FO-06-010/E010:MET-RECOVERY",
+              "shortCode": "E010",
+              "elementId": "UI-FO-06-09-05/E01",
+              "componentId": "UI-FO-06-09-05",
+              "regionId": "REG-10-05"
+            },
+            {
+              "id": "VIEW-FO-06-010/E011",
+              "displayId": "VIEW-FO-06-010/E011:LBL-PERIOD",
+              "shortCode": "E011",
+              "elementId": "UI-FO-06-09-05/E02",
+              "componentId": "UI-FO-06-09-05",
+              "regionId": "REG-10-05"
+            }
+          ]
+        }
+      ],
+      "compositionComponentId": "UI-FO-06-COMP-02",
+      "rootOwner": "block-shared",
+      "status": "as-designed-candidate"
+    }
+  ],
+  "layerMap": [
+    {
+      "moduleId": "MOD-FO-06-01",
+      "uiPackageIds": [
+        "PKG-FO-06-resource-ui"
+      ],
+      "processingPackageIds": [
+        "PKG-FO-06-resource-server"
+      ],
+      "uiComponentIds": [
+        "UI-FO-06-01-01",
+        "UI-FO-06-01-02"
+      ],
+      "processingComponentIds": [
+        "CMP-FO-06-01-01",
+        "CMP-FO-06-01-02"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "candidate"
+    },
+    {
+      "moduleId": "MOD-FO-06-02",
+      "uiPackageIds": [
+        "PKG-FO-06-availability-ui"
+      ],
+      "processingPackageIds": [
+        "PKG-FO-06-availability-server"
+      ],
+      "uiComponentIds": [
+        "UI-FO-06-02-01",
+        "UI-FO-06-02-02",
+        "UI-FO-06-02-03",
+        "UI-FO-06-02-04"
+      ],
+      "processingComponentIds": [
+        "CMP-FO-06-02-01",
+        "CMP-FO-06-02-02"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "candidate"
+    },
+    {
+      "moduleId": "MOD-FO-06-03",
+      "uiPackageIds": [
+        "PKG-FO-06-booking-ui"
+      ],
+      "processingPackageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "uiComponentIds": [
+        "UI-FO-06-03-01",
+        "UI-FO-06-03-02",
+        "UI-FO-06-03-03",
+        "UI-FO-06-03-04",
+        "UI-FO-06-03-05",
+        "UI-FO-06-03-06",
+        "UI-FO-06-03-07",
+        "UI-FO-06-03-08",
+        "UI-FO-06-03-09"
+      ],
+      "processingComponentIds": [
+        "CMP-FO-06-03-01",
+        "CMP-FO-06-03-02"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "candidate"
+    },
+    {
+      "moduleId": "MOD-FO-06-04",
+      "uiPackageIds": [],
+      "processingPackageIds": [
+        "PKG-FO-06-policy-server"
+      ],
+      "uiComponentIds": [],
+      "processingComponentIds": [
+        "CMP-FO-06-04-01",
+        "CMP-FO-06-04-02"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "not-applicable-direct-ui"
+    },
+    {
+      "moduleId": "MOD-FO-06-05",
+      "uiPackageIds": [
+        "PKG-FO-06-configuration-ui"
+      ],
+      "processingPackageIds": [
+        "PKG-FO-06-configuration-server"
+      ],
+      "uiComponentIds": [
+        "UI-FO-06-05-01",
+        "UI-FO-06-05-02",
+        "UI-FO-06-05-03"
+      ],
+      "processingComponentIds": [
+        "CMP-FO-06-05-01",
+        "CMP-FO-06-05-02"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "candidate"
+    },
+    {
+      "moduleId": "MOD-FO-06-06",
+      "uiPackageIds": [],
+      "processingPackageIds": [
+        "PKG-FO-06-reminder-server"
+      ],
+      "uiComponentIds": [],
+      "processingComponentIds": [
+        "CMP-FO-06-06-01",
+        "CMP-FO-06-06-02"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "not-applicable-direct-ui"
+    },
+    {
+      "moduleId": "MOD-FO-06-07",
+      "uiPackageIds": [
+        "PKG-FO-06-confirmation-ui"
+      ],
+      "processingPackageIds": [
+        "PKG-FO-06-confirmation-server"
+      ],
+      "uiComponentIds": [
+        "UI-FO-06-07-01",
+        "UI-FO-06-07-02",
+        "UI-FO-06-07-03"
+      ],
+      "processingComponentIds": [
+        "CMP-FO-06-07-01",
+        "CMP-FO-06-07-02",
+        "CMP-FO-06-07-03"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "candidate"
+    },
+    {
+      "moduleId": "MOD-FO-06-08",
+      "uiPackageIds": [
+        "PKG-FO-06-attendance-ui"
+      ],
+      "processingPackageIds": [
+        "PKG-FO-06-attendance-server"
+      ],
+      "uiComponentIds": [
+        "UI-FO-06-08-01",
+        "UI-FO-06-08-02",
+        "UI-FO-06-08-03",
+        "UI-FO-06-08-04"
+      ],
+      "processingComponentIds": [
+        "CMP-FO-06-08-01",
+        "CMP-FO-06-08-02"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "candidate"
+    },
+    {
+      "moduleId": "MOD-FO-06-09",
+      "uiPackageIds": [
+        "PKG-FO-06-waitlist-ui"
+      ],
+      "processingPackageIds": [
+        "PKG-FO-06-waitlist-server"
+      ],
+      "uiComponentIds": [
+        "UI-FO-06-09-01",
+        "UI-FO-06-09-02",
+        "UI-FO-06-09-03",
+        "UI-FO-06-09-04",
+        "UI-FO-06-09-05"
+      ],
+      "processingComponentIds": [
+        "CMP-FO-06-09-01",
+        "CMP-FO-06-09-02",
+        "CMP-FO-06-09-03",
+        "CMP-FO-06-09-04",
+        "CMP-FO-06-09-05",
+        "CMP-FO-06-09-06",
+        "CMP-FO-06-09-07"
+      ],
+      "reception": "SDK/contratos compartilhados + adapter/host candidato; ação/recurso reautorizados no Block Shell; sem API direta de UI para server",
+      "ui": "candidate"
+    }
+  ],
+  "commonStateRules": [
+    "loading: impedir envio duplicado e manter dados conforme contexto",
+    "empty: vazio legítimo distinto de falha",
+    "invalid: erro associado ao campo, preservar rascunho",
+    "forbidden: sem revelar recurso não autorizado",
+    "conflict/stale: reconsultar e preservar intenção quando aplicável",
+    "UNKNOWN: não anunciar sucesso, reconciliar pela mesma chave",
+    "success: somente resultado confirmado; atualizar projeções",
+    "keyboard: foco, rótulo e status textual; modal retorna foco ao acionador"
+  ]
+}

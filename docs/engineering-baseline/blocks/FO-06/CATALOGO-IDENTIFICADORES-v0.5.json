@@ -11723,6 +11723,4477 @@
       ],
       "moduleIds": [],
       "moduleRelation": "focus"
+    },
+    {
+      "id": "UI-FO-06-01-01/E01",
+      "displayId": "UI-FO-06-01-01/E01:FLD-RESOURCE",
+      "label": "Profissional / recurso",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-01-01/E02",
+      "displayId": "UI-FO-06-01-01/E02:LST-OPTIONS",
+      "label": "Recursos elegíveis",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-01-02/E01",
+      "displayId": "UI-FO-06-01-02/E01:FLD-RESOURCE-REF",
+      "label": "Recurso / profissional",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-01-02/E02",
+      "displayId": "UI-FO-06-01-02/E02:FLD-SERVICE-LINKS",
+      "label": "Serviços habilitados",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-01-02/E03",
+      "displayId": "UI-FO-06-01-02/E03:FLD-ATTRIBUTES",
+      "label": "Atributos agendáveis",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-01-02/E04",
+      "displayId": "UI-FO-06-01-02/E04:BTN-SAVE",
+      "label": "Salvar recurso",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-01-02/E05",
+      "displayId": "UI-FO-06-01-02/E05:MSG-ERRORS",
+      "label": "Validação",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-01/E01",
+      "displayId": "UI-FO-06-02-01/E01:LST-SLOTS",
+      "label": "Intervalos disponíveis",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-01/E02",
+      "displayId": "UI-FO-06-02-01/E02:BTN-SELECT-SLOT",
+      "label": "Selecionar intervalo",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-01/E03",
+      "displayId": "UI-FO-06-02-01/E03:STS-SLOT-STATE",
+      "label": "Estado do intervalo",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-02/E01",
+      "displayId": "UI-FO-06-02-02/E01:FLD-RULES",
+      "label": "Regras de horários",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-02/E02",
+      "displayId": "UI-FO-06-02-02/E02:FLD-TIMEZONE",
+      "label": "Zona da regra",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-02/E03",
+      "displayId": "UI-FO-06-02-02/E03:BTN-APPLY",
+      "label": "Aplicar regras",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-02/E04",
+      "displayId": "UI-FO-06-02-02/E04:MSG-VALIDATION",
+      "label": "Validação",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-03/E01",
+      "displayId": "UI-FO-06-02-03/E01:FLD-RESOURCE",
+      "label": "Recurso",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-03/E02",
+      "displayId": "UI-FO-06-02-03/E02:FLD-START",
+      "label": "Início do bloqueio",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-03/E03",
+      "displayId": "UI-FO-06-02-03/E03:FLD-END",
+      "label": "Fim do bloqueio",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-03/E04",
+      "displayId": "UI-FO-06-02-03/E04:BTN-APPLY",
+      "label": "Aplicar bloqueio",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-03/E05",
+      "displayId": "UI-FO-06-02-03/E05:MSG-VALIDATION",
+      "label": "Resultado",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-01/E01",
+      "displayId": "UI-FO-06-03-01/E01:LBL-RESOURCES",
+      "label": "Profissionais",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-01/E02",
+      "displayId": "UI-FO-06-03-01/E02:GRD-CALENDAR",
+      "label": "Grade temporal",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-02/E01",
+      "displayId": "UI-FO-06-03-02/E01:CRD-SUMMARY",
+      "label": "Resumo da reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-02/E02",
+      "displayId": "UI-FO-06-03-02/E02:BTN-OPEN",
+      "label": "Abrir detalhe",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-02/E03",
+      "displayId": "UI-FO-06-03-02/E03:STS-BOOKING-STATE",
+      "label": "Estado da reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-03/E01",
+      "displayId": "UI-FO-06-03-03/E01:BTN-CONFIRM",
+      "label": "Confirmar reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-03/E02",
+      "displayId": "UI-FO-06-03-03/E02:BTN-CANCEL",
+      "label": "Cancelar edição",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-03/E03",
+      "displayId": "UI-FO-06-03-03/E03:MSG-RESULT",
+      "label": "Resultado da reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-04/E01",
+      "displayId": "UI-FO-06-03-04/E01:MDL-RESCHEDULE",
+      "label": "Reagendamento",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-04/E02",
+      "displayId": "UI-FO-06-03-04/E02:CRD-CURRENT",
+      "label": "Reserva atual",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-04/E03",
+      "displayId": "UI-FO-06-03-04/E03:BTN-CONFIRM",
+      "label": "Confirmar reagendamento",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-04/E04",
+      "displayId": "UI-FO-06-03-04/E04:BTN-CLOSE",
+      "label": "Fechar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-05/E01",
+      "displayId": "UI-FO-06-03-05/E01:MDL-CANCEL-BOOKING",
+      "label": "Cancelar reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-05/E02",
+      "displayId": "UI-FO-06-03-05/E02:FLD-REASON",
+      "label": "Motivo",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-05/E03",
+      "displayId": "UI-FO-06-03-05/E03:BTN-CONFIRM",
+      "label": "Confirmar cancelamento",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-05/E04",
+      "displayId": "UI-FO-06-03-05/E04:BTN-CLOSE",
+      "label": "Voltar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-06/E01",
+      "displayId": "UI-FO-06-03-06/E01:CRD-BOOKING",
+      "label": "Dados da reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-06/E02",
+      "displayId": "UI-FO-06-03-06/E02:LST-HISTORY",
+      "label": "Histórico",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-06/E03",
+      "displayId": "UI-FO-06-03-06/E03:CNT-ACTIONS",
+      "label": "Ações disponíveis",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-01/E01",
+      "displayId": "UI-FO-06-05-01/E01:LST-STEPS",
+      "label": "Etapas",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-01/E02",
+      "displayId": "UI-FO-06-05-01/E02:CNT-DRAFT",
+      "label": "Rascunho",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-01/E03",
+      "displayId": "UI-FO-06-05-01/E03:BTN-NEXT",
+      "label": "Avançar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-01/E04",
+      "displayId": "UI-FO-06-05-01/E04:BTN-SAVE",
+      "label": "Salvar rascunho",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-02/E01",
+      "displayId": "UI-FO-06-05-02/E01:FLD-CONFIRMATION",
+      "label": "Política de confirmação",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-02/E02",
+      "displayId": "UI-FO-06-05-02/E02:FLD-OPTIMIZATION",
+      "label": "Política de encaixe",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-02/E03",
+      "displayId": "UI-FO-06-05-02/E03:MSG-ERRORS",
+      "label": "Erros",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-02/E04",
+      "displayId": "UI-FO-06-05-02/E04:BTN-APPLY",
+      "label": "Aplicar ao rascunho",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-03/E01",
+      "displayId": "UI-FO-06-05-03/E01:MDL-PUBLISH",
+      "label": "Publicar configuração",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-03/E02",
+      "displayId": "UI-FO-06-05-03/E02:CRD-REVIEW",
+      "label": "Revisão esperada",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-03/E03",
+      "displayId": "UI-FO-06-05-03/E03:BTN-PUBLISH",
+      "label": "Publicar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-05-03/E04",
+      "displayId": "UI-FO-06-05-03/E04:BTN-CLOSE",
+      "label": "Voltar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-07-01/E01",
+      "displayId": "UI-FO-06-07-01/E01:STS-INTENT",
+      "label": "Intenção",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-07-01/E02",
+      "displayId": "UI-FO-06-07-01/E02:STS-DELIVERY",
+      "label": "Entrega",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-07-02/E01",
+      "displayId": "UI-FO-06-07-02/E01:LST-REQUESTS",
+      "label": "Solicitações",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-07-02/E02",
+      "displayId": "UI-FO-06-07-02/E02:BTN-RECONCILE",
+      "label": "Reconciliar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-01/E01",
+      "displayId": "UI-FO-06-08-01/E01:STS-ATTENDANCE",
+      "label": "Comparecimento",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-01/E02",
+      "displayId": "UI-FO-06-08-01/E02:LBL-REVISION",
+      "label": "Revisão",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-02/E01",
+      "displayId": "UI-FO-06-08-02/E01:BTN-CHECK-IN",
+      "label": "Registrar chegada",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-02/E02",
+      "displayId": "UI-FO-06-08-02/E02:MSG-RESULT",
+      "label": "Resultado",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-03/E01",
+      "displayId": "UI-FO-06-08-03/E01:LST-RECORDS",
+      "label": "Registros de presença",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-03/E02",
+      "displayId": "UI-FO-06-08-03/E02:FLD-STATUS",
+      "label": "Classificação",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-03/E03",
+      "displayId": "UI-FO-06-08-03/E03:FLD-REASON",
+      "label": "Motivo de classificação/correção",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-03/E04",
+      "displayId": "UI-FO-06-08-03/E04:BTN-CLASSIFY",
+      "label": "Classificar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-03/E05",
+      "displayId": "UI-FO-06-08-03/E05:BTN-CORRECT",
+      "label": "Corrigir",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-01/E01",
+      "displayId": "UI-FO-06-09-01/E01:LST-ENTRIES",
+      "label": "Interesses",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-01/E02",
+      "displayId": "UI-FO-06-09-01/E02:CRD-WINDOW",
+      "label": "Janela residual",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-01/E03",
+      "displayId": "UI-FO-06-09-01/E03:FLD-PREFERENCE",
+      "label": "Preferência do interesse",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-01/E04",
+      "displayId": "UI-FO-06-09-01/E04:BTN-MANAGE",
+      "label": "Gerenciar interesse",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-01/E05",
+      "displayId": "UI-FO-06-09-01/E05:BTN-SELECT",
+      "label": "Selecionar candidato",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-01/E06",
+      "displayId": "UI-FO-06-09-01/E06:BTN-ISSUE",
+      "label": "Emitir oferta",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-02/E01",
+      "displayId": "UI-FO-06-09-02/E01:MDL-OFFER",
+      "label": "Oferta de horário",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-02/E02",
+      "displayId": "UI-FO-06-09-02/E02:CRD-OFFER",
+      "label": "Resumo da oferta",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-02/E03",
+      "displayId": "UI-FO-06-09-02/E03:BTN-ACCEPT",
+      "label": "Aceitar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-02/E04",
+      "displayId": "UI-FO-06-09-02/E04:BTN-DECLINE",
+      "label": "Recusar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-02/E05",
+      "displayId": "UI-FO-06-09-02/E05:BTN-CLOSE",
+      "label": "Fechar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-03/E01",
+      "displayId": "UI-FO-06-09-03/E01:STS-ELIGIBILITY",
+      "label": "Elegibilidade",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-03/E02",
+      "displayId": "UI-FO-06-09-03/E02:LBL-REASON",
+      "label": "Razão e prazo",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-04/E01",
+      "displayId": "UI-FO-06-09-04/E01:MDL-RELEASE",
+      "label": "Liberar horário",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-04/E02",
+      "displayId": "UI-FO-06-09-04/E02:FLD-REASON",
+      "label": "Motivo",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-04/E03",
+      "displayId": "UI-FO-06-09-04/E03:BTN-CONFIRM",
+      "label": "Confirmar liberação",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-04/E04",
+      "displayId": "UI-FO-06-09-04/E04:BTN-CLOSE",
+      "label": "Voltar",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-07/E01",
+      "displayId": "UI-FO-06-03-07/E01:MET-OCCUPANCY",
+      "label": "Ocupação",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-07/E02",
+      "displayId": "UI-FO-06-03-07/E02:LBL-PERIOD",
+      "label": "Período e recurso",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-04/E01",
+      "displayId": "UI-FO-06-02-04/E01:MET-AVAILABILITY",
+      "label": "Disponibilidade",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-02-04/E02",
+      "displayId": "UI-FO-06-02-04/E02:LBL-PERIOD",
+      "label": "Período",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-07-03/E01",
+      "displayId": "UI-FO-06-07-03/E01:MET-CONFIRMATION",
+      "label": "Confirmações",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-07-03/E02",
+      "displayId": "UI-FO-06-07-03/E02:LBL-REVISION",
+      "label": "Escopo da revisão",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-04/E01",
+      "displayId": "UI-FO-06-08-04/E01:MET-ATTENDANCE",
+      "label": "Comparecimento",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-08-04/E02",
+      "displayId": "UI-FO-06-08-04/E02:LBL-FILTERS",
+      "label": "Filtros",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-05/E01",
+      "displayId": "UI-FO-06-09-05/E01:MET-RECOVERY",
+      "label": "Tempo recuperado",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-09-05/E02",
+      "displayId": "UI-FO-06-09-05/E02:LBL-PERIOD",
+      "label": "Período",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-08/E01",
+      "displayId": "UI-FO-06-03-08/E01:FLD-CUSTOMER",
+      "label": "Consumidor",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-08/E02",
+      "displayId": "UI-FO-06-03-08/E02:FLD-SERVICE",
+      "label": "Serviço",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-08/E03",
+      "displayId": "UI-FO-06-03-08/E03:LBL-SELECTED",
+      "label": "Referências selecionadas",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-09/E01",
+      "displayId": "UI-FO-06-03-09/E01:FLD-QUERY",
+      "label": "Buscar reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-09/E02",
+      "displayId": "UI-FO-06-03-09/E02:LST-RESULTS",
+      "label": "Resultados",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BINDING_PENDING"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-03-09/E03",
+      "displayId": "UI-FO-06-03-09/E03:BTN-SELECT",
+      "label": "Selecionar reserva",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-COMP-01/E01",
+      "displayId": "UI-FO-06-COMP-01/E01:FLD-SCOPE",
+      "label": "Escopo operacional",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-COMP-01/E02",
+      "displayId": "UI-FO-06-COMP-01/E02:FLD-PERIOD",
+      "label": "Período",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-COMP-01/E03",
+      "displayId": "UI-FO-06-COMP-01/E03:BTN-APPLY",
+      "label": "Aplicar filtros",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "INTERACTIVE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-COMP-02/E01",
+      "displayId": "UI-FO-06-COMP-02/E01:CNT-PROJECTIONS",
+      "label": "Projeções",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "UI-FO-06-COMP-02/E02",
+      "displayId": "UI-FO-06-COMP-02/E02:LBL-PERIOD",
+      "label": "Período",
+      "kind": "ui-element",
+      "tags": [
+        "ui-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "VIEW-FO-06-001/E001",
+      "displayId": "VIEW-FO-06-001/E001:FLD-SCOPE",
+      "label": "Escopo operacional",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E002",
+      "displayId": "VIEW-FO-06-001/E002:FLD-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E003",
+      "displayId": "VIEW-FO-06-001/E003:BTN-APPLY",
+      "label": "Aplicar filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E004",
+      "displayId": "VIEW-FO-06-001/E004:MET-OCCUPANCY",
+      "label": "Ocupação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E005",
+      "displayId": "VIEW-FO-06-001/E005:LBL-PERIOD",
+      "label": "Período e recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E006",
+      "displayId": "VIEW-FO-06-001/E006:MET-AVAILABILITY",
+      "label": "Disponibilidade",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E007",
+      "displayId": "VIEW-FO-06-001/E007:LBL-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E008",
+      "displayId": "VIEW-FO-06-001/E008:MET-CONFIRMATION",
+      "label": "Confirmações",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E009",
+      "displayId": "VIEW-FO-06-001/E009:LBL-REVISION",
+      "label": "Escopo da revisão",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E010",
+      "displayId": "VIEW-FO-06-001/E010:MET-ATTENDANCE",
+      "label": "Comparecimento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E011",
+      "displayId": "VIEW-FO-06-001/E011:LBL-FILTERS",
+      "label": "Filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E012",
+      "displayId": "VIEW-FO-06-001/E012:MET-RECOVERY",
+      "label": "Tempo recuperado",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-001/E013",
+      "displayId": "VIEW-FO-06-001/E013:LBL-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-001",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-001:ELEMENTOS",
+      "label": "Dashboard — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-002/E001",
+      "displayId": "VIEW-FO-06-002/E001:FLD-SCOPE",
+      "label": "Escopo operacional",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E002",
+      "displayId": "VIEW-FO-06-002/E002:FLD-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E003",
+      "displayId": "VIEW-FO-06-002/E003:BTN-APPLY",
+      "label": "Aplicar filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E004",
+      "displayId": "VIEW-FO-06-002/E004:FLD-RESOURCE",
+      "label": "Profissional / recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E005",
+      "displayId": "VIEW-FO-06-002/E005:LST-OPTIONS",
+      "label": "Recursos elegíveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E006",
+      "displayId": "VIEW-FO-06-002/E006:LBL-RESOURCES",
+      "label": "Profissionais",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E007",
+      "displayId": "VIEW-FO-06-002/E007:GRD-CALENDAR",
+      "label": "Grade temporal",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E008",
+      "displayId": "VIEW-FO-06-002/E008:LST-SLOTS",
+      "label": "Intervalos disponíveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E009",
+      "displayId": "VIEW-FO-06-002/E009:BTN-SELECT-SLOT",
+      "label": "Selecionar intervalo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E010",
+      "displayId": "VIEW-FO-06-002/E010:STS-SLOT-STATE",
+      "label": "Estado do intervalo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E011",
+      "displayId": "VIEW-FO-06-002/E011:CRD-SUMMARY",
+      "label": "Resumo da reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E012",
+      "displayId": "VIEW-FO-06-002/E012:BTN-OPEN",
+      "label": "Abrir detalhe",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E013",
+      "displayId": "VIEW-FO-06-002/E013:STS-BOOKING-STATE",
+      "label": "Estado da reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E014",
+      "displayId": "VIEW-FO-06-002/E014:STS-INTENT",
+      "label": "Intenção",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E015",
+      "displayId": "VIEW-FO-06-002/E015:STS-DELIVERY",
+      "label": "Entrega",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E016",
+      "displayId": "VIEW-FO-06-002/E016:STS-ATTENDANCE",
+      "label": "Comparecimento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E017",
+      "displayId": "VIEW-FO-06-002/E017:LBL-REVISION",
+      "label": "Revisão",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E018",
+      "displayId": "VIEW-FO-06-002/E018:STS-ELIGIBILITY",
+      "label": "Elegibilidade",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E019",
+      "displayId": "VIEW-FO-06-002/E019:LBL-REASON",
+      "label": "Razão e prazo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E020",
+      "displayId": "VIEW-FO-06-002/E020:MDL-RESCHEDULE",
+      "label": "Reagendamento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E021",
+      "displayId": "VIEW-FO-06-002/E021:CRD-CURRENT",
+      "label": "Reserva atual",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E022",
+      "displayId": "VIEW-FO-06-002/E022:BTN-CONFIRM",
+      "label": "Confirmar reagendamento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-002/E023",
+      "displayId": "VIEW-FO-06-002/E023:BTN-CLOSE",
+      "label": "Fechar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-002",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-002:ELEMENTOS",
+      "label": "Agenda — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-003/E001",
+      "displayId": "VIEW-FO-06-003/E001:FLD-CUSTOMER",
+      "label": "Consumidor",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E002",
+      "displayId": "VIEW-FO-06-003/E002:FLD-SERVICE",
+      "label": "Serviço",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E003",
+      "displayId": "VIEW-FO-06-003/E003:LBL-SELECTED",
+      "label": "Referências selecionadas",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E004",
+      "displayId": "VIEW-FO-06-003/E004:FLD-RESOURCE",
+      "label": "Profissional / recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E005",
+      "displayId": "VIEW-FO-06-003/E005:LST-OPTIONS",
+      "label": "Recursos elegíveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E006",
+      "displayId": "VIEW-FO-06-003/E006:LST-SLOTS",
+      "label": "Intervalos disponíveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E007",
+      "displayId": "VIEW-FO-06-003/E007:BTN-SELECT-SLOT",
+      "label": "Selecionar intervalo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E008",
+      "displayId": "VIEW-FO-06-003/E008:STS-SLOT-STATE",
+      "label": "Estado do intervalo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E009",
+      "displayId": "VIEW-FO-06-003/E009:BTN-CONFIRM",
+      "label": "Confirmar reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E010",
+      "displayId": "VIEW-FO-06-003/E010:BTN-CANCEL",
+      "label": "Cancelar edição",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-003/E011",
+      "displayId": "VIEW-FO-06-003/E011:MSG-RESULT",
+      "label": "Resultado da reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-003",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-003:ELEMENTOS",
+      "label": "Nova reserva — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-004/E001",
+      "displayId": "VIEW-FO-06-004/E001:CRD-BOOKING",
+      "label": "Dados da reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E002",
+      "displayId": "VIEW-FO-06-004/E002:LST-HISTORY",
+      "label": "Histórico",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E003",
+      "displayId": "VIEW-FO-06-004/E003:CNT-ACTIONS",
+      "label": "Ações disponíveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E004",
+      "displayId": "VIEW-FO-06-004/E004:STS-INTENT",
+      "label": "Intenção",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E005",
+      "displayId": "VIEW-FO-06-004/E005:STS-DELIVERY",
+      "label": "Entrega",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E006",
+      "displayId": "VIEW-FO-06-004/E006:STS-ATTENDANCE",
+      "label": "Comparecimento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E007",
+      "displayId": "VIEW-FO-06-004/E007:LBL-REVISION",
+      "label": "Revisão",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E008",
+      "displayId": "VIEW-FO-06-004/E008:STS-ELIGIBILITY",
+      "label": "Elegibilidade",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E009",
+      "displayId": "VIEW-FO-06-004/E009:LBL-REASON",
+      "label": "Razão e prazo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E010",
+      "displayId": "VIEW-FO-06-004/E010:MDL-CANCEL-BOOKING",
+      "label": "Cancelar reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E011",
+      "displayId": "VIEW-FO-06-004/E011:FLD-REASON",
+      "label": "Motivo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E012",
+      "displayId": "VIEW-FO-06-004/E012:BTN-CONFIRM",
+      "label": "Confirmar cancelamento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E013",
+      "displayId": "VIEW-FO-06-004/E013:BTN-CLOSE",
+      "label": "Voltar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E014",
+      "displayId": "VIEW-FO-06-004/E014:MDL-RESCHEDULE",
+      "label": "Reagendamento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E015",
+      "displayId": "VIEW-FO-06-004/E015:CRD-CURRENT",
+      "label": "Reserva atual",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E016",
+      "displayId": "VIEW-FO-06-004/E016:BTN-CONFIRM",
+      "label": "Confirmar reagendamento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E017",
+      "displayId": "VIEW-FO-06-004/E017:BTN-CLOSE",
+      "label": "Fechar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E018",
+      "displayId": "VIEW-FO-06-004/E018:BTN-CHECK-IN",
+      "label": "Registrar chegada",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E019",
+      "displayId": "VIEW-FO-06-004/E019:MSG-RESULT",
+      "label": "Resultado",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E020",
+      "displayId": "VIEW-FO-06-004/E020:MDL-RELEASE",
+      "label": "Liberar horário",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E021",
+      "displayId": "VIEW-FO-06-004/E021:FLD-REASON",
+      "label": "Motivo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E022",
+      "displayId": "VIEW-FO-06-004/E022:BTN-CONFIRM",
+      "label": "Confirmar liberação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-004/E023",
+      "displayId": "VIEW-FO-06-004/E023:BTN-CLOSE",
+      "label": "Voltar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-004",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-004:ELEMENTOS",
+      "label": "Detalhe da reserva — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-005/E001",
+      "displayId": "VIEW-FO-06-005/E001:FLD-RESOURCE",
+      "label": "Profissional / recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E002",
+      "displayId": "VIEW-FO-06-005/E002:LST-OPTIONS",
+      "label": "Recursos elegíveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E003",
+      "displayId": "VIEW-FO-06-005/E003:FLD-RESOURCE-REF",
+      "label": "Recurso / profissional",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E004",
+      "displayId": "VIEW-FO-06-005/E004:FLD-SERVICE-LINKS",
+      "label": "Serviços habilitados",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E005",
+      "displayId": "VIEW-FO-06-005/E005:FLD-ATTRIBUTES",
+      "label": "Atributos agendáveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E006",
+      "displayId": "VIEW-FO-06-005/E006:BTN-SAVE",
+      "label": "Salvar recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E007",
+      "displayId": "VIEW-FO-06-005/E007:MSG-ERRORS",
+      "label": "Validação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E008",
+      "displayId": "VIEW-FO-06-005/E008:FLD-RULES",
+      "label": "Regras de horários",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E009",
+      "displayId": "VIEW-FO-06-005/E009:FLD-TIMEZONE",
+      "label": "Zona da regra",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E010",
+      "displayId": "VIEW-FO-06-005/E010:BTN-APPLY",
+      "label": "Aplicar regras",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E011",
+      "displayId": "VIEW-FO-06-005/E011:MSG-VALIDATION",
+      "label": "Validação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E012",
+      "displayId": "VIEW-FO-06-005/E012:FLD-RESOURCE",
+      "label": "Recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E013",
+      "displayId": "VIEW-FO-06-005/E013:FLD-START",
+      "label": "Início do bloqueio",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E014",
+      "displayId": "VIEW-FO-06-005/E014:FLD-END",
+      "label": "Fim do bloqueio",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E015",
+      "displayId": "VIEW-FO-06-005/E015:BTN-APPLY",
+      "label": "Aplicar bloqueio",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-005/E016",
+      "displayId": "VIEW-FO-06-005/E016:MSG-VALIDATION",
+      "label": "Resultado",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-005",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-005:ELEMENTOS",
+      "label": "Recursos e disponibilidade — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-006/E001",
+      "displayId": "VIEW-FO-06-006/E001:LST-STEPS",
+      "label": "Etapas",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E002",
+      "displayId": "VIEW-FO-06-006/E002:CNT-DRAFT",
+      "label": "Rascunho",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E003",
+      "displayId": "VIEW-FO-06-006/E003:BTN-NEXT",
+      "label": "Avançar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E004",
+      "displayId": "VIEW-FO-06-006/E004:BTN-SAVE",
+      "label": "Salvar rascunho",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E005",
+      "displayId": "VIEW-FO-06-006/E005:FLD-RESOURCE",
+      "label": "Profissional / recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E006",
+      "displayId": "VIEW-FO-06-006/E006:LST-OPTIONS",
+      "label": "Recursos elegíveis",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-01"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E007",
+      "displayId": "VIEW-FO-06-006/E007:FLD-RULES",
+      "label": "Regras de horários",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E008",
+      "displayId": "VIEW-FO-06-006/E008:FLD-TIMEZONE",
+      "label": "Zona da regra",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E009",
+      "displayId": "VIEW-FO-06-006/E009:BTN-APPLY",
+      "label": "Aplicar regras",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E010",
+      "displayId": "VIEW-FO-06-006/E010:MSG-VALIDATION",
+      "label": "Validação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E011",
+      "displayId": "VIEW-FO-06-006/E011:FLD-CONFIRMATION",
+      "label": "Política de confirmação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E012",
+      "displayId": "VIEW-FO-06-006/E012:FLD-OPTIMIZATION",
+      "label": "Política de encaixe",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E013",
+      "displayId": "VIEW-FO-06-006/E013:MSG-ERRORS",
+      "label": "Erros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E014",
+      "displayId": "VIEW-FO-06-006/E014:BTN-APPLY",
+      "label": "Aplicar ao rascunho",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E015",
+      "displayId": "VIEW-FO-06-006/E015:MDL-PUBLISH",
+      "label": "Publicar configuração",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E016",
+      "displayId": "VIEW-FO-06-006/E016:CRD-REVIEW",
+      "label": "Revisão esperada",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E017",
+      "displayId": "VIEW-FO-06-006/E017:BTN-PUBLISH",
+      "label": "Publicar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-006/E018",
+      "displayId": "VIEW-FO-06-006/E018:BTN-CLOSE",
+      "label": "Voltar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-05"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-006",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-006:ELEMENTOS",
+      "label": "Wizard — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-007/E001",
+      "displayId": "VIEW-FO-06-007/E001:FLD-SCOPE",
+      "label": "Escopo operacional",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-007/E002",
+      "displayId": "VIEW-FO-06-007/E002:FLD-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-007/E003",
+      "displayId": "VIEW-FO-06-007/E003:BTN-APPLY",
+      "label": "Aplicar filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-007/E004",
+      "displayId": "VIEW-FO-06-007/E004:LST-REQUESTS",
+      "label": "Solicitações",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-007/E005",
+      "displayId": "VIEW-FO-06-007/E005:BTN-RECONCILE",
+      "label": "Reconciliar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-007",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-007:ELEMENTOS",
+      "label": "Pré-confirmações — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-008/E001",
+      "displayId": "VIEW-FO-06-008/E001:FLD-SCOPE",
+      "label": "Escopo operacional",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E002",
+      "displayId": "VIEW-FO-06-008/E002:FLD-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E003",
+      "displayId": "VIEW-FO-06-008/E003:BTN-APPLY",
+      "label": "Aplicar filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E004",
+      "displayId": "VIEW-FO-06-008/E004:FLD-QUERY",
+      "label": "Buscar reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E005",
+      "displayId": "VIEW-FO-06-008/E005:LST-RESULTS",
+      "label": "Resultados",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E006",
+      "displayId": "VIEW-FO-06-008/E006:BTN-SELECT",
+      "label": "Selecionar reserva",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E007",
+      "displayId": "VIEW-FO-06-008/E007:BTN-CHECK-IN",
+      "label": "Registrar chegada",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E008",
+      "displayId": "VIEW-FO-06-008/E008:MSG-RESULT",
+      "label": "Resultado",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E009",
+      "displayId": "VIEW-FO-06-008/E009:LST-RECORDS",
+      "label": "Registros de presença",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E010",
+      "displayId": "VIEW-FO-06-008/E010:FLD-STATUS",
+      "label": "Classificação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E011",
+      "displayId": "VIEW-FO-06-008/E011:FLD-REASON",
+      "label": "Motivo de classificação/correção",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E012",
+      "displayId": "VIEW-FO-06-008/E012:BTN-CLASSIFY",
+      "label": "Classificar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-008/E013",
+      "displayId": "VIEW-FO-06-008/E013:BTN-CORRECT",
+      "label": "Corrigir",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-008",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-008:ELEMENTOS",
+      "label": "Check-in — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-009/E001",
+      "displayId": "VIEW-FO-06-009/E001:FLD-SCOPE",
+      "label": "Escopo operacional",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E002",
+      "displayId": "VIEW-FO-06-009/E002:FLD-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E003",
+      "displayId": "VIEW-FO-06-009/E003:BTN-APPLY",
+      "label": "Aplicar filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E004",
+      "displayId": "VIEW-FO-06-009/E004:LST-ENTRIES",
+      "label": "Interesses",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E005",
+      "displayId": "VIEW-FO-06-009/E005:CRD-WINDOW",
+      "label": "Janela residual",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E006",
+      "displayId": "VIEW-FO-06-009/E006:FLD-PREFERENCE",
+      "label": "Preferência do interesse",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E007",
+      "displayId": "VIEW-FO-06-009/E007:BTN-MANAGE",
+      "label": "Gerenciar interesse",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E008",
+      "displayId": "VIEW-FO-06-009/E008:BTN-SELECT",
+      "label": "Selecionar candidato",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E009",
+      "displayId": "VIEW-FO-06-009/E009:BTN-ISSUE",
+      "label": "Emitir oferta",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E010",
+      "displayId": "VIEW-FO-06-009/E010:STS-ELIGIBILITY",
+      "label": "Elegibilidade",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E011",
+      "displayId": "VIEW-FO-06-009/E011:LBL-REASON",
+      "label": "Razão e prazo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E012",
+      "displayId": "VIEW-FO-06-009/E012:MDL-RELEASE",
+      "label": "Liberar horário",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E013",
+      "displayId": "VIEW-FO-06-009/E013:FLD-REASON",
+      "label": "Motivo",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E014",
+      "displayId": "VIEW-FO-06-009/E014:BTN-CONFIRM",
+      "label": "Confirmar liberação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E015",
+      "displayId": "VIEW-FO-06-009/E015:BTN-CLOSE",
+      "label": "Voltar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E016",
+      "displayId": "VIEW-FO-06-009/E016:MDL-OFFER",
+      "label": "Oferta de horário",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E017",
+      "displayId": "VIEW-FO-06-009/E017:CRD-OFFER",
+      "label": "Resumo da oferta",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E018",
+      "displayId": "VIEW-FO-06-009/E018:BTN-ACCEPT",
+      "label": "Aceitar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E019",
+      "displayId": "VIEW-FO-06-009/E019:BTN-DECLINE",
+      "label": "Recusar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-009/E020",
+      "displayId": "VIEW-FO-06-009/E020:BTN-CLOSE",
+      "label": "Fechar",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-009",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-009:ELEMENTOS",
+      "label": "Fila e encaixe — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-010/E001",
+      "displayId": "VIEW-FO-06-010/E001:FLD-SCOPE",
+      "label": "Escopo operacional",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E002",
+      "displayId": "VIEW-FO-06-010/E002:FLD-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E003",
+      "displayId": "VIEW-FO-06-010/E003:BTN-APPLY",
+      "label": "Aplicar filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E004",
+      "displayId": "VIEW-FO-06-010/E004:MET-OCCUPANCY",
+      "label": "Ocupação",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E005",
+      "displayId": "VIEW-FO-06-010/E005:LBL-PERIOD",
+      "label": "Período e recurso",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E006",
+      "displayId": "VIEW-FO-06-010/E006:MET-CONFIRMATION",
+      "label": "Confirmações",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E007",
+      "displayId": "VIEW-FO-06-010/E007:LBL-REVISION",
+      "label": "Escopo da revisão",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E008",
+      "displayId": "VIEW-FO-06-010/E008:MET-ATTENDANCE",
+      "label": "Comparecimento",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E009",
+      "displayId": "VIEW-FO-06-010/E009:LBL-FILTERS",
+      "label": "Filtros",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E010",
+      "displayId": "VIEW-FO-06-010/E010:MET-RECOVERY",
+      "label": "Tempo recuperado",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "VIEW-FO-06-010/E011",
+      "displayId": "VIEW-FO-06-010/E011:LBL-PERIOD",
+      "label": "Período",
+      "kind": "view-element",
+      "tags": [
+        "view-element",
+        "ui-spec"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "moduleRelation": "visual-participation"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-010",
+      "displayId": "FIG-DETAIL-VIEW-FO-06-010:ELEMENTOS",
+      "label": "Indicadores — composição identificada",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "ui-spec"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
     }
   ]
 }

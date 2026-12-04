@@ -35,6 +35,16 @@ def main():
     expected|={shell["shellId"],shell["manifestId"]}|{x["id"] for x in shell["contexts"]+shell["ports"]}
     assert {m["moduleId"] for m in shell["modules"]}==modules
     assert all(set(m["portIds"])<={p["id"] for p in shell["ports"]} for m in shell["modules"])
+    ui_spec=read("ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json")
+    elements={e["id"]:e for e in ui_spec["elements"]}
+    expected|=set(elements)
+    expected|={o["id"] for v in ui_spec["views"] for r in v["regions"] for o in r["occurrences"]}
+    assert {v["viewId"] for v in ui_spec["views"]}==set(views)
+    for v in ui_spec["views"]:
+        assert {r["regionId"]:r["componentIds"] for r in v["regions"]}=={r["regionId"]:r["componentIds"] for r in views[v["viewId"]]["regions"]}
+        for r in v["regions"]:
+            assert all(o["elementId"] in elements and elements[o["elementId"]]["componentId"] in r["componentIds"] for o in r["occurrences"])
+    assert all(e["componentId"] in components and e["componentId"].startswith("UI-") for e in elements.values())
     assert set(aliases)==expected, (expected-set(aliases),set(aliases)-expected)
     for a in aliases.values():
         assert a["displayId"].startswith(a["id"]+":")

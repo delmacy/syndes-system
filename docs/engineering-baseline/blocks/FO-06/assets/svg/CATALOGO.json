@@ -1271,6 +1271,96 @@
       "focus": null,
       "format": "svg",
       "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-001",
+      "asset": "assets/svg/views/view-fo-06-001-elementos.svg",
+      "title": "Dashboard — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-002",
+      "asset": "assets/svg/views/view-fo-06-002-elementos.svg",
+      "title": "Agenda — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-003",
+      "asset": "assets/svg/views/view-fo-06-003-elementos.svg",
+      "title": "Nova reserva — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-004",
+      "asset": "assets/svg/views/view-fo-06-004-elementos.svg",
+      "title": "Detalhe da reserva — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-005",
+      "asset": "assets/svg/views/view-fo-06-005-elementos.svg",
+      "title": "Recursos e disponibilidade — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-006",
+      "asset": "assets/svg/views/view-fo-06-006-elementos.svg",
+      "title": "Wizard — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-007",
+      "asset": "assets/svg/views/view-fo-06-007-elementos.svg",
+      "title": "Pré-confirmações — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-008",
+      "asset": "assets/svg/views/view-fo-06-008-elementos.svg",
+      "title": "Check-in — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-009",
+      "asset": "assets/svg/views/view-fo-06-009-elementos.svg",
+      "title": "Fila e encaixe — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-DETAIL-VIEW-FO-06-010",
+      "asset": "assets/svg/views/view-fo-06-010-elementos.svg",
+      "title": "Indicadores — composição identificada",
+      "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
     }
   ]
 }

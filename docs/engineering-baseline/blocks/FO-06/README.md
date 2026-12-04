@@ -72,3 +72,6 @@ A entrega impressa passa a ser **um único PDF integrado por partes**: Overview 
 
 ## Encadernação modular
 A edição impressa reúne dez cadernos autônomos (00 Overview + 09 módulos), cada um com capa, sumário local e sete aberturas de seção. Páginas absolutas impressas e catálogo de consulta legível sem interação. A norma editorial geral define a encadernação; dados e fontes normativas permanecem inalterados.
+
+## Views implementáveis
+[Especificação de vistas e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md) e registro JSON; UI, recepção e processamento separados, com IDs de definição e ocorrência.

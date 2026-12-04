@@ -42,6 +42,8 @@ Invariante: Validar escopo, serviço, recurso exclusivo; não duplicar pessoa.
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 ResourceSelector e ResourceEditor; VIEW-005 e seletores da agenda/wizard.
 - ResourceSelector: VIEW-FO-06-002, VIEW-FO-06-003, VIEW-FO-06-005, VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - ResourceEditor: VIEW-FO-06-005; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
@@ -103,6 +105,8 @@ Invariante: Calcular janela por recurso e zona, compatibilidade, bloqueios; cons
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 AvailabilityGrid, AvailabilityRulesEditor, BlockEditor.
 - AvailabilityGrid: VIEW-FO-06-002, VIEW-FO-06-003; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - AvailabilityRulesEditor: VIEW-FO-06-005, VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
@@ -175,6 +179,8 @@ Invariante: Revalidar intervalo no commit; impedir sobreposição; preservar ori
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 Calendário, cartões, formulário, reagendamento, cancelamento e detalhes.
 - BookingCalendar: VIEW-FO-06-002; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - BookingCard: VIEW-FO-06-002; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
@@ -263,6 +269,8 @@ Invariante: Negar por padrão, avaliar vigência e elegibilidade sem mutação d
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 N/A direta: parâmetros exibidos por Configuration; decisões por consumidores.
 Não aplicável à UI própria; composição exibe informações e configurações por outros módulos.
 
@@ -327,6 +335,8 @@ Invariante: Validar, retomar rascunho e publicar sem estado parcial; autorizaç�
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 ConfigurationWizard, PolicySettingsForm e PublishConfigurationDialog.
 - ConfigurationWizard: VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - PolicySettingsForm: VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
@@ -388,6 +398,8 @@ Invariante: Revalidar revisão, prazo e habilitação; deduplicar; falha de entr
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 N/A direta: status nas vistas Confirmation/Configuration.
 Não aplicável à UI própria; composição exibe informações e configurações por outros módulos.
 
@@ -454,6 +466,8 @@ Invariante: Responder uma vez por revisão; recusa segue fluxo autorizado; confi
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 ConfirmationBadge e ConfirmationPanel.
 - ConfirmationBadge: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - ConfirmationPanel: VIEW-FO-06-007; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
@@ -527,6 +541,8 @@ Invariante: Chegada efetiva, motivo de correção, ausência só conforme regra;
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 AttendanceBadge, CheckInAction e AttendancePanel.
 - AttendanceBadge: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - CheckInAction: VIEW-FO-06-004, VIEW-FO-06-008; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
@@ -604,6 +620,8 @@ Invariante: Oferta não ocupa horário; revalidar prazo, janela e autoridade; ac
 Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
+
+Especificação de controles, ocorrências de view, eventos, estados e ligação ao processamento: [Views e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md).
 WaitlistPanel, SlotOfferDialog, SlotEligibilityBadge, ReleaseSlotDialog.
 - WaitlistPanel: VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - SlotOfferDialog: VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
