@@ -53,3 +53,7 @@ Esta revisão complementa v0.4. A fonte oficial é o repositório; PDF exclusiva
 - [Releases e compatibilidade](RELEASES-COMPATIBILIDADE-v0.5.md) — SemVer, composição, publicação, compatibilidade, rollback e primeira prova de empacotamento proposta.
 
 A norma e os registros acima são complementos da especificação histórica, ainda sujeitos a validação semântica. Os artefatos do CI de revisão são derivados da revisão Git efetivamente usada no checkout e não são fontes normativas. Não manter workflow de PR paralelo. 
+
+## Coleção documental modular
+
+A edição impressa passa a ser uma coleção de dez PDFs: FO-06 Overview e MOD-FO-06-01 a MOD-FO-06-09. Os sete assuntos são preservados como capítulos. O Overview mantém as informações integradas e proprietários de composição; cada manual projeta os registros do seu módulo e destaca suas regiões de interface e posição na arquitetura. Os nomes incluem IDs estáveis e revisão. O [padrão editorial](../../standard/PADRAO-EDITORIAL-PDF.md) estabelece a regra para os demais blocos. O [gerador da coleção](../../standard/tools/render_fo06_collection.py) executa no CI central, emitindo manifesto de cobertura com hashes e SHA. A coleção é candidata, não homologada. Não elimina a documentação histórica nem a necessidade de reconciliação de suas fontes gráficas e semânticas.
