@@ -98,5 +98,35 @@ def main():
         node=ET.parse(asset).getroot()
         assert node.tag.endswith("}svg")
         assert all(not x.tag.endswith(("}script","}image","}foreignObject")) for x in node.iter())
+    narratives=read("NARRATIVAS-TECNICAS-v0.5.json")
+    assert [v["volume"] for v in narratives["volumes"]]==[f"{i:02d}" for i in range(10)]
+    assert all([s["section"] for s in v["sections"]]==list(range(1,8)) and all(s["text"] for s in v["sections"]) for v in narratives["volumes"])
+    sprint_plan=read("PLANO-SPRINTS-v0.5.json")
+    with (root/"MATRIZ-METAS-FO-06-v0.2.csv").open(encoding="utf-8",newline="") as fh:
+        matrix={t["id"]:t for t in csv.DictReader(fh)}
+    recurring=sprint_plan["recurring"]["taskId"]
+    done=set()
+    assigned=[]
+    gates=[]
+    for sprint in sprint_plan["sprints"]:
+        assert sprint["state"]=="PLANNED"
+        assert sprint["recurringTaskId"]==recurring
+        for tid in sprint["taskIds"]:
+            assert tid in matrix and tid not in done and tid!=recurring
+            for dep in matrix[tid]["dependencias"].split(";"):
+                if dep==recurring:
+                    assert "1.1.3-01" in done
+                else:
+                    assert not dep or dep in done,(tid,dep)
+            done.add(tid)
+            assigned.append(tid)
+        if sprint["gateTarget"]:
+            gates.append(sprint["gateTarget"])
+            done.add(sprint["gateTarget"])
+    assert len(assigned)==97 and set(assigned)|{recurring}==set(matrix)
+    assert gates==[f"G{i:02d}" for i in range(7)]
+    assert sprint_plan["sprints"][-1]["gateTarget"]=="G06"
+    assert "1.1.3-03" in sprint_plan["sprints"][-1]["taskIds"]
+    print("Narratives: 70 sections; sprint plan: 97 discrete tasks + 1 recurring, dependencies and gates validated.")
     print(f"Semantic composition: {len(aliases)} aliases, {len(slots)} slots, {len(packages)} packages, {len(figures)} SVGs; candidate metadata validated.")
 if __name__=="__main__":main()

@@ -179,3 +179,5 @@ Controle transversal: 1.1.3-02 após instalação em 1.1.3-01. Fechamento soment
 
 ## Controle contínuo
 Registrar por iteração: datas planejadas/reais, estados de tasks, responsável, dificuldade, ação corretiva, evidência, SHA, esforço, bloqueio, tokens/custo e aceite. Imprimir checklist de planejamento e registrar revisão/retrospectiva a cada ciclo. Preservar histórico, sem sobrescrever a baseline. A matriz de metas é fonte de execução; o plano de sprints é alocação candidata. Gate não é automaticamente aceito pelo término do sprint.
+
+O [registro contínuo de iterações](REGISTRO-ITERACOES-FO-06-v0.5.csv) inicia sem eventos reais. Acrescentar registros com identificador de sprint e iteração, preservar evidências e reconciliar com a matriz canônica. Nenhuma execução presumida.

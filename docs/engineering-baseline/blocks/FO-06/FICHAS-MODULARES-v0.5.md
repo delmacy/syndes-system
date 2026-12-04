@@ -112,7 +112,7 @@ AvailabilityGrid, AvailabilityRulesEditor, BlockEditor.
 - AvailabilityRulesEditor: VIEW-FO-06-005, VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - BlockEditor: VIEW-FO-06-005; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 
-- AvailabilitySummary: VIEW-FO-06-001; "+detail.components.find(c=>c.componentId===x.id).responsibility
+- AvailabilitySummary: VIEW-FO-06-001; Projetar disponibilidade e bloqueios autorizados.
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.4, 1.6.2, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -189,9 +189,9 @@ Calendário, cartões, formulário, reagendamento, cancelamento e detalhes.
 - CancelBookingDialog: VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - BookingDetails: VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 
-- OccupancySummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
-- BookingPartyFields: VIEW-FO-06-003; "+detail.components.find(c=>c.componentId===x.id).responsibility
-- BookingLookup: VIEW-FO-06-008; "+detail.components.find(c=>c.componentId===x.id).responsibility
+- OccupancySummary: VIEW-FO-06-001, VIEW-FO-06-010; Projetar ocupação e denominador por recurso/período; não calcular receita.
+- BookingPartyFields: VIEW-FO-06-003; Selecionar referências de consumidor e serviço via portas FO-02/05; não duplicar cadastros.
+- BookingLookup: VIEW-FO-06-008; Consultar reserva autorizada para identificar check-in, sem registrar chegada.
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.6.1, 1.6.3, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -472,7 +472,7 @@ ConfirmationBadge e ConfirmationPanel.
 - ConfirmationBadge: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - ConfirmationPanel: VIEW-FO-06-007; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 
-- ConfirmationSummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
+- ConfirmationSummary: VIEW-FO-06-001, VIEW-FO-06-010; Projetar intenção e entrega, sem inferir presença.
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.5.2, 1.5.4, 1.6.1, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -548,7 +548,7 @@ AttendanceBadge, CheckInAction e AttendancePanel.
 - CheckInAction: VIEW-FO-06-004, VIEW-FO-06-008; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - AttendancePanel: VIEW-FO-06-008; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 
-- AttendanceSummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
+- AttendanceSummary: VIEW-FO-06-001, VIEW-FO-06-010; Exibir classificados, não classificados e denominadores de comparecimento.
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.5.3, 1.5.4, 1.6.1, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -628,7 +628,7 @@ WaitlistPanel, SlotOfferDialog, SlotEligibilityBadge, ReleaseSlotDialog.
 - SlotEligibilityBadge: VIEW-FO-06-002, VIEW-FO-06-004, VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - ReleaseSlotDialog: VIEW-FO-06-004, VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 
-- RecoveredOccupancySummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
+- RecoveredOccupancySummary: VIEW-FO-06-001, VIEW-FO-06-010; Exibir encaixes efetivos e tempo recuperado sem dupla contagem.
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
