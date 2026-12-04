@@ -1,7 +1,7 @@
 {
   "revision": "0.5",
   "status": "candidate",
-  "rule": "ID estável + TAG semântica de leitura. Flags e tags são metadados. Nunca renumerar os IDs históricos. REG é qualificado por VIEW; TASK/EAP recebem prefixo somente no catálogo. Rótulo de tarefa é projeção da matriz; referências originais mantidas.",
+  "rule": "ID estável + TAG semântica de leitura. Flags e tags são metadados. Nunca renumerar os IDs históricos. REG é qualificado por VIEW; TASK/EAP recebem prefixo somente no catálogo. Rótulo de tarefa é projeção da matriz; referências originais mantidas. moduleIds são qualificados por moduleRelation; não representam propriedade automaticamente.",
   "aliases": [
     {
       "id": "FO-06",
@@ -14,7 +14,8 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "none"
     },
     {
       "id": "MOD-FO-06-01",
@@ -29,9 +30,10 @@
         "CANDIDATE",
         "UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-02",
@@ -46,9 +48,10 @@
         "CANDIDATE",
         "UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-03",
@@ -63,9 +66,10 @@
         "CANDIDATE",
         "UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-04",
@@ -80,9 +84,10 @@
         "CANDIDATE",
         "NO_DIRECT_UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-05",
@@ -97,9 +102,10 @@
         "CANDIDATE",
         "UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-06",
@@ -114,9 +120,10 @@
         "CANDIDATE",
         "NO_DIRECT_UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-07",
@@ -131,9 +138,10 @@
         "CANDIDATE",
         "UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-08",
@@ -148,9 +156,10 @@
         "CANDIDATE",
         "UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "MOD-FO-06-09",
@@ -165,9 +174,10 @@
         "CANDIDATE",
         "UI"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "identity"
     },
     {
       "id": "PKG-FO-06-resource-server",
@@ -182,9 +192,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-resource-ui",
@@ -199,9 +210,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-availability-server",
@@ -216,9 +228,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-availability-ui",
@@ -233,9 +246,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-booking-server",
@@ -250,9 +264,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-booking-ui",
@@ -267,9 +282,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-policy-server",
@@ -284,9 +300,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-configuration-server",
@@ -301,9 +318,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-configuration-ui",
@@ -318,9 +336,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-reminder-server",
@@ -335,9 +354,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-confirmation-server",
@@ -352,9 +372,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-confirmation-ui",
@@ -369,9 +390,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-attendance-server",
@@ -386,9 +408,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-attendance-ui",
@@ -403,9 +426,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-waitlist-server",
@@ -420,9 +444,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-waitlist-ui",
@@ -437,9 +462,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-composition-contracts",
@@ -453,7 +479,8 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-composition-client",
@@ -467,7 +494,8 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-composition-ui",
@@ -481,7 +509,8 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "owner"
     },
     {
       "id": "PKG-FO-06-composition-server",
@@ -495,7 +524,8 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-01-01",
@@ -510,9 +540,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-01-02",
@@ -527,9 +558,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-01-01",
@@ -544,9 +576,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-01-02",
@@ -561,9 +594,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-02-01",
@@ -578,9 +612,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-02-02",
@@ -595,9 +630,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-02-03",
@@ -612,9 +648,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-02-01",
@@ -629,9 +666,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-02-02",
@@ -646,9 +684,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-01",
@@ -663,9 +702,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-02",
@@ -680,9 +720,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-03",
@@ -697,9 +738,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-04",
@@ -714,9 +756,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-05",
@@ -731,9 +774,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-06",
@@ -748,9 +792,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-03-01",
@@ -765,9 +810,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-03-02",
@@ -782,9 +828,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-04-01",
@@ -799,9 +846,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-04-02",
@@ -816,9 +864,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-05-01",
@@ -833,9 +882,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-05-02",
@@ -850,9 +900,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-05-03",
@@ -867,9 +918,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-05-01",
@@ -884,9 +936,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-05-02",
@@ -901,9 +954,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-06-01",
@@ -918,9 +972,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-06-02",
@@ -935,9 +990,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-07-01",
@@ -952,9 +1008,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-07-02",
@@ -969,9 +1026,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-07-01",
@@ -986,9 +1044,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-07-02",
@@ -1003,9 +1062,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-07-03",
@@ -1020,9 +1080,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-08-01",
@@ -1037,9 +1098,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-08-02",
@@ -1054,9 +1116,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-08-03",
@@ -1071,9 +1134,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-08-01",
@@ -1088,9 +1152,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-08-02",
@@ -1105,9 +1170,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-09-01",
@@ -1122,9 +1188,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-09-02",
@@ -1139,9 +1206,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-09-03",
@@ -1156,9 +1224,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-09-04",
@@ -1173,9 +1242,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-09-01",
@@ -1190,9 +1260,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-09-02",
@@ -1207,9 +1278,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-09-03",
@@ -1224,9 +1296,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-09-04",
@@ -1241,9 +1314,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-09-05",
@@ -1258,9 +1332,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-09-06",
@@ -1275,9 +1350,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "CMP-FO-06-09-07",
@@ -1292,9 +1368,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-07",
@@ -1309,9 +1386,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-02-04",
@@ -1326,9 +1404,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-07-03",
@@ -1343,9 +1422,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-08-04",
@@ -1360,9 +1440,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-09-05",
@@ -1377,9 +1458,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-08",
@@ -1394,9 +1476,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-03-09",
@@ -1411,9 +1494,10 @@
         "CANDIDATE",
         "OWN"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-COMP-01",
@@ -1427,7 +1511,8 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "owner"
     },
     {
       "id": "UI-FO-06-COMP-02",
@@ -1441,7 +1526,8 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "owner"
     },
     {
       "id": "CLS-FO-06-001",
@@ -1456,9 +1542,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-002",
@@ -1473,9 +1560,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-003",
@@ -1490,9 +1578,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-004",
@@ -1507,9 +1596,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-005",
@@ -1524,9 +1614,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-006",
@@ -1541,9 +1632,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-007",
@@ -1558,9 +1650,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-008",
@@ -1575,9 +1668,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-009",
@@ -1592,9 +1686,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-010",
@@ -1609,9 +1704,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-011",
@@ -1626,9 +1722,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-012",
@@ -1643,9 +1740,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-013",
@@ -1660,9 +1758,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-014",
@@ -1677,9 +1776,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-015",
@@ -1694,9 +1794,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-016",
@@ -1711,9 +1812,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-017",
@@ -1728,9 +1830,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-018",
@@ -1745,9 +1848,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-019",
@@ -1762,9 +1866,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-020",
@@ -1780,10 +1885,11 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-021",
@@ -1798,9 +1904,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-022",
@@ -1815,9 +1922,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-023",
@@ -1832,9 +1940,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-024",
@@ -1849,9 +1958,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-025",
@@ -1866,9 +1976,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-026",
@@ -1883,9 +1994,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-027",
@@ -1900,9 +2012,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CLS-FO-06-028",
@@ -1917,9 +2030,10 @@
         "HISTORICAL_SPEC",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "allocated"
     },
     {
       "id": "CTR-FO-06-001",
@@ -1934,9 +2048,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-002",
@@ -1951,9 +2066,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-003",
@@ -1968,9 +2084,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-004",
@@ -1985,9 +2102,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-005",
@@ -2002,9 +2120,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-006",
@@ -2019,9 +2138,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-007",
@@ -2036,9 +2156,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-008",
@@ -2053,9 +2174,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-009",
@@ -2070,9 +2192,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-010",
@@ -2087,9 +2210,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-011",
@@ -2104,9 +2228,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-012",
@@ -2121,9 +2246,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-013",
@@ -2138,9 +2264,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-014",
@@ -2155,9 +2282,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-015",
@@ -2172,9 +2300,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-016",
@@ -2189,9 +2318,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-017",
@@ -2206,9 +2336,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "CTR-FO-06-018",
@@ -2223,9 +2354,10 @@
         "CANDIDATE",
         "BLOCK_SHARED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "authority"
     },
     {
       "id": "RF-FO-06-001",
@@ -2241,11 +2373,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-002",
@@ -2261,11 +2394,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02",
         "MOD-FO-06-01",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-003",
@@ -2281,11 +2415,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-004",
@@ -2300,10 +2435,11 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-005",
@@ -2319,11 +2455,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-006",
@@ -2339,11 +2476,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-01",
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-007",
@@ -2360,12 +2498,13 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05",
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-008",
@@ -2380,10 +2519,11 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-009",
@@ -2398,10 +2538,11 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-010",
@@ -2417,11 +2558,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05",
         "MOD-FO-06-07",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-011",
@@ -2437,11 +2579,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-07",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-012",
@@ -2456,10 +2599,11 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-013",
@@ -2474,10 +2618,11 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-014",
@@ -2493,11 +2638,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-04",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-015",
@@ -2512,10 +2658,11 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-016",
@@ -2530,10 +2677,11 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-017",
@@ -2549,11 +2697,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05",
         "MOD-FO-06-04",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-018",
@@ -2570,12 +2719,13 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-07",
         "MOD-FO-06-03",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-019",
@@ -2592,12 +2742,13 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-08",
         "MOD-FO-06-09",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-020",
@@ -2611,9 +2762,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-021",
@@ -2630,12 +2782,13 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-02",
         "MOD-FO-06-01",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-022",
@@ -2651,11 +2804,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "RF-FO-06-023",
@@ -2671,11 +2825,12 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-001",
@@ -2690,9 +2845,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-002",
@@ -2707,9 +2863,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-003",
@@ -2724,9 +2881,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-004",
@@ -2741,9 +2899,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-005",
@@ -2766,7 +2925,7 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -2776,7 +2935,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-006",
@@ -2792,10 +2952,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-007",
@@ -2813,12 +2974,13 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-008",
@@ -2833,9 +2995,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-009",
@@ -2851,10 +3014,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-010",
@@ -2869,9 +3033,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-011",
@@ -2888,11 +3053,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-012",
@@ -2910,12 +3076,13 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-013",
@@ -2931,10 +3098,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-014",
@@ -2951,11 +3119,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-07",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-015",
@@ -2971,10 +3140,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-016",
@@ -2990,10 +3160,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-017",
@@ -3010,11 +3181,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-03",
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-018",
@@ -3031,11 +3203,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-06",
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-019",
@@ -3052,11 +3225,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-020",
@@ -3071,9 +3245,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-021",
@@ -3090,11 +3265,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-07",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-022",
@@ -3111,11 +3287,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05",
         "MOD-FO-06-07",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-023",
@@ -3134,13 +3311,14 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-024",
@@ -3158,12 +3336,13 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-025",
@@ -3180,11 +3359,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-026",
@@ -3199,9 +3379,10 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-027",
@@ -3218,11 +3399,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-028",
@@ -3238,10 +3420,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-029",
@@ -3257,10 +3440,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-030",
@@ -3276,10 +3460,11 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-031",
@@ -3296,11 +3481,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-032",
@@ -3317,11 +3503,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-09",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-033",
@@ -3339,12 +3526,13 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-07",
         "MOD-FO-06-09",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-034",
@@ -3361,11 +3549,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05",
         "MOD-FO-06-09",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-035",
@@ -3382,11 +3571,12 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "TST-FO-06-036",
@@ -3405,13 +3595,14 @@
         "NOT_RUN",
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05",
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "related"
     },
     {
       "id": "VIEW-FO-06-001",
@@ -3425,7 +3616,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-001/REG-01-01",
@@ -3439,7 +3631,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-001/REG-01-02",
@@ -3454,9 +3647,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-001/REG-01-03",
@@ -3471,9 +3665,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-001/REG-01-04",
@@ -3488,9 +3683,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-001/REG-01-05",
@@ -3505,9 +3701,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-001/REG-01-06",
@@ -3522,9 +3719,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-002",
@@ -3538,7 +3736,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-002/REG-02-01",
@@ -3553,9 +3752,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-002/REG-02-02",
@@ -3571,10 +3771,11 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-002/REG-02-03",
@@ -3591,11 +3792,12 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-002/REG-02-04",
@@ -3610,9 +3812,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-003",
@@ -3626,7 +3829,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-003/REG-03-01",
@@ -3641,9 +3845,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-003/REG-03-02",
@@ -3658,9 +3863,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-003/REG-03-03",
@@ -3675,9 +3881,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-003/REG-03-04",
@@ -3692,9 +3899,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-004",
@@ -3708,7 +3916,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-004/REG-04-01",
@@ -3723,9 +3932,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-004/REG-04-02",
@@ -3740,9 +3950,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-004/REG-04-03",
@@ -3757,9 +3968,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-004/REG-04-04",
@@ -3774,9 +3986,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-004/REG-04-05",
@@ -3791,9 +4004,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-004/REG-04-06",
@@ -3809,10 +4023,11 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-005",
@@ -3826,7 +4041,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-005/REG-05-01",
@@ -3841,9 +4057,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-005/REG-05-02",
@@ -3858,9 +4075,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-005/REG-05-03",
@@ -3875,9 +4093,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-006",
@@ -3891,7 +4110,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-006/REG-06-01",
@@ -3906,9 +4126,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-006/REG-06-02",
@@ -3923,9 +4144,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-006/REG-06-03",
@@ -3940,9 +4162,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-006/REG-06-04",
@@ -3957,9 +4180,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-006/REG-06-05",
@@ -3974,9 +4198,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-007",
@@ -3990,7 +4215,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-007/REG-07-01",
@@ -4004,7 +4230,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-007/REG-07-02",
@@ -4019,9 +4246,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-008",
@@ -4035,7 +4263,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-008/REG-08-01",
@@ -4050,9 +4279,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-008/REG-08-02",
@@ -4067,9 +4297,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-008/REG-08-03",
@@ -4084,9 +4315,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-009",
@@ -4100,7 +4332,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-009/REG-09-01",
@@ -4114,7 +4347,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-009/REG-09-02",
@@ -4129,9 +4363,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-009/REG-09-03",
@@ -4146,9 +4381,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-009/REG-09-04",
@@ -4163,9 +4399,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-010",
@@ -4179,7 +4416,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "composed"
     },
     {
       "id": "VIEW-FO-06-010/REG-10-01",
@@ -4193,7 +4431,8 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-010/REG-10-02",
@@ -4208,9 +4447,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-010/REG-10-03",
@@ -4225,9 +4465,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-010/REG-10-04",
@@ -4242,9 +4483,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "VIEW-FO-06-010/REG-10-05",
@@ -4259,9 +4501,10 @@
         "CANDIDATE",
         "COMPOSED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "visual-participation"
     },
     {
       "id": "TASK-1.1.1-01",
@@ -4284,7 +4527,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4294,7 +4537,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.1-02",
@@ -4317,7 +4561,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4327,7 +4571,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.1-03",
@@ -4350,7 +4595,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4360,7 +4605,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.2-01",
@@ -4383,7 +4629,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4393,7 +4639,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.2-02",
@@ -4416,7 +4663,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4426,7 +4673,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.2-03",
@@ -4449,7 +4697,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4459,7 +4707,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.3-01",
@@ -4482,7 +4731,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4492,7 +4741,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.3-02",
@@ -4515,7 +4765,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4525,7 +4775,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.1.3-03",
@@ -4548,7 +4799,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4558,7 +4809,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.1-01",
@@ -4581,7 +4833,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4591,7 +4843,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.1-02",
@@ -4614,7 +4867,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4624,7 +4877,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.1-03",
@@ -4647,7 +4901,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4657,7 +4911,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.2-01",
@@ -4680,7 +4935,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4690,7 +4945,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.2-02",
@@ -4713,7 +4969,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4723,7 +4979,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.2-03",
@@ -4746,7 +5003,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4756,7 +5013,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.2-04",
@@ -4779,7 +5037,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4789,7 +5047,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.3-01",
@@ -4812,7 +5071,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4822,7 +5081,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.3-02",
@@ -4845,7 +5105,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4855,7 +5115,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.3-03",
@@ -4878,7 +5139,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4888,7 +5149,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.3-04",
@@ -4911,7 +5173,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4921,7 +5183,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.3-05",
@@ -4944,7 +5207,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4954,7 +5217,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.4-01",
@@ -4977,7 +5241,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -4987,7 +5251,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.4-02",
@@ -5010,7 +5275,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -5020,7 +5285,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.4-03",
@@ -5043,7 +5309,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -5053,7 +5319,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.5-01",
@@ -5076,7 +5343,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -5086,7 +5353,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.5-02",
@@ -5109,7 +5377,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -5119,7 +5387,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.2.5-03",
@@ -5142,7 +5411,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -5152,7 +5421,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.1-01",
@@ -5167,9 +5437,10 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.1-02",
@@ -5184,9 +5455,10 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.1-03",
@@ -5201,9 +5473,10 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.2-01",
@@ -5220,11 +5493,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02",
         "MOD-FO-06-01",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.2-02",
@@ -5241,11 +5515,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02",
         "MOD-FO-06-01",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.2-03",
@@ -5262,11 +5537,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02",
         "MOD-FO-06-01",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.3-01",
@@ -5284,12 +5560,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-01",
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.3-02",
@@ -5307,12 +5584,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-01",
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.3-03",
@@ -5330,12 +5608,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-01",
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.3-04",
@@ -5353,12 +5632,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-01",
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.4-01",
@@ -5375,11 +5655,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.4-02",
@@ -5396,11 +5677,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.4-03",
@@ -5417,11 +5699,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.4-04",
@@ -5438,11 +5721,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.4-05",
@@ -5459,11 +5743,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.5-01",
@@ -5482,13 +5767,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.5-02",
@@ -5507,13 +5793,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.5-03",
@@ -5532,13 +5819,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.3.5-04",
@@ -5557,13 +5845,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.1-01",
@@ -5582,13 +5871,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.1-02",
@@ -5607,13 +5897,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.1-03",
@@ -5632,13 +5923,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.2-01",
@@ -5657,13 +5949,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.2-02",
@@ -5682,13 +5975,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.2-03",
@@ -5707,13 +6001,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.3-01",
@@ -5728,9 +6023,10 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.3-02",
@@ -5745,9 +6041,10 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.3-03",
@@ -5762,9 +6059,10 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.4-01",
@@ -5783,13 +6081,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.4-02",
@@ -5808,13 +6107,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.4.4-03",
@@ -5833,13 +6133,14 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.1-01",
@@ -5855,10 +6156,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.1-02",
@@ -5874,10 +6176,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.1-03",
@@ -5893,10 +6196,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.1-04",
@@ -5912,10 +6216,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.2-01",
@@ -5932,11 +6237,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.2-02",
@@ -5953,11 +6259,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.2-03",
@@ -5974,11 +6281,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.2-04",
@@ -5995,11 +6303,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07",
         "MOD-FO-06-06",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.3-01",
@@ -6015,10 +6324,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.3-02",
@@ -6034,10 +6344,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.3-03",
@@ -6053,10 +6364,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.3-04",
@@ -6072,10 +6384,11 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08",
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.4-01",
@@ -6093,12 +6406,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-06",
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.4-02",
@@ -6116,12 +6430,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-06",
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.5.4-03",
@@ -6139,12 +6454,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03",
         "MOD-FO-06-06",
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.1-01",
@@ -6164,14 +6480,15 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.1-02",
@@ -6191,14 +6508,15 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.1-03",
@@ -6218,14 +6536,15 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-04",
         "MOD-FO-06-05",
         "MOD-FO-06-07",
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.2-01",
@@ -6243,12 +6562,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.2-02",
@@ -6266,12 +6586,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.2-03",
@@ -6289,12 +6610,13 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.3-01",
@@ -6311,11 +6633,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.3-02",
@@ -6332,11 +6655,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.3-03",
@@ -6353,11 +6677,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.3-04",
@@ -6374,11 +6699,12 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09",
         "MOD-FO-06-03",
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.4-01",
@@ -6401,7 +6727,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6411,7 +6737,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.4-02",
@@ -6434,7 +6761,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6444,7 +6771,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.4-03",
@@ -6467,7 +6795,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6477,7 +6805,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.6.4-04",
@@ -6500,7 +6829,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6510,7 +6839,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.1-01",
@@ -6533,7 +6863,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6543,7 +6873,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.1-02",
@@ -6566,7 +6897,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6576,7 +6907,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.1-03",
@@ -6599,7 +6931,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6609,7 +6941,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.2-01",
@@ -6632,7 +6965,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6642,7 +6975,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.2-02",
@@ -6665,7 +6999,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6675,7 +7009,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.2-03",
@@ -6698,7 +7033,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6708,7 +7043,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.3-01",
@@ -6731,7 +7067,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6741,7 +7077,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.3-02",
@@ -6764,7 +7101,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6774,7 +7111,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.3-03",
@@ -6797,7 +7135,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6807,7 +7145,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.4-01",
@@ -6830,7 +7169,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6840,7 +7179,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "TASK-1.7.4-02",
@@ -6863,7 +7203,7 @@
         "IMPACT_SCOPE",
         "PLANNED"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01",
         "MOD-FO-06-02",
         "MOD-FO-06-03",
@@ -6873,7 +7213,8 @@
         "MOD-FO-06-07",
         "MOD-FO-06-08",
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "impact-scope"
     },
     {
       "id": "EAP-1.1.1",
@@ -6886,7 +7227,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.1.2",
@@ -6899,7 +7241,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.1.3",
@@ -6912,7 +7255,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.2.1",
@@ -6925,7 +7269,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.2.2",
@@ -6938,7 +7283,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.2.3",
@@ -6951,7 +7297,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.2.4",
@@ -6964,7 +7311,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.2.5",
@@ -6977,7 +7325,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.3.1",
@@ -6990,7 +7339,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.3.2",
@@ -7003,7 +7353,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.3.3",
@@ -7016,7 +7367,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.3.4",
@@ -7029,7 +7381,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.3.5",
@@ -7042,7 +7395,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.4.1",
@@ -7055,7 +7409,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.4.2",
@@ -7068,7 +7423,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.4.3",
@@ -7081,7 +7437,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.4.4",
@@ -7094,7 +7451,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.5.1",
@@ -7107,7 +7465,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.5.2",
@@ -7120,7 +7479,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.5.3",
@@ -7133,7 +7493,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.5.4",
@@ -7146,7 +7507,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.6.1",
@@ -7159,7 +7521,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.6.2",
@@ -7172,7 +7535,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.6.3",
@@ -7185,7 +7549,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.6.4",
@@ -7198,7 +7563,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.7.1",
@@ -7211,7 +7577,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.7.2",
@@ -7224,7 +7591,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.7.3",
@@ -7237,7 +7605,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "EAP-1.7.4",
@@ -7250,7 +7619,8 @@
       "flags": [
         "PLANNED"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "planning"
     },
     {
       "id": "FIG-FO06-OV-01",
@@ -7263,7 +7633,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02",
@@ -7276,7 +7647,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M01",
@@ -7290,9 +7662,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M02",
@@ -7306,9 +7679,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M03",
@@ -7322,9 +7696,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M04",
@@ -7338,9 +7713,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M05",
@@ -7354,9 +7730,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M06",
@@ -7370,9 +7747,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M07",
@@ -7386,9 +7764,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M08",
@@ -7402,9 +7781,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-02-M09",
@@ -7418,9 +7798,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-03",
@@ -7433,7 +7814,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-04",
@@ -7446,7 +7828,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-05",
@@ -7459,7 +7842,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-06",
@@ -7472,7 +7856,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-OV-07",
@@ -7485,7 +7870,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M01",
@@ -7499,9 +7885,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M02",
@@ -7515,9 +7902,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M03",
@@ -7531,9 +7919,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M04",
@@ -7547,9 +7936,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M05",
@@ -7563,9 +7953,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M06",
@@ -7579,9 +7970,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M07",
@@ -7595,9 +7987,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M08",
@@ -7611,9 +8004,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-FO06-M09",
@@ -7627,9 +8021,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-001-UI",
@@ -7642,7 +8037,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-001-MAP",
@@ -7655,7 +8051,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-001-MOD-FO-06-02",
@@ -7669,9 +8066,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-001-MOD-FO-06-03",
@@ -7685,9 +8083,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-001-MOD-FO-06-07",
@@ -7701,9 +8100,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-001-MOD-FO-06-08",
@@ -7717,9 +8117,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-001-MOD-FO-06-09",
@@ -7733,9 +8134,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-UI",
@@ -7748,7 +8150,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-MAP",
@@ -7761,7 +8164,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-MOD-FO-06-01",
@@ -7775,9 +8179,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-MOD-FO-06-02",
@@ -7791,9 +8196,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-MOD-FO-06-03",
@@ -7807,9 +8213,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-MOD-FO-06-07",
@@ -7823,9 +8230,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-MOD-FO-06-08",
@@ -7839,9 +8247,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-002-MOD-FO-06-09",
@@ -7855,9 +8264,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-003-UI",
@@ -7870,7 +8280,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-003-MAP",
@@ -7883,7 +8294,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-003-MOD-FO-06-01",
@@ -7897,9 +8309,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-003-MOD-FO-06-02",
@@ -7913,9 +8326,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-003-MOD-FO-06-03",
@@ -7929,9 +8343,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-004-UI",
@@ -7944,7 +8359,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-004-MAP",
@@ -7957,7 +8373,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-004-MOD-FO-06-03",
@@ -7971,9 +8388,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-004-MOD-FO-06-07",
@@ -7987,9 +8405,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-004-MOD-FO-06-08",
@@ -8003,9 +8422,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-004-MOD-FO-06-09",
@@ -8019,9 +8439,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-005-UI",
@@ -8034,7 +8455,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-005-MAP",
@@ -8047,7 +8469,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-005-MOD-FO-06-01",
@@ -8061,9 +8484,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-005-MOD-FO-06-02",
@@ -8077,9 +8501,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-006-UI",
@@ -8092,7 +8517,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-006-MAP",
@@ -8105,7 +8531,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-006-MOD-FO-06-01",
@@ -8119,9 +8546,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-006-MOD-FO-06-02",
@@ -8135,9 +8563,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-006-MOD-FO-06-05",
@@ -8151,9 +8580,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-007-UI",
@@ -8166,7 +8596,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-007-MAP",
@@ -8179,7 +8610,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-007-MOD-FO-06-07",
@@ -8193,9 +8625,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-008-UI",
@@ -8208,7 +8641,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-008-MAP",
@@ -8221,7 +8655,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-008-MOD-FO-06-03",
@@ -8235,9 +8670,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-008-MOD-FO-06-08",
@@ -8251,9 +8687,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-009-UI",
@@ -8266,7 +8703,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-009-MAP",
@@ -8279,7 +8717,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-009-MOD-FO-06-09",
@@ -8293,9 +8732,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-010-UI",
@@ -8308,7 +8748,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-010-MAP",
@@ -8321,7 +8762,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-010-MOD-FO-06-03",
@@ -8335,9 +8777,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-010-MOD-FO-06-07",
@@ -8351,9 +8794,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-010-MOD-FO-06-08",
@@ -8367,9 +8811,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "VIEW-FO-06-010-MOD-FO-06-09",
@@ -8383,9 +8828,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-01-01",
@@ -8399,9 +8845,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-01-02",
@@ -8415,9 +8862,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-02-01",
@@ -8431,9 +8879,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-02-02",
@@ -8447,9 +8896,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-02-03",
@@ -8463,9 +8913,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-01",
@@ -8479,9 +8930,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-02",
@@ -8495,9 +8947,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-03",
@@ -8511,9 +8964,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-04",
@@ -8527,9 +8981,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-05",
@@ -8543,9 +8998,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-06",
@@ -8559,9 +9015,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-05-01",
@@ -8575,9 +9032,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-05-02",
@@ -8591,9 +9049,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-05-03",
@@ -8607,9 +9066,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-07-01",
@@ -8623,9 +9083,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-07-02",
@@ -8639,9 +9100,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-08-01",
@@ -8655,9 +9117,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-08-02",
@@ -8671,9 +9134,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-08-03",
@@ -8687,9 +9151,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-09-01",
@@ -8703,9 +9168,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-09-02",
@@ -8719,9 +9185,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-09-03",
@@ -8735,9 +9202,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-09-04",
@@ -8751,9 +9219,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-07",
@@ -8767,9 +9236,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-02-04",
@@ -8783,9 +9253,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-07-03",
@@ -8799,9 +9270,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-08-04",
@@ -8815,9 +9287,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-09-05",
@@ -8831,9 +9304,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-08",
@@ -8847,9 +9321,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-03-09",
@@ -8863,9 +9338,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-COMP-01",
@@ -8879,7 +9355,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-COMP-UI-FO-06-COMP-02",
@@ -8893,7 +9370,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-resource-server",
@@ -8907,9 +9385,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-resource-ui",
@@ -8923,9 +9402,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-availability-server",
@@ -8939,9 +9419,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-availability-ui",
@@ -8955,9 +9436,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-booking-server",
@@ -8971,9 +9453,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-booking-ui",
@@ -8987,9 +9470,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-policy-server",
@@ -9003,9 +9487,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-04"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-configuration-server",
@@ -9019,9 +9504,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-configuration-ui",
@@ -9035,9 +9521,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-reminder-server",
@@ -9051,9 +9538,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-06"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-confirmation-server",
@@ -9067,9 +9555,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-confirmation-ui",
@@ -9083,9 +9572,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-attendance-server",
@@ -9099,9 +9589,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-attendance-ui",
@@ -9115,9 +9606,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-waitlist-server",
@@ -9131,9 +9623,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-waitlist-ui",
@@ -9147,9 +9640,10 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-composition-contracts",
@@ -9163,7 +9657,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-composition-client",
@@ -9177,7 +9672,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-composition-ui",
@@ -9191,7 +9687,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-LIB-PKG-FO-06-composition-server",
@@ -9205,7 +9702,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-001",
@@ -9219,7 +9717,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-002",
@@ -9233,7 +9732,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-003",
@@ -9247,7 +9747,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-004",
@@ -9261,7 +9762,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-005",
@@ -9275,7 +9777,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-006",
@@ -9289,7 +9792,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-007",
@@ -9303,7 +9807,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-008",
@@ -9317,7 +9822,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-009",
@@ -9331,7 +9837,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "FIG-TREE-VIEW-FO-06-010",
@@ -9345,7 +9852,8 @@
       "flags": [
         "EDITORIAL_CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "focus"
     },
     {
       "id": "UI-FO-06-01-01/S01",
@@ -9359,9 +9867,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-01-01/S02",
@@ -9375,9 +9884,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-01-01/S03",
@@ -9391,9 +9901,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-01-02/S01",
@@ -9407,9 +9918,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-01-02/S02",
@@ -9423,9 +9935,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-01-02/S03",
@@ -9439,9 +9952,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-01"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-01/S01",
@@ -9455,9 +9969,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-01/S02",
@@ -9471,9 +9986,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-01/S03",
@@ -9487,9 +10003,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-02/S01",
@@ -9503,9 +10020,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-02/S02",
@@ -9519,9 +10037,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-02/S03",
@@ -9535,9 +10054,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-03/S01",
@@ -9551,9 +10071,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-03/S02",
@@ -9567,9 +10088,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-03/S03",
@@ -9583,9 +10105,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-01/S01",
@@ -9599,9 +10122,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-01/S02",
@@ -9615,9 +10139,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-01/S03",
@@ -9631,9 +10156,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-01/S04",
@@ -9647,9 +10173,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-02/S01",
@@ -9663,9 +10190,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-02/S02",
@@ -9679,9 +10207,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-02/S03",
@@ -9695,9 +10224,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-03/S01",
@@ -9711,9 +10241,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-03/S02",
@@ -9727,9 +10258,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-03/S03",
@@ -9743,9 +10275,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-03/S04",
@@ -9759,9 +10292,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-03/S05",
@@ -9775,9 +10309,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-04/S01",
@@ -9791,9 +10326,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-04/S02",
@@ -9807,9 +10343,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-04/S03",
@@ -9823,9 +10360,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-04/S04",
@@ -9839,9 +10377,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-05/S01",
@@ -9855,9 +10394,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-05/S02",
@@ -9871,9 +10411,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-05/S03",
@@ -9887,9 +10428,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-06/S01",
@@ -9903,9 +10445,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-06/S02",
@@ -9919,9 +10462,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-06/S03",
@@ -9935,9 +10479,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-01/S01",
@@ -9951,9 +10496,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-01/S02",
@@ -9967,9 +10513,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-01/S03",
@@ -9983,9 +10530,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-02/S01",
@@ -9999,9 +10547,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-02/S02",
@@ -10015,9 +10564,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-02/S03",
@@ -10031,9 +10581,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-03/S01",
@@ -10047,9 +10598,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-03/S02",
@@ -10063,9 +10615,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-05-03/S03",
@@ -10079,9 +10632,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-05"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-01/S01",
@@ -10095,9 +10649,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-01/S02",
@@ -10111,9 +10666,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-02/S01",
@@ -10127,9 +10683,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-02/S02",
@@ -10143,9 +10700,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-02/S03",
@@ -10159,9 +10717,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-02/S04",
@@ -10175,9 +10734,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-01/S01",
@@ -10191,9 +10751,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-01/S02",
@@ -10207,9 +10768,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-02/S01",
@@ -10223,9 +10785,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-02/S02",
@@ -10239,9 +10802,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-03/S01",
@@ -10255,9 +10819,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-03/S02",
@@ -10271,9 +10836,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-03/S03",
@@ -10287,9 +10853,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-03/S04",
@@ -10303,9 +10870,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-01/S01",
@@ -10319,9 +10887,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-01/S02",
@@ -10335,9 +10904,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-01/S03",
@@ -10351,9 +10921,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-02/S01",
@@ -10367,9 +10938,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-02/S02",
@@ -10383,9 +10955,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-02/S03",
@@ -10399,9 +10972,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-03/S01",
@@ -10415,9 +10989,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-03/S02",
@@ -10431,9 +11006,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-04/S01",
@@ -10447,9 +11023,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-04/S02",
@@ -10463,9 +11040,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-04/S03",
@@ -10479,9 +11057,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-07/S01",
@@ -10495,9 +11074,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-07/S02",
@@ -10511,9 +11091,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-04/S01",
@@ -10527,9 +11108,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-02-04/S02",
@@ -10543,9 +11125,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-02"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-03/S01",
@@ -10559,9 +11142,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-07-03/S02",
@@ -10575,9 +11159,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-07"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-04/S01",
@@ -10591,9 +11176,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-08-04/S02",
@@ -10607,9 +11193,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-08"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-05/S01",
@@ -10623,9 +11210,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-09-05/S02",
@@ -10639,9 +11227,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-09"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-08/S01",
@@ -10655,9 +11244,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-08/S02",
@@ -10671,9 +11261,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-08/S03",
@@ -10687,9 +11278,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-09/S01",
@@ -10703,9 +11295,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-09/S02",
@@ -10719,9 +11312,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-03-09/S03",
@@ -10735,9 +11329,10 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": [
+      "moduleIds": [
         "MOD-FO-06-03"
-      ]
+      ],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-COMP-01/S01",
@@ -10751,7 +11346,8 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-COMP-01/S02",
@@ -10765,7 +11361,8 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-COMP-01/S03",
@@ -10779,7 +11376,8 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-COMP-02/S01",
@@ -10793,7 +11391,8 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
     },
     {
       "id": "UI-FO-06-COMP-02/S02",
@@ -10807,7 +11406,8 @@
       "flags": [
         "CANDIDATE"
       ],
-      "ownerModuleIds": []
+      "moduleIds": [],
+      "moduleRelation": "parent-owner"
     }
   ]
 }

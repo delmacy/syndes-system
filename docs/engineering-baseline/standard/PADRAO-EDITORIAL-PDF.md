@@ -20,3 +20,6 @@ Esta decisão substitui a divisão em dez PDFs prevista na seção anterior, sem
 
 ## Composição editorial assistida e automação limitada
 A entrega única por bloco permanece. A revisão de projeto gráfico e a composição dos diagramas são editoriais, orientadas por marcadores nas fontes, não delegadas à renderização automática integral. Automação apenas para exportação das fontes, matrizes de planejamento, tarefas, sprints definidos, inventários e tabelas repetitivas. O PDF de leitura é composto e inspecionado a partir de uma revisão identificada, preservando todos os registros e a autoridade do Git. Referência piloto: DIRECAO-DE-ARTE-FO-06-v0.5.md.
+
+## Identificação semântica e árvores de composição
+Exibir ID estável + TAG; flags e relações de propriedade/participação separadas. Diagramas de tela, região, UI e elementos internos; pacote, componente, classe, porta e bibliotecas compartilhadas/externas; registrar exports observados e adapters pendentes. Piloto: FO-06/IDENTIFICACAO-E-COMPOSICAO-v0.5.md.
