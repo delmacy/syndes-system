@@ -1,0 +1,871 @@
+{
+  "revision": "0.5",
+  "source": "FO-06 edição integrada v0.4 pp. 40–48 e revisões Markdown v0.3/v0.4",
+  "note": "Alocação técnica candidata, não altera contrato original. CLS existentes preservados, inclusive IDs com mais de um símbolo; 47 CMP/UI é inventário candidato complementar, não contagem final de classes. Uma porta não equivale a serviço remoto; CLS-023 orquestra 03/08 sem assumir autoridade da ocupação; CLS-022 e CLS-003 alocados a Policy para validação em F00. CTR-013 autoridade Booking, orquestração Waitlist.",
+  "contracts": [
+    {
+      "id": "CTR-FO-06-001",
+      "operation": "scheduling.listAvailable.v1",
+      "authorityModuleId": "MOD-FO-06-02",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-002",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ],
+      "sourcePage": 40,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-002",
+      "operation": "scheduling.book.v1",
+      "authorityModuleId": "MOD-FO-06-03",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-002",
+        "TST-FO-06-003",
+        "TST-FO-06-005",
+        "TST-FO-06-006",
+        "TST-FO-06-029",
+        "TST-FO-06-031"
+      ],
+      "sourcePage": 40,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-003",
+      "operation": "scheduling.cancel.v1",
+      "authorityModuleId": "MOD-FO-06-03",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-004"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-018",
+        "TST-FO-06-033"
+      ],
+      "sourcePage": 40,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-004",
+      "operation": "scheduling.reschedule.v1",
+      "authorityModuleId": "MOD-FO-06-03",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-004",
+        "TST-FO-06-018",
+        "TST-FO-06-033"
+      ],
+      "sourcePage": 40,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-005",
+      "operation": "scheduling.bookingChanged.v1",
+      "authorityModuleId": "MOD-FO-06-03",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-008"
+      ],
+      "testIds": [
+        "TST-FO-06-006",
+        "TST-FO-06-009",
+        "TST-FO-06-018"
+      ],
+      "sourcePage": 40,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-006",
+      "operation": "scheduling.publishConfirmationPolicy.v1",
+      "authorityModuleId": "MOD-FO-06-05",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-010"
+      ],
+      "testIds": [
+        "TST-FO-06-013",
+        "TST-FO-06-021",
+        "TST-FO-06-022"
+      ],
+      "sourcePage": 43,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-007",
+      "operation": "scheduling.recordConfirmationResponse.v1",
+      "authorityModuleId": "MOD-FO-06-07",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-012"
+      ],
+      "testIds": [
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-019"
+      ],
+      "sourcePage": 43,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-008",
+      "operation": "scheduling.checkIn.v1",
+      "authorityModuleId": "MOD-FO-06-08",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-025"
+      ],
+      "sourcePage": 43,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-009",
+      "operation": "scheduling.classifyAttendance.v1",
+      "authorityModuleId": "MOD-FO-06-08",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-014"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-020"
+      ],
+      "sourcePage": 43,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-010",
+      "operation": "scheduling.getAttendance.v1",
+      "authorityModuleId": "MOD-FO-06-08",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-015",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-016",
+        "TST-FO-06-019",
+        "TST-FO-06-020"
+      ],
+      "sourcePage": 43,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-011",
+      "operation": "scheduling.attendanceChanged.v1",
+      "authorityModuleId": "MOD-FO-06-08",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-020",
+        "TST-FO-06-025"
+      ],
+      "sourcePage": 43,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-012",
+      "operation": "publishOptimizationPolicy",
+      "authorityModuleId": "MOD-FO-06-05",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-034",
+        "TST-FO-06-036"
+      ],
+      "sourcePage": 44,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-013",
+      "operation": "releaseEligibleSlot",
+      "authorityModuleId": "MOD-FO-06-03",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-031",
+        "TST-FO-06-032",
+        "TST-FO-06-034"
+      ],
+      "sourcePage": 44,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-014",
+      "operation": "manageWaitlist",
+      "authorityModuleId": "MOD-FO-06-09",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-020"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-036"
+      ],
+      "sourcePage": 44,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-015",
+      "operation": "listEligibleCandidates",
+      "authorityModuleId": "MOD-FO-06-09",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-021"
+      ],
+      "testIds": [
+        "TST-FO-06-027",
+        "TST-FO-06-028"
+      ],
+      "sourcePage": 44,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-016",
+      "operation": "issueSlotOffer",
+      "authorityModuleId": "MOD-FO-06-09",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-033"
+      ],
+      "sourcePage": 44,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-017",
+      "operation": "respondSlotOffer",
+      "authorityModuleId": "MOD-FO-06-09",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-033",
+        "TST-FO-06-034",
+        "TST-FO-06-036"
+      ],
+      "sourcePage": 44,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    },
+    {
+      "id": "CTR-FO-06-018",
+      "operation": "slotOptimizationChanged",
+      "authorityModuleId": "MOD-FO-06-09",
+      "contractPackageId": "PKG-FO-06-composition-contracts",
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019",
+        "RF-FO-06-022",
+        "RF-FO-06-023"
+      ],
+      "testIds": [
+        "TST-FO-06-031",
+        "TST-FO-06-032",
+        "TST-FO-06-035"
+      ],
+      "sourcePage": 44,
+      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+    }
+  ],
+  "classes": [
+    {
+      "id": "CLS-FO-06-001",
+      "symbol": "Booking",
+      "methods": "create(), cancel(), reschedule()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-002",
+      "symbol": "BookingPeriod",
+      "methods": "create(), overlaps()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001",
+        "CTR-FO-06-002",
+        "CTR-FO-06-004"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-003",
+      "symbol": "BookingPolicy",
+      "methods": "assertAllowed()",
+      "moduleIds": [
+        "MOD-FO-06-04"
+      ],
+      "packageIds": [
+        "PKG-FO-06-policy-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-004",
+      "symbol": "BookingRepositoryPort",
+      "methods": "findById(), insert(), update()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-03-02"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-005",
+      "symbol": "BookingUnitOfWork",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004",
+        "CTR-FO-06-013",
+        "CTR-FO-06-017"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-006",
+      "symbol": "CustomerLookupPort",
+      "methods": "findActive()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-007",
+      "symbol": "ServiceCatalogPort",
+      "methods": "findActive()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001",
+        "CTR-FO-06-002"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-008",
+      "symbol": "CreateBookingUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-009",
+      "symbol": "CancelBookingUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-003"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-010",
+      "symbol": "RescheduleBookingUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-004"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-011",
+      "symbol": "BookingController",
+      "methods": "book(), cancel(), reschedule()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-012",
+      "symbol": "BookingModule",
+      "methods": "registrar portas e implementações",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "packageIds": [
+        "PKG-FO-06-booking-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001",
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004",
+        "CTR-FO-06-005"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 45,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-013",
+      "symbol": "ConfirmationPolicy",
+      "methods": "evaluate()",
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "packageIds": [
+        "PKG-FO-06-confirmation-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-007"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-07-01"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-014",
+      "symbol": "ConfirmationPlanner",
+      "methods": "plan()",
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "packageIds": [
+        "PKG-FO-06-confirmation-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-007"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-07-02"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-015",
+      "symbol": "DispatchConfirmationUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-06"
+      ],
+      "packageIds": [
+        "PKG-FO-06-reminder-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-016",
+      "symbol": "RecordConfirmationResponseUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "packageIds": [
+        "PKG-FO-06-confirmation-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-017",
+      "symbol": "AttendanceRecord",
+      "methods": "checkIn(), classify(), correct()",
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "packageIds": [
+        "PKG-FO-06-attendance-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-008",
+        "CTR-FO-06-009",
+        "CTR-FO-06-011"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-018",
+      "symbol": "RegisterCheckInUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "packageIds": [
+        "PKG-FO-06-attendance-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-008"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-019",
+      "symbol": "ClassifyAttendanceUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "packageIds": [
+        "PKG-FO-06-attendance-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-009"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-020",
+      "symbol": "ConfirmationRepositoryPort / AttendanceRepositoryPort",
+      "methods": "persistência abstrata",
+      "moduleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ],
+      "packageIds": [
+        "PKG-FO-06-confirmation-server",
+        "PKG-FO-06-attendance-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007",
+        "CTR-FO-06-008",
+        "CTR-FO-06-009",
+        "CTR-FO-06-010"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-021",
+      "symbol": "ConfirmationChannelPort",
+      "methods": "send(), reconcile()",
+      "moduleIds": [
+        "MOD-FO-06-06"
+      ],
+      "packageIds": [
+        "PKG-FO-06-reminder-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007",
+        "CTR-FO-06-010"
+      ],
+      "candidateComponentIds": [],
+      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "sourcePage": 47,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-022",
+      "symbol": "SlotOptimizationPolicy",
+      "methods": "evaluate()",
+      "moduleIds": [
+        "MOD-FO-06-04"
+      ],
+      "packageIds": [
+        "PKG-FO-06-policy-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-012",
+        "CTR-FO-06-013"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-04-02"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 48,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-023",
+      "symbol": "ReleaseEligibleSlotUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "packageIds": [
+        "PKG-FO-06-waitlist-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-013"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-09-01"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 48,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-024",
+      "symbol": "WaitlistEntry / ManageWaitlistUseCase",
+      "methods": "interesse, retirada e expiração",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "packageIds": [
+        "PKG-FO-06-waitlist-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-014"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-09-02"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 48,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-025",
+      "symbol": "CandidateMatcher",
+      "methods": "rank()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "packageIds": [
+        "PKG-FO-06-waitlist-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-015"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-09-03"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 48,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-026",
+      "symbol": "IssueSlotOfferUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "packageIds": [
+        "PKG-FO-06-waitlist-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-016"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-09-04"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 48,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-027",
+      "symbol": "RespondSlotOfferUseCase",
+      "methods": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "packageIds": [
+        "PKG-FO-06-waitlist-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-017",
+        "CTR-FO-06-002"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-09-05"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 48,
+      "state": "specified-not-implemented"
+    },
+    {
+      "id": "CLS-FO-06-028",
+      "symbol": "WaitlistRepositoryPort / SlotOfferRepositoryPort",
+      "methods": "persistência abstrata",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "packageIds": [
+        "PKG-FO-06-waitlist-server"
+      ],
+      "contractIds": [
+        "CTR-FO-06-014",
+        "CTR-FO-06-016",
+        "CTR-FO-06-017"
+      ],
+      "candidateComponentIds": [
+        "CMP-FO-06-09-06",
+        "CMP-FO-06-09-07"
+      ],
+      "resolution": "partial-or-exact-symbol-match",
+      "sourcePage": 48,
+      "state": "specified-not-implemented"
+    }
+  ]
+}
