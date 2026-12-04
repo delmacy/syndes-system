@@ -9,7 +9,7 @@ from reportlab.platypus import SimpleDocTemplate, PageBreak, Spacer, Paragraph, 
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 from reportlab.pdfbase import pdfmetrics
-from render_fo06_review import ROOT, VOLUMES, ACCENTS, NORMAL, BOLD, styles, p, table, fiche, flow, display_value, visual_layout
+from render_fo06_review import ROOT, VOLUMES, ACCENTS, NORMAL, BOLD, styles as base_styles, p, table as base_table, fiche, flow as base_flow, display_value, visual_layout
 
 def read(root, name):
     return json.loads((root/name).read_text(encoding="utf-8"))
@@ -94,31 +94,55 @@ def tinted(accent,amount=.08):
     a=colors.HexColor(accent)
     return colors.Color(1-amount+amount*a.red,1-amount+amount*a.green,1-amount+amount*a.blue)
 
+def styles():
+    st=base_styles()
+    for key,size,lead,after in [("title",27,33,14),("head",17,22,9),("sub",12,16,6),("body",10.3,15.1,8),("small",8.3,11.6,5)]:
+        st[key].fontSize=size;st[key].leading=lead;st[key].spaceAfter=after
+    return st
+
+def table(rows,st,accent):
+    # Prefer a book-style table: no heavy grid; meaningful column widths.
+    n=len(rows[0])
+    weights=[.25,.75] if n==2 else [.23,.47,.30] if n==3 else [.19,.40,.27,.14] if n==4 else [1/n]*n
+    head=ParagraphStyle("TableHead",fontName=BOLD,fontSize=8.8,leading=12,textColor=colors.black)
+    body=ParagraphStyle("TableBody",fontName=NORMAL,fontSize=8.7,leading=12.2,textColor=colors.black,splitLongWords=True)
+    t=Table([[p(display_value(x),head if i==0 else body) for x in row] for i,row in enumerate(rows)],colWidths=[490*w for w in weights],repeatRows=1,hAlign="LEFT")
+    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),tinted(accent,.14)),("LINEABOVE",(0,0),(-1,0),1.2,colors.HexColor(accent)),
+        ("LINEBELOW",(0,0),(-1,0),.65,colors.HexColor(accent)),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f7f8f7")]),
+        ("LINEBELOW",(0,1),(-1,-1),.25,colors.HexColor("#d9dedb")),("VALIGN",(0,0),(-1,-1),"TOP"),
+        ("LEFTPADDING",(0,0),(-1,-1),8),("RIGHTPADDING",(0,0),(-1,-1),8),("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),7)]))
+    return t
+
 def editorial_card(title,fields,st,accent):
-    # A readable document card, not a printout of a database record.
-    label_style=ParagraphStyle("CardLabel",fontName=BOLD,fontSize=7.7,leading=10,textColor=colors.black,spaceAfter=2)
-    value_style=ParagraphStyle("CardValue",fontName=NORMAL,fontSize=9.1,leading=13,textColor=colors.black,spaceAfter=4,splitLongWords=True)
-    head_style=ParagraphStyle("CardTitle",fontName=BOLD,fontSize=11.5,leading=15,textColor=colors.black,spaceAfter=0)
-    focus={"Responsabilidade","Requisito","Aceite","Cenário","Oráculo","Interface","Estados / invariantes","Operação","Resolução"}
-    primary=[(k,v) for k,v in fields if k in focus]
-    other=[(k,v) for k,v in fields if k not in focus]
-    rows=[[p(title,head_style),""]]; spans=[("SPAN",(0,0),(1,0))]
+    """Editorial anatomy: identity, behavior, implementation, traceability."""
+    label=ParagraphStyle("Field",fontName=BOLD,fontSize=7.8,leading=10,textColor=colors.black,spaceAfter=3)
+    value=ParagraphStyle("Value",fontName=NORMAL,fontSize=9.4,leading=13.6,textColor=colors.black,spaceAfter=2,splitLongWords=True)
+    heading=ParagraphStyle("Record",fontName=BOLD,fontSize=14,leading=18,textColor=colors.black,spaceAfter=5,splitLongWords=True)
+    identity,symbol=(title.split(" — ",1)+[""])[:2] if " — " in title else (title,"")
+    items=[p(identity,label),p(symbol or identity,heading)]
+    primary={"Responsabilidade","Requisito","Aceite","Cenário","Oráculo","Interface","Estados / invariantes","Operação","Resolução"}
+    refs={"Requisitos","Contratos","Testes","Vistas","Tarefas","Componentes","Origem","Alocação"}
     def field(k,v):
-        return [p(k.upper(),label_style),p(display_value(v),value_style)]
-    for k,v in primary:
-        rows.append([field(k,v),""]);spans.append(("SPAN",(0,len(rows)-1),(1,len(rows)-1)))
-    for k,v in other:
-        # A full-width metadata line preserves long paths and reference sets.
-        rows.append([p(k,label_style),p(display_value(v),value_style)])
-    t=Table(rows,colWidths=[112,378],hAlign="LEFT",splitByRow=1)
-    col=colors.HexColor(accent)
-    t.setStyle(TableStyle(spans+[("BACKGROUND",(0,0),(-1,0),tinted(accent,.17)),
-        ("BACKGROUND",(0,1),(-1,-1),tinted(accent,.025)),("BOX",(0,0),(-1,-1),.5,tinted(accent,.4)),
-        ("LINEBEFORE",(0,0),(0,-1),2.3,col),("LINEBELOW",(0,0),(-1,0),.7,col),
-        ("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),10),("RIGHTPADDING",(0,0),(-1,-1),9),
-        ("TOPPADDING",(0,0),(-1,0),9),("BOTTOMPADDING",(0,0),(-1,0),9),
-        ("TOPPADDING",(0,1),(-1,-1),3),("BOTTOMPADDING",(0,1),(-1,-1),3)]))
-    return KeepTogether([t,Spacer(1,12)])
+        return [p(k,label),p(display_value(v),value)]
+    def band(title):
+        q=ParagraphStyle("Group",fontName=BOLD,fontSize=8.5,leading=12,textColor=colors.black,spaceBefore=4,spaceAfter=5)
+        return p(title,q)
+    for k,v in fields:
+        if k in primary:items.extend(field(k,v))
+    for caption,group in [("IMPLEMENTAÇÃO E CONTEXTO",[(k,v) for k,v in fields if k not in primary|refs]),("RASTREABILIDADE",[(k,v) for k,v in fields if k in refs])]:
+        if not group:continue
+        items.append(band(caption))
+        rows=[]
+        for k,v in group:
+            rows.append([p(k,label),p(display_value(v),value)])
+        t=Table(rows,colWidths=[104,352],hAlign="LEFT")
+        t.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),6),
+          ("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),4),("LINEBELOW",(0,0),(-1,-1),.25,colors.HexColor("#e1e5e2"))]))
+        items.append(t)
+    t=Table([[items]],colWidths=[490],hAlign="LEFT")
+    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,-1),colors.white),("LINEABOVE",(0,0),(-1,-1),2,colors.HexColor(accent)),
+        ("LINEBELOW",(0,0),(-1,-1),.65,colors.HexColor("#c9d2ce")),("LEFTPADDING",(0,0),(-1,-1),16),("RIGHTPADDING",(0,0),(-1,-1),16),("TOPPADDING",(0,0),(-1,-1),13),("BOTTOMPADDING",(0,0),(-1,-1),13)]))
+    return KeepTogether([t,Spacer(1,16)])
 
 def cards(rows,title,idfield,fields,st,accent):
     out=[p(title,st["head"])]
@@ -129,14 +153,22 @@ def cards(rows,title,idfield,fields,st,accent):
     return out
 
 def part_panel(number,title,subtitle,accent):
-    d=Drawing(490,210)
-    c=colors.HexColor(accent)
-    d.add(Rect(0,0,490,210,rx=7,ry=7,fillColor=tinted(accent,.08),strokeColor=None))
-    d.add(Rect(0,0,12,210,fillColor=c,strokeColor=None))
-    d.add(String(26,180,"SYNDES  /  FRONT OFFICE",fontName=BOLD,fontSize=10,fillColor=colors.black))
-    d.add(String(26,103,number,fontName=BOLD,fontSize=62,fillColor=c))
-    d.add(String(26,62,title,fontName=BOLD,fontSize=24,fillColor=colors.black))
-    d.add(String(26,34,subtitle,fontName=NORMAL,fontSize=9,fillColor=colors.black))
+    d=Drawing(490,262)
+    col=colors.HexColor(accent); pale=tinted(accent,.075)
+    d.add(Rect(0,0,490,262,fillColor=pale,strokeColor=None))
+    d.add(Rect(0,254,490,8,fillColor=col,strokeColor=None))
+    d.add(String(24,226,"SYNDES   /   FRONT OFFICE",fontName=BOLD,fontSize=11,fillColor=colors.black))
+    d.add(String(24,144,number,fontName=BOLD,fontSize=69,fillColor=col))
+    d.add(Line(24,125,466,125,strokeColor=col,strokeWidth=.85))
+    # Split technical identity from human-readable heading.
+    if " — " in title:
+        code,name=title.split(" — ",1)
+        d.add(String(24,103,code,fontName=BOLD,fontSize=10,fillColor=colors.black))
+    else:
+        name=title
+    d.add(String(24,68,name,fontName=BOLD,fontSize=28,fillColor=colors.black))
+    d.add(String(24,37,subtitle,fontName=NORMAL,fontSize=10.3,fillColor=colors.black))
+    d.add(String(24,13,"MANUAL DE ENGENHARIA  /  AS-DESIGNED",fontName=BOLD,fontSize=7.5,fillColor=colors.black))
     return d
 
 PF=[("name","Nome"),("proposedPath","Caminho candidato"),("proposedPublicExports","Exports"),("packageDependencies","Dependências locais"),("externalDependencies","Dependências externas"),("consumer","Consumidores"),("state","Estado")]
@@ -173,11 +205,11 @@ def main():
         panel=part_panel(number,title,sub,ACCENTS[1] if current_part=="overview" else ACCENTS[2])
         nav(panel,"part-"+current_part,title,0,current_label,ACCENTS[1])
         return [panel,Spacer(1,12),p("As-Designed candidato • G00 pendente • não comprova implementação",st["small"]),
-          p("Nesta parte",st["head"])]+[Paragraph(f'<link href="#{current_part}-chapter-{i+1:02}" color="#000000">{i+1:02}  {html.escape(v)}</link>',st["body"]) for i,v in enumerate(VOLUMES)]
+          p("Nesta parte",st["head"])]+[Paragraph(f'<link href="#{current_part}-chapter-{i+1:02}" color="#000000"><b>{i+1:02}</b>   {html.escape(v)}</link>',st["body"]) for i,v in enumerate(VOLUMES)]
     def section(i):
         title=f"{i:02} / {VOLUMES[i-1]}"
         heading=nav(p(title,st["title"]),f"{current_part}-chapter-{i:02}",title,1,current_label,ACCENTS[i-1])
-        band=Drawing(490,11);band.add(Rect(0,5,490,4,rx=2,ry=2,fillColor=colors.HexColor(ACCENTS[i-1]),strokeColor=None))
+        band=Drawing(490,24);band.add(Rect(0,0,490,24,fillColor=tinted(ACCENTS[i-1],.11),strokeColor=None));band.add(Rect(0,0,5,24,fillColor=colors.HexColor(ACCENTS[i-1]),strokeColor=None));band.add(String(12,8,"PERSPECTIVA  "+str(i).zfill(2)+"  /  "+current_label,fontName=BOLD,fontSize=8.3,fillColor=colors.black))
         return [PageBreak(),band,Spacer(1,8),heading,Spacer(1,8)]
     def tasks(rows,accent):
         return [p("Tarefas — escopos de impacto, não atribuição exclusiva",st["head"]),
@@ -201,9 +233,11 @@ def main():
         doc=NavigableDoc(str(path),pagesize=A4,leftMargin=16*mm,rightMargin=16*mm,topMargin=19*mm,bottomMargin=18*mm,title="FO-06 — Manual integrado",author="Syndes")
         def frame(c,d):
             w,h=A4; accent=colors.HexColor(getattr(d,"accent",ACCENTS[2]))
-            c.setFillColor(accent);c.rect(0,h-8*mm,w,8*mm,fill=1,stroke=0)
-            c.setFillColor(colors.white);c.setFont(BOLD,8)
-            c.drawString(16*mm,h-5*mm,"SYNDES / "+getattr(d,"part_label","FO-06"))
+            c.setFillColor(accent);c.rect(16*mm,h-11*mm,2*mm,5*mm,fill=1,stroke=0)
+            c.setFillColor(colors.black);c.setFont(BOLD,8.2)
+            c.drawString(20*mm,h-9*mm,"SYNDES / "+getattr(d,"part_label","FO-06"))
+            c.setStrokeColor(colors.HexColor("#d5dad7"));c.line(16*mm,h-13*mm,w-16*mm,h-13*mm)
+            c.line(16*mm,14*mm,w-16*mm,14*mm)
             c.setFillColor(colors.black);c.setFont(NORMAL,7)
             c.drawString(16*mm,10*mm,"v"+revision+" | "+commit[:10]+" | proposta")
             c.drawRightString(w-16*mm,10*mm,str(d.page))
