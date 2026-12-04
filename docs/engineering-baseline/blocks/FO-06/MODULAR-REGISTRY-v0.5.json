@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": "0.1",
+  "blockId": "FO-06",
+  "revision": "0.5",
+  "status": "candidate-not-implemented",
+  "canonicalRule": "IDs existentes MOD e VIEW preservados; nomes PKG/UI/CMP candidatos; null significa pendente, não ausência comprovada.",
+  "modules": [
+    {
+      "id": "MOD-FO-06-01",
+      "name": "resource",
+      "responsibility": "Recursos exclusivos e profissionais",
+      "state": "planned",
+      "ui": "candidate",
+      "uiJustification": null
+    },
+    {
+      "id": "MOD-FO-06-02",
+      "name": "availability",
+      "responsibility": "Disponibilidade e bloqueios",
+      "state": "planned",
+      "ui": "candidate",
+      "uiJustification": null
+    },
+    {
+      "id": "MOD-FO-06-03",
+      "name": "booking",
+      "responsibility": "Reservas e autoridade da ocupação",
+      "state": "planned",
+      "ui": "candidate",
+      "uiJustification": null
+    },
+    {
+      "id": "MOD-FO-06-04",
+      "name": "policy",
+      "responsibility": "Políticas e elegibilidade",
+      "state": "planned",
+      "ui": "not-applicable-direct-ui",
+      "uiJustification": "Exposto por composição/configuração; sem pacote UI próprio no recorte inicial."
+    },
+    {
+      "id": "MOD-FO-06-05",
+      "name": "configuration",
+      "responsibility": "Configuração versionada",
+      "state": "planned",
+      "ui": "candidate",
+      "uiJustification": null
+    },
+    {
+      "id": "MOD-FO-06-06",
+      "name": "reminder",
+      "responsibility": "Planejamento e reconciliação de lembretes",
+      "state": "planned",
+      "ui": "not-applicable-direct-ui",
+      "uiJustification": "Exposto por composição/configuração; sem pacote UI próprio no recorte inicial."
+    },
+    {
+      "id": "MOD-FO-06-07",
+      "name": "confirmation",
+      "responsibility": "Intenção e revisão",
+      "state": "planned",
+      "ui": "candidate",
+      "uiJustification": null
+    },
+    {
+      "id": "MOD-FO-06-08",
+      "name": "attendance",
+      "responsibility": "Chegada e classificação",
+      "state": "planned",
+      "ui": "candidate",
+      "uiJustification": null
+    },
+    {
+      "id": "MOD-FO-06-09",
+      "name": "waitlist",
+      "responsibility": "Fila e otimização de horários",
+      "state": "planned",
+      "ui": "candidate",
+      "uiJustification": null
+    }
+  ],
+  "packages": [
+    {
+      "id": "PKG-FO-06-resource-server",
+      "moduleId": "MOD-FO-06-01",
+      "name": "@syndes/fo06-resource-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-resource-ui",
+      "moduleId": "MOD-FO-06-01",
+      "name": "@syndes/fo06-resource-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-availability-server",
+      "moduleId": "MOD-FO-06-02",
+      "name": "@syndes/fo06-availability-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-availability-ui",
+      "moduleId": "MOD-FO-06-02",
+      "name": "@syndes/fo06-availability-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-booking-server",
+      "moduleId": "MOD-FO-06-03",
+      "name": "@syndes/fo06-booking-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-booking-ui",
+      "moduleId": "MOD-FO-06-03",
+      "name": "@syndes/fo06-booking-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-policy-server",
+      "moduleId": "MOD-FO-06-04",
+      "name": "@syndes/fo06-policy-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-configuration-server",
+      "moduleId": "MOD-FO-06-05",
+      "name": "@syndes/fo06-configuration-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-configuration-ui",
+      "moduleId": "MOD-FO-06-05",
+      "name": "@syndes/fo06-configuration-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-reminder-server",
+      "moduleId": "MOD-FO-06-06",
+      "name": "@syndes/fo06-reminder-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-confirmation-server",
+      "moduleId": "MOD-FO-06-07",
+      "name": "@syndes/fo06-confirmation-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-confirmation-ui",
+      "moduleId": "MOD-FO-06-07",
+      "name": "@syndes/fo06-confirmation-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-attendance-server",
+      "moduleId": "MOD-FO-06-08",
+      "name": "@syndes/fo06-attendance-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-attendance-ui",
+      "moduleId": "MOD-FO-06-08",
+      "name": "@syndes/fo06-attendance-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-waitlist-server",
+      "moduleId": "MOD-FO-06-09",
+      "name": "@syndes/fo06-waitlist-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-waitlist-ui",
+      "moduleId": "MOD-FO-06-09",
+      "name": "@syndes/fo06-waitlist-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-composition-contracts",
+      "moduleId": null,
+      "owner": "FO-06 composition",
+      "name": "@syndes/fo06-contracts",
+      "type": "contracts",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-composition-client",
+      "moduleId": null,
+      "owner": "FO-06 composition",
+      "name": "@syndes/fo06-client",
+      "type": "client",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-composition-ui",
+      "moduleId": null,
+      "owner": "FO-06 composition",
+      "name": "@syndes/fo06-ui",
+      "type": "ui",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    },
+    {
+      "id": "PKG-FO-06-composition-server",
+      "moduleId": null,
+      "owner": "FO-06 composition",
+      "name": "@syndes/fo06-server",
+      "type": "server",
+      "state": "candidate",
+      "version": null,
+      "path": null,
+      "exports": null,
+      "dependencies": null
+    }
+  ],
+  "components": [
+    {
+      "id": "UI-FO-06-01-01",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "symbol": "ResourceSelector",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-003",
+        "VIEW-FO-06-005",
+        "VIEW-FO-06-006"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-01-02",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "symbol": "ResourceEditor",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-005"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-01-01",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-server",
+      "symbol": "ResourceService",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-01-02",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-server",
+      "symbol": "ResourceRepositoryPort",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-02-01",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "symbol": "AvailabilityGrid",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-003"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-02-02",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "symbol": "AvailabilityRulesEditor",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-005",
+        "VIEW-FO-06-006"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-02-03",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "symbol": "BlockEditor",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-005"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-02-01",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-server",
+      "symbol": "AvailabilityService",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-02-02",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-server",
+      "symbol": "AvailabilityRepositoryPort",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-01",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "symbol": "BookingCalendar",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-02",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "symbol": "BookingCard",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-03",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "symbol": "BookingForm",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-003"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-04",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "symbol": "RescheduleDialog",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-05",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "symbol": "CancelBookingDialog",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-004"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-03-06",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "symbol": "BookingDetails",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-004"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-03-01",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-server",
+      "symbol": "BookingService",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-03-02",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-server",
+      "symbol": "BookingRepositoryPort",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-04-01",
+      "moduleId": "MOD-FO-06-04",
+      "packageId": "PKG-FO-06-policy-server",
+      "symbol": "PolicyEvaluator",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-04-02",
+      "moduleId": "MOD-FO-06-04",
+      "packageId": "PKG-FO-06-policy-server",
+      "symbol": "SlotOptimizationPolicy",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-05-01",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "symbol": "ConfigurationWizard",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-006"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-05-02",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "symbol": "PolicySettingsForm",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-006"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-05-03",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "symbol": "PublishConfigurationDialog",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-006"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-05-01",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-server",
+      "symbol": "ConfigurationService",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-05-02",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-server",
+      "symbol": "ConfigurationRepositoryPort",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-06-01",
+      "moduleId": "MOD-FO-06-06",
+      "packageId": "PKG-FO-06-reminder-server",
+      "symbol": "ReminderPlanner",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-06-02",
+      "moduleId": "MOD-FO-06-06",
+      "packageId": "PKG-FO-06-reminder-server",
+      "symbol": "ReminderDispatcher",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-07-01",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "symbol": "ConfirmationBadge",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-07-02",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "symbol": "ConfirmationPanel",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-007"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-07-01",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-server",
+      "symbol": "ConfirmationPolicy",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-07-02",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-server",
+      "symbol": "ConfirmationPlanner",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-07-03",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-server",
+      "symbol": "ConfirmationService",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-08-01",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "symbol": "AttendanceBadge",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-08-02",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "symbol": "CheckInAction",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-004",
+        "VIEW-FO-06-008"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-08-03",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "symbol": "AttendancePanel",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-008"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-08-01",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-server",
+      "symbol": "AttendanceService",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-08-02",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-server",
+      "symbol": "CheckInUseCase",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-09-01",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "symbol": "WaitlistPanel",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-009"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-09-02",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "symbol": "SlotOfferDialog",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-009"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-09-03",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "symbol": "SlotEligibilityBadge",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004",
+        "VIEW-FO-06-009"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "UI-FO-06-09-04",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "symbol": "ReleaseSlotDialog",
+      "state": "candidate",
+      "consumers": [
+        "VIEW-FO-06-004",
+        "VIEW-FO-06-009"
+      ],
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-09-01",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "symbol": "ReleaseEligibleSlotUseCase",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-09-02",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "symbol": "ManageWaitlistUseCase",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-09-03",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "symbol": "CandidateMatcher",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-09-04",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "symbol": "IssueSlotOfferUseCase",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-09-05",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "symbol": "RespondSlotOfferUseCase",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-09-06",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "symbol": "WaitlistRepositoryPort",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    },
+    {
+      "id": "CMP-FO-06-09-07",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "symbol": "SlotOfferRepositoryPort",
+      "state": "candidate",
+      "existingClassRef": null,
+      "contractRefs": null,
+      "testRefs": null,
+      "path": null
+    }
+  ],
+  "views": [
+    {
+      "id": "VIEW-FO-06-001",
+      "name": "Dashboard",
+      "componentIds": [],
+      "compositionStatus": "pending-projection-ownership",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-002",
+      "name": "Agenda",
+      "componentIds": [
+        "UI-FO-06-01-01",
+        "UI-FO-06-02-01",
+        "UI-FO-06-03-01",
+        "UI-FO-06-03-02",
+        "UI-FO-06-03-04",
+        "UI-FO-06-07-01",
+        "UI-FO-06-08-01",
+        "UI-FO-06-09-03"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-003",
+      "name": "Nova reserva",
+      "componentIds": [
+        "UI-FO-06-01-01",
+        "UI-FO-06-02-01",
+        "UI-FO-06-03-03"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-004",
+      "name": "Detalhe da reserva",
+      "componentIds": [
+        "UI-FO-06-03-04",
+        "UI-FO-06-03-05",
+        "UI-FO-06-03-06",
+        "UI-FO-06-07-01",
+        "UI-FO-06-08-01",
+        "UI-FO-06-08-02",
+        "UI-FO-06-09-03",
+        "UI-FO-06-09-04"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-005",
+      "name": "Recursos e disponibilidade",
+      "componentIds": [
+        "UI-FO-06-01-01",
+        "UI-FO-06-01-02",
+        "UI-FO-06-02-02",
+        "UI-FO-06-02-03"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-006",
+      "name": "Wizard",
+      "componentIds": [
+        "UI-FO-06-01-01",
+        "UI-FO-06-02-02",
+        "UI-FO-06-05-01",
+        "UI-FO-06-05-02",
+        "UI-FO-06-05-03"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-007",
+      "name": "Pré-confirmações",
+      "componentIds": [
+        "UI-FO-06-07-02"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-008",
+      "name": "Check-in",
+      "componentIds": [
+        "UI-FO-06-08-02",
+        "UI-FO-06-08-03"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-009",
+      "name": "Fila e encaixe",
+      "componentIds": [
+        "UI-FO-06-09-01",
+        "UI-FO-06-09-02",
+        "UI-FO-06-09-03",
+        "UI-FO-06-09-04"
+      ],
+      "compositionStatus": "partial-candidate",
+      "globalShell": true
+    },
+    {
+      "id": "VIEW-FO-06-010",
+      "name": "Indicadores",
+      "componentIds": [],
+      "compositionStatus": "pending-projection-ownership",
+      "globalShell": true
+    }
+  ],
+  "releases": [],
+  "coverage": {
+    "requirements": {
+      "expected": 23,
+      "fullyMapped": false
+    },
+    "tests": {
+      "expected": 36,
+      "fullyMapped": false
+    },
+    "tasks": {
+      "expected": 98,
+      "fullyMapped": false
+    },
+    "workPackages": {
+      "expected": 29,
+      "fullyMapped": false
+    }
+  },
+  "pending": [
+    "Importar texto-base v0.2 e fontes EAP/tasks e diagramas ausentes",
+    "Reconciliar componentes candidatos com CLS e contratos existentes",
+    "Completar propriedade de indicadores/dashboard e mapas das dez vistas",
+    "Validar paths, exports e dependências com implementação",
+    "Reconciliar todos os vínculos RF/TST/TASK em F00; nenhum gate aprovado"
+  ]
+}
