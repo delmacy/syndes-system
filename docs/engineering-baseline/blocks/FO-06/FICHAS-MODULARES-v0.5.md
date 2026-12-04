@@ -3,6 +3,7 @@
 04/12/2026. As-Designed candidato; G00 pendente. Referências geradas a partir de MODULAR-REGISTRY-v0.5.json, RASTREABILIDADE-RF-TST-v0.5.json e RASTREABILIDADE-TASKS-v0.5.json. As fichas não alteram regras canônicas anteriores; divergências exigem reconciliação. Nenhum pacote publicado, código testado ou deploy declarado. Os vínculos de tarefas são escopos de impacto, não autorização de modificar todos os pacotes.
 
 ## MOD-FO-06-01 — resource
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-01 -->
 <!-- DESIGN: id=FIG-FO06-M01; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-01-comportamento.svg; context=assets/svg/modules/mod-01-contexto.svg -->
 
 ### V01 — Negócio
@@ -58,6 +59,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Disponibilidade de recurso, falha de referência externa; não confundir com ocupação. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-02 — availability
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-02 -->
 <!-- DESIGN: id=FIG-FO06-M02; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-02-comportamento.svg; context=assets/svg/modules/mod-02-contexto.svg -->
 
 ### V01 — Negócio
@@ -121,6 +123,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Latência de consulta, conflitos e indisponibilidade de dependência. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-03 — booking
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-03 -->
 <!-- DESIGN: id=FIG-FO06-M03; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-03-comportamento.svg; context=assets/svg/modules/mod-03-contexto.svg -->
 
 ### V01 — Negócio
@@ -215,6 +218,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Conflito, falha transacional, revisão obsoleta, atraso outbox, tempo de commit. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-04 — policy
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-04 -->
 <!-- DESIGN: id=FIG-FO06-M04; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-04-comportamento.svg; context=assets/svg/modules/mod-04-contexto.svg -->
 
 ### V01 — Negócio
@@ -271,6 +275,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Versão da política e razão da decisão; regra inválida bloqueia ação. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-05 — configuration
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-05 -->
 <!-- DESIGN: id=FIG-FO06-M05; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-05-comportamento.svg; context=assets/svg/modules/mod-05-contexto.svg -->
 
 ### V01 — Negócio
@@ -332,6 +337,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Falha de validação/publicação, revisão de configuração e auditoria. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-06 — reminder
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-06 -->
 <!-- DESIGN: id=FIG-FO06-M06; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-06-comportamento.svg; context=assets/svg/modules/mod-06-contexto.svg -->
 
 ### V01 — Negócio
@@ -389,6 +395,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Atraso do worker, tentativa lógica, erro/timeout e callback obsoleto. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-07 — confirmation
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-07 -->
 <!-- DESIGN: id=FIG-FO06-M07; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-07-comportamento.svg; context=assets/svg/modules/mod-07-contexto.svg -->
 
 ### V01 — Negócio
@@ -458,6 +465,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Expiração, intenção obsoleta, falha de entrega, divergência de revisão. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-08 — attendance
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-08 -->
 <!-- DESIGN: id=FIG-FO06-M08; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-08-comportamento.svg; context=assets/svg/modules/mod-08-contexto.svg -->
 
 ### V01 — Negócio
@@ -525,6 +533,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Conflito de revisão, tentativa duplicada, não classificados e correções. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-09 — waitlist
+<!-- DESIGN: mode=editorial; source=COMPOSICAO-INTERNA-v0.5.json; intent=árvore de UI e biblioteca por módulo; focus=MOD-FO-06-09 -->
 <!-- DESIGN: id=FIG-FO06-M09; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI; output=svg; asset=assets/svg/modules/mod-09-comportamento.svg; context=assets/svg/modules/mod-09-contexto.svg -->
 
 ### V01 — Negócio

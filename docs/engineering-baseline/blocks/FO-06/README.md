@@ -63,3 +63,6 @@ A entrega impressa passa a ser **um único PDF integrado por partes**: Overview 
 
 ## Direção editorial
 [Direção de arte e marcadores](DIRECAO-DE-ARTE-FO-06-v0.5.md). O PDF integrado passa a ser composto editorialmente; CI publica dados e matrizes repetitivas, não substitui o documento de leitura. A apresentação não altera o estado de engenharia.
+
+## Identificação semântica e composição
+[Catálogo de identificadores](CATALOGO-IDENTIFICADORES-v0.5.json) e [composição interna](COMPOSICAO-INTERNA-v0.5.json). [Norma local](IDENTIFICACAO-E-COMPOSICAO-v0.5.md). IDs históricos preservados; slots e escolhas de composição candidatos.
