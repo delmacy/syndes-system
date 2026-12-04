@@ -1,0 +1,576 @@
+# FO-06 — Fichas de engenharia por módulo v0.5
+
+04/12/2026. As-Designed candidato; G00 pendente. Referências geradas a partir de MODULAR-REGISTRY-v0.5.json, RASTREABILIDADE-RF-TST-v0.5.json e RASTREABILIDADE-TASKS-v0.5.json. As fichas não alteram regras canônicas anteriores; divergências exigem reconciliação. Nenhum pacote publicado, código testado ou deploy declarado. Os vínculos de tarefas são escopos de impacto, não autorização de modificar todos os pacotes.
+
+## MOD-FO-06-01 — resource
+
+### V01 — Negócio
+Responsabilidade: Recursos exclusivos e profissionais. Atores: Gestor/operador autorizado. Limite: Gestor publica somente configuração válida; consulta não autoriza reserva.
+
+Requisitos: RF-FO-06-001, RF-FO-06-002, RF-FO-06-006, RF-FO-06-007, RF-FO-06-021.
+
+### V02 — Arquitetura
+Autoridade de dados: Resource, vínculo de serviço e referência de profissional; autoridade da identidade permanece externa.
+Provedores lógicos: CORE/IAM, FO-05. Consumidores: Availability, Configuration, Booking. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["CORE/IAM, FO-05"] --> M["resource"]
+  M --> C["Availability, Configuration, Booking"]
+```
+
+### V03 — Engenharia
+Invariante: Validar escopo, serviço, recurso exclusivo; não duplicar pessoa.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-resource-server | server | não publicado |
+| @syndes/fo06-resource-ui | ui | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| UI-FO-06-01-01 | ResourceSelector | @syndes/fo06-resource-ui |
+| UI-FO-06-01-02 | ResourceEditor | @syndes/fo06-resource-ui |
+| CMP-FO-06-01-01 | ResourceService | @syndes/fo06-resource-server |
+| CMP-FO-06-01-02 | ResourceRepositoryPort | @syndes/fo06-resource-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+ResourceSelector e ResourceEditor; VIEW-005 e seletores da agenda/wizard.
+- ResourceSelector: VIEW-FO-06-002, VIEW-FO-06-003, VIEW-FO-06-005, VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- ResourceEditor: VIEW-FO-06-005; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.1, 1.3.2, 1.3.3, 1.3.5, 1.4.1, 1.4.2, 1.4.4, 1.6.2, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-007 | Retoma; sem publicação parcial |
+| TST-FO-06-012 | Operação acessível e compreensível |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Disponibilidade de recurso, falha de referência externa; não confundir com ocupação. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-02 — availability
+
+### V01 — Negócio
+Responsabilidade: Disponibilidade e bloqueios. Atores: Operador/consumidor via canal autorizado. Limite: Calendário de recursos individuais; projeção consolidada autorizada.
+
+Requisitos: RF-FO-06-001, RF-FO-06-002, RF-FO-06-003, RF-FO-06-005, RF-FO-06-006, RF-FO-06-007, RF-FO-06-021.
+
+### V02 — Arquitetura
+Autoridade de dados: Regras e exceções de disponibilidade; não possui ocupação.
+Provedores lógicos: Resource, Policy, projeção Booking. Consumidores: Booking, Waitlist, Configuration. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Resource, Policy, projeção Booking"] --> M["availability"]
+  M --> C["Booking, Waitlist, Configuration"]
+```
+
+### V03 — Engenharia
+Invariante: Calcular janela por recurso e zona, compatibilidade, bloqueios; consulta não garante reserva.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-availability-server | server | não publicado |
+| @syndes/fo06-availability-ui | ui | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| UI-FO-06-02-01 | AvailabilityGrid | @syndes/fo06-availability-ui |
+| UI-FO-06-02-02 | AvailabilityRulesEditor | @syndes/fo06-availability-ui |
+| UI-FO-06-02-03 | BlockEditor | @syndes/fo06-availability-ui |
+| CMP-FO-06-02-01 | AvailabilityService | @syndes/fo06-availability-server |
+| CMP-FO-06-02-02 | AvailabilityRepositoryPort | @syndes/fo06-availability-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+AvailabilityGrid, AvailabilityRulesEditor, BlockEditor.
+- AvailabilityGrid: VIEW-FO-06-002, VIEW-FO-06-003; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- AvailabilityRulesEditor: VIEW-FO-06-005, VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- BlockEditor: VIEW-FO-06-005; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.4, 1.6.2, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-007 | Retoma; sem publicação parcial |
+| TST-FO-06-008 | Ambiente/meta definidos e evidência |
+| TST-FO-06-011 | Erro explícito, sem reserva falsa |
+| TST-FO-06-012 | Operação acessível e compreensível |
+| TST-FO-06-027 | 15/20 cabem; 30 não; revalida |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Latência de consulta, conflitos e indisponibilidade de dependência. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-03 — booking
+
+### V01 — Negócio
+Responsabilidade: Reservas e autoridade da ocupação. Atores: Operador/consumidor/worker autorizado. Limite: Não liberar por silêncio sem política; coordenação 03/08/09 na mesma UoW quando aplicável.
+
+Requisitos: RF-FO-06-003, RF-FO-06-004, RF-FO-06-005, RF-FO-06-006, RF-FO-06-008, RF-FO-06-009, RF-FO-06-011, RF-FO-06-012, RF-FO-06-013, RF-FO-06-014, RF-FO-06-016, RF-FO-06-018, RF-FO-06-019, RF-FO-06-022, RF-FO-06-023.
+
+### V02 — Arquitetura
+Autoridade de dados: Booking, histórico da ocupação, revisão e resultado idempotente; autoridade exclusiva de ocupação.
+Provedores lógicos: Availability, Policy, CORE/UoW/outbox, FO-02/05. Consumidores: Confirmation, Attendance, Reminder, Waitlist, UI. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Availability, Policy, CORE/UoW/outbox, FO-02/05"] --> M["booking"]
+  M --> C["Confirmation, Attendance, Reminder, Waitlist, UI"]
+```
+
+### V03 — Engenharia
+Invariante: Revalidar intervalo no commit; impedir sobreposição; preservar original se reagendamento falhar; mesma chave/fingerprint para UNKNOWN.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-booking-server | server | não publicado |
+| @syndes/fo06-booking-ui | ui | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| UI-FO-06-03-01 | BookingCalendar | @syndes/fo06-booking-ui |
+| UI-FO-06-03-02 | BookingCard | @syndes/fo06-booking-ui |
+| UI-FO-06-03-03 | BookingForm | @syndes/fo06-booking-ui |
+| UI-FO-06-03-04 | RescheduleDialog | @syndes/fo06-booking-ui |
+| UI-FO-06-03-05 | CancelBookingDialog | @syndes/fo06-booking-ui |
+| UI-FO-06-03-06 | BookingDetails | @syndes/fo06-booking-ui |
+| CMP-FO-06-03-01 | BookingService | @syndes/fo06-booking-server |
+| CMP-FO-06-03-02 | BookingRepositoryPort | @syndes/fo06-booking-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+Calendário, cartões, formulário, reagendamento, cancelamento e detalhes.
+- BookingCalendar: VIEW-FO-06-002; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- BookingCard: VIEW-FO-06-002; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- BookingForm: VIEW-FO-06-003; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- RescheduleDialog: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- CancelBookingDialog: VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- BookingDetails: VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.6.1, 1.6.3, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-001 | Uma reserva, histórico e resultado coerentes |
+| TST-FO-06-002 | No máximo uma ativa no intervalo |
+| TST-FO-06-003 | Mesmo resultado; conteúdo diferente rejeitado |
+| TST-FO-06-004 | Original preservado |
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-006 | Commit único; falha de envio não desfaz |
+| TST-FO-06-009 | Falha visível, reserva preservada |
+| TST-FO-06-010 | Histórico e autorização |
+| TST-FO-06-011 | Erro explícito, sem reserva falsa |
+| TST-FO-06-012 | Operação acessível e compreensível |
+| TST-FO-06-014 | Reconciliar; reserva preservada |
+| TST-FO-06-015 | Um efeito válido; antigo não altera |
+| TST-FO-06-016 | Reserva mantida até comando válido |
+| TST-FO-06-017 | Intenção distinta; estado único |
+| TST-FO-06-018 | Suprime futuro; resposta velha rejeitada |
+| TST-FO-06-019 | Negar sem vazamento |
+| TST-FO-06-023 | Não liberar sem condições |
+| TST-FO-06-024 | Antes não; no limite só elegível |
+| TST-FO-06-025 | Um efeito compatível; sem reocupação |
+| TST-FO-06-029 | No máximo uma reserva nova |
+| TST-FO-06-030 | Rejeitar inválida; replay seguro |
+| TST-FO-06-031 | Mesma chave; nenhuma duplicação |
+| TST-FO-06-032 | Nova opção sem sobreposição |
+| TST-FO-06-033 | Suprimir obsoleto, sem resposta falsa |
+| TST-FO-06-034 | Negar na ação; fake não produtivo |
+| TST-FO-06-035 | Só commits; não dupla contagem |
+| TST-FO-06-036 | Teclado, estados e UNKNOWN legíveis |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Conflito, falha transacional, revisão obsoleta, atraso outbox, tempo de commit. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-04 — policy
+
+### V01 — Negócio
+Responsabilidade: Políticas e elegibilidade. Atores: Gestor define; domínio avalia. Limite: Tolerâncias e prioridades sem defaults inventados; configuração não equivale a autorização.
+
+Requisitos: RF-FO-06-002, RF-FO-06-003, RF-FO-06-004, RF-FO-06-005, RF-FO-06-007, RF-FO-06-010, RF-FO-06-014, RF-FO-06-017, RF-FO-06-018, RF-FO-06-019, RF-FO-06-021.
+
+### V02 — Arquitetura
+Autoridade de dados: Políticas vigentes e critérios de decisão; publicação pertence a Configuration.
+Provedores lógicos: Configuração publicada, contexto e clock. Consumidores: Availability, Booking, Confirmation, Attendance, Waitlist. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Configuração publicada, contexto e clock"] --> M["policy"]
+  M --> C["Availability, Booking, Confirmation, Attendance, Waitlist"]
+```
+
+### V03 — Engenharia
+Invariante: Negar por padrão, avaliar vigência e elegibilidade sem mutação de reservas.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-policy-server | server | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| CMP-FO-06-04-01 | PolicyEvaluator | @syndes/fo06-policy-server |
+| CMP-FO-06-04-02 | SlotOptimizationPolicy | @syndes/fo06-policy-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+N/A direta: parâmetros exibidos por Configuration; decisões por consumidores.
+Não aplicável à UI própria; composição exibe informações e configurações por outros módulos.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.4, 1.6.1, 1.6.2, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-007 | Retoma; sem publicação parcial |
+| TST-FO-06-011 | Erro explícito, sem reserva falsa |
+| TST-FO-06-021 | Política válida ou supressão |
+| TST-FO-06-023 | Não liberar sem condições |
+| TST-FO-06-024 | Antes não; no limite só elegível |
+| TST-FO-06-027 | 15/20 cabem; 30 não; revalida |
+| TST-FO-06-028 | Ordenação determinística |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Versão da política e razão da decisão; regra inválida bloqueia ação. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-05 — configuration
+
+### V01 — Negócio
+Responsabilidade: Configuração versionada. Atores: Gestor autorizado. Limite: Não definir herança entre workspaces antes de decisão; versões explícitas.
+
+Requisitos: RF-FO-06-001, RF-FO-06-007, RF-FO-06-010, RF-FO-06-017.
+
+### V02 — Arquitetura
+Autoridade de dados: Rascunhos, revisão e publicação da configuração; entidades dos módulos permanecem sob seus proprietários.
+Provedores lógicos: Resource, Availability, Policy, CORE/IAM. Consumidores: Módulos consumidores de configuração. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Resource, Availability, Policy, CORE/IAM"] --> M["configuration"]
+  M --> C["Módulos consumidores de configuração"]
+```
+
+### V03 — Engenharia
+Invariante: Validar, retomar rascunho e publicar sem estado parcial; autorização revalidada.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-configuration-server | server | não publicado |
+| @syndes/fo06-configuration-ui | ui | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| UI-FO-06-05-01 | ConfigurationWizard | @syndes/fo06-configuration-ui |
+| UI-FO-06-05-02 | PolicySettingsForm | @syndes/fo06-configuration-ui |
+| UI-FO-06-05-03 | PublishConfigurationDialog | @syndes/fo06-configuration-ui |
+| CMP-FO-06-05-01 | ConfigurationService | @syndes/fo06-configuration-server |
+| CMP-FO-06-05-02 | ConfigurationRepositoryPort | @syndes/fo06-configuration-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+ConfigurationWizard, PolicySettingsForm e PublishConfigurationDialog.
+- ConfigurationWizard: VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- PolicySettingsForm: VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- PublishConfigurationDialog: VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.3, 1.3.5, 1.4.1, 1.4.2, 1.4.4, 1.6.1, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-007 | Retoma; sem publicação parcial |
+| TST-FO-06-012 | Operação acessível e compreensível |
+| TST-FO-06-022 | Teclado, rótulo e dados mínimos |
+| TST-FO-06-023 | Não liberar sem condições |
+| TST-FO-06-034 | Negar na ação; fake não produtivo |
+| TST-FO-06-036 | Teclado, estados e UNKNOWN legíveis |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Falha de validação/publicação, revisão de configuração e auditoria. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-06 — reminder
+
+### V01 — Negócio
+Responsabilidade: Planejamento e reconciliação de lembretes. Atores: Worker/gestor autorizado. Limite: Sem mensagem real no lab; fake deve preservar semântica.
+
+Requisitos: RF-FO-06-008, RF-FO-06-009, RF-FO-06-011, RF-FO-06-015, RF-FO-06-022.
+
+### V02 — Arquitetura
+Autoridade de dados: Jobs lógicos e reconciliação de comunicação; FO-01 é autoridade do transporte.
+Provedores lógicos: Booking, clock, scheduler/outbox, FO-01. Consumidores: Confirmation e consumidores de status. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Booking, clock, scheduler/outbox, FO-01"] --> M["reminder"]
+  M --> C["Confirmation e consumidores de status"]
+```
+
+### V03 — Engenharia
+Invariante: Revalidar revisão, prazo e habilitação; deduplicar; falha de entrega não cancela reserva.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-reminder-server | server | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| CMP-FO-06-06-01 | ReminderPlanner | @syndes/fo06-reminder-server |
+| CMP-FO-06-06-02 | ReminderDispatcher | @syndes/fo06-reminder-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+N/A direta: status nas vistas Confirmation/Configuration.
+Não aplicável à UI própria; composição exibe informações e configurações por outros módulos.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.5.1, 1.5.2, 1.5.4, 1.6.3, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-006 | Commit único; falha de envio não desfaz |
+| TST-FO-06-009 | Falha visível, reserva preservada |
+| TST-FO-06-013 | 15h/10h; um disparo elegível |
+| TST-FO-06-014 | Reconciliar; reserva preservada |
+| TST-FO-06-018 | Suprime futuro; resposta velha rejeitada |
+| TST-FO-06-021 | Política válida ou supressão |
+| TST-FO-06-022 | Teclado, rótulo e dados mínimos |
+| TST-FO-06-033 | Suprimir obsoleto, sem resposta falsa |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Atraso do worker, tentativa lógica, erro/timeout e callback obsoleto. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-07 — confirmation
+
+### V01 — Negócio
+Responsabilidade: Intenção e revisão. Atores: Consumidor/operador/worker autorizado. Limite: Silêncio não classifica ausência; preservar estado e histórico separados.
+
+Requisitos: RF-FO-06-010, RF-FO-06-011, RF-FO-06-012, RF-FO-06-015, RF-FO-06-018.
+
+### V02 — Arquitetura
+Autoridade de dados: Intenção de comparecer, revisão, prazo e vínculo da solicitação; não é presença.
+Provedores lógicos: Booking, Reminder, Policy, FO-01. Consumidores: Attendance, Waitlist, composição UI. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Booking, Reminder, Policy, FO-01"] --> M["confirmation"]
+  M --> C["Attendance, Waitlist, composição UI"]
+```
+
+### V03 — Engenharia
+Invariante: Responder uma vez por revisão; recusa segue fluxo autorizado; confirmação válida remove condição antes de liberação.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-confirmation-server | server | não publicado |
+| @syndes/fo06-confirmation-ui | ui | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| UI-FO-06-07-01 | ConfirmationBadge | @syndes/fo06-confirmation-ui |
+| UI-FO-06-07-02 | ConfirmationPanel | @syndes/fo06-confirmation-ui |
+| CMP-FO-06-07-01 | ConfirmationPolicy | @syndes/fo06-confirmation-server |
+| CMP-FO-06-07-02 | ConfirmationPlanner | @syndes/fo06-confirmation-server |
+| CMP-FO-06-07-03 | ConfirmationService | @syndes/fo06-confirmation-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+ConfirmationBadge e ConfirmationPanel.
+- ConfirmationBadge: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- ConfirmationPanel: VIEW-FO-06-007; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.5.2, 1.5.4, 1.6.1, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-013 | 15h/10h; um disparo elegível |
+| TST-FO-06-014 | Reconciliar; reserva preservada |
+| TST-FO-06-015 | Um efeito válido; antigo não altera |
+| TST-FO-06-016 | Reserva mantida até comando válido |
+| TST-FO-06-017 | Intenção distinta; estado único |
+| TST-FO-06-018 | Suprime futuro; resposta velha rejeitada |
+| TST-FO-06-019 | Negar sem vazamento |
+| TST-FO-06-021 | Política válida ou supressão |
+| TST-FO-06-022 | Teclado, rótulo e dados mínimos |
+| TST-FO-06-023 | Não liberar sem condições |
+| TST-FO-06-033 | Suprimir obsoleto, sem resposta falsa |
+| TST-FO-06-036 | Teclado, estados e UNKNOWN legíveis |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Expiração, intenção obsoleta, falha de entrega, divergência de revisão. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-08 — attendance
+
+### V01 — Negócio
+Responsabilidade: Chegada e classificação. Atores: Operador autorizado/worker conforme política. Limite: Chegada posterior à liberação não restaura ocupação.
+
+Requisitos: RF-FO-06-013, RF-FO-06-014, RF-FO-06-016, RF-FO-06-019, RF-FO-06-023.
+
+### V02 — Arquitetura
+Autoridade de dados: Check-in, classificação de comparecimento e correções; não é autoridade de ocupação.
+Provedores lógicos: Booking, Policy, CORE/UoW. Consumidores: Waitlist, projeções e UI. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Booking, Policy, CORE/UoW"] --> M["attendance"]
+  M --> C["Waitlist, projeções e UI"]
+```
+
+### V03 — Engenharia
+Invariante: Chegada efetiva, motivo de correção, ausência só conforme regra; corrida com liberação serializada.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-attendance-server | server | não publicado |
+| @syndes/fo06-attendance-ui | ui | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| UI-FO-06-08-01 | AttendanceBadge | @syndes/fo06-attendance-ui |
+| UI-FO-06-08-02 | CheckInAction | @syndes/fo06-attendance-ui |
+| UI-FO-06-08-03 | AttendancePanel | @syndes/fo06-attendance-ui |
+| CMP-FO-06-08-01 | AttendanceService | @syndes/fo06-attendance-server |
+| CMP-FO-06-08-02 | CheckInUseCase | @syndes/fo06-attendance-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+AttendanceBadge, CheckInAction e AttendancePanel.
+- AttendanceBadge: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- CheckInAction: VIEW-FO-06-004, VIEW-FO-06-008; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- AttendancePanel: VIEW-FO-06-008; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.5.3, 1.5.4, 1.6.1, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-017 | Intenção distinta; estado único |
+| TST-FO-06-019 | Negar sem vazamento |
+| TST-FO-06-020 | Motivo e histórico; denominadores corretos |
+| TST-FO-06-024 | Antes não; no limite só elegível |
+| TST-FO-06-025 | Um efeito compatível; sem reocupação |
+| TST-FO-06-031 | Mesma chave; nenhuma duplicação |
+| TST-FO-06-032 | Nova opção sem sobreposição |
+| TST-FO-06-035 | Só commits; não dupla contagem |
+| TST-FO-06-036 | Teclado, estados e UNKNOWN legíveis |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Conflito de revisão, tentativa duplicada, não classificados e correções. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## MOD-FO-06-09 — waitlist
+
+### V01 — Negócio
+Responsabilidade: Fila e otimização de horários. Atores: Gestor/operador/consumidor/worker autorizado. Limite: Desativado por padrão; não criar overbooking; sem aviso confiável não liberar automaticamente.
+
+Requisitos: RF-FO-06-017, RF-FO-06-018, RF-FO-06-019, RF-FO-06-020, RF-FO-06-021, RF-FO-06-022, RF-FO-06-023.
+
+### V02 — Arquitetura
+Autoridade de dados: Fila, interesse, oferta e elegibilidade; Booking permanece autoridade da reserva.
+Provedores lógicos: Resource, Availability, Policy, Booking, Attendance, Confirmation, Reminder. Consumidores: Agenda, indicadores, comunicação por FO-01. Relações via contrato/porta; não equivalem a imports nem acesso direto a tabelas.
+
+```mermaid
+flowchart LR
+  P["Resource, Availability, Policy, Booking, Attendance, Confirmation, Reminder"] --> M["waitlist"]
+  M --> C["Agenda, indicadores, comunicação por FO-01"]
+```
+
+### V03 — Engenharia
+Invariante: Oferta não ocupa horário; revalidar prazo, janela e autoridade; aceite cria Booking e atualiza fila atomicamente.
+
+| Pacote candidato | Tipo | Estado |
+|---|---|---|
+| @syndes/fo06-waitlist-server | server | não publicado |
+| @syndes/fo06-waitlist-ui | ui | não publicado |
+
+| ID candidato | Símbolo | Pacote |
+|---|---|---|
+| UI-FO-06-09-01 | WaitlistPanel | @syndes/fo06-waitlist-ui |
+| UI-FO-06-09-02 | SlotOfferDialog | @syndes/fo06-waitlist-ui |
+| UI-FO-06-09-03 | SlotEligibilityBadge | @syndes/fo06-waitlist-ui |
+| UI-FO-06-09-04 | ReleaseSlotDialog | @syndes/fo06-waitlist-ui |
+| CMP-FO-06-09-01 | ReleaseEligibleSlotUseCase | @syndes/fo06-waitlist-server |
+| CMP-FO-06-09-02 | ManageWaitlistUseCase | @syndes/fo06-waitlist-server |
+| CMP-FO-06-09-03 | CandidateMatcher | @syndes/fo06-waitlist-server |
+| CMP-FO-06-09-04 | IssueSlotOfferUseCase | @syndes/fo06-waitlist-server |
+| CMP-FO-06-09-05 | RespondSlotOfferUseCase | @syndes/fo06-waitlist-server |
+| CMP-FO-06-09-06 | WaitlistRepositoryPort | @syndes/fo06-waitlist-server |
+| CMP-FO-06-09-07 | SlotOfferRepositoryPort | @syndes/fo06-waitlist-server |
+
+Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+
+### V04 — Design
+WaitlistPanel, SlotOfferDialog, SlotEligibilityBadge, ReleaseSlotDialog.
+- WaitlistPanel: VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- SlotOfferDialog: VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- SlotEligibilityBadge: VIEW-FO-06-002, VIEW-FO-06-004, VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+- ReleaseSlotDialog: VIEW-FO-06-004, VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+### V05 — Gerenciamento
+Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
+
+### V06 — Qualidade
+| Cenário | Oráculo |
+|---|---|
+| TST-FO-06-005 | Negado sem alteração/vazamento |
+| TST-FO-06-023 | Não liberar sem condições |
+| TST-FO-06-024 | Antes não; no limite só elegível |
+| TST-FO-06-025 | Um efeito compatível; sem reocupação |
+| TST-FO-06-026 | Retirada/expiração; isolamento |
+| TST-FO-06-027 | 15/20 cabem; 30 não; revalida |
+| TST-FO-06-028 | Ordenação determinística |
+| TST-FO-06-029 | No máximo uma reserva nova |
+| TST-FO-06-030 | Rejeitar inválida; replay seguro |
+| TST-FO-06-031 | Mesma chave; nenhuma duplicação |
+| TST-FO-06-032 | Nova opção sem sobreposição |
+| TST-FO-06-033 | Suprimir obsoleto, sem resposta falsa |
+| TST-FO-06-034 | Negar na ação; fake não produtivo |
+| TST-FO-06-035 | Só commits; não dupla contagem |
+| TST-FO-06-036 | Teclado, estados e UNKNOWN legíveis |
+
+Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertura documental não prova conformidade.
+
+### V07 — Operação
+Sinais de diagnóstico: Ofertas expiradas, conflitos, tempo recuperado sem dupla contagem; falha de worker. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
