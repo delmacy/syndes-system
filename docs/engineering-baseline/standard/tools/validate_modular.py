@@ -77,6 +77,8 @@ def validate(root):
         if not row.get("componentIds"):
             errors.append("unallocated historical class: " + row["classId"])
         verify([row], "componentIds", "components")
+        if set(row["componentIds"]) != set(cls_index.get(row["classId"], {}).get("candidateComponentIds", [])):
+            errors.append("historical class link drift: " + row["classId"])
         for cid in row["componentIds"]:
             if components.get(cid, {}).get("moduleId") not in cls_index.get(row["classId"], {}).get("moduleIds", []):
                 errors.append("historical class ownership: " + row["classId"])
