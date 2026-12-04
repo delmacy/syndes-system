@@ -9,12 +9,12 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, LongTable, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, LongTable, TableStyle, KeepTogether
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
 
 ROOT = Path(__file__).resolve().parents[4]
 VOLUMES = ["Negócio e Produto", "Arquitetura", "Engenharia", "Design", "Gerenciamento", "Qualidade", "Operação e Sustentação"]
-ACCENTS = ["#16803d","#2563eb","#9333ea","#be185d","#b45309","#0e7490","#475569"]
+ACCENTS = ["#725d48","#1f4864","#1f5f44","#725283","#967437","#39747c","#535d66"]
 RANGES = [(7,12),(13,20),(21,49),(50,64),(65,131),(132,148),(149,157)]
 FONTDIR = Path("/usr/share/fonts/truetype/dejavu")
 NORMAL, BOLD = "Helvetica", "Helvetica-Bold"
@@ -139,6 +139,80 @@ def visual_layout(view, registry, technical=False):
                 d.add(Line(x0+6,y0+8+k*9,x0+rw-6,y0+8+k*9,strokeColor=colors.HexColor("#cbd5e1"),strokeWidth=.5))
     return d
 
+def divider(index, name, accent):
+    d=Drawing(490,690)
+    c=colors.HexColor(accent)
+    d.add(Rect(2,2,486,686,rx=12,ry=12,fillColor=c,strokeColor=None))
+    d.add(String(24,645,"SYNDES",fontName=BOLD,fontSize=15,fillColor=colors.white))
+    d.add(String(24,435,f"{index:02}",fontName=BOLD,fontSize=96,fillColor=colors.white))
+    d.add(String(24,382,name,fontName=BOLD,fontSize=22,fillColor=colors.white))
+    d.add(String(24,349,"FO-06 | Central de Agendamento",fontName=NORMAL,fontSize=12,fillColor=colors.white))
+    d.add(Line(24,72,466,72,strokeColor=colors.white,strokeWidth=.6))
+    d.add(String(24,49,"DOCUMENTAÇÃO MODULAR • V0.5",fontName=NORMAL,fontSize=9,fillColor=colors.white))
+    return d
+
+def display_value(value):
+    if value is None: return "Pendente ou não aplicável conforme registro"
+    if isinstance(value,list): return "; ".join(display_value(x) for x in value) if value else "Nenhum vínculo declarado"
+    if isinstance(value,dict): return "; ".join(f"{k}: {display_value(v)}" for k,v in value.items())
+    return str(value)
+
+def fiche(title,fields,st,accent):
+    rows=[["Campo","Especificação"]]+[[k,display_value(v)] for k,v in fields]
+    if len(rows)==1: return [p(title,st["sub"])]
+    t=LongTable([[p(x,st["small"]) for x in row] for row in rows],colWidths=[125,365],repeatRows=1,hAlign="LEFT")
+    a=colors.HexColor(accent)
+    tint=colors.Color(.87+.13*a.red,.87+.13*a.green,.87+.13*a.blue)
+    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),tint),("LINEABOVE",(0,0),(-1,0),1.2,a),
+       ("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f5f6f5")]),
+       ("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)]))
+    return [KeepTogether([p(title,st["sub"]),t,Spacer(1,8)])]
+
+def typed_records(title, data, key, primary, labels, st, accent):
+    out=[p(title,st["head"])]
+    for row in data[key]:
+        out+=fiche(str(row[primary])+" — "+str(row.get("symbol",row.get("name",row.get("title",row.get("operation",""))))),
+            [(label,row.get(field)) for field,label in labels],st,accent)
+    return out
+
+def modular_cards(root, registry, design, index, st, accent):
+    load=lambda filename:json.loads((root/filename).read_text(encoding="utf-8"))
+    detail=load("DETALHAMENTO-COMPONENTES-v0.5.json")
+    plan=load("IMPLEMENTACAO-PACOTES-v0.5.json")
+    rt=load("RASTREABILIDADE-RF-TST-v0.5.json")
+    cc=load("RASTREABILIDADE-CTR-CLS-v0.5.json")
+    tasks=load("RASTREABILIDADE-TASKS-v0.5.json")
+    result=[]
+    if index==1:
+        result+=typed_records("Inventário de módulos",registry,"modules","id",[("name","Módulo"),("responsibility","Responsabilidade"),("ui","Interface"),("uiJustification","Justificativa"),("state","Estado")],st,accent)
+    if index==2:
+        result += [p("Grafo de dependências de pacotes — matriz dirigida",st["head"]),table([["Pacote","Dependências declaradas"]]+[[x["name"],display_value(x["packageDependencies"])] for x in plan["packages"]],st,accent)]
+    if index==3:
+        result+=typed_records("Fichas de implementação dos pacotes",plan,"packages","packageId",[("name","Nome"),("proposedPath","Caminho"),("proposedPublicExports","Exports"),("packageDependencies","Dependências locais"),("externalDependencies","Dependências externas"),("consumer","Consumidor"),("state","Estado")],st,accent)
+        result+=typed_records("Fichas técnicas dos componentes",detail,"components","componentId",[("moduleId","Proprietário"),("packageId","Pacote"),("proposedSource","Caminho"),("responsibility","Responsabilidade"),("interfaceCandidate","Interface candidata"),("statesOrInvariant","Estados e invariantes"),("requirementIds","Requisitos"),("contractIds","Contratos"),("testIds","Testes"),("viewIds","Vistas"),("state","Estado")],st,accent)
+        result+=typed_records("Classes históricas",detail,"classes","classId",[("symbol","Símbolo"),("methodNames","Métodos"),("moduleIds","Módulos"),("componentIds","Componentes"),("resolution","Resolução")],st,accent)
+        result+=typed_records("Requisitos funcionais",rt,"requirements","id",[("title","Obrigação"),("acceptance","Aceite"),("moduleIds","Módulos"),("sourcePage","Página de origem"),("allocationStatus","Alocação")],st,accent)
+        result+=typed_records("Contratos públicos",cc,"contracts","id",[("operation","Operação"),("authorityModuleId","Autoridade"),("contractPackageId","Pacote"),("requirementIds","Requisitos"),("testIds","Testes"),("sourcePage","Página de origem"),("allocationStatus","Alocação")],st,accent)
+        result+=flow((root/"CONTRATOS-DADOS-MIGRACOES-v0.5.md").read_text(encoding="utf-8"),st,accent)
+    if index==4:
+        ui={"components":[x for x in detail["components"] if x["componentId"].startswith("UI-")]}
+        result+=typed_records("Fichas dos componentes visuais",ui,"components","componentId",[("moduleId","Proprietário"),("packageId","Pacote"),("responsibility","Responsabilidade"),("interfaceCandidate","Props e ações"),("statesOrInvariant","Estados"),("viewIds","Vistas"),("testIds","Testes")],st,accent)
+    if index==5:
+        groups={}
+        for x in tasks["tasks"]:
+            key=(x["scope"],tuple(x["moduleIds"]),tuple(x["packageIds"]))
+            groups.setdefault(key,[]).append(x["taskId"])
+        result+=[p("Escopos de impacto das tarefas",st["head"]),p(tasks["rule"],st["body"])]
+        for n,((scope,modules,packages),ids) in enumerate(groups.items(),1):
+            result+=fiche(f"Escopo {n:02}",[("Natureza",scope),("Módulos",list(modules)),("Pacotes",list(packages)),("Tarefas",ids)],st,accent)
+    if index==6:
+        result+=typed_records("Fichas dos 36 cenários de teste",rt,"tests","id",[("title","Cenário"),("oracle","Oráculo"),("moduleIds","Módulos"),("requirementIds","Requisitos"),("taskIds","Tarefas"),("profile","Perfil"),("executionStatus","Execução"),("sourcePage","Página de origem"),("allocationStatus","Alocação")],st,accent)
+        audit=load("AUDITORIA-ESTRUTURAL-v0.5.json")
+        result+=fiche("Auditoria estrutural",list(audit.items()),st,accent)
+    if index==7:
+        result+=flow((root/"RELEASES-COMPATIBILIDADE-v0.5.md").read_text(encoding="utf-8"),st,accent)
+    return result
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--output",type=Path,required=True)
@@ -164,7 +238,7 @@ def main():
         parts=re.split(r"<PARSED TEXT FOR PAGE:\s*(\d+)\s*/\s*157>",f.read_text(encoding="utf-8"))
         for k in range(1,len(parts)-1,2):archive[int(parts[k])]=parts[k+1].strip()
     for i,(name,accent,span) in enumerate(zip(VOLUMES,ACCENTS,RANGES),1):
-        story+=[PageBreak(),ownership_map([f"VOLUME {i:02} — {name}"],accent),p(name,st["title"]),p("Visão por módulo — revisão v0.5",st["head"])]
+        story+=[PageBreak(),divider(i,name,accent),PageBreak(),p(name,st["title"]),p("Visão por módulo — revisão v0.5",st["head"])]
         for b in blocks:
             match=re.search(rf"(?ms)^### V{i:02} — .*?\n(.*?)(?=^### V\d\d — |\Z)",b)
             if match:
@@ -179,28 +253,14 @@ def main():
                         visual_layout(view,registry,True),p("A geometria é compartilhada; cores e IDs identificam regiões, não autoridade de dados. Regiões com múltiplos módulos têm legenda no inventário.",st["small"])]
             story+=[PageBreak(),p("Inventário de propriedade e composição",st["head"])]
             story+=flow((root/"DESIGN-MAPAS-FO-06-v0.5.md").read_text(encoding="utf-8"),st,accent)
-        story+=[PageBreak(),p("Referência histórica recuperada",st["head"]),
-                p("Texto da edição v0.4, sem gráficos originais. Não altera a precedência das revisões.",st["body"])]
-        for n in range(span[0],span[1]+1):
-            story.append(p(f"Página de origem {n}",st["sub"]))
-            for ln in archive.get(n,"Sem texto recuperado; verificar fonte visual/editável.").splitlines():
-                if ln.strip():story.append(p(ln,st["small"]))
-    story+=[PageBreak(),p("Apêndice técnico",st["title"]),p("Introdução histórica recuperada (p. 1–6)",st["head"])]
-    for n in range(1,7):
-        story.append(p(f"Página de origem {n}",st["sub"]))
-        for ln in archive.get(n,"Sem texto recuperado.").splitlines():
-            if ln.strip():story.append(p(ln,st["small"]))
-    for f in [root.parent.parent/"standard/V00-STD-003.md",root/"COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md",root/"CONTRATOS-DADOS-MIGRACOES-v0.5.md",root/"RELEASES-COMPATIBILIDADE-v0.5.md"]:
-        story+=[PageBreak(),p(f.name,st["head"])];story+=flow(f.read_text(encoding="utf-8"),st,ACCENTS[-1])
-    for filename in ["MODULAR-REGISTRY-v0.5.json","IMPLEMENTACAO-PACOTES-v0.5.json","RASTREABILIDADE-RF-TST-v0.5.json","RASTREABILIDADE-CTR-CLS-v0.5.json","RASTREABILIDADE-TASKS-v0.5.json","DETALHAMENTO-COMPONENTES-v0.5.json","DESIGN-REGIOES-v0.5.json","AUDITORIA-ESTRUTURAL-v0.5.json"]:
-        story+=[PageBreak(),p(filename,st["head"])]
-        for key,value in json.loads((root/filename).read_text(encoding="utf-8")).items():
-            if isinstance(value,list) and value and isinstance(value[0],dict):
-                story.append(p(key,st["sub"]))
-                for row in value:
-                    story.append(p(row.get("id",row.get("taskId",row.get("packageId","Registro"))),st["sub"]))
-                    for k,v in row.items():story.append(p(k+": "+json.dumps(v,ensure_ascii=False),st["small"]))
-            else:story.append(p(key+": "+json.dumps(value,ensure_ascii=False),st["small"]))
+        story+=[PageBreak()]
+        story+=modular_cards(root,registry,design,i,st,accent)
+    story+=[PageBreak(),p("Normas e referências",st["title"])]
+    for f in [root.parent.parent/"standard/V00-STD-003.md",root.parent.parent/"standard/PADRAO-EDITORIAL-PDF.md",root/"COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md"]:
+        story+=[p(f.name,st["head"])];story+=flow(f.read_text(encoding="utf-8"),st,ACCENTS[-1])
+    story+=[PageBreak(),p("Arquivo histórico — limitação explícita",st["title"]),
+        p("A edição v0.4 visual não foi incorporada ao checkout como fonte editável. O texto recuperado de 150 páginas permanece em historical-v04, com paginação de origem, para auditoria; esta renderização não reproduz os desenhos históricos. A representação visual integral depende da recuperação das fontes editáveis. Não substituir a edição histórica por um dump de extração.",st["body"]),
+        table([["Volume","Faixa de origem v0.4"]]+[[name,f"{lo}–{hi}"] for name,(lo,hi) in zip(VOLUMES,RANGES)],st,ACCENTS[-1])]
     args.output.parent.mkdir(parents=True,exist_ok=True)
     doc=SimpleDocTemplate(str(args.output),pagesize=A4,leftMargin=16*mm,rightMargin=16*mm,topMargin=18*mm,bottomMargin=18*mm,title="Syndes FO-06 — Caderno de revisão modular",author="Syndes")
     def footer(c,d):
