@@ -1,0 +1,33 @@
+name: FO-06 documentation review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'docs/engineering-baseline/**'
+      - '.github/workflows/fo06-document-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'docs/fo06-modularizacao-v05'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate documentation
+        run: python docs/engineering-baseline/standard/tools/validate_modular.py docs/engineering-baseline/blocks/FO-06
+      - name: Install PDF renderer
+        run: python -m pip install reportlab==4.2.5
+      - name: Generate review PDF (not homologated)
+        run: python docs/engineering-baseline/standard/tools/render_fo06_review.py --output artifacts/Syndes_FO06_Revisao_Modular_v0.5.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FO06-document-review
+          path: artifacts/Syndes_FO06_Revisao_Modular_v0.5.pdf
+          if-no-files-found: error
