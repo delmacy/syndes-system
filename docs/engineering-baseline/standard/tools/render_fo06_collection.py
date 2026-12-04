@@ -73,6 +73,9 @@ def highlight(view, reg, mid):
     return d
 
 class NavigableDoc(SimpleDocTemplate):
+    def afterPage(self):
+        if getattr(self,'page_frame',None):
+            self.page_frame(self.canv,self)
     def afterFlowable(self, item):
         if getattr(item,"nav_key",None):
             self.canv.bookmarkPage(item.nav_key)
@@ -204,7 +207,8 @@ def main():
             c.setFillColor(colors.black);c.setFont(NORMAL,7)
             c.drawString(16*mm,10*mm,"v"+revision+" | "+commit[:10]+" | proposta")
             c.drawRightString(w-16*mm,10*mm,str(d.page))
-        doc.build(intro+[PageBreak()]+combined,onFirstPage=frame,onLaterPages=frame)
+        doc.page_frame=frame
+        doc.build(intro+[PageBreak()]+combined)
         return path
     # Overview retains global composition and all shared package/component owners.
     story=cover("FO-06 — Overview","Central de Agendamento | visão integrada")
