@@ -1,6 +1,6 @@
 # FO-06 — Central de Agendamento
 
-**Revisão documental atual: v0.4.0 (30/11/2026).** Escopo autorizado; detalhamento e homologação pendentes.
+**Baseline histórica v0.4.0 (30/11/2026); revisão documental v0.5 em proposta.** Escopo autorizado; detalhamento e homologação pendentes.
 
 ## Ordem de leitura e precedência
 
@@ -28,4 +28,19 @@ Conflitos entre esta baseline e documentos antigos exigem reconciliação explí
 - [Inventário modular candidato](MODULAR-REGISTRY-v0.5.json).
 - [V00-STD-003](../../standard/V00-STD-003.md).
 
-Esta revisão complementa v0.4. A fonte oficial é o repositório; PDF exclusivamente derivado. A consolidação integral está bloqueada pela importação/reconciliação do texto-base e fontes ainda ausentes. Não confundir inventário candidato com código ou release. G00 permanece pendente.
+Esta revisão complementa v0.4. A fonte oficial é o repositório; PDF exclusivamente derivado. A camada textual histórica foi recuperada; a consolidação integral ainda exige reconciliação semântica e recuperação das fontes gráficas/editáveis. Não confundir inventário candidato com código ou release. G00 permanece pendente.
+
+## Índice de trabalho modular v0.5
+
+- [Fichas dos nove módulos](FICHAS-MODULARES-v0.5.md) — sete perspectivas por módulo.
+- [Mapas de propriedade das dez vistas](DESIGN-MAPAS-FO-06-v0.5.md) — diagramas técnicos candidatos, não mockups finais.
+- [Plano técnico dos 20 pacotes](IMPLEMENTACAO-PACOTES-v0.5.json) — paths, exports, dependências propostas, alinhados ao Core Host e Workspace React/Vite existentes.
+- [Rastreabilidade RF/TST](RASTREABILIDADE-RF-TST-v0.5.json) — 23 RF, 36 TST; vínculos candidatos, sem execução.
+- [Rastreabilidade CTR/CLS](RASTREABILIDADE-CTR-CLS-v0.5.json) — 18 contratos, 28 IDs históricos de classe preservados.
+- [Rastreabilidade EAP/tasks](RASTREABILIDADE-TASKS-v0.5.json) — 29 grupos e 98 IDs, escopo candidato de impacto.
+- [Auditoria estrutural](AUDITORIA-ESTRUTURAL-v0.5.json) — resultado de read-back, sem prova semântica/runtime.
+- [Validador reproduzível](../../standard/tools/validate_modular.py).
+- [Arquivo histórico recuperado](historical-v04/) — sete arquivos de texto extraído de toda a faixa 1–157, sem fontes gráficas originais. Referência histórica para reconciliação, não precedência sobre requisitos vigentes.
+- [Matriz de metas vigente](MATRIZ-METAS-FO-06-v0.2.csv) e [planejamento por metas](PLANEJAMENTO-ORIENTADO-A-METAS-FO-06-v0.2.md).
+
+**Pendências explícitas:** validar alocações semânticas em F00, reconciliar todos os símbolos/CLS e detalhes de implementação, especificar projeções/indicadores e desenhos visuais definitivos, aprovar ADR de empacotamento/registry sem migração automática, recuperar fontes editáveis históricas e confirmar equivalência. Não declarar G00 ou código homologado. PDF completo somente após cobertura verificada, sempre derivado de revisão Git identificada.
