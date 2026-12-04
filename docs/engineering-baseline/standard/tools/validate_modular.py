@@ -13,6 +13,8 @@ def validate(root):
     ta = read("RASTREABILIDADE-TASKS-v0.5.json")
     cc = read("RASTREABILIDADE-CTR-CLS-v0.5.json")
     plan = read("IMPLEMENTACAO-PACOTES-v0.5.json")
+    detail = read("DETALHAMENTO-COMPONENTES-v0.5.json")
+    design = read("DESIGN-REGIOES-v0.5.json")
     sets = {k: reg[k] for k in ("modules", "packages", "components", "views")}
     sets.update(requirements=rt["requirements"], tests=rt["tests"], tasks=ta["tasks"],
                 contracts=cc["contracts"], classes=cc["classes"])
@@ -53,6 +55,62 @@ def validate(root):
         for c in v["componentIds"]:
             if v["id"] not in components.get(c, {}).get("consumers", []):
                 errors.append("component reverse link: " + v["id"])
+    detail_ids = [c["componentId"] for c in detail["components"]]
+    if len(detail_ids) != len(set(detail_ids)) or set(detail_ids) != ids["components"]:
+        errors.append("detail coverage differs from component registry")
+    for row in detail["components"]:
+        c = components.get(row["componentId"], {})
+        for key in ("moduleId", "packageId", "symbol"):
+            if row.get(key) != c.get(key):
+                errors.append("component detail drift: " + row["componentId"] + " " + key)
+        if set(row.get("viewIds", [])) != set(c.get("consumers") or []):
+            errors.append("component view detail drift: " + row["componentId"])
+        for field, target in (("requirementIds","requirements"),("contractIds","contracts"),("testIds","tests")):
+            verify([row],field,target)
+        if not row.get("responsibility") or not row.get("interfaceCandidate") or not row.get("testIds"):
+            errors.append("incomplete component specification: " + row["componentId"])
+    cls_ids = [r["classId"] for r in detail["classes"]]
+    if len(cls_ids) != len(set(cls_ids)) or set(cls_ids) != ids["classes"]:
+        errors.append("historical class allocation coverage differs")
+    cls_index = {c["id"]: c for c in cc["classes"]}
+    for row in detail["classes"]:
+        if not row.get("componentIds"):
+            errors.append("unallocated historical class: " + row["classId"])
+        verify([row], "componentIds", "components")
+        for cid in row["componentIds"]:
+            if components.get(cid, {}).get("moduleId") not in cls_index.get(row["classId"], {}).get("moduleIds", []):
+                errors.append("historical class ownership: " + row["classId"])
+    layout_ids = [v["viewId"] for v in design["views"]]
+    if len(layout_ids) != len(set(layout_ids)) or set(layout_ids) != ids["views"]:
+        errors.append("view layout coverage differs")
+    region_ids = set()
+    for v in design["views"]:
+        covered = set()
+        parent = v.get("compositionComponentId")
+        if parent:
+            covered.add(parent)
+        occupied = set()
+        cols, rows = v["grid"]
+        for region in v["regions"]:
+            rid = region["regionId"]
+            if rid in region_ids:
+                errors.append("duplicate region: " + rid)
+            region_ids.add(rid)
+            if not region["componentIds"]:
+                errors.append("region without owner: " + rid)
+            covered.update(region["componentIds"])
+            x,y,w,h = region["rect"]
+            if min(x,y) < 0 or min(w,h) < 1 or x+w > cols or y+h > rows:
+                errors.append("invalid region bounds: " + rid)
+            cells = {(a,b) for a in range(x,x+w) for b in range(y,y+h)}
+            if occupied & cells:
+                errors.append("overlapping layout region: " + rid)
+            occupied |= cells
+        if covered != set(views.get(v["viewId"],{}).get("componentIds", [])):
+            errors.append("unmapped or extra visual component: " + v["viewId"])
+        for cid in covered:
+            if not cid.startswith("UI-") or cid not in components:
+                errors.append("invalid visual component: " + cid)
     coverage = {x for t in rt["tests"] for x in t["requirementIds"]}
     if ids["requirements"] != coverage:
         errors.append("requirement coverage differs")
@@ -85,14 +143,17 @@ def validate(root):
     counts = {k: len(rows) for k, rows in sets.items()}
     counts["workPackages"] = len({r["workPackageId"] for r in ta["tasks"]})
     counts["requirementsWithTests"] = len(coverage)
+    counts["detailedComponents"] = len(detail_ids)
+    counts["allocatedHistoricalClasses"] = len(cls_ids)
+    counts["layoutRegions"] = len(region_ids)
     if reg["blockId"] == "FO-06":
-        expected = {"modules":9,"packages":20,"components":47,"views":10,"requirements":23,
+        expected = {"modules":9,"packages":20,"components":56,"views":10,"requirements":23,
                     "tests":36,"tasks":98,"contracts":18,"classes":28,"workPackages":29}
         for k, n in expected.items():
             if counts[k] != n:
                 errors.append(f"{k}: expected {n}, got {counts[k]}; revise baseline explicitly if intentional")
     return {"status": "FAIL" if errors else "PASS_STRUCTURAL_ONLY", "counts": counts, "errors": errors,
-            "limitations": "Does not prove semantic coverage, valid runtime imports, visual completeness, compatibility or homologation."}
+            "limitations": "Does not prove semantic coverage, valid runtime imports, final design approval, compatibility or homologation."}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
