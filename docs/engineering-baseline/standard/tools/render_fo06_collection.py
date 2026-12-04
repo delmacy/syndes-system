@@ -5,7 +5,8 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, PageBreak, Spacer, Paragraph
+from reportlab.platypus import SimpleDocTemplate, PageBreak, Spacer, Paragraph, Table, TableStyle, KeepTogether
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 from reportlab.pdfbase import pdfmetrics
 from render_fo06_review import ROOT, VOLUMES, ACCENTS, NORMAL, BOLD, styles, p, table, fiche, flow, display_value, visual_layout
@@ -73,21 +74,66 @@ def highlight(view, reg, mid):
 
 class NavigableDoc(SimpleDocTemplate):
     def afterFlowable(self, item):
-        if isinstance(item,Paragraph):
-            title=item.getPlainText()
-            match=re.match(r"^(0[1-7]) / ",title)
-            if match:
-                key="chapter-"+match.group(1)
-                self.canv.bookmarkPage(key)
-                self.canv.addOutlineEntry(title,key,level=0,closed=False)
+        if getattr(item,"nav_key",None):
+            self.canv.bookmarkPage(item.nav_key)
+            self.canv.addOutlineEntry(item.nav_title,item.nav_key,level=item.nav_level,closed=item.nav_level==0)
+            self.part_label=item.nav_part
+            self.section_label=item.nav_title if item.nav_level==1 else ""
+            self.accent=item.nav_accent
 
-def cards(rows, title, idfield, fields, st, accent):
+def nav(item,key,title,level,part,accent):
+    item.nav_key=key; item.nav_title=title; item.nav_level=level
+    item.nav_part=part;item.nav_accent=accent
+    return item
+
+def tinted(accent,amount=.08):
+    a=colors.HexColor(accent)
+    return colors.Color(1-amount+amount*a.red,1-amount+amount*a.green,1-amount+amount*a.blue)
+
+def editorial_card(title,fields,st,accent):
+    # A readable document card, not a printout of a database record.
+    label_style=ParagraphStyle("CardLabel",fontName=BOLD,fontSize=7.7,leading=10,textColor=colors.black,spaceAfter=2)
+    value_style=ParagraphStyle("CardValue",fontName=NORMAL,fontSize=9.1,leading=13,textColor=colors.black,spaceAfter=4,splitLongWords=True)
+    head_style=ParagraphStyle("CardTitle",fontName=BOLD,fontSize=11.5,leading=15,textColor=colors.black,spaceAfter=0)
+    focus={"Responsabilidade","Requisito","Aceite","Cenário","Oráculo","Interface","Estados / invariantes","Operação","Resolução"}
+    primary=[(k,v) for k,v in fields if k in focus]
+    other=[(k,v) for k,v in fields if k not in focus]
+    rows=[[p(title,head_style),""]]; spans=[("SPAN",(0,0),(1,0))]
+    def field(k,v):
+        return [p(k.upper(),label_style),p(display_value(v),value_style)]
+    for k,v in primary:
+        rows.append([field(k,v),""]);spans.append(("SPAN",(0,len(rows)-1),(1,len(rows)-1)))
+    for k,v in other:
+        # A full-width metadata line preserves long paths and reference sets.
+        rows.append([p(k,label_style),p(display_value(v),value_style)])
+    t=Table(rows,colWidths=[112,378],hAlign="LEFT",splitByRow=1)
+    col=colors.HexColor(accent)
+    t.setStyle(TableStyle(spans+[("BACKGROUND",(0,0),(-1,0),tinted(accent,.17)),
+        ("BACKGROUND",(0,1),(-1,-1),tinted(accent,.025)),("BOX",(0,0),(-1,-1),.5,tinted(accent,.4)),
+        ("LINEBEFORE",(0,0),(0,-1),2.3,col),("LINEBELOW",(0,0),(-1,0),.7,col),
+        ("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),10),("RIGHTPADDING",(0,0),(-1,-1),9),
+        ("TOPPADDING",(0,0),(-1,0),9),("BOTTOMPADDING",(0,0),(-1,0),9),
+        ("TOPPADDING",(0,1),(-1,-1),3),("BOTTOMPADDING",(0,1),(-1,-1),3)]))
+    return KeepTogether([t,Spacer(1,12)])
+
+def cards(rows,title,idfield,fields,st,accent):
     out=[p(title,st["head"])]
     if not rows:return out+[p("Nenhum registro aplicável declarado nesta revisão.",st["body"])]
     for x in rows:
         name=x.get("symbol",x.get("name",x.get("operation",x.get("title",""))))
-        out+=fiche(x[idfield]+" — "+name,[(label,x.get(key)) for key,label in fields],st,accent)
+        out.append(editorial_card(x[idfield]+" — "+name,[(label,x.get(key)) for key,label in fields],st,accent))
     return out
+
+def part_panel(number,title,subtitle,accent):
+    d=Drawing(490,210)
+    c=colors.HexColor(accent)
+    d.add(Rect(0,0,490,210,rx=7,ry=7,fillColor=tinted(accent,.08),strokeColor=None))
+    d.add(Rect(0,0,12,210,fillColor=c,strokeColor=None))
+    d.add(String(26,180,"SYNDES  /  FRONT OFFICE",fontName=BOLD,fontSize=10,fillColor=colors.black))
+    d.add(String(26,103,number,fontName=BOLD,fontSize=62,fillColor=c))
+    d.add(String(26,62,title,fontName=BOLD,fontSize=24,fillColor=colors.black))
+    d.add(String(26,34,subtitle,fontName=NORMAL,fontSize=9,fillColor=colors.black))
+    return d
 
 PF=[("name","Nome"),("proposedPath","Caminho candidato"),("proposedPublicExports","Exports"),("packageDependencies","Dependências locais"),("externalDependencies","Dependências externas"),("consumer","Consumidores"),("state","Estado")]
 CF=[("moduleId","Módulo"),("packageId","Pacote"),("proposedSource","Caminho candidato"),("responsibility","Responsabilidade"),("interfaceCandidate","Interface"),("statesOrInvariant","Estados / invariantes"),("requirementIds","Requisitos"),("contractIds","Contratos"),("testIds","Testes"),("viewIds","Vistas"),("state","Estado")]
@@ -112,35 +158,56 @@ def main():
     pindex={x["id"]:x for x in reg["packages"]}; cindex={x["id"]:x for x in reg["components"]}
     modules=reg["modules"]; revision=reg["revision"]; st=styles()
     files=[]
+    combined=[]
+    current_part="overview"
+    current_label="FO-06 — Overview"
     architecture_text=(root/"COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md").read_text(encoding="utf-8")
     def filename(m=None):
-        return f"SYNDES_{m['id']+'_'+m['name'].upper() if m else 'FO-06_OVERVIEW'}_v{revision}.pdf"
+        return m["id"] if m else "FO-06 Overview"
     def cover(title,sub):
-        return [Spacer(1,24*mm),p("SYNDES / FRONT OFFICE / FO-06",st["sub"]),p(title,st["title"]),p(sub,st["head"]),
-          p("As-Designed candidato • G00 pendente • não comprova implementação",st["body"]),
-          p("Revisão Git: "+commit,st["small"]),p("Edição documental: "+revision,st["small"]),
-          Spacer(1,9*mm),p("Coleção modular",st["head"]),
-          p("Overview e nove manuais. O repositório é a fonte canônica; estes PDFs são representações derivadas. A edição histórica v0.4 permanece referência visual e de reconciliação; seus desenhos editáveis não foram recuperados.",st["body"]),
-          p("Índice navegável — selecione um capítulo",st["sub"])]+[Paragraph(f'<link href="#chapter-{i+1:02}" color="#000000">{i+1:02} — {html.escape(v)}</link>',st["body"]) for i,v in enumerate(VOLUMES)]
+        number="00" if current_part=="overview" else current_part[-2:]
+        panel=part_panel(number,title,sub,ACCENTS[1] if current_part=="overview" else ACCENTS[2])
+        nav(panel,"part-"+current_part,title,0,current_label,ACCENTS[1])
+        return [panel,Spacer(1,12),p("As-Designed candidato • G00 pendente • não comprova implementação",st["small"]),
+          p("Nesta parte",st["head"])]+[Paragraph(f'<link href="#{current_part}-chapter-{i+1:02}" color="#000000">{i+1:02}  {html.escape(v)}</link>',st["body"]) for i,v in enumerate(VOLUMES)]
     def section(i):
-        return [PageBreak(),p(f"{i:02} / {VOLUMES[i-1]}",st["title"]),
-          table([["Perspectiva",VOLUMES[i-1]]],st,ACCENTS[i-1]),Spacer(1,7)]
+        title=f"{i:02} / {VOLUMES[i-1]}"
+        heading=nav(p(title,st["title"]),f"{current_part}-chapter-{i:02}",title,1,current_label,ACCENTS[i-1])
+        band=Drawing(490,11);band.add(Rect(0,5,490,4,rx=2,ry=2,fillColor=colors.HexColor(ACCENTS[i-1]),strokeColor=None))
+        return [PageBreak(),band,Spacer(1,8),heading,Spacer(1,8)]
     def tasks(rows,accent):
         return [p("Tarefas — escopos de impacto, não atribuição exclusiva",st["head"]),
           p(task["rule"],st["body"]),
           table([["ID / gate","Atividade","Dependências","Papel"]]+[[r["taskId"]+" / "+original[r["taskId"]]["gate"],original[r["taskId"]]["atividade"],original[r["taskId"]]["dependencias"] or "—",original[r["taskId"]]["papel"]] for r in rows],st,accent)]
     def save(story,m,coverage):
-        path=dest/filename(m)
-        doc=NavigableDoc(str(path),pagesize=A4,leftMargin=16*mm,rightMargin=16*mm,topMargin=19*mm,bottomMargin=18*mm,title=(m["id"]+" "+m["name"] if m else "FO-06 Overview"),author="Syndes")
+        if combined: combined.append(PageBreak())
+        combined.extend(story)
+        files.append({"moduleId":m["id"] if m else None,"coverage":coverage})
+    def render():
+        path=dest/f"SYNDES_FO-06_MANUAL_INTEGRADO_v{revision}.pdf"
+        intro=[Spacer(1,26*mm),part_panel("FO-06","Central de Agendamento","Manual integrado • Overview + 9 módulos",ACCENTS[2]),
+            Spacer(1,16),p("Engenharia, produto e sustentação",st["head"]),
+            p("As-Designed candidato • G00 pendente",st["body"]),p("Revisão Git: "+commit,st["small"]),
+            p("Edição documental: "+revision,st["small"]),
+            p("O repositório é a fonte canônica. A edição histórica v0.4 permanece como referência visual e de reconciliação; as fontes editáveis originais ainda não foram recuperadas.",st["body"]),
+            PageBreak(),p("Mapa de leitura",st["title"]),p("Selecione o Overview ou o módulo. Cada parte contém as sete perspectivas e links internos.",st["body"])]
+        for part,label,desc in [("overview","00 — Overview","Visão integrada do bloco")]+[(m["id"],m["id"]+" — "+m["name"].title(),m["responsibility"]) for m in modules]:
+            intro.append(Paragraph(f'<link href="#part-{part}" color="#000000"><b>{html.escape(label)}</b></link>',st["sub"]))
+            intro.append(p(desc,st["body"]))
+        doc=NavigableDoc(str(path),pagesize=A4,leftMargin=16*mm,rightMargin=16*mm,topMargin=19*mm,bottomMargin=18*mm,title="FO-06 — Manual integrado",author="Syndes")
         def frame(c,d):
-            w,h=A4;c.setFillColor(colors.HexColor("#1f5f44"));c.rect(0,h-8*mm,w,8*mm,fill=1,stroke=0)
-            c.setFillColor(colors.white);c.setFont(BOLD,8);c.drawString(16*mm,h-5*mm,"SYNDES / "+(m["id"] if m else "FO-06 OVERVIEW"))
-            c.setFillColor(colors.black);c.setFont(NORMAL,7);c.drawString(16*mm,10*mm,"v"+revision+" | "+commit[:10]+" | proposta");c.drawRightString(w-16*mm,10*mm,str(d.page))
-        doc.build(story,onFirstPage=frame,onLaterPages=frame)
-        files.append({"file":path.name,"moduleId":m["id"] if m else None,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"coverage":coverage})
+            w,h=A4; accent=colors.HexColor(getattr(d,"accent",ACCENTS[2]))
+            c.setFillColor(accent);c.rect(0,h-8*mm,w,8*mm,fill=1,stroke=0)
+            c.setFillColor(colors.white);c.setFont(BOLD,8)
+            c.drawString(16*mm,h-5*mm,"SYNDES / "+getattr(d,"part_label","FO-06"))
+            c.setFillColor(colors.black);c.setFont(NORMAL,7)
+            c.drawString(16*mm,10*mm,"v"+revision+" | "+commit[:10]+" | proposta")
+            c.drawRightString(w-16*mm,10*mm,str(d.page))
+        doc.build(intro+[PageBreak()]+combined,onFirstPage=frame,onLaterPages=frame)
+        return path
     # Overview retains global composition and all shared package/component owners.
     story=cover("FO-06 — Overview","Central de Agendamento | visão integrada")
-    story+=[p("Manuais da coleção",st["head"]),table([["Módulo","Responsabilidade / arquivo"]]+[[m["id"],m["responsibility"]+"\n"+filename(m)] for m in modules],st,ACCENTS[0])]
+    story+=[p("Módulos do bloco",st["head"]),table([["Módulo","Responsabilidade"]]+[[m["id"],m["responsibility"]] for m in modules],st,ACCENTS[0])]
     overview= (root/"COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md").read_text(encoding="utf-8")
     for i in range(1,8):
         a=ACCENTS[i-1];story+=section(i)
@@ -166,7 +233,7 @@ def main():
     for x in reg["pending"]:story.append(p(x,st["body"]))
     save(story,None,{"sharedPackages":[x["id"] for x in reg["packages"] if x["moduleId"] is None],"sharedComponents":[x["componentId"] for x in detail["components"] if x["moduleId"] is None],"tasks":list(original),"views":[v["viewId"] for v in design["views"]]})
     for m in modules:
-        mid=m["id"]; n=int(mid[-2:]); own=[x for x in detail["components"] if x["moduleId"]==mid]
+        mid=m["id"]; current_part=mid; current_label=mid+" — "+m["name"].title(); n=int(mid[-2:]); own=[x for x in detail["components"] if x["moduleId"]==mid]
         ps=[x for x in plan["packages"] if pindex[x["packageId"]]["moduleId"]==mid]
         rfids={r["id"] for r in rt["requirements"] if mid in r["moduleIds"]}|{r for x in own for r in x["requirementIds"]}
         ctrids={c["id"] for c in cc["contracts"] if c["authorityModuleId"]==mid}|{c for x in own for c in x["contractIds"]}
@@ -174,13 +241,13 @@ def main():
         ts=[x for x in task["tasks"] if mid in x["moduleIds"]]
         viewids={v for x in own for v in x["viewIds"]}
         story=cover(mid+" — "+m["name"].title(),m["responsibility"])
-        story+=[p("Posição no bloco",st["head"]),graph(modules,architecture_text,n),p("Destaque do módulo focal. Consultar "+filename()+" para composição, regras transversais e operação integrada.",st["small"])]
+        story+=[PageBreak(),p("Posição no bloco",st["head"]),graph(modules,architecture_text,n),p("Destaque do módulo focal. Consultar "+filename()+" para composição, regras transversais e operação integrada.",st["small"])]
         for i in range(1,8):
             a=ACCENTS[i-1];story+=section(i)
             match=re.search(rf"(?ms)^### V{i:02} — .*?\n(.*?)(?=^### V\d\d — |^## |\Z)",blocks[mid])
             if match:story+=flow(match.group(1),st,a)
             if i==1:story+=cards([r for r in rt["requirements"] if r["id"] in rfids],"Requisitos pertinentes","id",RF,st,a)
-            if i==2:story+=[graph(modules,n),p("Relações lógicas de contexto; as portas e a autoridade de dados estão na ficha acima.",st["small"])]
+            if i==2:story+=[graph(modules,architecture_text,n),p("Relações lógicas de contexto; as portas e a autoridade de dados estão na ficha acima.",st["small"])]
             if i==3:
                 story+=cards(ps,"Pacotes próprios","packageId",PF,st,a)
                 story+=cards([x for x in own if not x["componentId"].startswith("UI-")],"Componentes de processamento","componentId",CF,st,a)
@@ -209,6 +276,7 @@ def main():
     assert union("classes")=={c["classId"] for c in detail["classes"]}
     assert union("views")=={v["viewId"] for v in design["views"]}
     assert union("tasks")==set(original)
-    (dest/"MANIFESTO.json").write_text(json.dumps({"block":reg["blockId"],"revision":revision,"commit":commit,"status":"candidate-not-homologated","files":files},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Generated",len(files),"PDFs; coverage assertions passed")
+    path=render()
+    (dest/"MANIFESTO.json").write_text(json.dumps({"block":reg["blockId"],"revision":revision,"commit":commit,"status":"candidate-not-homologated","file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"parts":files},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Generated integrated PDF with",len(files),"parts; coverage assertions passed")
 if __name__=="__main__":main()
