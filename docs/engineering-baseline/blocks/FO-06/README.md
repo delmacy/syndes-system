@@ -75,3 +75,6 @@ A edição impressa reúne dez cadernos autônomos (00 Overview + 09 módulos), 
 
 ## Views implementáveis
 [Especificação de vistas e elementos](ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.md) e registro JSON; UI, recepção e processamento separados, com IDs de definição e ocorrência.
+
+## Narrativas e planejamento
+[Narrativas técnicas](NARRATIVAS-TECNICAS-v0.5.md) e [Volume 10 — Planejamento e Controle](VOLUME-10-PLANEJAMENTO-CONTROLE-v0.5.md). Alocação de sprints candidata, sem datas ou execução autorizada.
