@@ -1,0 +1,8391 @@
+{
+  "revision": "0.5",
+  "status": "candidate",
+  "rule": "ID estável + TAG semântica de leitura. Flags e tags são metadados. Nunca renumerar os IDs históricos. REG é qualificado por VIEW; TASK/EAP recebem prefixo somente no catálogo. Rótulo de tarefa é projeção da matriz; referências originais mantidas.",
+  "aliases": [
+    {
+      "id": "FO-06",
+      "displayId": "FO-06:AGENDAMENTO",
+      "label": "Central de Agendamento",
+      "kind": "block",
+      "tags": [
+        "block"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "MOD-FO-06-01",
+      "displayId": "MOD-FO-06-01:RESOURCE",
+      "label": "resource",
+      "kind": "module",
+      "tags": [
+        "module",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-02",
+      "displayId": "MOD-FO-06-02:AVAILABILITY",
+      "label": "availability",
+      "kind": "module",
+      "tags": [
+        "module",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-03",
+      "displayId": "MOD-FO-06-03:BOOKING",
+      "label": "booking",
+      "kind": "module",
+      "tags": [
+        "module",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-04",
+      "displayId": "MOD-FO-06-04:POLICY",
+      "label": "policy",
+      "kind": "module",
+      "tags": [
+        "module",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "NO_DIRECT_UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-05",
+      "displayId": "MOD-FO-06-05:CONFIGURATION",
+      "label": "configuration",
+      "kind": "module",
+      "tags": [
+        "module",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-06",
+      "displayId": "MOD-FO-06-06:REMINDER",
+      "label": "reminder",
+      "kind": "module",
+      "tags": [
+        "module",
+        "reminder"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "NO_DIRECT_UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-07",
+      "displayId": "MOD-FO-06-07:CONFIRMATION",
+      "label": "confirmation",
+      "kind": "module",
+      "tags": [
+        "module",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-08",
+      "displayId": "MOD-FO-06-08:ATTENDANCE",
+      "label": "attendance",
+      "kind": "module",
+      "tags": [
+        "module",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "MOD-FO-06-09",
+      "displayId": "MOD-FO-06-09:WAITLIST",
+      "label": "waitlist",
+      "kind": "module",
+      "tags": [
+        "module",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "UI"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-resource-server",
+      "displayId": "PKG-FO-06-resource-server:RESOURCE-SERVER",
+      "label": "@syndes/fo06-resource-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-resource-ui",
+      "displayId": "PKG-FO-06-resource-ui:RESOURCE-UI",
+      "label": "@syndes/fo06-resource-ui",
+      "kind": "package",
+      "tags": [
+        "package",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-availability-server",
+      "displayId": "PKG-FO-06-availability-server:AVAILABILITY-SERVER",
+      "label": "@syndes/fo06-availability-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-availability-ui",
+      "displayId": "PKG-FO-06-availability-ui:AVAILABILITY-UI",
+      "label": "@syndes/fo06-availability-ui",
+      "kind": "package",
+      "tags": [
+        "package",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-booking-server",
+      "displayId": "PKG-FO-06-booking-server:BOOKING-SERVER",
+      "label": "@syndes/fo06-booking-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-booking-ui",
+      "displayId": "PKG-FO-06-booking-ui:BOOKING-UI",
+      "label": "@syndes/fo06-booking-ui",
+      "kind": "package",
+      "tags": [
+        "package",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-policy-server",
+      "displayId": "PKG-FO-06-policy-server:POLICY-SERVER",
+      "label": "@syndes/fo06-policy-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-configuration-server",
+      "displayId": "PKG-FO-06-configuration-server:CONFIGURATION-SERVER",
+      "label": "@syndes/fo06-configuration-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-configuration-ui",
+      "displayId": "PKG-FO-06-configuration-ui:CONFIGURATION-UI",
+      "label": "@syndes/fo06-configuration-ui",
+      "kind": "package",
+      "tags": [
+        "package",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-reminder-server",
+      "displayId": "PKG-FO-06-reminder-server:REMINDER-SERVER",
+      "label": "@syndes/fo06-reminder-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "reminder"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-confirmation-server",
+      "displayId": "PKG-FO-06-confirmation-server:CONFIRMATION-SERVER",
+      "label": "@syndes/fo06-confirmation-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-confirmation-ui",
+      "displayId": "PKG-FO-06-confirmation-ui:CONFIRMATION-UI",
+      "label": "@syndes/fo06-confirmation-ui",
+      "kind": "package",
+      "tags": [
+        "package",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-attendance-server",
+      "displayId": "PKG-FO-06-attendance-server:ATTENDANCE-SERVER",
+      "label": "@syndes/fo06-attendance-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-attendance-ui",
+      "displayId": "PKG-FO-06-attendance-ui:ATTENDANCE-UI",
+      "label": "@syndes/fo06-attendance-ui",
+      "kind": "package",
+      "tags": [
+        "package",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-waitlist-server",
+      "displayId": "PKG-FO-06-waitlist-server:WAITLIST-SERVER",
+      "label": "@syndes/fo06-waitlist-server",
+      "kind": "package",
+      "tags": [
+        "package",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-waitlist-ui",
+      "displayId": "PKG-FO-06-waitlist-ui:WAITLIST-UI",
+      "label": "@syndes/fo06-waitlist-ui",
+      "kind": "package",
+      "tags": [
+        "package",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "PKG-FO-06-composition-contracts",
+      "displayId": "PKG-FO-06-composition-contracts:CONTRACTS",
+      "label": "@syndes/fo06-contracts",
+      "kind": "package",
+      "tags": [
+        "package"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "PKG-FO-06-composition-client",
+      "displayId": "PKG-FO-06-composition-client:CLIENT",
+      "label": "@syndes/fo06-client",
+      "kind": "package",
+      "tags": [
+        "package"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "PKG-FO-06-composition-ui",
+      "displayId": "PKG-FO-06-composition-ui:UI",
+      "label": "@syndes/fo06-ui",
+      "kind": "package",
+      "tags": [
+        "package"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "PKG-FO-06-composition-server",
+      "displayId": "PKG-FO-06-composition-server:SERVER",
+      "label": "@syndes/fo06-server",
+      "kind": "package",
+      "tags": [
+        "package"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "UI-FO-06-01-01",
+      "displayId": "UI-FO-06-01-01:RESOURCE-SELECTOR",
+      "label": "ResourceSelector",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02",
+      "displayId": "UI-FO-06-01-02:RESOURCE-EDITOR",
+      "label": "ResourceEditor",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-01-01",
+      "displayId": "CMP-FO-06-01-01:RESOURCE-SERVICE",
+      "label": "ResourceService",
+      "kind": "component",
+      "tags": [
+        "component",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-01-02",
+      "displayId": "CMP-FO-06-01-02:RESOURCE-REPOSITORY-PORT",
+      "label": "ResourceRepositoryPort",
+      "kind": "component",
+      "tags": [
+        "component",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-01",
+      "displayId": "UI-FO-06-02-01:AVAILABILITY-GRID",
+      "label": "AvailabilityGrid",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02",
+      "displayId": "UI-FO-06-02-02:AVAILABILITY-RULES-EDITOR",
+      "label": "AvailabilityRulesEditor",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03",
+      "displayId": "UI-FO-06-02-03:BLOCK-EDITOR",
+      "label": "BlockEditor",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-02-01",
+      "displayId": "CMP-FO-06-02-01:AVAILABILITY-SERVICE",
+      "label": "AvailabilityService",
+      "kind": "component",
+      "tags": [
+        "component",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-02-02",
+      "displayId": "CMP-FO-06-02-02:AVAILABILITY-REPOSITORY-PORT",
+      "label": "AvailabilityRepositoryPort",
+      "kind": "component",
+      "tags": [
+        "component",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-01",
+      "displayId": "UI-FO-06-03-01:BOOKING-CALENDAR",
+      "label": "BookingCalendar",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-02",
+      "displayId": "UI-FO-06-03-02:BOOKING-CARD",
+      "label": "BookingCard",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03",
+      "displayId": "UI-FO-06-03-03:BOOKING-FORM",
+      "label": "BookingForm",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04",
+      "displayId": "UI-FO-06-03-04:RESCHEDULE-DIALOG",
+      "label": "RescheduleDialog",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05",
+      "displayId": "UI-FO-06-03-05:CANCEL-BOOKING-DIALOG",
+      "label": "CancelBookingDialog",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-06",
+      "displayId": "UI-FO-06-03-06:BOOKING-DETAILS",
+      "label": "BookingDetails",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-03-01",
+      "displayId": "CMP-FO-06-03-01:BOOKING-SERVICE",
+      "label": "BookingService",
+      "kind": "component",
+      "tags": [
+        "component",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-03-02",
+      "displayId": "CMP-FO-06-03-02:BOOKING-REPOSITORY-PORT",
+      "label": "BookingRepositoryPort",
+      "kind": "component",
+      "tags": [
+        "component",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-04-01",
+      "displayId": "CMP-FO-06-04-01:POLICY-EVALUATOR",
+      "label": "PolicyEvaluator",
+      "kind": "component",
+      "tags": [
+        "component",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-04-02",
+      "displayId": "CMP-FO-06-04-02:SLOT-OPTIMIZATION-POLICY",
+      "label": "SlotOptimizationPolicy",
+      "kind": "component",
+      "tags": [
+        "component",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01",
+      "displayId": "UI-FO-06-05-01:CONFIGURATION-WIZARD",
+      "label": "ConfigurationWizard",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02",
+      "displayId": "UI-FO-06-05-02:POLICY-SETTINGS-FORM",
+      "label": "PolicySettingsForm",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03",
+      "displayId": "UI-FO-06-05-03:PUBLISH-CONFIGURATION-DIALOG",
+      "label": "PublishConfigurationDialog",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-05-01",
+      "displayId": "CMP-FO-06-05-01:CONFIGURATION-SERVICE",
+      "label": "ConfigurationService",
+      "kind": "component",
+      "tags": [
+        "component",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-05-02",
+      "displayId": "CMP-FO-06-05-02:CONFIGURATION-REPOSITORY-PORT",
+      "label": "ConfigurationRepositoryPort",
+      "kind": "component",
+      "tags": [
+        "component",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-06-01",
+      "displayId": "CMP-FO-06-06-01:REMINDER-PLANNER",
+      "label": "ReminderPlanner",
+      "kind": "component",
+      "tags": [
+        "component",
+        "reminder"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-06-02",
+      "displayId": "CMP-FO-06-06-02:REMINDER-DISPATCHER",
+      "label": "ReminderDispatcher",
+      "kind": "component",
+      "tags": [
+        "component",
+        "reminder"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-01",
+      "displayId": "UI-FO-06-07-01:CONFIRMATION-BADGE",
+      "label": "ConfirmationBadge",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-02",
+      "displayId": "UI-FO-06-07-02:CONFIRMATION-PANEL",
+      "label": "ConfirmationPanel",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-07-01",
+      "displayId": "CMP-FO-06-07-01:CONFIRMATION-POLICY",
+      "label": "ConfirmationPolicy",
+      "kind": "component",
+      "tags": [
+        "component",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-07-02",
+      "displayId": "CMP-FO-06-07-02:CONFIRMATION-PLANNER",
+      "label": "ConfirmationPlanner",
+      "kind": "component",
+      "tags": [
+        "component",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-07-03",
+      "displayId": "CMP-FO-06-07-03:CONFIRMATION-SERVICE",
+      "label": "ConfirmationService",
+      "kind": "component",
+      "tags": [
+        "component",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-01",
+      "displayId": "UI-FO-06-08-01:ATTENDANCE-BADGE",
+      "label": "AttendanceBadge",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-02",
+      "displayId": "UI-FO-06-08-02:CHECK-IN-ACTION",
+      "label": "CheckInAction",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03",
+      "displayId": "UI-FO-06-08-03:ATTENDANCE-PANEL",
+      "label": "AttendancePanel",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-08-01",
+      "displayId": "CMP-FO-06-08-01:ATTENDANCE-SERVICE",
+      "label": "AttendanceService",
+      "kind": "component",
+      "tags": [
+        "component",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-08-02",
+      "displayId": "CMP-FO-06-08-02:CHECK-IN-USE-CASE",
+      "label": "CheckInUseCase",
+      "kind": "component",
+      "tags": [
+        "component",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01",
+      "displayId": "UI-FO-06-09-01:WAITLIST-PANEL",
+      "label": "WaitlistPanel",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02",
+      "displayId": "UI-FO-06-09-02:SLOT-OFFER-DIALOG",
+      "label": "SlotOfferDialog",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-03",
+      "displayId": "UI-FO-06-09-03:SLOT-ELIGIBILITY-BADGE",
+      "label": "SlotEligibilityBadge",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04",
+      "displayId": "UI-FO-06-09-04:RELEASE-SLOT-DIALOG",
+      "label": "ReleaseSlotDialog",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-09-01",
+      "displayId": "CMP-FO-06-09-01:RELEASE-ELIGIBLE-SLOT-USE-CASE",
+      "label": "ReleaseEligibleSlotUseCase",
+      "kind": "component",
+      "tags": [
+        "component",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-09-02",
+      "displayId": "CMP-FO-06-09-02:MANAGE-WAITLIST-USE-CASE",
+      "label": "ManageWaitlistUseCase",
+      "kind": "component",
+      "tags": [
+        "component",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-09-03",
+      "displayId": "CMP-FO-06-09-03:CANDIDATE-MATCHER",
+      "label": "CandidateMatcher",
+      "kind": "component",
+      "tags": [
+        "component",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-09-04",
+      "displayId": "CMP-FO-06-09-04:ISSUE-SLOT-OFFER-USE-CASE",
+      "label": "IssueSlotOfferUseCase",
+      "kind": "component",
+      "tags": [
+        "component",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-09-05",
+      "displayId": "CMP-FO-06-09-05:RESPOND-SLOT-OFFER-USE-CASE",
+      "label": "RespondSlotOfferUseCase",
+      "kind": "component",
+      "tags": [
+        "component",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-09-06",
+      "displayId": "CMP-FO-06-09-06:WAITLIST-REPOSITORY-PORT",
+      "label": "WaitlistRepositoryPort",
+      "kind": "component",
+      "tags": [
+        "component",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CMP-FO-06-09-07",
+      "displayId": "CMP-FO-06-09-07:SLOT-OFFER-REPOSITORY-PORT",
+      "label": "SlotOfferRepositoryPort",
+      "kind": "component",
+      "tags": [
+        "component",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-07",
+      "displayId": "UI-FO-06-03-07:OCCUPANCY-SUMMARY",
+      "label": "OccupancySummary",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-04",
+      "displayId": "UI-FO-06-02-04:AVAILABILITY-SUMMARY",
+      "label": "AvailabilitySummary",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-03",
+      "displayId": "UI-FO-06-07-03:CONFIRMATION-SUMMARY",
+      "label": "ConfirmationSummary",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-04",
+      "displayId": "UI-FO-06-08-04:ATTENDANCE-SUMMARY",
+      "label": "AttendanceSummary",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-05",
+      "displayId": "UI-FO-06-09-05:RECOVERED-OCCUPANCY-SUMMARY",
+      "label": "RecoveredOccupancySummary",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-08",
+      "displayId": "UI-FO-06-03-08:BOOKING-PARTY-FIELDS",
+      "label": "BookingPartyFields",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-09",
+      "displayId": "UI-FO-06-03-09:BOOKING-LOOKUP",
+      "label": "BookingLookup",
+      "kind": "ui",
+      "tags": [
+        "ui",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "OWN"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-COMP-01",
+      "displayId": "UI-FO-06-COMP-01:SCHEDULING-SCOPE-FILTERS",
+      "label": "SchedulingScopeFilters",
+      "kind": "ui",
+      "tags": [
+        "ui"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "UI-FO-06-COMP-02",
+      "displayId": "UI-FO-06-COMP-02:SCHEDULING-PROJECTION-PANEL",
+      "label": "SchedulingProjectionPanel",
+      "kind": "ui",
+      "tags": [
+        "ui"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "CLS-FO-06-001",
+      "displayId": "CLS-FO-06-001:BOOKING",
+      "label": "Booking",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-002",
+      "displayId": "CLS-FO-06-002:BOOKING-PERIOD",
+      "label": "BookingPeriod",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-003",
+      "displayId": "CLS-FO-06-003:BOOKING-POLICY",
+      "label": "BookingPolicy",
+      "kind": "class",
+      "tags": [
+        "class",
+        "policy"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-004",
+      "displayId": "CLS-FO-06-004:BOOKING-REPOSITORY-PORT",
+      "label": "BookingRepositoryPort",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-005",
+      "displayId": "CLS-FO-06-005:BOOKING-UNIT-OF-WORK",
+      "label": "BookingUnitOfWork",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-006",
+      "displayId": "CLS-FO-06-006:CUSTOMER-LOOKUP-PORT",
+      "label": "CustomerLookupPort",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-007",
+      "displayId": "CLS-FO-06-007:SERVICE-CATALOG-PORT",
+      "label": "ServiceCatalogPort",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-008",
+      "displayId": "CLS-FO-06-008:CREATE-BOOKING-USE-CASE",
+      "label": "CreateBookingUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-009",
+      "displayId": "CLS-FO-06-009:CANCEL-BOOKING-USE-CASE",
+      "label": "CancelBookingUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-010",
+      "displayId": "CLS-FO-06-010:RESCHEDULE-BOOKING-USE-CASE",
+      "label": "RescheduleBookingUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-011",
+      "displayId": "CLS-FO-06-011:BOOKING-CONTROLLER",
+      "label": "BookingController",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-012",
+      "displayId": "CLS-FO-06-012:BOOKING-MODULE",
+      "label": "BookingModule",
+      "kind": "class",
+      "tags": [
+        "class",
+        "booking"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-013",
+      "displayId": "CLS-FO-06-013:CONFIRMATION-POLICY",
+      "label": "ConfirmationPolicy",
+      "kind": "class",
+      "tags": [
+        "class",
+        "confirmation"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-014",
+      "displayId": "CLS-FO-06-014:CONFIRMATION-PLANNER",
+      "label": "ConfirmationPlanner",
+      "kind": "class",
+      "tags": [
+        "class",
+        "confirmation"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-015",
+      "displayId": "CLS-FO-06-015:DISPATCH-CONFIRMATION-USE-CASE",
+      "label": "DispatchConfirmationUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "reminder"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-016",
+      "displayId": "CLS-FO-06-016:RECORD-CONFIRMATION-RESPONSE-USE-CASE",
+      "label": "RecordConfirmationResponseUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "confirmation"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-017",
+      "displayId": "CLS-FO-06-017:ATTENDANCE-RECORD",
+      "label": "AttendanceRecord",
+      "kind": "class",
+      "tags": [
+        "class",
+        "attendance"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-018",
+      "displayId": "CLS-FO-06-018:REGISTER-CHECK-IN-USE-CASE",
+      "label": "RegisterCheckInUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "attendance"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-019",
+      "displayId": "CLS-FO-06-019:CLASSIFY-ATTENDANCE-USE-CASE",
+      "label": "ClassifyAttendanceUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "attendance"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-020",
+      "displayId": "CLS-FO-06-020:CONFIRMATION-REPOSITORY-PORT-ATTENDANCE-REPOSITORY-PORT",
+      "label": "ConfirmationRepositoryPort / AttendanceRepositoryPort",
+      "kind": "class",
+      "tags": [
+        "class",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-021",
+      "displayId": "CLS-FO-06-021:CONFIRMATION-CHANNEL-PORT",
+      "label": "ConfirmationChannelPort",
+      "kind": "class",
+      "tags": [
+        "class",
+        "reminder"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-022",
+      "displayId": "CLS-FO-06-022:SLOT-OPTIMIZATION-POLICY",
+      "label": "SlotOptimizationPolicy",
+      "kind": "class",
+      "tags": [
+        "class",
+        "policy"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-023",
+      "displayId": "CLS-FO-06-023:RELEASE-ELIGIBLE-SLOT-USE-CASE",
+      "label": "ReleaseEligibleSlotUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "waitlist"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-024",
+      "displayId": "CLS-FO-06-024:WAITLIST-ENTRY-MANAGE-WAITLIST-USE-CASE",
+      "label": "WaitlistEntry / ManageWaitlistUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "waitlist"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-025",
+      "displayId": "CLS-FO-06-025:CANDIDATE-MATCHER",
+      "label": "CandidateMatcher",
+      "kind": "class",
+      "tags": [
+        "class",
+        "waitlist"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-026",
+      "displayId": "CLS-FO-06-026:ISSUE-SLOT-OFFER-USE-CASE",
+      "label": "IssueSlotOfferUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "waitlist"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-027",
+      "displayId": "CLS-FO-06-027:RESPOND-SLOT-OFFER-USE-CASE",
+      "label": "RespondSlotOfferUseCase",
+      "kind": "class",
+      "tags": [
+        "class",
+        "waitlist"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CLS-FO-06-028",
+      "displayId": "CLS-FO-06-028:WAITLIST-REPOSITORY-PORT-SLOT-OFFER-REPOSITORY-PORT",
+      "label": "WaitlistRepositoryPort / SlotOfferRepositoryPort",
+      "kind": "class",
+      "tags": [
+        "class",
+        "waitlist"
+      ],
+      "flags": [
+        "HISTORICAL_SPEC",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-001",
+      "displayId": "CTR-FO-06-001:LIST-AVAILABLE",
+      "label": "scheduling.listAvailable.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-002",
+      "displayId": "CTR-FO-06-002:BOOK",
+      "label": "scheduling.book.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-003",
+      "displayId": "CTR-FO-06-003:CANCEL",
+      "label": "scheduling.cancel.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-004",
+      "displayId": "CTR-FO-06-004:RESCHEDULE",
+      "label": "scheduling.reschedule.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-005",
+      "displayId": "CTR-FO-06-005:BOOKING-CHANGED",
+      "label": "scheduling.bookingChanged.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-006",
+      "displayId": "CTR-FO-06-006:PUBLISH-CONFIRMATION-POLICY",
+      "label": "scheduling.publishConfirmationPolicy.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-007",
+      "displayId": "CTR-FO-06-007:RECORD-CONFIRMATION-RESPONSE",
+      "label": "scheduling.recordConfirmationResponse.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-008",
+      "displayId": "CTR-FO-06-008:CHECK-IN",
+      "label": "scheduling.checkIn.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-009",
+      "displayId": "CTR-FO-06-009:CLASSIFY-ATTENDANCE",
+      "label": "scheduling.classifyAttendance.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-010",
+      "displayId": "CTR-FO-06-010:GET-ATTENDANCE",
+      "label": "scheduling.getAttendance.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-011",
+      "displayId": "CTR-FO-06-011:ATTENDANCE-CHANGED",
+      "label": "scheduling.attendanceChanged.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-012",
+      "displayId": "CTR-FO-06-012:PUBLISH-OPTIMIZATION-POLICY",
+      "label": "scheduling.publishOptimizationPolicy.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-013",
+      "displayId": "CTR-FO-06-013:RELEASE-ELIGIBLE-SLOT",
+      "label": "scheduling.releaseEligibleSlot.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-014",
+      "displayId": "CTR-FO-06-014:MANAGE-WAITLIST",
+      "label": "scheduling.manageWaitlist.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-015",
+      "displayId": "CTR-FO-06-015:LIST-ELIGIBLE-CANDIDATES",
+      "label": "scheduling.listEligibleCandidates.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-016",
+      "displayId": "CTR-FO-06-016:ISSUE-SLOT-OFFER",
+      "label": "scheduling.issueSlotOffer.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-017",
+      "displayId": "CTR-FO-06-017:RESPOND-SLOT-OFFER",
+      "label": "scheduling.respondSlotOffer.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "CTR-FO-06-018",
+      "displayId": "CTR-FO-06-018:SLOT-OPTIMIZATION-CHANGED",
+      "label": "scheduling.slotOptimizationChanged.v1",
+      "kind": "contract",
+      "tags": [
+        "contract",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "BLOCK_SHARED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "RF-FO-06-001",
+      "displayId": "RF-FO-06-001:CONFIGURAR-RECURSOS-E-DISPONIBILIDADE",
+      "label": "Configurar recursos e disponibilidade",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "resource",
+        "availability",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "RF-FO-06-002",
+      "displayId": "RF-FO-06-002:CONSULTAR-HORARIOS-DISPONIVEIS",
+      "label": "Consultar horários disponíveis",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "availability",
+        "resource",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02",
+        "MOD-FO-06-01",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-003",
+      "displayId": "RF-FO-06-003:CRIAR-RESERVA",
+      "label": "Criar reserva",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "booking",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-004",
+      "displayId": "RF-FO-06-004:CANCELAR-RESERVA",
+      "label": "Cancelar reserva",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "booking",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-005",
+      "displayId": "RF-FO-06-005:REAGENDAR",
+      "label": "Reagendar",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "booking",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-006",
+      "displayId": "RF-FO-06-006:CONSULTAR-AGENDA-E-HISTORICO",
+      "label": "Consultar agenda e histórico",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "booking",
+        "resource",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "RF-FO-06-007",
+      "displayId": "RF-FO-06-007:CONFIGURAR-O-BLOCO-POR-WIZARD",
+      "label": "Configurar o bloco por Wizard",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "configuration",
+        "resource",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-008",
+      "displayId": "RF-FO-06-008:EMITIR-EVENTO-DE-CONFIRMACAO-OU-MUDANCA",
+      "label": "Emitir evento de confirmação ou mudança",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "booking",
+        "reminder"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "RF-FO-06-009",
+      "displayId": "RF-FO-06-009:DISPARAR-LEMBRETES-QUANDO-HABILITADOS",
+      "label": "Disparar lembretes quando habilitados",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "RF-FO-06-010",
+      "displayId": "RF-FO-06-010:CONFIGURAR-POLITICA-DE-PRE-CONFIRMACAO-E-JANELA-DE-RESPOSTA",
+      "label": "Configurar política de pré-confirmação e janela de resposta",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "configuration",
+        "confirmation",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-07",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-011",
+      "displayId": "RF-FO-06-011:PROGRAMAR-E-DISPARAR-PEDIDOS-DE-CONFIRMACAO",
+      "label": "Programar e disparar pedidos de confirmação",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "reminder",
+        "confirmation",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "RF-FO-06-012",
+      "displayId": "RF-FO-06-012:REGISTRAR-RESPOSTA-VINCULADA-A-REVISAO-DA-RESERVA",
+      "label": "Registrar resposta vinculada à revisão da reserva",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "confirmation",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "RF-FO-06-013",
+      "displayId": "RF-FO-06-013:REGISTRAR-CHECK-IN-EFETIVO",
+      "label": "Registrar check-in efetivo",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "attendance",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "RF-FO-06-014",
+      "displayId": "RF-FO-06-014:REGISTRAR-AUSENCIA-E-PERMITIR-CORRECAO-AUTORIZADA",
+      "label": "Registrar ausência e permitir correção autorizada",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "attendance",
+        "policy",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-04",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "RF-FO-06-015",
+      "displayId": "RF-FO-06-015:CONSULTAR-CONFIRMACAO-ENTREGA-E-RECUPERACAO",
+      "label": "Consultar confirmação, entrega e recuperação",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "confirmation",
+        "reminder"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "RF-FO-06-016",
+      "displayId": "RF-FO-06-016:CONSULTAR-COMPARECIMENTO-E-INDICADORES",
+      "label": "Consultar comparecimento e indicadores",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "attendance",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "RF-FO-06-017",
+      "displayId": "RF-FO-06-017:CONFIGURAR-POLITICA-DE-ENCAIXE-E-TOLERANCIA",
+      "label": "Configurar política de encaixe e tolerância",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "configuration",
+        "policy",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-04",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "RF-FO-06-018",
+      "displayId": "RF-FO-06-018:MARCAR-RETIRAR-CONDICAO-DE-ENCAIXE",
+      "label": "Marcar/retirar condição de encaixe",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "waitlist",
+        "confirmation",
+        "booking",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-07",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-019",
+      "displayId": "RF-FO-06-019:LIBERAR-RESERVA-ELEGIVEL",
+      "label": "Liberar reserva elegível",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "booking",
+        "attendance",
+        "waitlist",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-020",
+      "displayId": "RF-FO-06-020:GERENCIAR-FILA-DE-INTERESSADOS",
+      "label": "Gerenciar fila de interessados",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "RF-FO-06-021",
+      "displayId": "RF-FO-06-021:CALCULAR-JANELA-RESIDUAL-E-PRIORIZAR-CANDIDATOS",
+      "label": "Calcular janela residual e priorizar candidatos",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "waitlist",
+        "availability",
+        "resource",
+        "policy"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-02",
+        "MOD-FO-06-01",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "RF-FO-06-022",
+      "displayId": "RF-FO-06-022:EMITIR-OFERTA-E-REGISTRAR-ACEITE-RECUSA-OU-EXPIRACAO",
+      "label": "Emitir oferta e registrar aceite, recusa ou expiração",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "waitlist",
+        "booking",
+        "reminder"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "RF-FO-06-023",
+      "displayId": "RF-FO-06-023:CONSULTAR-AGENDA-ENCAIXES-E-INDICADORES",
+      "label": "Consultar agenda, encaixes e indicadores",
+      "kind": "requirement",
+      "tags": [
+        "requirement",
+        "waitlist",
+        "booking",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TST-FO-06-001",
+      "displayId": "TST-FO-06-001:RESERVA-VALIDA-E-PERSISTIDA",
+      "label": "Reserva válida e persistida",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-002",
+      "displayId": "TST-FO-06-002:20-RESERVAS-CONCORRENTES",
+      "label": "20 reservas concorrentes",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-003",
+      "displayId": "TST-FO-06-003:REPLAY-FINGERPRINT-DIFERENTE",
+      "label": "Replay / fingerprint diferente",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-004",
+      "displayId": "TST-FO-06-004:REAGENDAMENTO-FALHO",
+      "label": "Reagendamento falho",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-005",
+      "displayId": "TST-FO-06-005:ACESSO-CRUZADO",
+      "label": "Acesso cruzado",
+      "kind": "test",
+      "tags": [
+        "test",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TST-FO-06-006",
+      "displayId": "TST-FO-06-006:ATOMICIDADE-RESERVA-HISTORICO-OUTBOX",
+      "label": "Atomicidade reserva/histórico/outbox",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking",
+        "reminder"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "TST-FO-06-007",
+      "displayId": "TST-FO-06-007:WIZARD-E-PUBLICACAO",
+      "label": "Wizard e publicação",
+      "kind": "test",
+      "tags": [
+        "test",
+        "resource",
+        "availability",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TST-FO-06-008",
+      "displayId": "TST-FO-06-008:LATENCIA-P95",
+      "label": "Latência p95",
+      "kind": "test",
+      "tags": [
+        "test",
+        "availability"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "TST-FO-06-009",
+      "displayId": "TST-FO-06-009:LEMBRETE-FALHOU",
+      "label": "Lembrete falhou",
+      "kind": "test",
+      "tags": [
+        "test",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-010",
+      "displayId": "TST-FO-06-010:CANCELAR-E-CONSULTAR-HISTORICO",
+      "label": "Cancelar e consultar histórico",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-011",
+      "displayId": "TST-FO-06-011:DEPENDENCIA-HORARIO-AMBIGUO",
+      "label": "Dependência/horário ambíguo",
+      "kind": "test",
+      "tags": [
+        "test",
+        "availability",
+        "booking",
+        "policy"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TST-FO-06-012",
+      "displayId": "TST-FO-06-012:TECLADO-E-MENSAGENS",
+      "label": "Teclado e mensagens",
+      "kind": "test",
+      "tags": [
+        "test",
+        "resource",
+        "availability",
+        "booking",
+        "configuration"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TST-FO-06-013",
+      "displayId": "TST-FO-06-013:DISPARO-PROGRAMADO",
+      "label": "Disparo programado",
+      "kind": "test",
+      "tags": [
+        "test",
+        "reminder",
+        "confirmation"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "TST-FO-06-014",
+      "displayId": "TST-FO-06-014:FALHA-TIMEOUT-DE-ENVIO",
+      "label": "Falha/timeout de envio",
+      "kind": "test",
+      "tags": [
+        "test",
+        "reminder",
+        "confirmation",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-015",
+      "displayId": "TST-FO-06-015:RESPOSTA-REPETIDA-ANTIGA",
+      "label": "Resposta repetida/antiga",
+      "kind": "test",
+      "tags": [
+        "test",
+        "confirmation",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-016",
+      "displayId": "TST-FO-06-016:SILENCIO-RECUSA",
+      "label": "Silêncio/recusa",
+      "kind": "test",
+      "tags": [
+        "test",
+        "confirmation",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-017",
+      "displayId": "TST-FO-06-017:CHECK-IN-AUSENCIA-CONCORRENTES",
+      "label": "Check-in/ausência concorrentes",
+      "kind": "test",
+      "tags": [
+        "test",
+        "attendance",
+        "booking",
+        "confirmation"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03",
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "TST-FO-06-018",
+      "displayId": "TST-FO-06-018:REAGENDAR-CANCELAR-X-JOB",
+      "label": "Reagendar/cancelar x job",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking",
+        "reminder",
+        "confirmation"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "TST-FO-06-019",
+      "displayId": "TST-FO-06-019:VINCULO-TENANT-INVALIDO",
+      "label": "Vínculo/tenant inválido",
+      "kind": "test",
+      "tags": [
+        "test",
+        "confirmation",
+        "attendance",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-020",
+      "displayId": "TST-FO-06-020:CORRECAO-INDICADORES",
+      "label": "Correção/indicadores",
+      "kind": "test",
+      "tags": [
+        "test",
+        "attendance"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TST-FO-06-021",
+      "displayId": "TST-FO-06-021:ZONA-JOB-ATRASADO",
+      "label": "Zona/job atrasado",
+      "kind": "test",
+      "tags": [
+        "test",
+        "reminder",
+        "confirmation",
+        "policy"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TST-FO-06-022",
+      "displayId": "TST-FO-06-022:WIZARD-ACESSIVEL-PRIVACIDADE",
+      "label": "Wizard acessível/privacidade",
+      "kind": "test",
+      "tags": [
+        "test",
+        "configuration",
+        "confirmation",
+        "reminder"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-07",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "TST-FO-06-023",
+      "displayId": "TST-FO-06-023:POLITICA-OFF-PROTECAO",
+      "label": "Política off/proteção",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "booking",
+        "policy",
+        "configuration",
+        "confirmation"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "TST-FO-06-024",
+      "displayId": "TST-FO-06-024:LIMITE-EXATO-DE-TOLERANCIA",
+      "label": "Limite exato de tolerância",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "booking",
+        "policy",
+        "attendance"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TST-FO-06-025",
+      "displayId": "TST-FO-06-025:CHECK-IN-X-LIBERACAO",
+      "label": "Check-in x liberação",
+      "kind": "test",
+      "tags": [
+        "test",
+        "booking",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TST-FO-06-026",
+      "displayId": "TST-FO-06-026:FILA-E-ESCOPO",
+      "label": "Fila e escopo",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TST-FO-06-027",
+      "displayId": "TST-FO-06-027:JANELA-RESIDUAL-E-BLOQUEIO",
+      "label": "Janela residual e bloqueio",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TST-FO-06-028",
+      "displayId": "TST-FO-06-028:PRIORIDADE-EMPATE",
+      "label": "Prioridade/empate",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "policy"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TST-FO-06-029",
+      "displayId": "TST-FO-06-029:ACEITES-CONCORRENTES",
+      "label": "Aceites concorrentes",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-030",
+      "displayId": "TST-FO-06-030:OFERTA-EXPIRADA-REPLAY",
+      "label": "Oferta expirada/replay",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-031",
+      "displayId": "TST-FO-06-031:QUATRO-CENARIOS-UNKNOWN",
+      "label": "Quatro cenários UNKNOWN",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "booking",
+        "attendance"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TST-FO-06-032",
+      "displayId": "TST-FO-06-032:CHEGADA-APOS-ENCAIXE",
+      "label": "Chegada após encaixe",
+      "kind": "test",
+      "tags": [
+        "test",
+        "attendance",
+        "waitlist",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-033",
+      "displayId": "TST-FO-06-033:JOB-CALLBACK-REVISAO",
+      "label": "Job/callback/revisão",
+      "kind": "test",
+      "tags": [
+        "test",
+        "reminder",
+        "confirmation",
+        "waitlist",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-034",
+      "displayId": "TST-FO-06-034:REVOGACAO-E-PERFIL-FAKE",
+      "label": "Revogação e perfil fake",
+      "kind": "test",
+      "tags": [
+        "test",
+        "configuration",
+        "waitlist",
+        "booking"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TST-FO-06-035",
+      "displayId": "TST-FO-06-035:INDICADORES-DE-OCUPACAO",
+      "label": "Indicadores de ocupação",
+      "kind": "test",
+      "tags": [
+        "test",
+        "waitlist",
+        "booking",
+        "attendance"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TST-FO-06-036",
+      "displayId": "TST-FO-06-036:WIZARD-AGENDA-FILA-ACEITE",
+      "label": "Wizard/agenda/fila/aceite",
+      "kind": "test",
+      "tags": [
+        "test",
+        "configuration",
+        "waitlist",
+        "booking",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "NOT_RUN",
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001",
+      "displayId": "VIEW-FO-06-001:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-001/REG-01-01",
+      "displayId": "VIEW-FO-06-001/REG-01-01:CONTEXTO-E-FILTROS",
+      "label": "Contexto e filtros",
+      "kind": "region",
+      "tags": [
+        "region"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-001/REG-01-02",
+      "displayId": "VIEW-FO-06-001/REG-01-02:AGENDA-E-OCUPACAO",
+      "label": "Agenda e ocupação",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001/REG-01-03",
+      "displayId": "VIEW-FO-06-001/REG-01-03:DISPONIBILIDADE",
+      "label": "Disponibilidade",
+      "kind": "region",
+      "tags": [
+        "region",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001/REG-01-04",
+      "displayId": "VIEW-FO-06-001/REG-01-04:CONFIRMACOES",
+      "label": "Confirmações",
+      "kind": "region",
+      "tags": [
+        "region",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001/REG-01-05",
+      "displayId": "VIEW-FO-06-001/REG-01-05:COMPARECIMENTO",
+      "label": "Comparecimento",
+      "kind": "region",
+      "tags": [
+        "region",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001/REG-01-06",
+      "displayId": "VIEW-FO-06-001/REG-01-06:OCUPACAO-RECUPERADA",
+      "label": "Ocupação recuperada",
+      "kind": "region",
+      "tags": [
+        "region",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002",
+      "displayId": "VIEW-FO-06-002:AGENDA",
+      "label": "Agenda",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-002/REG-02-01",
+      "displayId": "VIEW-FO-06-002/REG-02-01:PERIODO-E-PROFISSIONAL",
+      "label": "Período e profissional",
+      "kind": "region",
+      "tags": [
+        "region",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002/REG-02-02",
+      "displayId": "VIEW-FO-06-002/REG-02-02:CALENDARIO-E-INTERVALOS",
+      "label": "Calendário e intervalos",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002/REG-02-03",
+      "displayId": "VIEW-FO-06-002/REG-02-03:ESTADOS-INDEPENDENTES",
+      "label": "Estados independentes",
+      "kind": "region",
+      "tags": [
+        "region",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002/REG-02-04",
+      "displayId": "VIEW-FO-06-002/REG-02-04:REAGENDAR",
+      "label": "Reagendar",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-003",
+      "displayId": "VIEW-FO-06-003:NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-003/REG-03-01",
+      "displayId": "VIEW-FO-06-003/REG-03-01:CONSUMIDOR-E-SERVICO",
+      "label": "Consumidor e serviço",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-003/REG-03-02",
+      "displayId": "VIEW-FO-06-003/REG-03-02:PROFISSIONAL",
+      "label": "Profissional",
+      "kind": "region",
+      "tags": [
+        "region",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-003/REG-03-03",
+      "displayId": "VIEW-FO-06-003/REG-03-03:HORARIOS-DISPONIVEIS",
+      "label": "Horários disponíveis",
+      "kind": "region",
+      "tags": [
+        "region",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-003/REG-03-04",
+      "displayId": "VIEW-FO-06-003/REG-03-04:REVISAO-E-CONFIRMACAO",
+      "label": "Revisão e confirmação",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004",
+      "displayId": "VIEW-FO-06-004:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-004/REG-04-01",
+      "displayId": "VIEW-FO-06-004/REG-04-01:RESERVA-E-HISTORICO",
+      "label": "Reserva e histórico",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004/REG-04-02",
+      "displayId": "VIEW-FO-06-004/REG-04-02:INTENCAO",
+      "label": "Intenção",
+      "kind": "region",
+      "tags": [
+        "region",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004/REG-04-03",
+      "displayId": "VIEW-FO-06-004/REG-04-03:PRESENCA",
+      "label": "Presença",
+      "kind": "region",
+      "tags": [
+        "region",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004/REG-04-04",
+      "displayId": "VIEW-FO-06-004/REG-04-04:ELEGIBILIDADE",
+      "label": "Elegibilidade",
+      "kind": "region",
+      "tags": [
+        "region",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004/REG-04-05",
+      "displayId": "VIEW-FO-06-004/REG-04-05:CANCELAR-REAGENDAR",
+      "label": "Cancelar / reagendar",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004/REG-04-06",
+      "displayId": "VIEW-FO-06-004/REG-04-06:CHEGADA-LIBERACAO",
+      "label": "Chegada / liberação",
+      "kind": "region",
+      "tags": [
+        "region",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-005",
+      "displayId": "VIEW-FO-06-005:RECURSOS-E-DISPONIBILIDADE",
+      "label": "Recursos e disponibilidade",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-005/REG-05-01",
+      "displayId": "VIEW-FO-06-005/REG-05-01:RECURSOS-E-SERVICOS",
+      "label": "Recursos e serviços",
+      "kind": "region",
+      "tags": [
+        "region",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-005/REG-05-02",
+      "displayId": "VIEW-FO-06-005/REG-05-02:REGRAS-DE-HORARIOS",
+      "label": "Regras de horários",
+      "kind": "region",
+      "tags": [
+        "region",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-005/REG-05-03",
+      "displayId": "VIEW-FO-06-005/REG-05-03:BLOQUEIOS",
+      "label": "Bloqueios",
+      "kind": "region",
+      "tags": [
+        "region",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006",
+      "displayId": "VIEW-FO-06-006:WIZARD",
+      "label": "Wizard",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-006/REG-06-01",
+      "displayId": "VIEW-FO-06-006/REG-06-01:ETAPAS-E-RASCUNHO",
+      "label": "Etapas e rascunho",
+      "kind": "region",
+      "tags": [
+        "region",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006/REG-06-02",
+      "displayId": "VIEW-FO-06-006/REG-06-02:RECURSOS",
+      "label": "Recursos",
+      "kind": "region",
+      "tags": [
+        "region",
+        "resource"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006/REG-06-03",
+      "displayId": "VIEW-FO-06-006/REG-06-03:DISPONIBILIDADE",
+      "label": "Disponibilidade",
+      "kind": "region",
+      "tags": [
+        "region",
+        "availability"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006/REG-06-04",
+      "displayId": "VIEW-FO-06-006/REG-06-04:POLITICAS",
+      "label": "Políticas",
+      "kind": "region",
+      "tags": [
+        "region",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006/REG-06-05",
+      "displayId": "VIEW-FO-06-006/REG-06-05:REVISAR-E-PUBLICAR",
+      "label": "Revisar e publicar",
+      "kind": "region",
+      "tags": [
+        "region",
+        "configuration"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-007",
+      "displayId": "VIEW-FO-06-007:PRE-CONFIRMACOES",
+      "label": "Pré-confirmações",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-007/REG-07-01",
+      "displayId": "VIEW-FO-06-007/REG-07-01:FILTROS-AUTORIZADOS",
+      "label": "Filtros autorizados",
+      "kind": "region",
+      "tags": [
+        "region"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-007/REG-07-02",
+      "displayId": "VIEW-FO-06-007/REG-07-02:SOLICITACOES-INTENCAO-ENTREGA-RECONCILIACAO",
+      "label": "Solicitações / intenção / entrega / reconciliação",
+      "kind": "region",
+      "tags": [
+        "region",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-008",
+      "displayId": "VIEW-FO-06-008:CHECK-IN",
+      "label": "Check-in",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-008/REG-08-01",
+      "displayId": "VIEW-FO-06-008/REG-08-01:FILTROS-E-CONSULTA-DE-RESERVA",
+      "label": "Filtros e consulta de reserva",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-008/REG-08-02",
+      "displayId": "VIEW-FO-06-008/REG-08-02:REGISTRAR-CHEGADA",
+      "label": "Registrar chegada",
+      "kind": "region",
+      "tags": [
+        "region",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-008/REG-08-03",
+      "displayId": "VIEW-FO-06-008/REG-08-03:CLASSIFICACAO-E-CORRECAO",
+      "label": "Classificação e correção",
+      "kind": "region",
+      "tags": [
+        "region",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-009",
+      "displayId": "VIEW-FO-06-009:FILA-E-ENCAIXE",
+      "label": "Fila e encaixe",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-009/REG-09-01",
+      "displayId": "VIEW-FO-06-009/REG-09-01:FILTROS",
+      "label": "Filtros",
+      "kind": "region",
+      "tags": [
+        "region"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-009/REG-09-02",
+      "displayId": "VIEW-FO-06-009/REG-09-02:FILA-JANELA-SELECAO",
+      "label": "Fila, janela, seleção",
+      "kind": "region",
+      "tags": [
+        "region",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-009/REG-09-03",
+      "displayId": "VIEW-FO-06-009/REG-09-03:CONDICAO-E-LIBERACAO",
+      "label": "Condição e liberação",
+      "kind": "region",
+      "tags": [
+        "region",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-009/REG-09-04",
+      "displayId": "VIEW-FO-06-009/REG-09-04:OFERTA-E-RESPOSTA",
+      "label": "Oferta e resposta",
+      "kind": "region",
+      "tags": [
+        "region",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010",
+      "displayId": "VIEW-FO-06-010:INDICADORES",
+      "label": "Indicadores",
+      "kind": "view",
+      "tags": [
+        "view"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-010/REG-10-01",
+      "displayId": "VIEW-FO-06-010/REG-10-01:PERIODO-E-FILTROS",
+      "label": "Período e filtros",
+      "kind": "region",
+      "tags": [
+        "region"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-010/REG-10-02",
+      "displayId": "VIEW-FO-06-010/REG-10-02:OCUPACAO",
+      "label": "Ocupação",
+      "kind": "region",
+      "tags": [
+        "region",
+        "booking"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010/REG-10-03",
+      "displayId": "VIEW-FO-06-010/REG-10-03:CONFIRMACOES",
+      "label": "Confirmações",
+      "kind": "region",
+      "tags": [
+        "region",
+        "confirmation"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010/REG-10-04",
+      "displayId": "VIEW-FO-06-010/REG-10-04:COMPARECIMENTO",
+      "label": "Comparecimento",
+      "kind": "region",
+      "tags": [
+        "region",
+        "attendance"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010/REG-10-05",
+      "displayId": "VIEW-FO-06-010/REG-10-05:ENCAIXES-E-TEMPO-RECUPERADO",
+      "label": "Encaixes e tempo recuperado",
+      "kind": "region",
+      "tags": [
+        "region",
+        "waitlist"
+      ],
+      "flags": [
+        "CANDIDATE",
+        "COMPOSED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.1-01",
+      "displayId": "TASK-1.1.1-01:RECONCILIAR-A-ESPECIFICACAO-VIGENTE",
+      "label": "Reconciliar a especificação vigente",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.1-02",
+      "displayId": "TASK-1.1.1-02:DISPOR-QUESTOES-ABERTAS-E-FRONTEIRAS",
+      "label": "Dispor questões abertas e fronteiras",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.1-03",
+      "displayId": "TASK-1.1.1-03:REGISTRAR-APROVACAO-DO-RECORTE",
+      "label": "Registrar aprovação do recorte",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.2-01",
+      "displayId": "TASK-1.1.2-01:REVISAR-E-APROVAR-EAP-E-CATALOGO-DE-TASKS",
+      "label": "Revisar e aprovar EAP e catálogo de tasks",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.2-02",
+      "displayId": "TASK-1.1.2-02:DEFINIR-PREMISSAS-DE-EXECUCAO",
+      "label": "Definir premissas de execução",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.2-03",
+      "displayId": "TASK-1.1.2-03:ESTIMAR-E-ESTABELECER-BASELINE-EXECUTIVA",
+      "label": "Estimar e estabelecer baseline executiva",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.3-01",
+      "displayId": "TASK-1.1.3-01:INSTALAR-CONTROLES-DE-PROJETO",
+      "label": "Instalar controles de projeto",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.3-02",
+      "displayId": "TASK-1.1.3-02:MANTER-CONTROLES-POR-INCREMENTO",
+      "label": "Manter controles por incremento",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.1.3-03",
+      "displayId": "TASK-1.1.3-03:RECONCILIAR-E-ENCERRAR-CONTROLES",
+      "label": "Reconciliar e encerrar controles",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.1-01",
+      "displayId": "TASK-1.2.1-01:CRIAR-ESTRUTURA-LIMPA-DO-PROJETO",
+      "label": "Criar estrutura limpa do projeto",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.1-02",
+      "displayId": "TASK-1.2.1-02:CONFIGURAR-BUILD-E-AMBIENTES",
+      "label": "Configurar build e ambientes",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.1-03",
+      "displayId": "TASK-1.2.1-03:CRIAR-PIPELINE-INICIAL-DE-CI",
+      "label": "Criar pipeline inicial de CI",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.2-01",
+      "displayId": "TASK-1.2.2-01:ESPECIFICAR-CONTEXTO-E-AUTORIDADE",
+      "label": "Especificar contexto e autoridade",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.2-02",
+      "displayId": "TASK-1.2.2-02:ESPECIFICAR-ERROS-E-SERVICOS-TRANSVERSAIS",
+      "label": "Especificar erros e serviços transversais",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.2-03",
+      "displayId": "TASK-1.2.2-03:ESPECIFICAR-PERSISTENCIA-E-EVENTOS",
+      "label": "Especificar persistência e eventos",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.2-04",
+      "displayId": "TASK-1.2.2-04:REVISAR-PORTAS-EXTERNAS-MINIMAS",
+      "label": "Revisar portas externas mínimas",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.3-01",
+      "displayId": "TASK-1.2.3-01:IMPLEMENTAR-FAKE-DE-CONTEXTO-E-IAM",
+      "label": "Implementar fake de contexto e IAM",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.3-02",
+      "displayId": "TASK-1.2.3-02:IMPLEMENTAR-FAKES-DE-CRM-E-CATALOGO",
+      "label": "Implementar fakes de CRM e catálogo",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.3-03",
+      "displayId": "TASK-1.2.3-03:IMPLEMENTAR-FAKE-DE-COMUNICACAO-E-EVENTOS",
+      "label": "Implementar fake de comunicação e eventos",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.3-04",
+      "displayId": "TASK-1.2.3-04:IMPLEMENTAR-FAKES-TRANSVERSAIS-COM-ESTADO",
+      "label": "Implementar fakes transversais com estado",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.3-05",
+      "displayId": "TASK-1.2.3-05:VERIFICAR-SIMULADORES-CONTRA-CONTRATOS",
+      "label": "Verificar simuladores contra contratos",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.4-01",
+      "displayId": "TASK-1.2.4-01:MONTAR-COMPOSITION-ROOT-E-PERFIS",
+      "label": "Montar composition root e perfis",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.4-02",
+      "displayId": "TASK-1.2.4-02:CONSTRUIR-SHELL-DE-LABORATORIO",
+      "label": "Construir Shell de laboratório",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.4-03",
+      "displayId": "TASK-1.2.4-03:EXECUTAR-PROVA-VERTICAL-DE-INTEGRACAO",
+      "label": "Executar prova vertical de integração",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.5-01",
+      "displayId": "TASK-1.2.5-01:CONFIGURAR-HARNESS-UNITARIO-E-DE-COMPONENTE",
+      "label": "Configurar harness unitário e de componente",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.5-02",
+      "displayId": "TASK-1.2.5-02:CONFIGURAR-HARNESS-HTTP-E-BROWSER",
+      "label": "Configurar harness HTTP e browser",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.2.5-03",
+      "displayId": "TASK-1.2.5-03:INTEGRAR-EVIDENCIAS-AO-CI-E-ACEITAR-FUNDACAO",
+      "label": "Integrar evidências ao CI e aceitar fundação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.3.1-01",
+      "displayId": "TASK-1.3.1-01:FORMALIZAR-FRONTEIRA-RESOURCE",
+      "label": "Formalizar fronteira Resource",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "TASK-1.3.1-02",
+      "displayId": "TASK-1.3.1-02:IMPLEMENTAR-RESOURCE-E-PERSISTENCIA-EM-MEMORIA",
+      "label": "Implementar Resource e persistência em memória",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "TASK-1.3.1-03",
+      "displayId": "TASK-1.3.1-03:VERIFICAR-RESOURCE-E-PUBLICAR-INTERFACE",
+      "label": "Verificar Resource e publicar interface",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "TASK-1.3.2-01",
+      "displayId": "TASK-1.3.2-01:FORMALIZAR-CONTRATO-DE-DISPONIBILIDADE",
+      "label": "Formalizar contrato de disponibilidade",
+      "kind": "task",
+      "tags": [
+        "task",
+        "availability",
+        "resource",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02",
+        "MOD-FO-06-01",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.2-02",
+      "displayId": "TASK-1.3.2-02:IMPLEMENTAR-CALCULO-DE-HORARIOS",
+      "label": "Implementar cálculo de horários",
+      "kind": "task",
+      "tags": [
+        "task",
+        "availability",
+        "resource",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02",
+        "MOD-FO-06-01",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.2-03",
+      "displayId": "TASK-1.3.2-03:EXPOR-CONSULTA-E-VERIFICAR-AVAILABILITY",
+      "label": "Expor consulta e verificar Availability",
+      "kind": "task",
+      "tags": [
+        "task",
+        "availability",
+        "resource",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02",
+        "MOD-FO-06-01",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.3-01",
+      "displayId": "TASK-1.3.3-01:FORMALIZAR-CONTRATOS-POLICY-CONFIGURATION",
+      "label": "Formalizar contratos Policy/Configuration",
+      "kind": "task",
+      "tags": [
+        "task",
+        "policy",
+        "configuration",
+        "resource",
+        "availability"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "TASK-1.3.3-02",
+      "displayId": "TASK-1.3.3-02:IMPLEMENTAR-REGRAS-DE-POLITICA-VIGENTES",
+      "label": "Implementar regras de política vigentes",
+      "kind": "task",
+      "tags": [
+        "task",
+        "policy",
+        "configuration",
+        "resource",
+        "availability"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "TASK-1.3.3-03",
+      "displayId": "TASK-1.3.3-03:IMPLEMENTAR-DRAFT-VALIDACAO-E-PUBLICACAO",
+      "label": "Implementar draft, validação e publicação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "policy",
+        "configuration",
+        "resource",
+        "availability"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "TASK-1.3.3-04",
+      "displayId": "TASK-1.3.3-04:VERIFICAR-WIZARD-E-CONFIGURACAO",
+      "label": "Verificar wizard e configuração",
+      "kind": "task",
+      "tags": [
+        "task",
+        "policy",
+        "configuration",
+        "resource",
+        "availability"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "TASK-1.3.4-01",
+      "displayId": "TASK-1.3.4-01:FORMALIZAR-CONTRATO-E-INVARIANTES-BOOKING",
+      "label": "Formalizar contrato e invariantes Booking",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.4-02",
+      "displayId": "TASK-1.3.4-02:IMPLEMENTAR-CRIACAO-E-EXCLUSIVIDADE",
+      "label": "Implementar criação e exclusividade",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.4-03",
+      "displayId": "TASK-1.3.4-03:IMPLEMENTAR-CANCELAMENTO-E-REAGENDAMENTO",
+      "label": "Implementar cancelamento e reagendamento",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.4-04",
+      "displayId": "TASK-1.3.4-04:IMPLEMENTAR-CONSULTA-E-RECUPERACAO-DE-OPERACAO",
+      "label": "Implementar consulta e recuperação de operação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.4-05",
+      "displayId": "TASK-1.3.4-05:VERIFICAR-BOOKING-NO-PERFIL-EM-MEMORIA",
+      "label": "Verificar Booking no perfil em memória",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.3.5-01",
+      "displayId": "TASK-1.3.5-01:COMPOR-APIS-REAIS-DA-AGENDA",
+      "label": "Compor APIs reais da agenda",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.3.5-02",
+      "displayId": "TASK-1.3.5-02:CONSTRUIR-AGENDA-E-DETALHE-DA-RESERVA",
+      "label": "Construir Agenda e detalhe da reserva",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.3.5-03",
+      "displayId": "TASK-1.3.5-03:CONSTRUIR-WIZARD-E-JORNADAS-ESSENCIAIS",
+      "label": "Construir wizard e jornadas essenciais",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.3.5-04",
+      "displayId": "TASK-1.3.5-04:HOMOLOGAR-INCREMENTO-ESSENCIAL",
+      "label": "Homologar incremento essencial",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.1-01",
+      "displayId": "TASK-1.4.1-01:DECIDIR-MAPEAMENTO-POSTGRE-SQL-E-ORM",
+      "label": "Decidir mapeamento PostgreSQL e ORM",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.1-02",
+      "displayId": "TASK-1.4.1-02:CRIAR-ESQUEMA-E-MIGRACOES-INICIAIS",
+      "label": "Criar esquema e migrações iniciais",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.1-03",
+      "displayId": "TASK-1.4.1-03:VERIFICAR-ESQUEMA-DO-ZERO",
+      "label": "Verificar esquema do zero",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.2-01",
+      "displayId": "TASK-1.4.2-01:IMPLEMENTAR-REPOSITORIES-SQL",
+      "label": "Implementar repositories SQL",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.2-02",
+      "displayId": "TASK-1.4.2-02:IMPLEMENTAR-UNIT-OF-WORK-E-CONCORRENCIA",
+      "label": "Implementar Unit of Work e concorrência",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.2-03",
+      "displayId": "TASK-1.4.2-03:EXECUTAR-SUITE-COMUM-E-TESTES-SQL",
+      "label": "Executar suíte comum e testes SQL",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.3-01",
+      "displayId": "TASK-1.4.3-01:PERSISTIR-REGISTRO-IDEMPOTENTE",
+      "label": "Persistir registro idempotente",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.4.3-02",
+      "displayId": "TASK-1.4.3-02:PERSISTIR-OUTBOX-E-HISTORICO-ATOMICOS",
+      "label": "Persistir outbox e histórico atômicos",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.4.3-03",
+      "displayId": "TASK-1.4.3-03:VERIFICAR-PERDA-DE-RESPOSTA-E-RECUPERACAO",
+      "label": "Verificar perda de resposta e recuperação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.4.4-01",
+      "displayId": "TASK-1.4.4-01:CONFIGURAR-PERFIL-LAB-POSTGRES-NO-CI",
+      "label": "Configurar perfil lab-postgres no CI",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.4-02",
+      "displayId": "TASK-1.4.4-02:REEXECUTAR-CONTRATO-API-E-REGRESSAO",
+      "label": "Reexecutar contrato, API e regressão",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.4.4-03",
+      "displayId": "TASK-1.4.4-03:HOMOLOGAR-SUBSTITUICAO-DA-PERSISTENCIA",
+      "label": "Homologar substituição da persistência",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "TASK-1.5.1-01",
+      "displayId": "TASK-1.5.1-01:FORMALIZAR-FRONTEIRA-TEMPORAL-E-DISPATCH",
+      "label": "Formalizar fronteira temporal e dispatch",
+      "kind": "task",
+      "tags": [
+        "task",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.1-02",
+      "displayId": "TASK-1.5.1-02:IMPLEMENTAR-PROGRAMACAO-E-REVALIDACAO",
+      "label": "Implementar programação e revalidação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.1-03",
+      "displayId": "TASK-1.5.1-03:IMPLEMENTAR-DISPATCH-E-RECONCILIACAO",
+      "label": "Implementar dispatch e reconciliação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.1-04",
+      "displayId": "TASK-1.5.1-04:VERIFICAR-REMINDER-NOS-PERFIS",
+      "label": "Verificar Reminder nos perfis",
+      "kind": "task",
+      "tags": [
+        "task",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.2-01",
+      "displayId": "TASK-1.5.2-01:FORMALIZAR-CONTRATO-DE-PRE-CONFIRMACAO",
+      "label": "Formalizar contrato de pré-confirmação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "confirmation",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.2-02",
+      "displayId": "TASK-1.5.2-02:IMPLEMENTAR-SOLICITACAO-E-RESPOSTA",
+      "label": "Implementar solicitação e resposta",
+      "kind": "task",
+      "tags": [
+        "task",
+        "confirmation",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.2-03",
+      "displayId": "TASK-1.5.2-03:INTEGRAR-REMINDER-E-BOOKING",
+      "label": "Integrar Reminder e Booking",
+      "kind": "task",
+      "tags": [
+        "task",
+        "confirmation",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.2-04",
+      "displayId": "TASK-1.5.2-04:VERIFICAR-CONFIRMATION",
+      "label": "Verificar Confirmation",
+      "kind": "task",
+      "tags": [
+        "task",
+        "confirmation",
+        "reminder",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.3-01",
+      "displayId": "TASK-1.5.3-01:FORMALIZAR-CONTRATO-DE-COMPARECIMENTO",
+      "label": "Formalizar contrato de comparecimento",
+      "kind": "task",
+      "tags": [
+        "task",
+        "attendance",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.3-02",
+      "displayId": "TASK-1.5.3-02:IMPLEMENTAR-CHEGADA-E-CLASSIFICACAO",
+      "label": "Implementar chegada e classificação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "attendance",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.3-03",
+      "displayId": "TASK-1.5.3-03:IMPLEMENTAR-CONSULTAS-DE-COMPARECIMENTO",
+      "label": "Implementar consultas de comparecimento",
+      "kind": "task",
+      "tags": [
+        "task",
+        "attendance",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.3-04",
+      "displayId": "TASK-1.5.3-04:VERIFICAR-ATTENDANCE",
+      "label": "Verificar Attendance",
+      "kind": "task",
+      "tags": [
+        "task",
+        "attendance",
+        "booking"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "TASK-1.5.4-01",
+      "displayId": "TASK-1.5.4-01:AMPLIAR-PERSISTENCIA-E-ADAPTERS",
+      "label": "Ampliar persistência e adapters",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "reminder",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TASK-1.5.4-02",
+      "displayId": "TASK-1.5.4-02:INTEGRAR-API-AGENDA-E-WIZARD",
+      "label": "Integrar API, agenda e wizard",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "reminder",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TASK-1.5.4-03",
+      "displayId": "TASK-1.5.4-03:HOMOLOGAR-INCREMENTO-DE-COMPARECIMENTO",
+      "label": "Homologar incremento de comparecimento",
+      "kind": "task",
+      "tags": [
+        "task",
+        "booking",
+        "reminder",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TASK-1.6.1-01",
+      "displayId": "TASK-1.6.1-01:FORMALIZAR-LIBERACAO-E-POLITICA-DE-ENCAIXE",
+      "label": "Formalizar liberação e política de encaixe",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "booking",
+        "policy",
+        "configuration",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TASK-1.6.1-02",
+      "displayId": "TASK-1.6.1-02:IMPLEMENTAR-ELEGIBILIDADE-E-LIBERACAO",
+      "label": "Implementar elegibilidade e liberação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "booking",
+        "policy",
+        "configuration",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TASK-1.6.1-03",
+      "displayId": "TASK-1.6.1-03:VERIFICAR-PROTECAO-E-CORRIDA-DE-CHEGADA",
+      "label": "Verificar proteção e corrida de chegada",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "booking",
+        "policy",
+        "configuration",
+        "confirmation",
+        "attendance"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "TASK-1.6.2-01",
+      "displayId": "TASK-1.6.2-01:FORMALIZAR-FILA-E-SELECAO-DE-CANDIDATOS",
+      "label": "Formalizar fila e seleção de candidatos",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "resource",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.6.2-02",
+      "displayId": "TASK-1.6.2-02:IMPLEMENTAR-FILA-E-ELEGIBILIDADE",
+      "label": "Implementar fila e elegibilidade",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "resource",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.6.2-03",
+      "displayId": "TASK-1.6.2-03:VERIFICAR-SELECAO-E-BLOQUEIOS",
+      "label": "Verificar seleção e bloqueios",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "resource",
+        "availability",
+        "policy"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "TASK-1.6.3-01",
+      "displayId": "TASK-1.6.3-01:FORMALIZAR-CONTRATO-DE-OFERTA-E-ACEITE",
+      "label": "Formalizar contrato de oferta e aceite",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "booking",
+        "reminder"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "TASK-1.6.3-02",
+      "displayId": "TASK-1.6.3-02:IMPLEMENTAR-EMISSAO-E-CICLO-DE-OFERTAS",
+      "label": "Implementar emissão e ciclo de ofertas",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "booking",
+        "reminder"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "TASK-1.6.3-03",
+      "displayId": "TASK-1.6.3-03:IMPLEMENTAR-ACEITE-E-RESERVA-SUBSTITUTA",
+      "label": "Implementar aceite e reserva substituta",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "booking",
+        "reminder"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "TASK-1.6.3-04",
+      "displayId": "TASK-1.6.3-04:VERIFICAR-OFERTAS-E-CONCORRENCIA",
+      "label": "Verificar ofertas e concorrência",
+      "kind": "task",
+      "tags": [
+        "task",
+        "waitlist",
+        "booking",
+        "reminder"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "TASK-1.6.4-01",
+      "displayId": "TASK-1.6.4-01:AMPLIAR-PERSISTENCIA-DE-OTIMIZACAO",
+      "label": "Ampliar persistência de otimização",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.6.4-02",
+      "displayId": "TASK-1.6.4-02:INTEGRAR-AGENDA-FILA-E-OFERTA-NA-UI-API",
+      "label": "Integrar agenda, fila e oferta na UI/API",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.6.4-03",
+      "displayId": "TASK-1.6.4-03:IMPLEMENTAR-INDICADORES-DE-OCUPACAO",
+      "label": "Implementar indicadores de ocupação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.6.4-04",
+      "displayId": "TASK-1.6.4-04:HOMOLOGAR-INCREMENTO-DE-OCUPACAO",
+      "label": "Homologar incremento de ocupação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.1-01",
+      "displayId": "TASK-1.7.1-01:CONSOLIDAR-MATRIZ-DE-CONFORMIDADE",
+      "label": "Consolidar matriz de conformidade",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.1-02",
+      "displayId": "TASK-1.7.1-02:REVISAR-DEPENDENCIAS-E-DIVERGENCIAS",
+      "label": "Revisar dependências e divergências",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.1-03",
+      "displayId": "TASK-1.7.1-03:VALIDAR-PRONTIDAO-PARA-REGRESSAO",
+      "label": "Validar prontidão para regressão",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.2-01",
+      "displayId": "TASK-1.7.2-01:EXECUTAR-REGRESSAO-OFICIAL-COMPLETA",
+      "label": "Executar regressão oficial completa",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.2-02",
+      "displayId": "TASK-1.7.2-02:TRATAR-FALHAS-E-REEXECUTAR-VERIFICACOES",
+      "label": "Tratar falhas e reexecutar verificações",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.2-03",
+      "displayId": "TASK-1.7.2-03:CONSOLIDAR-RESULTADO-DA-HOMOLOGACAO",
+      "label": "Consolidar resultado da homologação",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.3-01",
+      "displayId": "TASK-1.7.3-01:GERAR-ARTEFATO-VERSIONADO",
+      "label": "Gerar artefato versionado",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.3-02",
+      "displayId": "TASK-1.7.3-02:DOCUMENTAR-REPRODUCAO-DO-LABORATORIO",
+      "label": "Documentar reprodução do laboratório",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.3-03",
+      "displayId": "TASK-1.7.3-03:VERIFICAR-ARTEFATO-EM-RUNNER-LIMPO",
+      "label": "Verificar artefato em runner limpo",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.4-01",
+      "displayId": "TASK-1.7.4-01:PREPARAR-DECISAO-E-TRANSICAO",
+      "label": "Preparar decisão e transição",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "TASK-1.7.4-02",
+      "displayId": "TASK-1.7.4-02:REGISTRAR-ACEITE-ISOLADO-E-ENCERRAR",
+      "label": "Registrar aceite isolado e encerrar",
+      "kind": "task",
+      "tags": [
+        "task",
+        "resource",
+        "availability",
+        "booking",
+        "policy",
+        "configuration",
+        "reminder",
+        "confirmation",
+        "attendance",
+        "waitlist"
+      ],
+      "flags": [
+        "IMPACT_SCOPE",
+        "PLANNED"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "EAP-1.1.1",
+      "displayId": "EAP-1.1.1:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.1.1",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.1.2",
+      "displayId": "EAP-1.1.2:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.1.2",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.1.3",
+      "displayId": "EAP-1.1.3:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.1.3",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.2.1",
+      "displayId": "EAP-1.2.1:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.2.1",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.2.2",
+      "displayId": "EAP-1.2.2:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.2.2",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.2.3",
+      "displayId": "EAP-1.2.3:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.2.3",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.2.4",
+      "displayId": "EAP-1.2.4:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.2.4",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.2.5",
+      "displayId": "EAP-1.2.5:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.2.5",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.3.1",
+      "displayId": "EAP-1.3.1:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.3.1",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.3.2",
+      "displayId": "EAP-1.3.2:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.3.2",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.3.3",
+      "displayId": "EAP-1.3.3:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.3.3",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.3.4",
+      "displayId": "EAP-1.3.4:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.3.4",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.3.5",
+      "displayId": "EAP-1.3.5:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.3.5",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.4.1",
+      "displayId": "EAP-1.4.1:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.4.1",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.4.2",
+      "displayId": "EAP-1.4.2:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.4.2",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.4.3",
+      "displayId": "EAP-1.4.3:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.4.3",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.4.4",
+      "displayId": "EAP-1.4.4:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.4.4",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.5.1",
+      "displayId": "EAP-1.5.1:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.5.1",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.5.2",
+      "displayId": "EAP-1.5.2:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.5.2",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.5.3",
+      "displayId": "EAP-1.5.3:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.5.3",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.5.4",
+      "displayId": "EAP-1.5.4:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.5.4",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.6.1",
+      "displayId": "EAP-1.6.1:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.6.1",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.6.2",
+      "displayId": "EAP-1.6.2:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.6.2",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.6.3",
+      "displayId": "EAP-1.6.3:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.6.3",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.6.4",
+      "displayId": "EAP-1.6.4:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.6.4",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.7.1",
+      "displayId": "EAP-1.7.1:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.7.1",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.7.2",
+      "displayId": "EAP-1.7.2:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.7.2",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.7.3",
+      "displayId": "EAP-1.7.3:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.7.3",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "EAP-1.7.4",
+      "displayId": "EAP-1.7.4:PACOTE-DE-TRABALHO",
+      "label": "Pacote de trabalho 1.7.4",
+      "kind": "work-package",
+      "tags": [
+        "work-package"
+      ],
+      "flags": [
+        "PLANNED"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-OV-01",
+      "displayId": "FIG-FO06-OV-01:DA-AGENDA-A-OCUPACAO-EFETIVA",
+      "label": "Da agenda à ocupação efetiva",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-OV-02",
+      "displayId": "FIG-FO06-OV-02:COLABORACOES-E-FRONTEIRAS",
+      "label": "Colaborações e fronteiras",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-OV-02-M01",
+      "displayId": "FIG-FO06-OV-02-M01:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "resource"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M02",
+      "displayId": "FIG-FO06-OV-02-M02:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "availability"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M03",
+      "displayId": "FIG-FO06-OV-02-M03:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M04",
+      "displayId": "FIG-FO06-OV-02-M04:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "policy"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M05",
+      "displayId": "FIG-FO06-OV-02-M05:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "configuration"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M06",
+      "displayId": "FIG-FO06-OV-02-M06:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "reminder"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M07",
+      "displayId": "FIG-FO06-OV-02-M07:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "confirmation"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M08",
+      "displayId": "FIG-FO06-OV-02-M08:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "attendance"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-02-M09",
+      "displayId": "FIG-FO06-OV-02-M09:ARQUITETURA-FOCAL",
+      "label": "Arquitetura focal",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "waitlist"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-FO06-OV-03",
+      "displayId": "FIG-FO06-OV-03:COMPOSICAO-DE-SOFTWARE",
+      "label": "Composição de software",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-OV-04",
+      "displayId": "FIG-FO06-OV-04:MAPA-DAS-VISTAS",
+      "label": "Mapa das vistas",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-OV-05",
+      "displayId": "FIG-FO06-OV-05:ROADMAP-POR-METAS",
+      "label": "Roadmap por metas",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-OV-06",
+      "displayId": "FIG-FO06-OV-06:NIVEIS-DE-VERIFICACAO",
+      "label": "Níveis de verificação",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-OV-07",
+      "displayId": "FIG-FO06-OV-07:RELEASE-NAO-E-IMPLANTACAO",
+      "label": "Release não é implantação",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-FO06-M01",
+      "displayId": "FIG-FO06-M01:RESOURCE",
+      "label": "Resource",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "resource"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M02",
+      "displayId": "FIG-FO06-M02:AVAILABILITY",
+      "label": "Availability",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "availability"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M03",
+      "displayId": "FIG-FO06-M03:BOOKING",
+      "label": "Booking",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M04",
+      "displayId": "FIG-FO06-M04:POLICY",
+      "label": "Policy",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "policy"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M05",
+      "displayId": "FIG-FO06-M05:CONFIGURATION",
+      "label": "Configuration",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "configuration"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M06",
+      "displayId": "FIG-FO06-M06:REMINDER",
+      "label": "Reminder",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "reminder"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M07",
+      "displayId": "FIG-FO06-M07:CONFIRMATION",
+      "label": "Confirmation",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "confirmation"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M08",
+      "displayId": "FIG-FO06-M08:ATTENDANCE",
+      "label": "Attendance",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "attendance"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-FO06-M09",
+      "displayId": "FIG-FO06-M09:WAITLIST",
+      "label": "Waitlist",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "waitlist"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001-UI",
+      "displayId": "VIEW-FO-06-001-UI:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-001-MAP",
+      "displayId": "VIEW-FO-06-001-MAP:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-001-MOD-FO-06-02",
+      "displayId": "VIEW-FO-06-001-MOD-FO-06-02:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "availability"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001-MOD-FO-06-03",
+      "displayId": "VIEW-FO-06-001-MOD-FO-06-03:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001-MOD-FO-06-07",
+      "displayId": "VIEW-FO-06-001-MOD-FO-06-07:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "confirmation"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001-MOD-FO-06-08",
+      "displayId": "VIEW-FO-06-001-MOD-FO-06-08:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "attendance"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-001-MOD-FO-06-09",
+      "displayId": "VIEW-FO-06-001-MOD-FO-06-09:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "waitlist"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002-UI",
+      "displayId": "VIEW-FO-06-002-UI:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-002-MAP",
+      "displayId": "VIEW-FO-06-002-MAP:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-002-MOD-FO-06-01",
+      "displayId": "VIEW-FO-06-002-MOD-FO-06-01:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "resource"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002-MOD-FO-06-02",
+      "displayId": "VIEW-FO-06-002-MOD-FO-06-02:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "availability"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002-MOD-FO-06-03",
+      "displayId": "VIEW-FO-06-002-MOD-FO-06-03:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002-MOD-FO-06-07",
+      "displayId": "VIEW-FO-06-002-MOD-FO-06-07:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "confirmation"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002-MOD-FO-06-08",
+      "displayId": "VIEW-FO-06-002-MOD-FO-06-08:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "attendance"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-002-MOD-FO-06-09",
+      "displayId": "VIEW-FO-06-002-MOD-FO-06-09:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "waitlist"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-003-UI",
+      "displayId": "VIEW-FO-06-003-UI:NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-003-MAP",
+      "displayId": "VIEW-FO-06-003-MAP:NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-003-MOD-FO-06-01",
+      "displayId": "VIEW-FO-06-003-MOD-FO-06-01:NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "resource"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-003-MOD-FO-06-02",
+      "displayId": "VIEW-FO-06-003-MOD-FO-06-02:NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "availability"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-003-MOD-FO-06-03",
+      "displayId": "VIEW-FO-06-003-MOD-FO-06-03:NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004-UI",
+      "displayId": "VIEW-FO-06-004-UI:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-004-MAP",
+      "displayId": "VIEW-FO-06-004-MAP:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-004-MOD-FO-06-03",
+      "displayId": "VIEW-FO-06-004-MOD-FO-06-03:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004-MOD-FO-06-07",
+      "displayId": "VIEW-FO-06-004-MOD-FO-06-07:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "confirmation"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004-MOD-FO-06-08",
+      "displayId": "VIEW-FO-06-004-MOD-FO-06-08:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "attendance"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-004-MOD-FO-06-09",
+      "displayId": "VIEW-FO-06-004-MOD-FO-06-09:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "waitlist"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-005-UI",
+      "displayId": "VIEW-FO-06-005-UI:RECURSOS-E-DISPONIBILIDADE",
+      "label": "Recursos e disponibilidade",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-005-MAP",
+      "displayId": "VIEW-FO-06-005-MAP:RECURSOS-E-DISPONIBILIDADE",
+      "label": "Recursos e disponibilidade",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-005-MOD-FO-06-01",
+      "displayId": "VIEW-FO-06-005-MOD-FO-06-01:RECURSOS-E-DISPONIBILIDADE",
+      "label": "Recursos e disponibilidade",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "resource"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-005-MOD-FO-06-02",
+      "displayId": "VIEW-FO-06-005-MOD-FO-06-02:RECURSOS-E-DISPONIBILIDADE",
+      "label": "Recursos e disponibilidade",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "availability"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006-UI",
+      "displayId": "VIEW-FO-06-006-UI:WIZARD",
+      "label": "Wizard",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-006-MAP",
+      "displayId": "VIEW-FO-06-006-MAP:WIZARD",
+      "label": "Wizard",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-006-MOD-FO-06-01",
+      "displayId": "VIEW-FO-06-006-MOD-FO-06-01:WIZARD",
+      "label": "Wizard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "resource"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006-MOD-FO-06-02",
+      "displayId": "VIEW-FO-06-006-MOD-FO-06-02:WIZARD",
+      "label": "Wizard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "availability"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-006-MOD-FO-06-05",
+      "displayId": "VIEW-FO-06-006-MOD-FO-06-05:WIZARD",
+      "label": "Wizard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "configuration"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-007-UI",
+      "displayId": "VIEW-FO-06-007-UI:PRE-CONFIRMACOES",
+      "label": "Pré-confirmações",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-007-MAP",
+      "displayId": "VIEW-FO-06-007-MAP:PRE-CONFIRMACOES",
+      "label": "Pré-confirmações",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-007-MOD-FO-06-07",
+      "displayId": "VIEW-FO-06-007-MOD-FO-06-07:PRE-CONFIRMACOES",
+      "label": "Pré-confirmações",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "confirmation"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-008-UI",
+      "displayId": "VIEW-FO-06-008-UI:CHECK-IN",
+      "label": "Check-in",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-008-MAP",
+      "displayId": "VIEW-FO-06-008-MAP:CHECK-IN",
+      "label": "Check-in",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-008-MOD-FO-06-03",
+      "displayId": "VIEW-FO-06-008-MOD-FO-06-03:CHECK-IN",
+      "label": "Check-in",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-008-MOD-FO-06-08",
+      "displayId": "VIEW-FO-06-008-MOD-FO-06-08:CHECK-IN",
+      "label": "Check-in",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "attendance"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-009-UI",
+      "displayId": "VIEW-FO-06-009-UI:FILA-E-ENCAIXE",
+      "label": "Fila e encaixe",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-009-MAP",
+      "displayId": "VIEW-FO-06-009-MAP:FILA-E-ENCAIXE",
+      "label": "Fila e encaixe",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-009-MOD-FO-06-09",
+      "displayId": "VIEW-FO-06-009-MOD-FO-06-09:FILA-E-ENCAIXE",
+      "label": "Fila e encaixe",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "waitlist"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010-UI",
+      "displayId": "VIEW-FO-06-010-UI:INDICADORES",
+      "label": "Indicadores",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-010-MAP",
+      "displayId": "VIEW-FO-06-010-MAP:INDICADORES",
+      "label": "Indicadores",
+      "kind": "figure",
+      "tags": [
+        "figure"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "VIEW-FO-06-010-MOD-FO-06-03",
+      "displayId": "VIEW-FO-06-010-MOD-FO-06-03:INDICADORES",
+      "label": "Indicadores",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "booking"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010-MOD-FO-06-07",
+      "displayId": "VIEW-FO-06-010-MOD-FO-06-07:INDICADORES",
+      "label": "Indicadores",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "confirmation"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010-MOD-FO-06-08",
+      "displayId": "VIEW-FO-06-010-MOD-FO-06-08:INDICADORES",
+      "label": "Indicadores",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "attendance"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "VIEW-FO-06-010-MOD-FO-06-09",
+      "displayId": "VIEW-FO-06-010-MOD-FO-06-09:INDICADORES",
+      "label": "Indicadores",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "waitlist"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    }
+  ]
+}

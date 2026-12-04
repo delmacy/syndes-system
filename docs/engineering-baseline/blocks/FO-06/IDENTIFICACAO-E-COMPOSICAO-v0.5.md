@@ -1,0 +1,9 @@
+# FO-06 — Identificação semântica e composição
+
+## Identificação
+Preservar a chave canônica imutável. Exibição editorial: ID:TAG (ex.: MOD-FO-06-03:BOOKING, UI-FO-06-03-01:BOOKING-CALENDAR). TAG em maiúsculas e kebab-case, nome/símbolo em campo próprio. Em tabelas estreitas apresentar ID e nome em linhas distintas. Tags categorizam; flags são metadados mutáveis, nunca parte da chave: CANDIDATE, OWN, BLOCK_SHARED, HISTORICAL_SPEC, NOT_RUN, NO_DIRECT_UI, IMPACT_SCOPE. Qualificar REG por VIEW. TASK/EAP têm namespace de catálogo sem renumerar tarefas. Não confundir vínculo de impacto com propriedade. Alterações futuras de nome preservam histórico de alias.
+
+## Decomposição
+Tela → região → componente de domínio → elementos/slots internos → primitivas/adapters/bibliotecas. Pacote → componente → CLS e métodos → porta/contrato → dependências e exports públicos. Indicar origem: própria do módulo, compartilhada do bloco, compartilhada Syndes fora do bloco, terceiro. Exports observados não comprovam imports. Não inventar classes internas de dependências. Slots e adapters candidatos não ampliam escopo funcional. Figuras SVG e fichas remetem às fontes canônicas.
+
+Catálogo: CATALOGO-IDENTIFICADORES-v0.5.json. Complemento de composição: COMPOSICAO-INTERNA-v0.5.json (a incorporar nesta revisão).
