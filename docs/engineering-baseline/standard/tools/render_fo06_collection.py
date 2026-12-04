@@ -113,6 +113,40 @@ def table(rows,st,accent):
         ("LEFTPADDING",(0,0),(-1,-1),8),("RIGHTPADDING",(0,0),(-1,-1),8),("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),7)]))
     return t
 
+def flow(text,st,accent):
+    """Render canonical Markdown into paragraphs, structured lists and tables."""
+    result=[]; lines=text.splitlines(); i=0
+    code_style=ParagraphStyle("TechnicalText",fontName="Courier",fontSize=8.2,leading=11.5,textColor=colors.black,spaceAfter=4,splitLongWords=True)
+    bullet_style=ParagraphStyle("BulletText",parent=st["body"],leftIndent=12,firstLineIndent=-9,spaceAfter=5)
+    while i<len(lines):
+        line=lines[i].strip()
+        if not line:i+=1;continue
+        if line.startswith(chr(96)*3):
+            lang=line[3:];i+=1;block=[]
+            while i<len(lines) and not lines[i].strip().startswith(chr(96)*3):
+                block.append(lines[i]);i+=1
+            result.append(p("Referência técnica"+(" • "+lang if lang else ""),st["sub"]))
+            for ln in block:result.append(p(ln,code_style))
+        elif line.startswith("|"):
+            rows=[]
+            while i<len(lines) and lines[i].strip().startswith("|"):
+                row=[x.strip() for x in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r"[:\-\s]+",x) for x in row):rows.append(row)
+                i+=1
+            if rows and all(len(row)==len(rows[0]) for row in rows):
+                result+=[table(rows,st,accent),Spacer(1,9)]
+            else:
+                for row in rows:result.append(p(" | ".join(row),st["body"]))
+            continue
+        elif line.startswith("#"):
+            result.append(p(line.lstrip("# ").strip(),st["head"] if line.startswith("## ") else st["sub"]))
+        elif re.match(r"^[-*] ",line):
+            result.append(p("• "+line[2:],bullet_style))
+        else:
+            result.append(p(line,st["body"]))
+        i+=1
+    return result
+
 def editorial_card(title,fields,st,accent):
     """Editorial anatomy: identity, behavior, implementation, traceability."""
     label=ParagraphStyle("Field",fontName=BOLD,fontSize=7.8,leading=10,textColor=colors.black,spaceAfter=3)
