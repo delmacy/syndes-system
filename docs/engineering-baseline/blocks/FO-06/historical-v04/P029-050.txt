@@ -1,0 +1,984 @@
+# Recuperação textual histórica — páginas 29–50
+
+Fonte: Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, 01/12/2026, 157 páginas. Extração textual automática, não fonte editável original; preservada para reconciliação, sem precedência normativa sobre revisões vigentes. Gráficos, divisórias, estilos e imagens não recuperados; páginas textuais: 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49. Não substituir conteúdo canônico por texto extraído sem revisão.
+
+<PARSED TEXT FOR PAGE: 29 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B03
+Requisitos funcionais
+Complemento aos RF-001–009. RF-009 (lembretes) permanece distinto de pedido de confirmação
+interativa. Os requisitos abaixo são novos, com critérios observáveis.
+Identificador Requisito Critério de aceite
+RF-FO-06-010 Configurar política de pré-confirmação e
+janela de resposta por escopo
+autorizado.
+Publica versão válida; horários incoerentes não
+são aceitos.
+RF-FO-06-011 Programar e disparar pedidos de
+confirmação pelos canais habilitados.
+Cada janela elegível gera uma tentativa lógica
+rastreável; reserva cancelada ou revisão
+obsoleta não gera novo envio.
+RF-FO-06-012 Registrar resposta vinculada à revisão da
+reserva e processar intenção.
+Confirmação válida é registrada uma vez;
+recusa/reagendamento/cancelamento segue
+fluxo autorizado; resposta antiga é rejeitada ou
+tratada pelo operador.
+RF-FO-06-013 Registrar check-in efetivo com instante,
+ator e revisão.
+Check-in autorizado registra PRESENTE;
+duplicação retorna resultado existente;
+pré-confirmação não registra presença.
+RF-FO-06-014 Registrar ausência e permitir correção
+autorizada de presença/ausência.
+Sem resposta não vira ausência; após tolerância,
+sem presença e conforme política, registrar
+ausência com evidência; correção tem motivo.
+RF-FO-06-015 Consultar estado de confirmação,
+entrega e recuperação.
+Distingue pendência, confirmação, recusa,
+expiração e falha de entrega; identifica revisão.
+RF-FO-06-016 Consultar comparecimento e indicadores
+por período e escopo.
+Mostra denominadores e filtros; cancelamentos
+não entram como faltas; casos não classificados
+permanecem visíveis.
+Critérios de aceite transversais
+AC-FO-06-002: reserva às 15h, regra de envio às 10h do mesmo dia; sistema planeja 10h na zona local e
+não envia novamente se a política restringe a pendentes e já há confirmação. AC-003: mensagem de
+revisão anterior não modifica revisão atual. AC-004: falha/timeout de mensagem não desfaz reserva.
+AC-005: confirmação não é check-in; ausência só após janela válida. AC-006: repetição de
+resposta/check-in não duplica evidência de negócio.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 25 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 25 EDIÇÃO TEMÁTICA  /  029
+<PARSED TEXT FOR PAGE: 30 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B04
+Requisitos não funcionais
+Os RNF de segurança, consistência, confiabilidade, observabilidade e usabilidade anteriores são ampliados
+às novas operações; não se altera a estrutura do volume.
+ID / aspecto Obrigação e verificação
+RNF-FO-06-SEC-001 (ext.) Isolar tenant e contexto, verificar identidade do remetente e vínculo com
+consumidor/revisão. Testar resposta, check-in e consulta cruzados.
+RNF-FO-06-REL-001 (ext.) Repetir evento recebido, job ou comando não duplica efeito lógico. Testar
+concorrência e repetição da chave. Entrega física exatamente uma vez não é
+garantida por provedor sem suporte.
+RNF-FO-06-OBS-001 (ext.) Rastrear política, revisão, solicitação, tentativa, resposta, check-in e correção por
+correlação, sem registrar conteúdo pessoal desnecessário.
+RNF-FO-06-USA-001 (ext.) Fluxo de resposta simples; tela de agenda diferencia estados por texto e ícone,
+não só por cor; check-in operável por teclado.
+RNF-FO-06-TIM-001 (novo) Disparo elegível respeita zona, antecedência e limite de envio; registrar atraso ou
+supressão. Meta de atraso máximo e cadência a aprovar, não presumida.
+RNF-FO-06-PRV-001 (novo) Minimizar informações no canal externo e no log; mensagem não revela
+diagnóstico, especialidade sensível ou dados desnecessários. Respeitar
+consentimentos/permissões e política de retenção aplicável.
+Riscos específicos
+Resposta atribuída ao consumidor errado; mensagem enviada após reagendamento/cancelamento;
+reenvio duplicado após timeout; classificação de ausência indevida; divulgação de informação sensível.
+Controles: token/identificador opaco vinculado à revisão e canal, validação de ator e contexto, fence de
+revisão antes do envio, deduplicação de eventos, reconciliação de entrega e correção auditada.
+Os limites de horário permitido, atraso máximo, tolerância de chegada, retenção e recuperação ainda
+requerem aprovação do negócio e da operação. Nenhum SLA de entrega é presumido.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 26 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 26 EDIÇÃO TEMÁTICA  /  030
+<PARSED TEXT FOR PAGE: 31 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 45
+Requisitos funcionais
+ID Obrigação Aceite observável
+RF-FO-06-017 Configurar política de encaixe e tolerância. Publicação autorizada, versionada; opção
+manter reserva continua padrão.
+RF-FO-06-018 Marcar/retirar condição de encaixe
+conforme confirmação e política.
+Sem resposta não libera; confirmação antes de
+liberação retira condição; resposta antiga não
+modifica revisão.
+RF-FO-06-019 Liberar reserva elegível, manual ou
+automaticamente.
+Somente no limite ou após, sem check-in,
+proteção ou revisão conflitante; histórico e
+evento.
+RF-FO-06-020 Gerenciar fila de interessados. Entrada/retirada/expiração autorizadas; só
+interessados válidos no escopo são candidatos.
+RF-FO-06-021 Calcular janela residual e priorizar
+candidatos.
+Duração total cabe no intervalo disponível;
+critérios e motivo de exclusão rastreáveis.
+RF-FO-06-022 Emitir oferta e registrar aceite, recusa ou
+expiração.
+Aceite válido cria nova reserva por CTR-002;
+oferta não ocupa intervalo; duplicação
+recupera resultado.
+RF-FO-06-023 Consultar agenda, encaixes e indicadores. Reserva original preservada no histórico;
+distinguir ausência, liberação, oferta e encaixe
+efetivo.
+AC-FO-06-007: reserva às 15h, tolerância 10 min; check-in às 15h09 preserva; às 15h10, sem chegada e
+condições satisfeitas, pode liberar. AC-008: próxima reserva 15h30; às 15h10 só serviços cuja ocupação
+total <=20 min são elegíveis. AC-009: dois aceites concorrentes resultam em no máximo uma nova reserva.
+AC-010: política desativada, aviso não comprovado, revisão antiga ou proteção manual impedem liberação
+automática. AC-011: timeout pós-commit recupera resultado pela chave original.
+REVISÃO FUNCIONAL E DE TESTES / B04
+Requisitos não funcionais
+Estender SEC-001, CON-001, REL-001, OBS-001, USA-001, TIM-001 e PRV-001. Autorização real no
+backend; negar por padrão. Check-in, liberação, proteção e aceite não competem fora do controle de
+concorrência. A janela considera instantes e zona do estabelecimento, sem confiar em relógio do cliente;
+registrar atraso do worker. Ofertas e avisos minimizam dados pessoais, respeitam autorização de contato e
+não expõem fila a outros consumidores. Estado e erro devem ter rótulo textual, foco acessível e feedback.
+Não assumir SLA ou desempenho a partir de memória; métricas candidatas anteriores permanecem
+pendentes de homologação real.
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 45 EDIÇÃO TEMÁTICA  /  031
+<PARSED TEXT FOR PAGE: 32 / 157>
+B 0 5 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Jornadas, decisões e exceções
+Jornadas e comportamento em condições excepcionais. Referências: V08, V09.
+UC-FO-06-001 — Realizar reserva
+Ator: operador autorizado. Pré-condições: bloco configurado; consumidor, serviço e recurso válidos. Fluxo
+principal: selecionar consumidor → serviço → recurso → horário → revisar → confirmar. Pós-condição: reserva
+confirmada identificável, histórico e evento durável. Alternativa: se horário indisponível, consultar novos
+horários. Referências: RF-002/003, RN-001–004 (prefixos FO-06 omitidos somente nesta frase).
+Caso de uso Resultado observável RF correspondente
+UC-FO-06-002 — Cancelar Reserva cancelada, intervalo liberado RF-004
+UC-FO-06-003 — Reagendar Novo intervalo confirmado ou reserva original preservada RF-005
+UC-FO-06-004 — Configurar Configuração validada e publicada RF-001/007
+UC-FO-06-005 — Consultar Agenda e histórico autorizados RF-006
+Catálogo de exceções
+ID Cenário Comportamento esperado
+EC￾FO-06-00
+1
+Duas reservas simultâneas Uma vence; outra recebe conflito, sem duplicação.
+EC￾FO-06-00
+2
+Repetição por timeout Mesma chave e conteúdo recuperam resultado; chave reutilizada com
+conteúdo distinto é rejeitada.
+EC￾FO-06-00
+3
+CRM ou catálogo indisponível Nova operação que depende da validação falha de modo explícito; não
+inventa dados.
+EC￾FO-06-00
+4
+Reagendamento para horário
+ocupado
+Rejeita mudança e preserva reserva anterior.
+EC￾FO-06-00
+5
+Horário local ambíguo ou
+inexistente
+Exige instante inequívoco ou rejeita com mensagem apropriada.
+EC￾FO-06-00
+6
+Acesso cruzado entre tenants Nega sem revelar registros de outro tenant.
+EC￾FO-06-00
+7
+Provedor de mensagem falha Reserva permanece válida; entrega é sinalizada e reprocessada conforme
+política.
+EC￾FO-06-00
+8
+Wizard interrompido ou
+versão obsoleta
+Retoma rascunho autorizado ou exige revisão; não publica parcialmente.
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 9 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 9 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 9 EDIÇÃO TEMÁTICA  /  032
+<PARSED TEXT FOR PAGE: 33 / 157>
+ID Cenário Comportamento esperado
+EC￾FO-06-00
+9
+Gestor bloqueia horário já
+reservado
+Identifica impacto e impede publicação incompatível sem tratamento
+explícito.
+Condição de revisão: fluxos alternativos e exceções relevantes possuem comportamento definido e teste
+associado.
+Glossário local: timeout = expiração do tempo de espera; edge case = condição de fronteira ou cenário
+excepcional; pós-condição = estado esperado ao concluir uma operação.
+Stage Assembly v0.6 — recorte visual de UC-001
+Fluxo principal da demonstração. Pré-condição: contexto e consumidor já resolvidos quando necessários. A seleção provisória
+não produz reserva.
+Etapa Interação Processamento Estado observado
+S01 · Escolher
+serviço
+Escolher serviço e
+consultar horários
+READY · aguarda escolha; sem
+comando de reserva
+UI: ready · operação de reserva: não
+iniciada
+P01 · Consultar
+disponibilidade
+Nenhum novo clique
+necessário; aguardar
+retorno
+LOADING · consulta em
+andamento
+UI: loading · operação de reserva: não
+iniciada
+S02 · Selecionar
+horário
+Selecionar horário ·
+avançar para revisão
+READY / SELECTING · interação
+local
+UI: selecting · reserva: não iniciada
+S03 · Revisar e
+confirmar
+BTN-FO-06-001 ·
+confirmar; editar seleção
+READY → SUBMITTING após
+clique
+UI: ready → submitting · operação:
+enviada
+P02 · Validar e
+persistir
+Aguardar; sem nova
+submissão independente
+SUBMITTING → VALIDATING →
+COMMITTING (internos)
+UI: submitting · operação: em
+processamento ou concluída (ainda
+sem resposta)
+R01 · Reserva
+confirmada
+Consultar meus
+agendamentos / encerrar
+SUCCESS · resposta confirmada UI: success · reserva: confirmada
+Alternativas no protótipo
+Etapa Descrição
+E01 Sem horários — Não existem horários no recorte consultado. A ausência de horários não equivale a falha
+técnica.
+E02 Falha de consulta — Falha anterior ao envio do comando de reserva. Neste recorte a retentativa é somente de
+leitura.
+E03 Conflito de horário — O intervalo foi ocupado ou bloqueado antes do commit. Nenhuma nova reserva foi criada
+por esta operação.
+E04 Resultado incerto — O frontend não recebeu uma resposta conclusiva. Não deve declarar que a reserva falhou
+nem gerar outra chave para repetir a mesma operação.
+S01
+Serviço
+P01
+Consulta
+S02
+Horário
+S03
+Revisão
+P02
+Confirmação
+R01
+Confirmado
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 10 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 10 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 10 EDIÇÃO TEMÁTICA  /  033
+<PARSED TEXT FOR PAGE: 34 / 157>
+Etapa Descrição
+P03 Verificar operação — O sistema recupera o resultado associado à chave original. Não deve criar uma segunda
+reserva.
+E05 Acesso negado — A operação não pode prosseguir sem autoridade. Um novo contexto autorizado é necessário;
+escalonamento humano não contorna IAM.
+Decisão antes de confirmar (DEC candidata)
+Autoridade Entrada Disponibilidade final Resultado
+Ausente/negada Qualquer Não avaliar FORBIDDEN
+Válida Inválida/ausente Não avaliar INVALID_INPUT
+Válida Válida Dependência falhou DEPENDENCY_UNAVAILABLE
+Válida Válida Conflito SLOT_CONFLICT
+Válida Válida Livre Tentar commit; confirmar só após sucesso
+Persistência e tratamento de resultado desconhecido
+Cenário Estado real Observação / ação
+Antes de commit, rejeição
+comprovada
+Sem nova reserva Erro explícito; corrigir ou repetir conforme contrato
+Request não recebido Sem efeito no
+servidor
+UNKNOWN para cliente; consultar/repetir mesma chave
+Em processamento Pendente UNKNOWN; consultar ou repetir idempotentemente
+Commit e resposta perdida Reserva confirmada UNKNOWN; recuperar resultado original
+Rejeição e resposta perdida Sem nova reserva UNKNOWN; recuperar rejeição original
+Editar após confirmação Reserva existente Nova operação de reagendamento/cancelamento; nunca
+rollback visual
+Três vistas: Montagem contém etapas confirmadas e respostas; Script contém possibilidades; Eventos
+técnicos guarda histórico cumulativo. Escolhas draft são substituíveis; hover/focus/blur não geram etapa
+confirmada. A revisão do percurso não apaga efeitos persistidos. O demonstrador usa servidor emulado.
+Demais jornadas — roteiro de análise
+UC Fluxo principal Alternativas
+002
+Cancelar
+Localizar → revisar → confirmar cancelamento →
+persistir → informar
+Negado, estado incompatível, timeout →
+recuperação original
+003
+Reagendar
+Localizar → consultar → selecionar → confirmar →
+persistir revisão
+Conflito mantém original; timeout não implica
+rollback
+004
+Configurar
+Abrir → draft → validar → revisar → publicar Versão obsoleta, interrupção, conflito com
+reserva
+005
+Consultar
+Selecionar contexto/filtros → consultar → exibir Vazio, indisponibilidade, autorização negada
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 11 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 11 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 11 EDIÇÃO TEMÁTICA  /  034
+<PARSED TEXT FOR PAGE: 35 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B05
+Jornadas, decisões e exceções
+Novos casos de uso: UC-FO-06-006 (solicitar e registrar pré-confirmação), UC-007 (check-in), UC-008
+(classificar comparecimento/ausência). UC-002/003/004/005 são estendidos. Prefixo FO-06 omitido em
+referências locais abreviadas.
+Stage Assembly — UC-006: solicitação e resposta
+Etapa Ator / ação Resultado e desvio
+SG-FO-06-061 Sistema: após reserva ou revisão
+confirmada, avaliar política.
+Cria disparos elegíveis; sem política/canal,
+sinaliza não habilitado.
+SG-FO-06-062 Worker: no instante devido, revalidar
+revisão, estado, canal e janela.
+Enfileira envio ou suprime, com motivo.
+SG-FO-06-063 FO-01: enviar e observar status da
+entrega.
+Aceite de envio não é confirmação do
+consumidor; falha/UNKNOWN vai a
+reconciliação.
+SG-FO-06-064 Consumidor: confirmar, pedir
+reagendamento/cancelamento ou recusar.
+Resposta autenticada/vinculada; duplicada
+recupera resultado; antiga não altera estado.
+SG-FO-06-065 FO-06: persistir intenção e evidência. Confirmar/recusar pré-confirmação;
+solicitações seguem UC-002/003 conforme
+política.
+SG-FO-06-066 Sistema: prazo expirado sem resposta. EXPIRADA; reserva mantida e pendência
+visível.
+DEC-FO-06-002 — Elegibilidade do disparo
+Guarda em ordem de precedência Resultado
+Reserva não ativa / revisão não vigente Suprimir e registrar motivo.
+Política desabilitada, janela vencida, horário proibido Suprimir; não enviar depois do início.
+Confirmada e regra somente pendentes Suprimir reforço.
+Canal indisponível ou envio de resultado incerto Registrar falha ou UNKNOWN; reconciliar conforme
+contrato.
+Elegível e janela atingida Criar tentativa lógica idempotente, entregar via FO-01.
+Montagem registra etapas efetivadas, Script registra alternativas, Eventos técnicos guarda tentativas e
+respostas. A mensagem só é enviada após a revalidação; se já estiver em trânsito, não há garantia de
+recolhimento, e respostas à revisão antiga são rejeitadas.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 27 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 27 EDIÇÃO TEMÁTICA  /  035
+<PARSED TEXT FOR PAGE: 36 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B05
+Jornadas, decisões e exceções — continuação
+UC-007 e UC-008 complementam a jornada de atendimento. O controle de comparecimento não altera a
+reserva por si só.
+Etapa Ação Resultado / condição
+SG-FO-06-071 Operador localiza reserva e revisão. Autoridade e estado atual verificados.
+SG-FO-06-072 Aciona Registrar chegada. Comando explícito, validação e registro atômico;
+sem presença implícita.
+SG-FO-06-073 Sistema apresenta confirmação. PRESENTE e instante; duplicação não cria novo
+check-in.
+SG-FO-06-081 Operador/sistema avalia janela de
+tolerância.
+Se cancelada, exclui; se presente, mantém; se
+janela aberta, aguarda.
+SG-FO-06-082 Classificar ausência conforme política. AUSENTE só se elegível e sem check-in. Corrigir
+mediante autoridade e motivo.
+Catálogo de novas exceções
+ID Evento / tratamento
+EC-FO-06-010 Falha de entrega: registrar; reenvio permitido apenas dentro da janela, sem cancelar reserva.
+EC-FO-06-011 Resposta duplicada / webhook repetido: deduplicar, recuperar resultado anterior.
+EC-FO-06-012 Resposta a revisão antiga ou cancelada: não alterar revisão atual; informar/encaminhar para
+humano.
+EC-FO-06-013 Timeout após efeito: estado observado UNKNOWN; reconciliar mesma chave, nunca criar
+nova intenção.
+EC-FO-06-014 Check-in duplicado, concorrente ou com ausência concorrente: serializar revisão/estado;
+corrigir via ação autorizada.
+EC-FO-06-015 Silêncio ou expiração: manter reserva; não classificar no-show antecipadamente.
+EC-FO-06-016 Agendamento muito próximo, janela local inválida ou perdida: não enviar retroativamente
+fora da política; registrar supressão.
+EC-FO-06-017 Resposta sem vínculo confiável, token inválido ou tenant incorreto: negar sem exposição.
+Pré-condições de check-in e ausência: política publicada, identidade/autoridade verificada e reserva não
+cancelada. Prazo de tolerância, correção tardia e registro de conclusão ainda são questões abertas (B12).
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 28 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 28 EDIÇÃO TEMÁTICA  /  036
+<PARSED TEXT FOR PAGE: 37 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 46
+REVISÃO FUNCIONAL E DE TESTES / B05
+Jornadas, decisões e exceções
+15:00 · início
+Reserva permanece ativa
+15:10 · limite
+Revalidar e liberar
+15:30 · próximo
+Proteger agenda
+Check-in antes da liberação
+preservar reserva
+Janela residual 20 min (se livre)
+Duração total + buffers deve caber
+15 min
+elegível*
+20 min
+elegível*
+30 min
+excluir
+* Desde que preparação, buffers e demais condições caibam.
+Figura 04 · Exemplo temporal (10 min ilustrativos; não é uma configuração definitiva).
+Novos UC-FO-06-009 (avaliar/liberar horário condicional), UC-010 (gerir fila de interessados), UC-011
+(ofertar e aceitar encaixe). UC-001/002/003/004/005/006/007/008 são estendidos quando afetados. SG
+abaixo são chaves locais candidatas; o Stage Assembly preserva Montagem, Script da etapa e Eventos
+técnicos. Draft/hover não grava reserva.
+Jornada Etapas confirmadas / alternativas
+UC-009 SG-091 job ou operador avalia revisão/política; SG-092 decisão de elegibilidade;
+SG-093 comando de liberação, autorização atual e commit; SG-094 horário liberado ou
+protegido/conflito/UNKNOWN.
+UC-010 SG-101 solicitar entrada com preferências; SG-102 validar interesse, serviço e
+autoridade; SG-103 persistir entrada; SG-104 consultar, retirar ou expirar.
+UC-011 SG-111 consultar janela/candidatos; SG-112 selecionar e emitir oferta; SG-113
+aguardar resposta; SG-114 revalidar e reservar; SG-115 apresentar reserva, conflito,
+recusa, expiração ou UNKNOWN.
+DEC-FO-06-003: liberação — regras em ordem, primeira correspondência; negar por ausência de dado ou
+revisão inválida. A condição temporal usa o instante de decisão no servidor, não o relógio do navegador.
+Condição Resultado
+Reserva inativa, revisão divergente
+ou autoridade ausente
+Rejeitar/suprimir
+Política desabilitada, aviso não
+comprovado ou proteção vigente
+Manter; operador avalia se cabível
+Check-in vigente ou confirmação
+válida anterior à liberação
+Preservar reserva
+Antes do limite Aguardar
+Limite atingido; modo manual sem
+aprovação
+Solicitar intervenção
+Demais condições satisfeitas Tentar liberação transacional, não prometer sucesso antes do commit
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 46 EDIÇÃO TEMÁTICA  /  037
+<PARSED TEXT FOR PAGE: 38 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 47
+DEC-FO-06-004: oferta/aceite — interesse ativo, prazo válido, recurso/serviço compatíveis, janela residual
+suficiente e autorização válida são necessários. Falha de qualquer condição rejeita ou invalida oferta; sucesso
+tenta CTR-002 sob proteção concorrente. Sem disponibilidade, nenhuma reserva é criada.
+ID Exceção Recuperação
+EC-FO-06-018 Confirmação/check-in disputa com
+liberação
+Serializar revisão; operação vencedora define
+estado; perdedora relê e retorna resultado
+explícito.
+EC-FO-06-019 Aviso ausente, política revogada ou
+proteção
+Manter reserva; intervenção autorizada, sem
+bypass.
+EC-FO-06-020 Janela residual curta ou bloqueio novo Excluir candidato, reconsultar; não invadir
+horário seguinte.
+EC-FO-06-021 Dois aceites ou disputa com reserva normal Única nova reserva válida; demais conflito.
+EC-FO-06-022 Oferta expirada, antiga ou duplicada Rejeitar obsoleta; mesma chave/conteúdo
+recupera resultado existente.
+EC-FO-06-023 Timeout após liberar/aceitar UNKNOWN observado; consultar/repetir
+operação original; nunca liberar ou reservar
+novamente às cegas.
+EC-FO-06-024 Chegada após liberação Informar e propor alternativa; correção de
+presença não reocupa recurso.
+EC-FO-06-025 Canal/worker indisponível Manter situação segura, registrar pendência;
+reconciliar e suprimir vencidos ao retomar.
+EC-FO-06-026 Interesse, tenant ou identidade inválidos Negar sem revelar fila/reserva; registrar
+evidência mínima.
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 47 EDIÇÃO TEMÁTICA  /  038
+<PARSED TEXT FOR PAGE: 39 / 157>
+Condição Permitido Bloqueado
+IA indisponível Fluxo humano autorizado Automação dependente do provedor
+Modo degradado nunca relaxa autorização nem exclusividade. O FO-06 não depende de IA para suas funções
+essenciais.
+B 0 7 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Informação e dados
+Modelo conceitual e lógico, sem escolher tipos físicos de banco. Referência: V12.
+Entidade Responsabilidade e dados mínimos
+Resource ID, contexto organizacional, situação, elegibilidade por serviço
+AvailabilityRule Recurso, dias/intervalos locais, zona temporal, versão
+AvailabilityException Recurso, intervalo de bloqueio, motivo e versão
+Booking ID, referências de consumidor/serviço/recurso, início/fim, estado, duração aplicada, revisão
+BookingHistory Identidade da reserva, revisão, mudança, ator e instante
+OperationRecord Identidade da solicitação, impressão do conteúdo, resultado, correlação
+ConfigurationDraft Autor, versão-base, alterações propostas, estado
+Todos os registros próprios pertencem ao contexto do tenant. Consumidor e serviço são referências externas
+ao domínio, não cadastros duplicados. Instantes são inequívocos; horários recorrentes guardam regra local e
+zona temporal. Histórico e snapshots mínimos preservam a interpretação da reserva sem depender de nomes
+de serviço atuais. A retenção segue política global ainda a confirmar.
+Invariantes: ID de reserva estável; início anterior ao fim; exclusividade de intervalo para reservas ativas do
+mesmo recurso; revisões não sobrescrevem silenciosamente evidências anteriores; registros de operação não
+atravessam tenants.
+Condição de revisão: cardinalidades, proprietários, ciclos de vida e invariantes aprovados; modelo físico fica
+em B11.
+Glossário local: snapshot = representação histórica de dados relevantes; revisão = versão de um registro;
+cardinalidade = quantidade de relações entre entidades.
+Relações e propriedade
+Objeto Owner /
+fonte
+Cardinalidade / referência
+Booking → Resource FO-06 N:1 · recurso exclusivo
+Booking → Customer FO-02 N:1 · referência externa
+Booking → Service FO-05 N:1 · referência externa
+Booking → BookingHistory FO-06 1:N · revisões
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 13 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 13 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 13 EDIÇÃO TEMÁTICA  /  039
+<PARSED TEXT FOR PAGE: 40 / 157>
+Objeto Owner /
+fonte
+Cardinalidade / referência
+Resource → AvailabilityRule/
+Exception
+FO-06 1:N · regras e bloqueios
+OperationRecord → Booking FO-06 0..1 efeito de reserva por comando; N registros ao longo do
+ciclo
+Matriz de persistência por operação
+Operação Leitura Escrita / efeito
+Consulta Regras, reservas, catálogo Sem mutação de negócio
+Escolha / revisão Resultado da consulta Draft se necessário; não é reserva
+Criar Recurso, regras, operação Booking + histórico + operação + outbox
+Cancelar / reagendar Booking, revisão e política Alteração + histórico + operação + outbox
+Publicar configuração Draft, versão-base, reservas Configuração versionada + evidência
+Notificação Evento e política Resultado de entrega; não altera validade da reserva
+Definição da jornada, instância, draft, operação, dados empresariais, histórico e projeção são
+responsabilidades separadas. Não se exige motor durável universal para comandos curtos. Retenção,
+classificação por atributo e política de eliminação ainda precisam de decisão.
+B 0 8 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Contratos e integrações
+Interfaces, eventos e dependências entre módulos e blocos. Referências: V14, V15, V22.
+ID Contrato Provedor → consumidor Natureza
+CTR-FO-06-001 scheduling.listAvailable.v1 FO-06 → FO-03, Shell Consulta síncrona
+CTR-FO-06-002 scheduling.book.v1 FO-06 → FO-03, Shell Comando síncrono
+CTR-FO-06-003 scheduling.cancel.v1 FO-06 → Shell Comando síncrono
+CTR-FO-06-004 scheduling.reschedule.v1 FO-06 → Shell Comando síncrono
+CTR-FO-06-005 scheduling.bookingChanged.v1 FO-06 → assinantes autorizados Evento assíncrono
+Referência a publicar customer.findById.v1 FO-02 → FO-06 Consulta, obrigatória
+Referência a publicar catalog.findService.v1 FO-05 → FO-06 Consulta, obrigatória
+Referência a publicar notification.send.v1 FO-01 → FO-06 Comando, opcional
+Referência a publicar wizard.register.v1 CORE → FO-06 Registro/configuração
+Os identificadores dos contratos consumidos deverão ser fornecidos pelos respectivos proprietários. Não são
+novas definições locais. Contratos internos: Booking → Availability/Policy; Booking → RepositoryPort;
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 14 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 14 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 14 EDIÇÃO TEMÁTICA  /  040
+<PARSED TEXT FOR PAGE: 41 / 157>
+Configuration → Resource/Availability; Reminder → NotificationPort. Dependências externas:
+CalendarProviderPort (posterior), sem autoridade sobre a reserva no MVP.
+Ficha de contrato — CTR-FO-06-002
+Campo Definição lógica proposta
+Operação scheduling.book.v1
+Autoridade Agendamento; identidade autenticada e contexto de tenant derivados/validados no backend
+Entrada customerId, serviceId, resourceId, startInstant, idempotencyKey
+Saída de
+sucesso
+bookingId, state, startInstant, endInstant, revision
+Falhas INVALID_INPUT, FORBIDDEN, NOT_FOUND, SLOT_CONFLICT, DEPENDENCY_UNAVAILABLE,
+IDEMPOTENCY_MISMATCH
+Semântica Valida regras e autorização; grava uma reserva no máximo por operação idempotente
+Efeitos Reserva, histórico e evento persistidos de forma atômica
+Compatibilidad
+e
+Mudanças incompatíveis exigem nova versão; consumidores migram explicitamente
+O contrato define semântica, não obriga HTTP entre módulos do mesmo processo. Um adaptador HTTP pode
+traduzir conflitos para 409 e indisponibilidade temporária para 503. A chave de idempotência é vinculada a
+tenant, identidade/escopo de operação e conteúdo; não substitui autorização. Eventos têm identidade,
+versão, instante, correlação e dados mínimos; assinantes toleram entregas repetidas.
+Condição de revisão: interfaces versionadas, erros e testes de contrato definidos; provedores reais e
+simulados distinguíveis.
+Glossário local: síncrono = resultado esperado na interação; assíncrono = processamento posterior; contrato
+de consumo = referência à interface de outro proprietário; correlação = identificação de operações
+relacionadas.
+Semântica complementar dos contratos
+Contrato Entrada mínima candidata Resultado / falhas relevantes
+listAvailable.v1 serviceId, intervalo de consulta, resourceId
+opcional
+Intervalos autorizados; vazio não é erro;
+dependência indisponível
+book.v1 Conforme ficha CTR-002 Reserva identificável; conflito e idempotência
+cancel.v1 bookingId, revisão esperada, chave Cancelada; negado, conflito de revisão,
+inexistente
+reschedule.v1 bookingId, novo instante, revisão, chave Nova revisão ou original preservado
+bookingChange
+d.v1
+eventId, version, bookingId, revision, type,
+occurredAt, correlationId
+Entrega assíncrona; consumidor deduplica;
+ordenação a definir
+Campos complementares são candidatos, não contrato aprovado. O erro de transporte UNKNOWN é uma
+observação do cliente, não erro de domínio. A consulta/reconciliação de operação precisa de contrato
+explícito; sua retenção, autorização e comportamento após expiração estão pendentes.
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 15 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 15 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 15 EDIÇÃO TEMÁTICA  /  041
+<PARSED TEXT FOR PAGE: 42 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B07
+Informação e dados
+As novas entidades pertencem ao FO-06. Referências a CRM, canal e atendimento não duplicam dados
+pessoais. Cada evidência vincula a identidade estável da reserva e sua revisão.
+Entidade candidata Campos lógicos mínimos / relacionamento
+ConfirmationPolicy policyId, versão, escopo, zona, regras de envio, antecedência, janela de resposta,
+regra somente pendentes, canal habilitado. 1:N versões.
+ConfirmationRequest requestId, bookingId, bookingRevision, policyVersion, status, dueAt, expiresAt,
+responseAt, correlationId. 1:N por reserva/revisão, com uma situação efetiva
+derivada.
+ConfirmationDispatch dispatchId, requestId, ruleId, dueAt, logicalKey, state, providerMessageRef, attempts,
+lastError. 1:N tentativas por pedido; chave lógica única.
+ConfirmationResponse responseId, requestId, bookingRevision, externalEventId, actorRef, intent, receivedAt,
+outcome. Evidência append-only; duplicatas deduplicadas.
+AttendanceRecord bookingId, bookingRevision, status, arrivedAt, classifiedAt, actorRef, reason, revision;
+um estado efetivo por revisão.
+AttendanceHistory attendanceId, before/after, motivo, ator, instante, correlationId; correções sem
+apagar histórico.
+Persistência por ação
+Ação Leitura / gravação
+Programar envio Booking + política → request/dispatch; sem alteração de Booking.
+Enviar Ler revisão atual e dispatch → estado da tentativa e referência de provedor; efeito
+externo fora da transação.
+Responder Request, revisão e autoridade → response + estado efetivo + outbox quando
+necessário.
+Check-in/ausência Booking e Attendance → estado de presença + histórico em transação.
+Reagendar/cancelar Booking + revisão → invalidar pedidos/disparos futuros; preservar histórico.
+Guardar instantes UTC e zona de origem da política; regras locais versionadas. Retenção e anonimização
+de evidências seguem política a aprovar. Estado de entrega, intenção e comparecimento não
+compartilham um único campo.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 30 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 30 EDIÇÃO TEMÁTICA  /  042
+<PARSED TEXT FOR PAGE: 43 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B08
+Contratos e integrações
+Os contratos CTR-001–005 permanecem. Os seguintes nomes e payloads são candidatos de portas
+lógicas, não endpoints HTTP aprovados. FO-01 é dono do contrato de envio e callback de canal.
+ID / operação Entrada mínima Resultado / erros
+CTR-FO-06-006
+scheduling.publishConfirmationPolicy.
+v1
+scope, expectedVersion, policy,
+idempotencyKey
+Versão publicada ou INVALID_INPUT
+/ CONFLICT / FORBIDDEN
+CTR-FO-06-007
+scheduling.recordConfirmationRespon
+se.v1
+requestId, bookingRevision, intent,
+externalEventId, context
+Estado de intenção /
+STALE_REVISION / FORBIDDEN /
+EXPIRED; replay seguro
+CTR-FO-06-008
+scheduling.checkIn.v1
+bookingId, bookingRevision,
+idempotencyKey, context
+AttendanceRecord / FORBIDDEN /
+INVALID_STATE / STALE_REVISION
+CTR-FO-06-009
+scheduling.classifyAttendance.v1
+bookingId, bookingRevision, status,
+reason, idempotencyKey, context
+Estado e revisão de presença /
+INVALID_STATE / CONFLICT /
+FORBIDDEN
+CTR-FO-06-010
+scheduling.getAttendance.v1
+bookingId ou filtros, context Projeção autorizada de intenção,
+entrega e presença; sem dados de
+outro tenant
+CTR-FO-06-011
+scheduling.attendanceChanged.v1
+eventId, bookingId,
+bookingRevision, status,
+occurredAt, correlationId
+Evento assíncrono, deduplicação por
+eventId
+Integração de comunicação
+FO-06 solicita envio a FO-01 por porta versionada (nome/ID canônico a reconciliar com FO-01).
+Envelope mínimo: tenant/contexto, destinationRef, requestId, bookingRevision, templateRef,
+correlationId, logicalKey. Callback: providerMessageRef, status, externalEventId, occurredAt; resposta:
+vínculo opaco à solicitação, intenção ou texto e identidade verificada.
+Não confiar em tenant, ator ou revisão vindos apenas do payload do consumidor. Autenticar callback,
+resolver contexto no backend e validar relação. Evento de entrega atrasado não deve regredir estado
+terminal comprovado. Mudança incompatível exige versão nova e teste contratual; o provedor concreto e
+seus limites permanecem pendentes.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 31 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 31 EDIÇÃO TEMÁTICA  /  043
+<PARSED TEXT FOR PAGE: 44 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 51
+Informação e dados
+Entidade candidata Campos / integridade
+SlotOptimizationPolicy scope, version, enabled, toleranceMinutes, confirmationCutoff, releaseMode,
+priorityRule, noticeRequired, protectionRule; versão associada à reserva.
+BookingEligibility bookingId, bookingRevision, state, policyVersion, evaluatedAt, noticeEvidenceRef,
+protectedBy/reason; derivação ou registro versionado a decidir.
+WaitlistEntry entryId, tenant/escopo, customerRef, serviceRef, preferredWindow,
+resourcePreference, state, joinedAt, expiresAt, revision.
+SlotOffer offerId, entryId, releasedBookingRef (opcional), resourceId, interval, expiresAt, revision,
+state, responseRef, acceptedBookingId; uma aceitação efetiva.
+SlotReleaseHistory bookingId, revision, limitAt, releasedAt, actorRef, policyVersion, reason, attendanceRef,
+correlationId; evidência imutável conforme retenção.
+FO-06 mantém entidades próprias; somente referências a CRM e catálogo. Projeção da agenda e indicadores
+é derivada de estado efetivo e histórico; não fonte de autoridade. Rascunho de oferta não reserva. Retenção,
+anonimização e política de exclusão seguem aprovação global e QST-012. No harness os mesmos tipos
+lógicos são persistidos em memória, sem afirmar durabilidade.
+REVISÃO FUNCIONAL E DE TESTES / B08
+Contratos e integrações
+IDs novos são candidatos, preservando CTR-001 a 011; prefixo scheduling. e sufixo .v1 em todos. Contexto
+inclui tenant, ator, escopo e correlação fornecidos por adapter confiável; chave de idempotência, revisão
+esperada e resultado lógico nos comandos mutáveis.
+ID / operação Entrada principal Resultado / erros
+CTR-FO-06-012
+publishOptimizationPolicy
+scope, expectedVersion, policy, key version / INVALID_INPUT, FORBIDDEN,
+CONFLICT
+CTR-FO-06-013
+releaseEligibleSlot
+bookingId, revision, key, reason releaseId / NOT_ELIGIBLE, STALE_REVISION,
+FORBIDDEN, CONFLICT
+CTR-FO-06-014
+manageWaitlist
+action, entryId?, preference, revision?,
+key
+entry / INVALID_INPUT, FORBIDDEN,
+CONFLICT
+CTR-FO-06-015
+listEligibleCandidates
+resourceId, window, scope candidates + reasons / FORBIDDEN,
+DEPENDENCY_UNAVAILABLE
+CTR-FO-06-016
+issueSlotOffer
+entryId, resourceId, interval, expiresAt,
+key
+offer / NOT_ELIGIBLE, CONFLICT, FORBIDDEN
+CTR-FO-06-017
+respondSlotOffer
+offerId, revision, intent, responseRef, key result + bookingId se aceito / EXPIRED,
+STALE_REVISION, CONFLICT, FORBIDDEN
+CTR-FO-06-018
+slotOptimizationChanged
+eventId, booking/offer refs, state,
+occurredAt, correlationId
+evento assíncrono; deduplicar por eventId
+CTR-002 permanece proprietário de criar reserva; 017 orquestra o mesmo caso de uso em UoW compatível,
+sem duplicar lógica. Em timeout, consultar registro de operação sob autoridade atual ou repetir mesma chave
+e fingerprint; resultado de negócio separado de erro de transporte. Não inventar autenticação de provedor;
+contratos FO-01, IAM e Core serão homologados posteriormente.
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 51 EDIÇÃO TEMÁTICA  /  044
+<PARSED TEXT FOR PAGE: 45 / 157>
+B 0 9 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Módulos, componentes e classes
+Inventário construtivo até classes e métodos, sem amarrar a arquitetura à tecnologia. Referência: V18.
+ID Módulo
+candidato
+Responsabilidade Dependências lógicas
+MOD￾FO-06-01
+Resource Recursos e elegibilidade CORE, catálogo
+MOD￾FO-06-02
+Availability Regras, bloqueios, consulta de
+intervalos
+Resource, leitura de reservas
+MOD￾FO-06-03
+Booking Criar, cancelar e reagendar Resource, Availability, Policy, portas CRM/
+catálogo/persistência
+MOD￾FO-06-04
+Policy Invariantes e validação de regras Modelo de domínio
+MOD￾FO-06-05
+Configuration Rascunhos e publicação, Wizard Resource, Availability, CORE
+MOD￾FO-06-06
+Reminder Planejar e enviar lembretes
+(opcional)
+Eventos de Booking, notificação
+A consulta de reservas por Availability usa porta de leitura, não dependência de código sobre o serviço
+Booking; a composição liga os provedores. Os módulos são fronteiras candidatas, não uma obrigação de criar
+seis serviços distribuídos.
+Decomposição de Booking (amostra detalhada)
+ID Camada / classe ou interface Métodos principais e propósito
+CLS-FO-06-001 Domain / Booking create(), cancel(), reschedule(): transições válidas
+CLS-FO-06-002 Domain / BookingPeriod create(), overlaps(): intervalo e comparação
+CLS-FO-06-003 Domain / BookingPolicy assertAllowed(): validar condições de reserva
+CLS-FO-06-004 Contracts / BookingRepositoryPort findById(), insert(), update(): persistência abstrata
+CLS-FO-06-005 Contracts / BookingUnitOfWork execute(): limite atômico da operação
+CLS-FO-06-006 Contracts / CustomerLookupPort findActive(): consulta ao CRM
+CLS-FO-06-007 Contracts / ServiceCatalogPort findActive(): consulta ao catálogo
+CLS-FO-06-008 Application / CreateBookingUseCase execute(): orquestra consulta, validação e registro
+CLS-FO-06-009 Application / CancelBookingUseCase execute(): cancelar e auditar
+CLS-FO-06-010 Application / RescheduleBookingUseCase execute(): alterar intervalo atomicamente
+CLS-FO-06-011 Presentation / BookingController book(), cancel(), reschedule(): adaptar entrada e saída
+CLS-FO-06-012 Composition / BookingModule registrar portas e implementações
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 16 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 16 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 16 EDIÇÃO TEMÁTICA  /  045
+<PARSED TEXT FOR PAGE: 46 / 157>
+Ficha de construção: CLS-FO-06-008 / CreateBookingUseCase.execute(input, context). Pré-condições:
+identidade autenticada, tenant válido, autorização e entrada estruturada. Dependências: portas de CRM,
+catálogo, disponibilidade, autorização, unidade de trabalho, registro de operação e evento. Dentro da
+transação: verificar idempotência, proteger recurso/versão de configuração, revalidar disponibilidade, criar
+reserva, registrar histórico/evento e resultado. Falhas conhecidas retornam erros de domínio; não há
+chamada de comunicação externa dentro da transação. Saída: resultado de CTR-FO-06-002. Testes: TST￾FO-06-001/002/003/005/006.
+A execução do bloqueio/concorrência pertence ao adaptador transacional descrito em B11. Outros módulos
+receberão fichas equivalentes conforme a elicitação do recorte; esta amostra não é inventário exaustivo de
+classes.
+Condição de revisão: peças propostas, contratos e composição conhecidos; dependências de código
+revisadas antes da implementação.
+Glossário local: classe = unidade de comportamento ou estrutura; caso de uso de aplicação = orquestração
+de uma operação; unidade de trabalho = fronteira transacional; composição = ligação entre abstrações e
+implementações.
+Composição e dependências
+Exemplo de composição de CreateBookingUseCase. Não representa chamadas obrigatoriamente remotas.
+Resource, Availability, Configuration e Reminder ainda precisam de inventário de classes proporcional ao
+recorte. Os símbolos do piloto são candidatos; não inferir existência no código. Os modelos antigos de ficha
+de módulo/ação são referências reutilizáveis, sem substituir a especificação deste bloco.
+B 1 0 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Aplicações e configuração
+Experiência do operador e gestor, componentes visuais e Wizard. Referência: V17.
+Vista Componentes reutilizáveis Ações
+Agenda Shell, calendário, filtros, painel lateral Consultar, criar, reagendar
+Detalhe de reserva Formulário e histórico Revisar, cancelar, reagendar
+Recursos Data Grid, formulário Cadastrar, habilitar, bloquear
+Configuração Wizard e revisão Salvar rascunho, validar, publicar
+WIZ-FO-06-001 — Configuração inicial
+Etapa Validação de saída
+1 — Contexto Unidade/workspace e autoridade confirmados
+2 — Recursos e serviços Pelo menos um recurso elegível e serviço válido
+Controller
+Entrada
+UseCase
+Orquestração
+Policy
+Invariantes
+UoW / Port
+Transação
+Adapter
+Persistência
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 17 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 17 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 17 EDIÇÃO TEMÁTICA  /  046
+<PARSED TEXT FOR PAGE: 47 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B09
+Módulos, componentes e classes
+O módulo Reminder (MOD-FO-06-06) é reutilizado. Dois módulos lógicos candidatos complementam
+Booking, Policy e Configuration; não correspondem obrigatoriamente a novos containers.
+ID Módulo / responsabilidade
+MOD-FO-06-06 (ext.) Reminder: agendar e despachar pedidos, reconciliar status de envio; usa porta de
+FO-01.
+MOD-FO-06-07 Confirmation: política de pré-confirmação, solicitação, intenção, validade e revisão.
+MOD-FO-06-08 Attendance: check-in, classificação, correção e consultas/indicadores.
+Classes candidatas adicionais
+ID Símbolo / operações Responsabilidade
+CLS-FO-06-013 ConfirmationPolicy.evaluate() Calcular janelas e elegibilidade; regra
+temporal.
+CLS-FO-06-014 ConfirmationPlanner.plan() Criar/suprimir jobs idempotentes a partir
+de revisão.
+CLS-FO-06-015 DispatchConfirmationUseCase.execute() Revalidar e solicitar envio por porta;
+reconciliar UNKNOWN.
+CLS-FO-06-016 RecordConfirmationResponseUseCase.execute
+()
+Resolver revisão, autoridade, intenção e
+deduplicação.
+CLS-FO-06-017 AttendanceRecord.checkIn(), classify(), correct() Invariantes de presença, ausência e
+correção.
+CLS-FO-06-018 RegisterCheckInUseCase.execute() Operação transacional de chegada.
+CLS-FO-06-019 ClassifyAttendanceUseCase.execute() Aplicar janela e política de classificação.
+CLS-FO-06-020 ConfirmationRepositoryPort /
+AttendanceRepositoryPort
+Persistência abstrata, sem acesso direto
+por UI/IA.
+CLS-FO-06-021 ConfirmationChannelPort.send(), reconcile() Abstração de comunicação; adaptador
+FO-01.
+Os símbolos são especificações candidatas. A composição liga portas existentes e unidades de trabalho;
+não se presume presença de classes no código. Booking mantém o controle das operações
+cancel/reschedule. Política de configuração estende MOD-05, sem duplicar Wizard.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 32 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 32 EDIÇÃO TEMÁTICA  /  047
+<PARSED TEXT FOR PAGE: 48 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 52
+REVISÃO FUNCIONAL E DE TESTES / B09
+Módulos, componentes e classes
+MOD-FO-06-09 Waitlist & Slot Optimization (novo, lógico); 01–08 preservados. Booking e Attendance
+evoluem para liberação atômica; Policy/Configuration recebem regra; Reminder agenda avaliação/oferta;
+Confirmation retira elegibilidade quando confirmação válida chega. Portas não equivalem a novos containers.
+ID candidato Símbolo / responsabilidade
+CLS-FO-06-022 SlotOptimizationPolicy.evaluate() — condição, prazo, proteção e elegibilidade.
+CLS-FO-06-023 ReleaseEligibleSlotUseCase.execute() — autorizar, revalidar, coordenar Booking e
+Attendance na UoW.
+CLS-FO-06-024 WaitlistEntry / ManageWaitlistUseCase — interesse, retirada, expiração.
+CLS-FO-06-025 CandidateMatcher.rank() — janela, compatibilidade, prioridade e desempate.
+CLS-FO-06-026 IssueSlotOfferUseCase.execute() — criar oferta não bloqueante, evento e prazo.
+CLS-FO-06-027 RespondSlotOfferUseCase.execute() — aceitar/recusar; chamar Booking, persistir
+efeito e resultado atomicamente.
+CLS-FO-06-028 WaitlistRepositoryPort / SlotOfferRepositoryPort — abstrações de persistência.
+REVISÃO FUNCIONAL E DE TESTES / B10
+Aplicações e configuração
+WIZ-FO-06-001 recebe política opcional: habilitar encaixe; tolerância; prazo de pré-confirmação; modo
+manual/automático; comunicação prévia; proteção manual; fila; prioridade; validade da oferta. Publicação
+valida coerência de horários, versão, autorização e aviso. Sem configuração válida, manter reserva. Defaults
+de tolerância e prazo não estão aprovados.
+Interface / ação Comportamento
+Agenda / detalhe Rótulos separados: reserva, confirmação, comparecimento, elegibilidade. Exibir limite,
+política e motivo.
+Proteger/liberar horário Botão condicionado por autorização, instante e estado; confirmação explícita, loading,
+sucesso, conflito ou UNKNOWN; backend revalida.
+Fila de espera Ordenação e filtros, duração total, motivo de exclusão, retirada autorizada.
+Oferta de encaixe Mostrar prazo, intervalo e condição de disponibilidade; aceitar/recusar; não prometer
+reserva até commit.
+Resposta tardia Mensagem clara e alternativa; nenhuma troca implícita de cliente.
+Mensagem ilustrativa: “Seu horário está reservado até o limite de tolerância informado. Sem confirmação e
+sem chegada até esse limite, o horário poderá ser liberado conforme a política do estabelecimento.” A
+comunicação deve ocorrer antes da aplicação da condição, não apenas após a perda do horário.
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 52 EDIÇÃO TEMÁTICA  /  048
+<PARSED TEXT FOR PAGE: 49 / 157>
+A N E XO B / R E F E R Ê N C I A S
+Fontes e glossário
+Fonte Uso
+Syndes_FO-06_Especificacao_Piloto_v0.1.md ·
+29/11/2026
+Texto-base, IDs e regras preservados
+Syndes_Engineering_Explorer_v0.6_Stage_Assembl
+y.html
+Etapas, estados observados e tratamento simulado de timeout
+Syndes_Catalogo_Mestre_v0.1.md Identidade, recorte e dependências de FO-06
+Syndes_Arquitetura_Geral_v0.1.html Diretrizes lógicas e fundação
+Syndes_Arquitetura_Implantacao_v0.1.json Topologia candidata e ambientes; diretriz PC → GitHub → Actions →
+servidor
+V00-STD-001 v0.1 · 30/11/2026 72 critérios e 12 volumes
+V00-STD-002 v0.1 · commit 7031f2f 14 famílias e 46 modelos estruturados; exemplo parcial
+Repositório: docs/engineering-baseline/standard. Fontes de trabalho permanecem versionadas separadamente. Esta
+edição não foi enviada ao repositório.
+Glossário transversal
+Sigla / termo Definição
+FO / CORE Front Office / fundação compartilhada
+NEC / ACT / CAP Necessidade / ator / capacidade
+RN / INV / RF / RNF Regra / invariante / requisito funcional / requisito não funcional
+BPM / UC / SG / DEC / SM Processo / caso de uso / etapa / decisão / máquina de estados
+AUTH / ENT / OP / CTR / EC Autoridade / entidade / operação / contrato / exceção
+MOD / CLS / TST / ADR / QST Módulo / classe / teste / decisão de arquitetura / questão aberta
+Tenant / organização / workspace Fronteira de isolamento / unidade empresarial / contexto de trabalho
+Draft / commit / UNKNOWN Rascunho / persistência confirmada / resultado desconhecido pelo observador
+Outbox / idempotência Registro transacional de evento / repetição sem duplicar efeito
+RPO / RTO Perda de dados tolerável / tempo objetivo de recuperação
+Glossários específicos constam dos volumes. Nenhuma conformidade normativa, operacional ou certificação é declarada.
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 28 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 42 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 42 EDIÇÃO TEMÁTICA  /  049
