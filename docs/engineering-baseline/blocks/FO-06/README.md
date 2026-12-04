@@ -8,7 +8,7 @@
 - [Revisão v0.3](Syndes_FO-06_Revisao_Confirmacao_Checkin_v0.3.md): confirmação antecipada, check-in e comparecimento.
 - [Exemplo parcial da biblioteca](../../standard/examples/FO-06.json): exemplo de formalização anterior, não baseline completa; aplicar precedência das revisões.
 
-As revisões complementam a especificação-base v0.2 produzida na conversa. O PDF consolidado v0.4 foi disponibilizado separadamente. Os arquivos Markdown aqui preservam as revisões v0.3 e v0.4; não constituem a importação integral do texto-base v0.2 ou do PDF. Nenhum workflow ou código de aplicação foi alterado.
+As revisões complementam a especificação-base v0.2 produzida na conversa. O PDF consolidado v0.4 foi disponibilizado separadamente. Os arquivos Markdown aqui preservam as revisões v0.3 e v0.4; não constituem a importação integral do texto-base v0.2 ou do PDF. O código de aplicação não foi alterado; a geração documental v0.5 integra o CI central.
 
 ## Diretriz de testes
 
@@ -33,7 +33,7 @@ Esta revisão complementa v0.4. A fonte oficial é o repositório; PDF exclusiva
 ## Índice de trabalho modular v0.5
 
 - [Fichas dos nove módulos](FICHAS-MODULARES-v0.5.md) — sete perspectivas por módulo.
-- [Mapas de propriedade das dez vistas](DESIGN-MAPAS-FO-06-v0.5.md) — diagramas técnicos candidatos, não mockups finais.
+- [Mapas de propriedade das dez vistas](DESIGN-MAPAS-FO-06-v0.5.md) — 10 wireframes duplos e 42 regiões de propriedade, não mockups finais.
 - [Plano técnico dos 20 pacotes](IMPLEMENTACAO-PACOTES-v0.5.json) — paths, exports, dependências propostas, alinhados ao Core Host e Workspace React/Vite existentes.
 - [Rastreabilidade RF/TST](RASTREABILIDADE-RF-TST-v0.5.json) — 23 RF, 36 TST; vínculos candidatos, sem execução.
 - [Rastreabilidade CTR/CLS](RASTREABILIDADE-CTR-CLS-v0.5.json) — 18 contratos, 28 IDs históricos de classe preservados.
@@ -43,4 +43,13 @@ Esta revisão complementa v0.4. A fonte oficial é o repositório; PDF exclusiva
 - [Arquivo histórico recuperado](historical-v04/) — sete arquivos de texto extraído de toda a faixa 1–157, sem fontes gráficas originais. Referência histórica para reconciliação, não precedência sobre requisitos vigentes.
 - [Matriz de metas vigente](MATRIZ-METAS-FO-06-v0.2.csv) e [planejamento por metas](PLANEJAMENTO-ORIENTADO-A-METAS-FO-06-v0.2.md).
 
-**Pendências explícitas:** validar alocações semânticas em F00, reconciliar todos os símbolos/CLS e detalhes de implementação, especificar projeções/indicadores e desenhos visuais definitivos, aprovar ADR de empacotamento/registry sem migração automática, recuperar fontes editáveis históricas e confirmar equivalência. Não declarar G00 ou código homologado. PDF completo somente após cobertura verificada, sempre derivado de revisão Git identificada.
+**Pendências explícitas:** validar alocações semânticas, contratos internos e assinaturas em F00; aprovar desenhos definitivos, ADR de empacotamento/registry e DDL/ORM sem migração automática; recuperar fontes editáveis históricas e confirmar equivalência. Não declarar G00 ou código homologado. PDF completo somente após cobertura verificada, sempre derivado de revisão Git identificada.
+
+## Complemento de detalhamento — revisão v0.5
+
+- [Detalhamento de componentes](DETALHAMENTO-COMPONENTES-v0.5.json) — 56 unidades candidatas, com os 28 IDs CLS históricos alocados. 9 elementos visuais adicionais explicitados sem alterar escopo.
+- [Geometria e propriedade de regiões](DESIGN-REGIOES-v0.5.json) — 42 regiões das dez vistas. Uma fonte para as duas representações de interface.
+- [Contratos, dados e migrações](CONTRATOS-DADOS-MIGRACOES-v0.5.md) — 18 contratos públicos existentes, autoridade de dados, UoW e gates de persistência.
+- [Releases e compatibilidade](RELEASES-COMPATIBILIDADE-v0.5.md) — SemVer, composição, publicação, compatibilidade, rollback e primeira prova de empacotamento proposta.
+
+A norma e os registros acima são complementos da especificação histórica, ainda sujeitos a validação semântica. Os artefatos do CI de revisão são derivados da revisão Git efetivamente usada no checkout e não são fontes normativas. Não manter workflow de PR paralelo. 
