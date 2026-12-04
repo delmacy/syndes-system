@@ -1,0 +1,1012 @@
+{
+  "revision": "0.5",
+  "source": "Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, pp. 24,29,31,134–136; complementos 137,139,142; precedência v0.3/v0.4 no repositório",
+  "note": "Transcrição resumida de requisitos e oráculos existentes, não novos requisitos. Alocações modulares candidatas, não aprovação. Testes sem RF direto verificam RNF/EC transversais. Perfis e tasks preservados da matriz impressa. Nenhum PASS declarado.",
+  "requirements": [
+    {
+      "id": "RF-FO-06-001",
+      "title": "Configurar recursos e disponibilidade",
+      "acceptance": "Gestor autorizado grava horários e bloqueios válidos; configuração inválida não é publicada.",
+      "moduleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-05"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-002",
+      "title": "Consultar horários disponíveis",
+      "acceptance": "Retorna somente intervalos compatíveis com serviço, recurso e configuração no momento da consulta.",
+      "moduleIds": [
+        "MOD-FO-06-02",
+        "MOD-FO-06-01",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-003",
+      "title": "Criar reserva",
+      "acceptance": "Persiste uma reserva identificável com consumidor, serviço, recurso e intervalo; conflito não persiste.",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-004",
+      "title": "Cancelar reserva",
+      "acceptance": "Registra cancelamento e histórico; libera horário conforme política.",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-005",
+      "title": "Reagendar",
+      "acceptance": "Atualiza intervalo sem perder a reserva original quando a operação falha.",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-006",
+      "title": "Consultar agenda e histórico",
+      "acceptance": "Exibe dados autorizados por período, recurso e situação.",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-007",
+      "title": "Configurar o bloco por Wizard",
+      "acceptance": "Permite rascunho, validação, revisão e publicação autorizada de configuração.",
+      "moduleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-008",
+      "title": "Emitir evento de confirmação ou mudança",
+      "acceptance": "Evento durável associado à alteração confirmada, sem depender da entrega externa para concluir a reserva.",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-009",
+      "title": "Disparar lembretes quando habilitados",
+      "acceptance": "Agenda tentativa de envio autorizada e registra resultado; falha de envio não cancela reserva.",
+      "moduleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ],
+      "sourcePage": 24,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-010",
+      "title": "Configurar política de pré-confirmação e janela de resposta",
+      "acceptance": "Publica versão válida; horários incoerentes não são aceitos.",
+      "moduleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-07",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 29,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-011",
+      "title": "Programar e disparar pedidos de confirmação",
+      "acceptance": "Cada janela elegível gera uma tentativa lógica rastreável; reserva cancelada ou revisão obsoleta não gera novo envio.",
+      "moduleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ],
+      "sourcePage": 29,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-012",
+      "title": "Registrar resposta vinculada à revisão da reserva",
+      "acceptance": "Confirmação válida é registrada uma vez; recusa, reagendamento e cancelamento seguem fluxo autorizado; resposta antiga não altera revisão atual.",
+      "moduleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ],
+      "sourcePage": 29,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-013",
+      "title": "Registrar check-in efetivo",
+      "acceptance": "Check-in autorizado registra PRESENTE; duplicação retorna resultado existente; pré-confirmação não registra presença.",
+      "moduleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ],
+      "sourcePage": 29,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-014",
+      "title": "Registrar ausência e permitir correção autorizada",
+      "acceptance": "Silêncio não vira ausência; após tolerância e conforme política, registrar ausência com evidência; correção tem motivo.",
+      "moduleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-04",
+        "MOD-FO-06-03"
+      ],
+      "sourcePage": 29,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-015",
+      "title": "Consultar confirmação, entrega e recuperação",
+      "acceptance": "Distinguir pendência, confirmação, recusa, expiração, falha de entrega e revisão.",
+      "moduleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-06"
+      ],
+      "sourcePage": 29,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-016",
+      "title": "Consultar comparecimento e indicadores",
+      "acceptance": "Mostrar denominadores e filtros; cancelamentos não entram como faltas; não classificados permanecem visíveis.",
+      "moduleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ],
+      "sourcePage": 29,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-017",
+      "title": "Configurar política de encaixe e tolerância",
+      "acceptance": "Publicação autorizada, versionada; manter reserva continua padrão.",
+      "moduleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-04",
+        "MOD-FO-06-09"
+      ],
+      "sourcePage": 31,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-018",
+      "title": "Marcar/retirar condição de encaixe",
+      "acceptance": "Sem resposta não libera; confirmação anterior à liberação retira condição; resposta antiga não modifica revisão.",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-07",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 31,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-019",
+      "title": "Liberar reserva elegível",
+      "acceptance": "Somente no limite ou após, sem check-in, proteção ou revisão conflitante; histórico e evento.",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 31,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-020",
+      "title": "Gerenciar fila de interessados",
+      "acceptance": "Entrada, retirada e expiração autorizadas; somente interessados válidos no escopo são candidatos.",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "sourcePage": 31,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-021",
+      "title": "Calcular janela residual e priorizar candidatos",
+      "acceptance": "Duração total cabe no intervalo; critérios e motivo de exclusão rastreáveis.",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-02",
+        "MOD-FO-06-01",
+        "MOD-FO-06-04"
+      ],
+      "sourcePage": 31,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-022",
+      "title": "Emitir oferta e registrar aceite, recusa ou expiração",
+      "acceptance": "Aceite válido cria nova reserva por CTR-002; oferta não ocupa intervalo; duplicação recupera resultado.",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ],
+      "sourcePage": 31,
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "RF-FO-06-023",
+      "title": "Consultar agenda, encaixes e indicadores",
+      "acceptance": "Reserva original preservada no histórico; distinguir ausência, liberação, oferta e encaixe efetivo.",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-08"
+      ],
+      "sourcePage": 31,
+      "allocationStatus": "candidate"
+    }
+  ],
+  "tests": [
+    {
+      "id": "TST-FO-06-001",
+      "title": "Reserva válida e persistida",
+      "oracle": "Uma reserva, histórico e resultado coerentes",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "taskIds": [
+        "1.3.4-05"
+      ],
+      "profile": "L2/L3; PG G03",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-002",
+      "title": "20 reservas concorrentes",
+      "oracle": "No máximo uma ativa no intervalo",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "taskIds": [
+        "1.3.4-05",
+        "1.4.2-03"
+      ],
+      "profile": "L2; PG G03",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-003",
+      "title": "Replay / fingerprint diferente",
+      "oracle": "Mesmo resultado; conteúdo diferente rejeitado",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "taskIds": [
+        "1.4.3-03"
+      ],
+      "profile": "L2; PG G03",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-004",
+      "title": "Reagendamento falho",
+      "oracle": "Original preservado",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-005"
+      ],
+      "taskIds": [
+        "1.3.4-05",
+        "1.4.4-02"
+      ],
+      "profile": "L2/L3; PG G03",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-005",
+      "title": "Acesso cruzado",
+      "oracle": "Negado sem alteração/vazamento",
+      "moduleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ],
+      "requirementIds": [],
+      "taskIds": [
+        "1.2.3-05",
+        "1.4.4-02"
+      ],
+      "profile": "L2/L3; PG G03; IAM G07",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-006",
+      "title": "Atomicidade reserva/histórico/outbox",
+      "oracle": "Commit único; falha de envio não desfaz",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06"
+      ],
+      "requirementIds": [
+        "RF-FO-06-008"
+      ],
+      "taskIds": [
+        "1.4.3-03"
+      ],
+      "profile": "L2; PG G03",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-007",
+      "title": "Wizard e publicação",
+      "oracle": "Retoma; sem publicação parcial",
+      "moduleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05"
+      ],
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "taskIds": [
+        "1.3.3-04",
+        "1.3.5-04"
+      ],
+      "profile": "L2/L3",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-008",
+      "title": "Latência p95",
+      "oracle": "Ambiente/meta definidos e evidência",
+      "moduleIds": [
+        "MOD-FO-06-02"
+      ],
+      "requirementIds": [
+        "RF-FO-06-002"
+      ],
+      "taskIds": [
+        "1.7.2-03"
+      ],
+      "profile": "L5 G07 pendente",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-009",
+      "title": "Lembrete falhou",
+      "oracle": "Falha visível, reserva preservada",
+      "moduleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-009"
+      ],
+      "taskIds": [
+        "1.5.1-04"
+      ],
+      "profile": "L2/L3; provedor G07",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-010",
+      "title": "Cancelar e consultar histórico",
+      "oracle": "Histórico e autorização",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-004",
+        "RF-FO-06-006"
+      ],
+      "taskIds": [
+        "1.3.4-05",
+        "1.3.5-04"
+      ],
+      "profile": "L2/L3; PG G03",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-011",
+      "title": "Dependência/horário ambíguo",
+      "oracle": "Erro explícito, sem reserva falsa",
+      "moduleIds": [
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04"
+      ],
+      "requirementIds": [],
+      "taskIds": [
+        "1.3.2-03",
+        "1.3.5-04"
+      ],
+      "profile": "L1/L2/L3",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-012",
+      "title": "Teclado e mensagens",
+      "oracle": "Operação acessível e compreensível",
+      "moduleIds": [
+        "MOD-FO-06-01",
+        "MOD-FO-06-02",
+        "MOD-FO-06-03",
+        "MOD-FO-06-05"
+      ],
+      "requirementIds": [],
+      "taskIds": [
+        "1.3.5-04"
+      ],
+      "profile": "L3; L5 G07",
+      "sourcePage": 134,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-013",
+      "title": "Disparo programado",
+      "oracle": "15h/10h; um disparo elegível",
+      "moduleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07"
+      ],
+      "requirementIds": [
+        "RF-FO-06-010",
+        "RF-FO-06-011"
+      ],
+      "taskIds": [
+        "1.5.1-04"
+      ],
+      "profile": "L1/L2",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-014",
+      "title": "Falha/timeout de envio",
+      "oracle": "Reconciliar; reserva preservada",
+      "moduleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-011",
+        "RF-FO-06-015"
+      ],
+      "taskIds": [
+        "1.5.1-04",
+        "1.5.4-03"
+      ],
+      "profile": "L2/L3; provedor G07",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-015",
+      "title": "Resposta repetida/antiga",
+      "oracle": "Um efeito válido; antigo não altera",
+      "moduleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-012"
+      ],
+      "taskIds": [
+        "1.5.2-04"
+      ],
+      "profile": "L2; PG F04; provedor G07",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-016",
+      "title": "Silêncio/recusa",
+      "oracle": "Reserva mantida até comando válido",
+      "moduleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-012",
+        "RF-FO-06-015"
+      ],
+      "taskIds": [
+        "1.5.2-04"
+      ],
+      "profile": "L2/L3",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-017",
+      "title": "Check-in/ausência concorrentes",
+      "oracle": "Intenção distinta; estado único",
+      "moduleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-03",
+        "MOD-FO-06-07"
+      ],
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014"
+      ],
+      "taskIds": [
+        "1.5.3-04"
+      ],
+      "profile": "L2; PG F04",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-018",
+      "title": "Reagendar/cancelar x job",
+      "oracle": "Suprime futuro; resposta velha rejeitada",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-06",
+        "MOD-FO-06-07"
+      ],
+      "requirementIds": [
+        "RF-FO-06-011",
+        "RF-FO-06-012"
+      ],
+      "taskIds": [
+        "1.5.4-03"
+      ],
+      "profile": "L2; PG F04; provedor G07",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-019",
+      "title": "Vínculo/tenant inválido",
+      "oracle": "Negar sem vazamento",
+      "moduleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-08",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-012",
+        "RF-FO-06-013",
+        "RF-FO-06-016"
+      ],
+      "taskIds": [
+        "1.5.4-03"
+      ],
+      "profile": "L2/L3; IAM G07",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-020",
+      "title": "Correção/indicadores",
+      "oracle": "Motivo e histórico; denominadores corretos",
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "requirementIds": [
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "taskIds": [
+        "1.5.3-04"
+      ],
+      "profile": "L2/L3",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-021",
+      "title": "Zona/job atrasado",
+      "oracle": "Política válida ou supressão",
+      "moduleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-04"
+      ],
+      "requirementIds": [
+        "RF-FO-06-010",
+        "RF-FO-06-011"
+      ],
+      "taskIds": [
+        "1.5.1-04"
+      ],
+      "profile": "L1/L2",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-022",
+      "title": "Wizard acessível/privacidade",
+      "oracle": "Teclado, rótulo e dados mínimos",
+      "moduleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-07",
+        "MOD-FO-06-06"
+      ],
+      "requirementIds": [
+        "RF-FO-06-010",
+        "RF-FO-06-015"
+      ],
+      "taskIds": [
+        "1.5.4-03"
+      ],
+      "profile": "L3; L5 G07",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-023",
+      "title": "Política off/proteção",
+      "oracle": "Não liberar sem condições",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-05",
+        "MOD-FO-06-07"
+      ],
+      "requirementIds": [
+        "RF-FO-06-017",
+        "RF-FO-06-018"
+      ],
+      "taskIds": [
+        "1.6.1-03"
+      ],
+      "profile": "L1/L2; PG F05",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-024",
+      "title": "Limite exato de tolerância",
+      "oracle": "Antes não; no limite só elegível",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-04",
+        "MOD-FO-06-08"
+      ],
+      "requirementIds": [
+        "RF-FO-06-019"
+      ],
+      "taskIds": [
+        "1.6.1-03"
+      ],
+      "profile": "L1/L2; PG F05",
+      "sourcePage": 135,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-025",
+      "title": "Check-in x liberação",
+      "oracle": "Um efeito compatível; sem reocupação",
+      "moduleIds": [
+        "MOD-FO-06-03",
+        "MOD-FO-06-08",
+        "MOD-FO-06-09"
+      ],
+      "requirementIds": [
+        "RF-FO-06-019"
+      ],
+      "taskIds": [
+        "1.6.1-03"
+      ],
+      "profile": "L2; PG F05",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-026",
+      "title": "Fila e escopo",
+      "oracle": "Retirada/expiração; isolamento",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "requirementIds": [
+        "RF-FO-06-020"
+      ],
+      "taskIds": [
+        "1.6.2-03"
+      ],
+      "profile": "L2/L3; IAM G07",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-027",
+      "title": "Janela residual e bloqueio",
+      "oracle": "15/20 cabem; 30 não; revalida",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-02",
+        "MOD-FO-06-04"
+      ],
+      "requirementIds": [
+        "RF-FO-06-021"
+      ],
+      "taskIds": [
+        "1.6.2-03"
+      ],
+      "profile": "L1/L2; PG F05",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-028",
+      "title": "Prioridade/empate",
+      "oracle": "Ordenação determinística",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-04"
+      ],
+      "requirementIds": [
+        "RF-FO-06-021"
+      ],
+      "taskIds": [
+        "1.6.2-03"
+      ],
+      "profile": "L1/L2",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-029",
+      "title": "Aceites concorrentes",
+      "oracle": "No máximo uma reserva nova",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "taskIds": [
+        "1.6.3-04"
+      ],
+      "profile": "L2; PG F05",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-030",
+      "title": "Oferta expirada/replay",
+      "oracle": "Rejeitar inválida; replay seguro",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "taskIds": [
+        "1.6.3-04"
+      ],
+      "profile": "L2/L3; PG F05",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-031",
+      "title": "Quatro cenários UNKNOWN",
+      "oracle": "Mesma chave; nenhuma duplicação",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-08"
+      ],
+      "requirementIds": [
+        "RF-FO-06-019",
+        "RF-FO-06-022"
+      ],
+      "taskIds": [
+        "1.6.3-04"
+      ],
+      "profile": "L2/L3; PG F05",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-032",
+      "title": "Chegada após encaixe",
+      "oracle": "Nova opção sem sobreposição",
+      "moduleIds": [
+        "MOD-FO-06-08",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-019",
+        "RF-FO-06-023"
+      ],
+      "taskIds": [
+        "1.6.4-04"
+      ],
+      "profile": "L2/L3; PG F05",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-033",
+      "title": "Job/callback/revisão",
+      "oracle": "Suprimir obsoleto, sem resposta falsa",
+      "moduleIds": [
+        "MOD-FO-06-06",
+        "MOD-FO-06-07",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-022"
+      ],
+      "taskIds": [
+        "1.6.4-04"
+      ],
+      "profile": "L2; PG F05; provedor G07",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-034",
+      "title": "Revogação e perfil fake",
+      "oracle": "Negar na ação; fake não produtivo",
+      "moduleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03"
+      ],
+      "requirementIds": [
+        "RF-FO-06-017",
+        "RF-FO-06-019",
+        "RF-FO-06-022"
+      ],
+      "taskIds": [
+        "1.6.4-04"
+      ],
+      "profile": "L2/L3; IAM G07",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-035",
+      "title": "Indicadores de ocupação",
+      "oracle": "Só commits; não dupla contagem",
+      "moduleIds": [
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-08"
+      ],
+      "requirementIds": [
+        "RF-FO-06-023"
+      ],
+      "taskIds": [
+        "1.6.4-04"
+      ],
+      "profile": "L1/L2; PG F05",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    },
+    {
+      "id": "TST-FO-06-036",
+      "title": "Wizard/agenda/fila/aceite",
+      "oracle": "Teclado, estados e UNKNOWN legíveis",
+      "moduleIds": [
+        "MOD-FO-06-05",
+        "MOD-FO-06-09",
+        "MOD-FO-06-03",
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ],
+      "requirementIds": [
+        "RF-FO-06-017",
+        "RF-FO-06-018",
+        "RF-FO-06-020",
+        "RF-FO-06-022"
+      ],
+      "taskIds": [
+        "1.6.4-04"
+      ],
+      "profile": "L3; L5 G07",
+      "sourcePage": 136,
+      "executionStatus": "not-run",
+      "allocationStatus": "candidate"
+    }
+  ]
+}
