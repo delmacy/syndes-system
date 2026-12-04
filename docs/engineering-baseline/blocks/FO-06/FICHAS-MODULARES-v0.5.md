@@ -3,6 +3,7 @@
 04/12/2026. As-Designed candidato; G00 pendente. Referências geradas a partir de MODULAR-REGISTRY-v0.5.json, RASTREABILIDADE-RF-TST-v0.5.json e RASTREABILIDADE-TASKS-v0.5.json. As fichas não alteram regras canônicas anteriores; divergências exigem reconciliação. Nenhum pacote publicado, código testado ou deploy declarado. Os vínculos de tarefas são escopos de impacto, não autorização de modificar todos os pacotes.
 
 ## MOD-FO-06-01 — resource
+<!-- DESIGN: id=FIG-FO06-M01; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Recursos exclusivos e profissionais. Atores: Gestor/operador autorizado. Limite: Gestor publica somente configuração válida; consulta não autoriza reserva.
@@ -57,6 +58,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Disponibilidade de recurso, falha de referência externa; não confundir com ocupação. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-02 — availability
+<!-- DESIGN: id=FIG-FO06-M02; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Disponibilidade e bloqueios. Atores: Operador/consumidor via canal autorizado. Limite: Calendário de recursos individuais; projeção consolidada autorizada.
@@ -119,6 +121,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Latência de consulta, conflitos e indisponibilidade de dependência. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-03 — booking
+<!-- DESIGN: id=FIG-FO06-M03; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Reservas e autoridade da ocupação. Atores: Operador/consumidor/worker autorizado. Limite: Não liberar por silêncio sem política; coordenação 03/08/09 na mesma UoW quando aplicável.
@@ -212,6 +215,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Conflito, falha transacional, revisão obsoleta, atraso outbox, tempo de commit. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-04 — policy
+<!-- DESIGN: id=FIG-FO06-M04; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Políticas e elegibilidade. Atores: Gestor define; domínio avalia. Limite: Tolerâncias e prioridades sem defaults inventados; configuração não equivale a autorização.
@@ -267,6 +271,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Versão da política e razão da decisão; regra inválida bloqueia ação. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-05 — configuration
+<!-- DESIGN: id=FIG-FO06-M05; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Configuração versionada. Atores: Gestor autorizado. Limite: Não definir herança entre workspaces antes de decisão; versões explícitas.
@@ -327,6 +332,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Falha de validação/publicação, revisão de configuração e auditoria. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-06 — reminder
+<!-- DESIGN: id=FIG-FO06-M06; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Planejamento e reconciliação de lembretes. Atores: Worker/gestor autorizado. Limite: Sem mensagem real no lab; fake deve preservar semântica.
@@ -383,6 +389,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Atraso do worker, tentativa lógica, erro/timeout e callback obsoleto. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-07 — confirmation
+<!-- DESIGN: id=FIG-FO06-M07; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Intenção e revisão. Atores: Consumidor/operador/worker autorizado. Limite: Silêncio não classifica ausência; preservar estado e histórico separados.
@@ -451,6 +458,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Expiração, intenção obsoleta, falha de entrega, divergência de revisão. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-08 — attendance
+<!-- DESIGN: id=FIG-FO06-M08; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Chegada e classificação. Atores: Operador autorizado/worker conforme política. Limite: Chegada posterior à liberação não restaura ocupação.
@@ -517,6 +525,7 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 Sinais de diagnóstico: Conflito de revisão, tentativa duplicada, não classificados e correções. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
 
 ## MOD-FO-06-09 — waitlist
+<!-- DESIGN: id=FIG-FO06-M09; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=contexto focal, comportamento, arquitetura e UI -->
 
 ### V01 — Negócio
 Responsabilidade: Fila e otimização de horários. Atores: Gestor/operador/consumidor/worker autorizado. Limite: Desativado por padrão; não criar overbooking; sem aviso confiável não liberar automaticamente.
