@@ -1,0 +1,373 @@
+{
+  "revision": "0.5",
+  "status": "as-designed-candidate",
+  "source": "ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json; CONTRATOS-DADOS-MIGRACOES-v0.5.md; NARRATIVAS-TECNICAS-v0.5.json",
+  "rule": "Rotas de estado são projeções candidatas de interação e não uma nova máquina de estados de domínio. Resultados distinguem decisão, revisão e transporte; UNKNOWN exige reconciliação da mesma intenção. PENDING não autoriza endpoint fictício. Os três tipos de prancha por view referenciam os IDs originais; composição preserva as regiões e ocorrências, integração preserva bindings e resultados lógicos. Nenhum contrato novo.",
+  "views": [
+    {
+      "viewId": "VIEW-FO-06-001",
+      "lanes": [
+        {
+          "name": "Consulta dos indicadores",
+          "entry": "Filtros E001–E003",
+          "trigger": "Carregando",
+          "outcomes": [
+            "Dados autorizados",
+            "vazio legítimo",
+            "erro",
+            "negado"
+          ],
+          "rule": "Período/escopo muda: nova consulta; N/A não significa zero."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-002",
+      "lanes": [
+        {
+          "name": "Agenda e disponibilidade",
+          "entry": "Filtros E001–E005",
+          "trigger": "Consultar E007–E008",
+          "outcomes": [
+            "Livre",
+            "ocupado",
+            "bloqueado",
+            "desatualizado"
+          ],
+          "rule": "Seleção E009 é local; não confirma reserva."
+        },
+        {
+          "name": "Reagendamento",
+          "entry": "Reserva atual E021",
+          "trigger": "Escolher candidato e E022",
+          "outcomes": [
+            "Confirmado",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-004; conflito preserva original; UNKNOWN mesma chave."
+        },
+        {
+          "name": "Projeções independentes",
+          "entry": "Reserva E011–E013",
+          "trigger": "Ler revisão atual",
+          "outcomes": [
+            "Intenção E014",
+            "entrega E015",
+            "presença E016",
+            "elegibilidade E018"
+          ],
+          "rule": "Não converter uma dimensão na outra."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-003",
+      "lanes": [
+        {
+          "name": "Criação de reserva",
+          "entry": "Rascunho E001–E008",
+          "trigger": "Validando / E009",
+          "outcomes": [
+            "Confirmado",
+            "inválido",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-002; E011 após commit; conflito reconsulta; UNKNOWN mesma chave."
+        },
+        {
+          "name": "Fechar edição",
+          "entry": "Rascunho",
+          "trigger": "E010",
+          "outcomes": [
+            "Fechado sem mutação"
+          ],
+          "rule": "Não cancela reserva existente."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-004",
+      "lanes": [
+        {
+          "name": "Cancelar reserva",
+          "entry": "Reserva vigente E001",
+          "trigger": "E010–E012",
+          "outcomes": [
+            "Cancelada",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-003; E013 volta sem mutação."
+        },
+        {
+          "name": "Reagendar",
+          "entry": "Reserva atual E015",
+          "trigger": "E016",
+          "outcomes": [
+            "Confirmado",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-004; falha mantém original; E017 fecha."
+        },
+        {
+          "name": "Chegada",
+          "entry": "Reserva vigente",
+          "trigger": "E018",
+          "outcomes": [
+            "Presente",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-008; E019 resultado confirmado."
+        },
+        {
+          "name": "Liberação",
+          "entry": "Elegibilidade E008–E009",
+          "trigger": "E020–E022",
+          "outcomes": [
+            "Liberada",
+            "não elegível",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-013; condições de política/revisão; E023 volta."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-005",
+      "lanes": [
+        {
+          "name": "Recursos",
+          "entry": "Selecionar E001–E005",
+          "trigger": "Salvar E006",
+          "outcomes": [
+            "Salvo",
+            "inválido",
+            "conflito",
+            "negado"
+          ],
+          "rule": "E007 resultado; contrato interno pendente."
+        },
+        {
+          "name": "Horários",
+          "entry": "Rascunho E008–E009",
+          "trigger": "Aplicar E010",
+          "outcomes": [
+            "Aplicado",
+            "inválido",
+            "conflito",
+            "negado"
+          ],
+          "rule": "E011 validação; contrato interno pendente; proteger ocupação."
+        },
+        {
+          "name": "Bloqueios",
+          "entry": "Recurso e intervalo E012–E014",
+          "trigger": "Aplicar E015",
+          "outcomes": [
+            "Aplicado",
+            "inválido",
+            "conflito",
+            "negado"
+          ],
+          "rule": "E016 resultado; contrato interno pendente; fim > início."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-006",
+      "lanes": [
+        {
+          "name": "Rascunho",
+          "entry": "Etapas E001–E002",
+          "trigger": "Avançar E003 / salvar E004",
+          "outcomes": [
+            "Rascunho válido",
+            "inválido",
+            "conflito"
+          ],
+          "rule": "E003 local; persistência de rascunho pendente."
+        },
+        {
+          "name": "Políticas",
+          "entry": "Editar E011–E012",
+          "trigger": "Aplicar E014",
+          "outcomes": [
+            "Rascunho atualizado",
+            "inválido E013"
+          ],
+          "rule": "Não publica."
+        },
+        {
+          "name": "Publicação",
+          "entry": "Revisar E015–E016",
+          "trigger": "Publicar E017",
+          "outcomes": [
+            "Publicado",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-006/012; coordenação atômica pendente; E018 volta."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-007",
+      "lanes": [
+        {
+          "name": "Consulta e reconciliação",
+          "entry": "Filtros E001–E003",
+          "trigger": "Solicitações E004 / reconciliar E005",
+          "outcomes": [
+            "Dados",
+            "vazio",
+            "erro",
+            "negado"
+          ],
+          "rule": "Bindings pendentes; não fabricar intenção."
+        },
+        {
+          "name": "Intenção e entrega",
+          "entry": "Solicitação por revisão",
+          "trigger": "Evento autenticado",
+          "outcomes": [
+            "Pendente",
+            "confirmada",
+            "recusada",
+            "expirada"
+          ],
+          "rule": "Intenção independente da entrega; silêncio mantém reserva."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-008",
+      "lanes": [
+        {
+          "name": "Localizar reserva",
+          "entry": "Filtros E001–E003 / busca E004",
+          "trigger": "Resultados E005 / seleção E006",
+          "outcomes": [
+            "Selecionada",
+            "vazio",
+            "erro",
+            "negado"
+          ],
+          "rule": "Consulta pendente; revisão atual."
+        },
+        {
+          "name": "Registrar chegada",
+          "entry": "Reserva selecionada",
+          "trigger": "E007",
+          "outcomes": [
+            "Presente",
+            "conflito",
+            "UNKNOWN",
+            "negado"
+          ],
+          "rule": "CTR-008; E008 mostra resultado confirmado."
+        },
+        {
+          "name": "Classificar/corrigir",
+          "entry": "Registros E009 / E010–E011",
+          "trigger": "E012 ou E013",
+          "outcomes": [
+            "Classificação confirmada",
+            "inválida",
+            "conflito",
+            "negada"
+          ],
+          "rule": "CTR-009; correção auditada; não reocupar."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-009",
+      "lanes": [
+        {
+          "name": "Fila",
+          "entry": "Interesses E004 / preferência E006",
+          "trigger": "Gerenciar E007 / selecionar E008",
+          "outcomes": [
+            "Interesse atualizado",
+            "candidatos",
+            "inválido",
+            "negado"
+          ],
+          "rule": "CTR-014/015; seleção não ocupa."
+        },
+        {
+          "name": "Liberação",
+          "entry": "Elegibilidade E010–E011",
+          "trigger": "E012–E014",
+          "outcomes": [
+            "Liberada",
+            "não elegível",
+            "conflito",
+            "UNKNOWN"
+          ],
+          "rule": "CTR-013; E015 volta; proteção e revisão."
+        },
+        {
+          "name": "Oferta",
+          "entry": "Janela E005 / candidato",
+          "trigger": "Emitir E009",
+          "outcomes": [
+            "Pendente",
+            "conflito",
+            "não elegível"
+          ],
+          "rule": "CTR-016; oferta não bloqueia."
+        },
+        {
+          "name": "Resposta",
+          "entry": "Oferta E016–E017",
+          "trigger": "Aceitar E018 / recusar E019",
+          "outcomes": [
+            "Aceita + reserva",
+            "recusada",
+            "expirada",
+            "conflito",
+            "UNKNOWN"
+          ],
+          "rule": "CTR-017; aceite e Booking atômicos; E020 fecha."
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-010",
+      "lanes": [
+        {
+          "name": "Projeções",
+          "entry": "Filtros E001–E003",
+          "trigger": "Consultar indicadores E004–E011",
+          "outcomes": [
+            "Dados autorizados",
+            "vazio",
+            "erro",
+            "negado"
+          ],
+          "rule": "N/A para denominador zero; somente efeitos confirmados."
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "overview": "Todas as dez vistas e contextos compartilhados",
+    "modules": "Sete áreas por módulo; pranchas das vistas participantes; Policy/Reminder sem UI direta, vistas consumidoras explicitadas; tarefas e sprints são recorte de impacto da matriz geral, não nova alocação nem duplicação de execução",
+    "planning": "Volume 10 com EAP e sprints integrados",
+    "catalog": "Consulta independente por ID semântico; remissões por documento e página local",
+    "authority": "Repositório canônico; PDFs são projeções de leitura. Não alterar semântica."
+  }
+}

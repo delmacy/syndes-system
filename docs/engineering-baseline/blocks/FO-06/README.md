@@ -78,3 +78,6 @@ A edição impressa reúne dez cadernos autônomos (00 Overview + 09 módulos), 
 
 ## Narrativas e planejamento
 [Narrativas técnicas](NARRATIVAS-TECNICAS-v0.5.md) e [Volume 10 — Planejamento e Controle](VOLUME-10-PLANEJAMENTO-CONTROLE-v0.5.md). Alocação de sprints candidata, sem datas ou execução autorizada.
+
+## Coleção modular e pranchas de interface
+[Rotas candidatas das vistas](PRANCHAS-VIEWS-ESTADOS-v0.5.json), vinculadas à especificação dos elementos. Overview, nove módulos e planejamento geral em PDFs independentes; catálogo de consulta separado. As pranchas apresentam composição, estados e integração; cada módulo recebe recorte de impacto das tarefas originais, não nova alocação.

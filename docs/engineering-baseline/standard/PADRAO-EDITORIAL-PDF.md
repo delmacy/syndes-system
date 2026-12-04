@@ -41,3 +41,6 @@ O manual mantém texto, fichas e sumários em A4. Wireframes de usuário, mapas 
 
 ## Texto técnico e volume de planejamento
 Em cada uma das sete áreas de cada volume, introduzir o assunto em prosa técnica contínua: finalidade, funcionamento, entradas/saídas, autoridade e limites, sem substituir tabelas, diagramas ou dados. Volume 10 consolida EAP, sprints candidatos e checklists de execução e retrospectiva; manter dados reais em registro contínuo versionado, sem fabricar datas, capacidade, aceite ou execução. Preservar padrão final de volumes e pranchas.
+
+## Coleção modular e pranchas de interação
+Cada volume técnico pode ser entregue como PDF autônomo, com sete áreas, sumário e paginação local. Overview integra as vistas e dependências; módulo apresenta vistas em que participa e planejamento filtrado pela matriz de impacto; planejamento geral mantém gates e sprints; catálogo comum remete a documento/página. Para cada vista, substituir fichas fragmentadas por três pranchas custom vetoriais: composição com códigos e legenda de propriedade; rotas de estados com condições e exceções; integração com binding, evento, contrato, processamento e retorno. Manter IDs, regras e pendências da fonte. Módulo sem UI própria referencia superfícies consumidoras. Não confundir recorte de impacto com tarefa nova ou autorização de execução. Não imprimir metadocumentação.
