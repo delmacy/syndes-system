@@ -1433,6 +1433,256 @@
       ],
       "viewIds": [],
       "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-07",
+      "symbol": "OccupancySummary",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/OccupancySummary.tsx",
+      "responsibility": "Projetar ocupação e denominador por recurso/período; não calcular receita.",
+      "interfaceCandidate": [
+        "metrics",
+        "period",
+        "resourceFilter"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-035"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-02-04",
+      "symbol": "AvailabilitySummary",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "proposedSource": "modules/scheduling/packages/availability/ui/src/components/AvailabilitySummary.tsx",
+      "responsibility": "Projetar disponibilidade e bloqueios autorizados.",
+      "interfaceCandidate": [
+        "availability",
+        "period"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-002"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-07-03",
+      "symbol": "ConfirmationSummary",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "proposedSource": "modules/scheduling/packages/confirmation/ui/src/components/ConfirmationSummary.tsx",
+      "responsibility": "Projetar intenção e entrega, sem inferir presença.",
+      "interfaceCandidate": [
+        "metrics",
+        "revisionScope"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-015"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-08-04",
+      "symbol": "AttendanceSummary",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "proposedSource": "modules/scheduling/packages/attendance/ui/src/components/AttendanceSummary.tsx",
+      "responsibility": "Exibir classificados, não classificados e denominadores de comparecimento.",
+      "interfaceCandidate": [
+        "metrics",
+        "filters"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-016"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-020"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-09-05",
+      "symbol": "RecoveredOccupancySummary",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "proposedSource": "modules/scheduling/packages/waitlist/ui/src/components/RecoveredOccupancySummary.tsx",
+      "responsibility": "Exibir encaixes efetivos e tempo recuperado sem dupla contagem.",
+      "interfaceCandidate": [
+        "metrics",
+        "period"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-035"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-08",
+      "symbol": "BookingPartyFields",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingPartyFields.tsx",
+      "responsibility": "Selecionar referências de consumidor e serviço via portas FO-02/05; não duplicar cadastros.",
+      "interfaceCandidate": [
+        "customerRef",
+        "serviceRef",
+        "onChange"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-005",
+        "TST-FO-06-011"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-003"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-09",
+      "symbol": "BookingLookup",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingLookup.tsx",
+      "responsibility": "Consultar reserva autorizada para identificar check-in, sem registrar chegada.",
+      "interfaceCandidate": [
+        "query",
+        "onSelect"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-013"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-017",
+        "TST-FO-06-019"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-008"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-COMP-01",
+      "symbol": "SchedulingScopeFilters",
+      "moduleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "proposedSource": "modules/scheduling/packages/ui/src/components/SchedulingScopeFilters.tsx",
+      "responsibility": "Compor filtros por período/recurso/contexto já autorizado; não determinar autorização.",
+      "interfaceCandidate": [
+        "scope",
+        "period",
+        "onChange"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-015",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-010",
+        "TST-FO-06-019",
+        "TST-FO-06-035"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-007",
+        "VIEW-FO-06-008",
+        "VIEW-FO-06-009",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-COMP-02",
+      "symbol": "SchedulingProjectionPanel",
+      "moduleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "proposedSource": "modules/scheduling/packages/ui/src/components/SchedulingProjectionPanel.tsx",
+      "responsibility": "Compor projeções proprietárias, manter denominadores e estados de carregamento independentes.",
+      "interfaceCandidate": [
+        "slots",
+        "period"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-012",
+        "TST-FO-06-020",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
     }
   ],
   "classes": [
