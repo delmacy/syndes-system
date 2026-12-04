@@ -3,7 +3,7 @@
   "blockId": "FO-06",
   "revision": "0.5",
   "status": "candidate-not-implemented",
-  "canonicalRule": "IDs existentes MOD e VIEW preservados; nomes PKG/UI/CMP candidatos; null significa pendente, não ausência comprovada.",
+  "canonicalRule": "MOD/PKG/CMP/UI/VIEW: registry é autoridade de ID, símbolo, proprietário, consumidores e estado planejado. DETALHAMENTO-COMPONENTES é autoridade das propostas de assinatura, responsabilidade, caminho e vínculos específicos; DESIGN-REGIOES é autoridade da geometria candidata; IMPLEMENTACAO-PACOTES é autoridade dos paths/exports/dependências propostos. Vínculos repetidos para consulta são projeções a conferir pelo validador. Nenhum caminho/versão de runtime declarado.",
   "modules": [
     {
       "id": "MOD-FO-06-01",
@@ -317,9 +317,8 @@
         "VIEW-FO-06-005",
         "VIEW-FO-06-006"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-01-01"
     },
     {
       "id": "UI-FO-06-01-02",
@@ -330,9 +329,8 @@
       "consumers": [
         "VIEW-FO-06-005"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-01-02"
     },
     {
       "id": "CMP-FO-06-01-01",
@@ -341,9 +339,8 @@
       "symbol": "ResourceService",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-01-01"
     },
     {
       "id": "CMP-FO-06-01-02",
@@ -352,9 +349,8 @@
       "symbol": "ResourceRepositoryPort",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-01-02"
     },
     {
       "id": "UI-FO-06-02-01",
@@ -366,9 +362,8 @@
         "VIEW-FO-06-002",
         "VIEW-FO-06-003"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-02-01"
     },
     {
       "id": "UI-FO-06-02-02",
@@ -380,9 +375,8 @@
         "VIEW-FO-06-005",
         "VIEW-FO-06-006"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-02-02"
     },
     {
       "id": "UI-FO-06-02-03",
@@ -393,9 +387,8 @@
       "consumers": [
         "VIEW-FO-06-005"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-02-03"
     },
     {
       "id": "CMP-FO-06-02-01",
@@ -404,9 +397,8 @@
       "symbol": "AvailabilityService",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-02-01"
     },
     {
       "id": "CMP-FO-06-02-02",
@@ -415,9 +407,8 @@
       "symbol": "AvailabilityRepositoryPort",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-02-02"
     },
     {
       "id": "UI-FO-06-03-01",
@@ -428,9 +419,8 @@
       "consumers": [
         "VIEW-FO-06-002"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-01"
     },
     {
       "id": "UI-FO-06-03-02",
@@ -441,9 +431,8 @@
       "consumers": [
         "VIEW-FO-06-002"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-02"
     },
     {
       "id": "UI-FO-06-03-03",
@@ -454,9 +443,8 @@
       "consumers": [
         "VIEW-FO-06-003"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-03"
     },
     {
       "id": "UI-FO-06-03-04",
@@ -468,9 +456,8 @@
         "VIEW-FO-06-002",
         "VIEW-FO-06-004"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-04"
     },
     {
       "id": "UI-FO-06-03-05",
@@ -481,9 +468,8 @@
       "consumers": [
         "VIEW-FO-06-004"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-05"
     },
     {
       "id": "UI-FO-06-03-06",
@@ -494,9 +480,8 @@
       "consumers": [
         "VIEW-FO-06-004"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-06"
     },
     {
       "id": "CMP-FO-06-03-01",
@@ -505,9 +490,8 @@
       "symbol": "BookingService",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-03-01"
     },
     {
       "id": "CMP-FO-06-03-02",
@@ -516,9 +500,8 @@
       "symbol": "BookingRepositoryPort",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-03-02"
     },
     {
       "id": "CMP-FO-06-04-01",
@@ -527,9 +510,8 @@
       "symbol": "PolicyEvaluator",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-04-01"
     },
     {
       "id": "CMP-FO-06-04-02",
@@ -538,9 +520,8 @@
       "symbol": "SlotOptimizationPolicy",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-04-02"
     },
     {
       "id": "UI-FO-06-05-01",
@@ -551,9 +532,8 @@
       "consumers": [
         "VIEW-FO-06-006"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-05-01"
     },
     {
       "id": "UI-FO-06-05-02",
@@ -564,9 +544,8 @@
       "consumers": [
         "VIEW-FO-06-006"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-05-02"
     },
     {
       "id": "UI-FO-06-05-03",
@@ -577,9 +556,8 @@
       "consumers": [
         "VIEW-FO-06-006"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-05-03"
     },
     {
       "id": "CMP-FO-06-05-01",
@@ -588,9 +566,8 @@
       "symbol": "ConfigurationService",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-05-01"
     },
     {
       "id": "CMP-FO-06-05-02",
@@ -599,9 +576,8 @@
       "symbol": "ConfigurationRepositoryPort",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-05-02"
     },
     {
       "id": "CMP-FO-06-06-01",
@@ -610,9 +586,8 @@
       "symbol": "ReminderPlanner",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-06-01"
     },
     {
       "id": "CMP-FO-06-06-02",
@@ -621,9 +596,8 @@
       "symbol": "ReminderDispatcher",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-06-02"
     },
     {
       "id": "UI-FO-06-07-01",
@@ -635,9 +609,8 @@
         "VIEW-FO-06-002",
         "VIEW-FO-06-004"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-07-01"
     },
     {
       "id": "UI-FO-06-07-02",
@@ -648,9 +621,8 @@
       "consumers": [
         "VIEW-FO-06-007"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-07-02"
     },
     {
       "id": "CMP-FO-06-07-01",
@@ -659,9 +631,8 @@
       "symbol": "ConfirmationPolicy",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-07-01"
     },
     {
       "id": "CMP-FO-06-07-02",
@@ -670,9 +641,8 @@
       "symbol": "ConfirmationPlanner",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-07-02"
     },
     {
       "id": "CMP-FO-06-07-03",
@@ -681,9 +651,8 @@
       "symbol": "ConfirmationService",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-07-03"
     },
     {
       "id": "UI-FO-06-08-01",
@@ -695,9 +664,8 @@
         "VIEW-FO-06-002",
         "VIEW-FO-06-004"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-08-01"
     },
     {
       "id": "UI-FO-06-08-02",
@@ -709,9 +677,8 @@
         "VIEW-FO-06-004",
         "VIEW-FO-06-008"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-08-02"
     },
     {
       "id": "UI-FO-06-08-03",
@@ -722,9 +689,8 @@
       "consumers": [
         "VIEW-FO-06-008"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-08-03"
     },
     {
       "id": "CMP-FO-06-08-01",
@@ -733,9 +699,8 @@
       "symbol": "AttendanceService",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-08-01"
     },
     {
       "id": "CMP-FO-06-08-02",
@@ -744,9 +709,8 @@
       "symbol": "CheckInUseCase",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-08-02"
     },
     {
       "id": "UI-FO-06-09-01",
@@ -757,9 +721,8 @@
       "consumers": [
         "VIEW-FO-06-009"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-09-01"
     },
     {
       "id": "UI-FO-06-09-02",
@@ -770,9 +733,8 @@
       "consumers": [
         "VIEW-FO-06-009"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-09-02"
     },
     {
       "id": "UI-FO-06-09-03",
@@ -785,9 +747,8 @@
         "VIEW-FO-06-004",
         "VIEW-FO-06-009"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-09-03"
     },
     {
       "id": "UI-FO-06-09-04",
@@ -799,9 +760,8 @@
         "VIEW-FO-06-004",
         "VIEW-FO-06-009"
       ],
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-09-04"
     },
     {
       "id": "CMP-FO-06-09-01",
@@ -810,9 +770,8 @@
       "symbol": "ReleaseEligibleSlotUseCase",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-09-01"
     },
     {
       "id": "CMP-FO-06-09-02",
@@ -821,9 +780,8 @@
       "symbol": "ManageWaitlistUseCase",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-09-02"
     },
     {
       "id": "CMP-FO-06-09-03",
@@ -832,9 +790,8 @@
       "symbol": "CandidateMatcher",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-09-03"
     },
     {
       "id": "CMP-FO-06-09-04",
@@ -843,9 +800,8 @@
       "symbol": "IssueSlotOfferUseCase",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-09-04"
     },
     {
       "id": "CMP-FO-06-09-05",
@@ -854,9 +810,8 @@
       "symbol": "RespondSlotOfferUseCase",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-09-05"
     },
     {
       "id": "CMP-FO-06-09-06",
@@ -865,9 +820,8 @@
       "symbol": "WaitlistRepositoryPort",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-09-06"
     },
     {
       "id": "CMP-FO-06-09-07",
@@ -876,9 +830,8 @@
       "symbol": "SlotOfferRepositoryPort",
       "state": "candidate",
       "existingClassRef": null,
-      "contractRefs": null,
-      "testRefs": null,
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#CMP-FO-06-09-07"
     },
     {
       "id": "UI-FO-06-03-07",
@@ -890,12 +843,8 @@
         "VIEW-FO-06-001",
         "VIEW-FO-06-010"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-010",
-        "TST-FO-06-035"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-07"
     },
     {
       "id": "UI-FO-06-02-04",
@@ -906,12 +855,8 @@
       "consumers": [
         "VIEW-FO-06-001"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-008",
-        "TST-FO-06-011"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-02-04"
     },
     {
       "id": "UI-FO-06-07-03",
@@ -923,13 +868,8 @@
         "VIEW-FO-06-001",
         "VIEW-FO-06-010"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-014",
-        "TST-FO-06-016",
-        "TST-FO-06-022"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-07-03"
     },
     {
       "id": "UI-FO-06-08-04",
@@ -941,11 +881,8 @@
         "VIEW-FO-06-001",
         "VIEW-FO-06-010"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-020"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-08-04"
     },
     {
       "id": "UI-FO-06-09-05",
@@ -957,11 +894,8 @@
         "VIEW-FO-06-001",
         "VIEW-FO-06-010"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-035"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-09-05"
     },
     {
       "id": "UI-FO-06-03-08",
@@ -972,13 +906,8 @@
       "consumers": [
         "VIEW-FO-06-003"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-001",
-        "TST-FO-06-005",
-        "TST-FO-06-011"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-08"
     },
     {
       "id": "UI-FO-06-03-09",
@@ -989,13 +918,8 @@
       "consumers": [
         "VIEW-FO-06-008"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-005",
-        "TST-FO-06-017",
-        "TST-FO-06-019"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-03-09"
     },
     {
       "id": "UI-FO-06-COMP-01",
@@ -1011,14 +935,8 @@
         "VIEW-FO-06-009",
         "VIEW-FO-06-010"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-005",
-        "TST-FO-06-010",
-        "TST-FO-06-019",
-        "TST-FO-06-035"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-COMP-01"
     },
     {
       "id": "UI-FO-06-COMP-02",
@@ -1030,14 +948,8 @@
         "VIEW-FO-06-001",
         "VIEW-FO-06-010"
       ],
-      "contractRefs": null,
-      "testRefs": [
-        "TST-FO-06-012",
-        "TST-FO-06-020",
-        "TST-FO-06-035",
-        "TST-FO-06-036"
-      ],
-      "path": null
+      "path": null,
+      "detailRef": "DETALHAMENTO-COMPONENTES-v0.5.json#UI-FO-06-COMP-02"
     }
   ],
   "views": [
@@ -1208,10 +1120,16 @@
     }
   },
   "pending": [
-    "Reconciliar recuperação textual histórica em historical-v04; fontes editáveis originais e gráficos ainda ausentes",
-    "Reconciliar componentes candidatos com CLS e contratos existentes; detalhar paths/exports/assinaturas/migrações",
-    "Revisar semântica e visual dos mapas completos; mockups finais e fontes editáveis históricas não recuperados",
-    "Refinar vínculos candidato por pacote/componente e validar semântica RF/TST/TASK em F00",
+    "Reconciliar semanticamente o texto histórico e recuperar as fontes gráficas/editáveis originais",
+    "Validar em F00 as 56 fichas de componente e a alocação dos 28 CLS; resolver contratos internos pendentes e parâmetros operacionais",
+    "Aprovar layouts e estados específicos em F00; testar responsividade e acessibilidade na aplicação",
+    "Aprovar ADR de empacotamento/registry, DDL/ORM e compatibilidade real; não alterar tooling sem aprovação",
     "Nenhum gate aprovado, nenhum teste de runtime executado"
-  ]
+  ],
+  "componentInventoryRevision": {
+    "previousCandidateCount": 47,
+    "additionalExplicitUiComponents": 9,
+    "currentCandidateCount": 56,
+    "reason": "Projeções, filtros, seleção de consumidor/serviço e consulta de reserva explicitados na composição; sem aumento de RF ou escopo."
+  }
 }
