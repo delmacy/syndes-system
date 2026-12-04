@@ -69,3 +69,6 @@ A entrega impressa passa a ser **um único PDF integrado por partes**: Overview 
 
 ## Integração Block Shell
 [Especificação](INTEGRACAO-BLOCK-SHELL-v0.5.md) e [registro de demandas](BLOCK-SHELL-v0.5.json). Cápsula lógica candidata sobre Core Host; perspectivas provedor/consumidor remetem ao mesmo contrato. Sem implementação ou deploy.
+
+## Encadernação modular
+A edição impressa reúne dez cadernos autônomos (00 Overview + 09 módulos), cada um com capa, sumário local e sete aberturas de seção. Páginas absolutas impressas e catálogo de consulta legível sem interação. A norma editorial geral define a encadernação; dados e fontes normativas permanecem inalterados.
