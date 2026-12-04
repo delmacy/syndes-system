@@ -1,270 +1,138 @@
-# FO-06 — Design modular e mapas de propriedade v0.5
+# FO-06 — Design modular, propriedade e composição v0.5
 
-As-Designed candidato. Dez vistas existentes; não são novos requisitos ou telas homologadas. Cada desenho é mapa de composição técnica, não mockup final. Shell e componentes globais não pertencem ao domínio. Propriedade visual não equivale a autoridade do dado. Os componentes já registrados são referenciados abaixo; regiões novas sem componente registrado são lacunas explícitas a resolver em F00. Para cada vista preservar estados normal, vazio, loading, erro, sem permissão, conflito e UNKNOWN quando aplicáveis; foco/teclado e mensagens textuais. Backend revalida.
+As-Designed candidato. Fonte geométrica: [DESIGN-REGIOES-v0.5.json](DESIGN-REGIOES-v0.5.json), uma única definição gera visão de usuário e mapa técnico. 10 vistas, 42 regiões, 56 componentes de engenharia no total (incluindo nove componentes visuais explicitados na revisão). Os mockups não são aprovação estética final nem execução. Cada ID de UI conserva owner e pacote, mesmo quando uma região contém mais de um módulo. Shell é externo. As responsabilidades, props, estados, contratos e testes por componente estão em [DETALHAMENTO-COMPONENTES](DETALHAMENTO-COMPONENTES-v0.5.json). Usar front-shared para primitivas, tokens semânticos e temas; UI não substitui autorização. Normal, vazio, loading, erro, conflito, UNKNOWN e sem permissão quando aplicáveis. Foco, teclado e mensagens textuais. Projeções não são autoridades de dados.
 
 ## VIEW-FO-06-001 — Dashboard
 
-Responsável pela composição: Composição do bloco; projeções, não autoridade de dados.
+Composição: UI-FO-06-COMP-02.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Dashboard"]
-  S --> V
-  V --> R0["Contexto e período (Shell)"]
-  V --> R1["Agenda e ocupação (Booking)"]
-  V --> R2["Disponibilidade (Availability)"]
-  V --> R3["Confirmações (Confirmation)"]
-  V --> R4["Comparecimento (Attendance)"]
-  V --> R5["Ocupação recuperada (Waitlist)"]
-```
-
-Regra observável: Indicadores exibem denominadores e N/A; sem dados reais simulados como produção.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| Nenhum componente específico registrado | composição | pendente |
+| REG-01-01 — Contexto e filtros | SchedulingScopeFilters (UI-FO-06-COMP-01) | @syndes/fo06-ui |
+| REG-01-02 — Agenda e ocupação | OccupancySummary (UI-FO-06-03-07) | @syndes/fo06-booking-ui |
+| REG-01-03 — Disponibilidade | AvailabilitySummary (UI-FO-06-02-04) | @syndes/fo06-availability-ui |
+| REG-01-04 — Confirmações | ConfirmationSummary (UI-FO-06-07-03) | @syndes/fo06-confirmation-ui |
+| REG-01-05 — Comparecimento | AttendanceSummary (UI-FO-06-08-04) | @syndes/fo06-attendance-ui |
+| REG-01-06 — Ocupação recuperada | RecoveredOccupancySummary (UI-FO-06-09-05) | @syndes/fo06-waitlist-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-002 — Agenda
 
-Responsável pela composição: Composição do bloco.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Agenda"]
-  S --> V
-  V --> R0["Filtro de profissional (Resource)"]
-  V --> R1["Dia/semana/mês (Booking)"]
-  V --> R2["Horários livres/bloqueados (Availability)"]
-  V --> R3["Cartões e ações de reserva (Booking)"]
-  V --> R4["Intenção (Confirmation)"]
-  V --> R5["Chegada (Attendance)"]
-  V --> R6["Elegibilidade (Waitlist)"]
-```
-
-Regra observável: Agenda diária consolidada: colunas por recurso, linhas por horário; consulta não garante reserva.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| ResourceSelector (UI-FO-06-01-01) | MOD-FO-06-01 | @syndes/fo06-resource-ui |
-| AvailabilityGrid (UI-FO-06-02-01) | MOD-FO-06-02 | @syndes/fo06-availability-ui |
-| BookingCalendar (UI-FO-06-03-01) | MOD-FO-06-03 | @syndes/fo06-booking-ui |
-| BookingCard (UI-FO-06-03-02) | MOD-FO-06-03 | @syndes/fo06-booking-ui |
-| RescheduleDialog (UI-FO-06-03-04) | MOD-FO-06-03 | @syndes/fo06-booking-ui |
-| ConfirmationBadge (UI-FO-06-07-01) | MOD-FO-06-07 | @syndes/fo06-confirmation-ui |
-| AttendanceBadge (UI-FO-06-08-01) | MOD-FO-06-08 | @syndes/fo06-attendance-ui |
-| SlotEligibilityBadge (UI-FO-06-09-03) | MOD-FO-06-09 | @syndes/fo06-waitlist-ui |
+| REG-02-01 — Período e profissional | SchedulingScopeFilters (UI-FO-06-COMP-01); ResourceSelector (UI-FO-06-01-01) | @syndes/fo06-ui; @syndes/fo06-resource-ui |
+| REG-02-02 — Calendário e intervalos | BookingCalendar (UI-FO-06-03-01); AvailabilityGrid (UI-FO-06-02-01); BookingCard (UI-FO-06-03-02) | @syndes/fo06-booking-ui; @syndes/fo06-availability-ui |
+| REG-02-03 — Estados independentes | ConfirmationBadge (UI-FO-06-07-01); AttendanceBadge (UI-FO-06-08-01); SlotEligibilityBadge (UI-FO-06-09-03) | @syndes/fo06-confirmation-ui; @syndes/fo06-attendance-ui; @syndes/fo06-waitlist-ui |
+| REG-02-04 — Reagendar | RescheduleDialog (UI-FO-06-03-04) | @syndes/fo06-booking-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-003 — Nova reserva
 
-Responsável pela composição: Booking.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Nova reserva"]
-  S --> V
-  V --> R0["Cliente/serviço (portas FO-02/05)"]
-  V --> R1["Seletor profissional (Resource)"]
-  V --> R2["Horário (Availability)"]
-  V --> R3["Revisão e confirmação (Booking)"]
-```
-
-Regra observável: Revalidar disponibilidade, autorização e idempotência; não declarar sucesso antes do commit.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| ResourceSelector (UI-FO-06-01-01) | MOD-FO-06-01 | @syndes/fo06-resource-ui |
-| AvailabilityGrid (UI-FO-06-02-01) | MOD-FO-06-02 | @syndes/fo06-availability-ui |
-| BookingForm (UI-FO-06-03-03) | MOD-FO-06-03 | @syndes/fo06-booking-ui |
+| REG-03-01 — Consumidor e serviço | BookingPartyFields (UI-FO-06-03-08) | @syndes/fo06-booking-ui |
+| REG-03-02 — Profissional | ResourceSelector (UI-FO-06-01-01) | @syndes/fo06-resource-ui |
+| REG-03-03 — Horários disponíveis | AvailabilityGrid (UI-FO-06-02-01) | @syndes/fo06-availability-ui |
+| REG-03-04 — Revisão e confirmação | BookingForm (UI-FO-06-03-03) | @syndes/fo06-booking-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-004 — Detalhe da reserva
 
-Responsável pela composição: Booking.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Detalhe da reserva"]
-  S --> V
-  V --> R0["Dados da reserva (Booking)"]
-  V --> R1["Intenção (Confirmation)"]
-  V --> R2["Comparecimento (Attendance)"]
-  V --> R3["Condição de encaixe (Waitlist)"]
-  V --> R4["Cancelar/reagendar (Booking)"]
-  V --> R5["Check-in (Attendance)"]
-  V --> R6["Proteger/liberar (Waitlist)"]
-```
-
-Regra observável: Estados independentes, revisão vigente e histórico; não reocupar após liberação.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| RescheduleDialog (UI-FO-06-03-04) | MOD-FO-06-03 | @syndes/fo06-booking-ui |
-| CancelBookingDialog (UI-FO-06-03-05) | MOD-FO-06-03 | @syndes/fo06-booking-ui |
-| BookingDetails (UI-FO-06-03-06) | MOD-FO-06-03 | @syndes/fo06-booking-ui |
-| ConfirmationBadge (UI-FO-06-07-01) | MOD-FO-06-07 | @syndes/fo06-confirmation-ui |
-| AttendanceBadge (UI-FO-06-08-01) | MOD-FO-06-08 | @syndes/fo06-attendance-ui |
-| CheckInAction (UI-FO-06-08-02) | MOD-FO-06-08 | @syndes/fo06-attendance-ui |
-| SlotEligibilityBadge (UI-FO-06-09-03) | MOD-FO-06-09 | @syndes/fo06-waitlist-ui |
-| ReleaseSlotDialog (UI-FO-06-09-04) | MOD-FO-06-09 | @syndes/fo06-waitlist-ui |
+| REG-04-01 — Reserva e histórico | BookingDetails (UI-FO-06-03-06) | @syndes/fo06-booking-ui |
+| REG-04-02 — Intenção | ConfirmationBadge (UI-FO-06-07-01) | @syndes/fo06-confirmation-ui |
+| REG-04-03 — Presença | AttendanceBadge (UI-FO-06-08-01) | @syndes/fo06-attendance-ui |
+| REG-04-04 — Elegibilidade | SlotEligibilityBadge (UI-FO-06-09-03) | @syndes/fo06-waitlist-ui |
+| REG-04-05 — Cancelar / reagendar | CancelBookingDialog (UI-FO-06-03-05); RescheduleDialog (UI-FO-06-03-04) | @syndes/fo06-booking-ui |
+| REG-04-06 — Chegada / liberação | CheckInAction (UI-FO-06-08-02); ReleaseSlotDialog (UI-FO-06-09-04) | @syndes/fo06-attendance-ui; @syndes/fo06-waitlist-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-005 — Recursos e disponibilidade
 
-Responsável pela composição: Composição Resource/Availability.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Recursos e disponibilidade"]
-  S --> V
-  V --> R0["Lista e edição de recursos (Resource)"]
-  V --> R1["Serviços habilitados (Resource/FO-05)"]
-  V --> R2["Regras de horários (Availability)"]
-  V --> R3["Bloqueios (Availability)"]
-```
-
-Regra observável: Validar escopo, duração, horários e revisão; não duplicar cadastro profissional.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| ResourceSelector (UI-FO-06-01-01) | MOD-FO-06-01 | @syndes/fo06-resource-ui |
-| ResourceEditor (UI-FO-06-01-02) | MOD-FO-06-01 | @syndes/fo06-resource-ui |
-| AvailabilityRulesEditor (UI-FO-06-02-02) | MOD-FO-06-02 | @syndes/fo06-availability-ui |
-| BlockEditor (UI-FO-06-02-03) | MOD-FO-06-02 | @syndes/fo06-availability-ui |
+| REG-05-01 — Recursos e serviços | ResourceSelector (UI-FO-06-01-01); ResourceEditor (UI-FO-06-01-02) | @syndes/fo06-resource-ui |
+| REG-05-02 — Regras de horários | AvailabilityRulesEditor (UI-FO-06-02-02) | @syndes/fo06-availability-ui |
+| REG-05-03 — Bloqueios | BlockEditor (UI-FO-06-02-03) | @syndes/fo06-availability-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-006 — Wizard
 
-Responsável pela composição: Configuration.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Wizard"]
-  S --> V
-  V --> R0["Contexto e rascunho (Configuration)"]
-  V --> R1["Recursos (Resource)"]
-  V --> R2["Disponibilidade (Availability)"]
-  V --> R3["Parâmetros da política (Configuration; autoridade Policy)"]
-  V --> R4["Revisão/publicação (Configuration)"]
-```
-
-Regra observável: Sem publicação parcial; falha mantém rascunho; nenhuma autorização exclusivamente visual.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| ResourceSelector (UI-FO-06-01-01) | MOD-FO-06-01 | @syndes/fo06-resource-ui |
-| AvailabilityRulesEditor (UI-FO-06-02-02) | MOD-FO-06-02 | @syndes/fo06-availability-ui |
-| ConfigurationWizard (UI-FO-06-05-01) | MOD-FO-06-05 | @syndes/fo06-configuration-ui |
-| PolicySettingsForm (UI-FO-06-05-02) | MOD-FO-06-05 | @syndes/fo06-configuration-ui |
-| PublishConfigurationDialog (UI-FO-06-05-03) | MOD-FO-06-05 | @syndes/fo06-configuration-ui |
+| REG-06-01 — Etapas e rascunho | ConfigurationWizard (UI-FO-06-05-01) | @syndes/fo06-configuration-ui |
+| REG-06-02 — Recursos | ResourceSelector (UI-FO-06-01-01) | @syndes/fo06-resource-ui |
+| REG-06-03 — Disponibilidade | AvailabilityRulesEditor (UI-FO-06-02-02) | @syndes/fo06-availability-ui |
+| REG-06-04 — Políticas | PolicySettingsForm (UI-FO-06-05-02) | @syndes/fo06-configuration-ui |
+| REG-06-05 — Revisar e publicar | PublishConfigurationDialog (UI-FO-06-05-03) | @syndes/fo06-configuration-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-007 — Pré-confirmações
 
-Responsável pela composição: Confirmation.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Pré-confirmações"]
-  S --> V
-  V --> R0["Filtros e status (Confirmation)"]
-  V --> R1["Entrega e tentativa (projeção Reminder)"]
-  V --> R2["Intenção e revisão (Confirmation)"]
-  V --> R3["Reconciliação (Confirmation/Reminder)"]
-```
-
-Regra observável: Não confundir entrega, resposta e presença; resposta antiga não modifica revisão.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| ConfirmationPanel (UI-FO-06-07-02) | MOD-FO-06-07 | @syndes/fo06-confirmation-ui |
+| REG-07-01 — Filtros autorizados | SchedulingScopeFilters (UI-FO-06-COMP-01) | @syndes/fo06-ui |
+| REG-07-02 — Solicitações / intenção / entrega / reconciliação | ConfirmationPanel (UI-FO-06-07-02) | @syndes/fo06-confirmation-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-008 — Check-in
 
-Responsável pela composição: Attendance.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Check-in"]
-  S --> V
-  V --> R0["Consulta de reserva (Booking)"]
-  V --> R1["Estado de chegada (Attendance)"]
-  V --> R2["Registrar chegada (Attendance)"]
-  V --> R3["Classificação/correção (Attendance)"]
-```
-
-Regra observável: Correção com motivo e autorização; não registrar presença por confirmação.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| CheckInAction (UI-FO-06-08-02) | MOD-FO-06-08 | @syndes/fo06-attendance-ui |
-| AttendancePanel (UI-FO-06-08-03) | MOD-FO-06-08 | @syndes/fo06-attendance-ui |
+| REG-08-01 — Filtros e consulta de reserva | SchedulingScopeFilters (UI-FO-06-COMP-01); BookingLookup (UI-FO-06-03-09) | @syndes/fo06-ui; @syndes/fo06-booking-ui |
+| REG-08-02 — Registrar chegada | CheckInAction (UI-FO-06-08-02) | @syndes/fo06-attendance-ui |
+| REG-08-03 — Classificação e correção | AttendancePanel (UI-FO-06-08-03) | @syndes/fo06-attendance-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-009 — Fila e encaixe
 
-Responsável pela composição: Waitlist.
+Composição estática FO-06 / Workspace.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Fila e encaixe"]
-  S --> V
-  V --> R0["Fila e filtros (Waitlist)"]
-  V --> R1["Janela residual (Waitlist; Availability)"]
-  V --> R2["Proteção/liberação (Waitlist; Booking/Attendance)"]
-  V --> R3["Oferta e resposta (Waitlist)"]
-```
-
-Regra observável: Oferta não reserva; revalidar no aceite por CTR-002; estados expirado/conflito/UNKNOWN.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| WaitlistPanel (UI-FO-06-09-01) | MOD-FO-06-09 | @syndes/fo06-waitlist-ui |
-| SlotOfferDialog (UI-FO-06-09-02) | MOD-FO-06-09 | @syndes/fo06-waitlist-ui |
-| SlotEligibilityBadge (UI-FO-06-09-03) | MOD-FO-06-09 | @syndes/fo06-waitlist-ui |
-| ReleaseSlotDialog (UI-FO-06-09-04) | MOD-FO-06-09 | @syndes/fo06-waitlist-ui |
+| REG-09-01 — Filtros | SchedulingScopeFilters (UI-FO-06-COMP-01) | @syndes/fo06-ui |
+| REG-09-02 — Fila, janela, seleção | WaitlistPanel (UI-FO-06-09-01) | @syndes/fo06-waitlist-ui |
+| REG-09-03 — Condição e liberação | SlotEligibilityBadge (UI-FO-06-09-03); ReleaseSlotDialog (UI-FO-06-09-04) | @syndes/fo06-waitlist-ui |
+| REG-09-04 — Oferta e resposta | SlotOfferDialog (UI-FO-06-09-02) | @syndes/fo06-waitlist-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
 
 ## VIEW-FO-06-010 — Indicadores
 
-Responsável pela composição: Composição de projeções.
+Composição: UI-FO-06-COMP-02.
 
-```mermaid
-flowchart TB
-  S["Shell / contexto autorizado"]
-  V["Indicadores"]
-  S --> V
-  V --> R0["Período e filtros (Shell/composição)"]
-  V --> R1["Ocupação (Booking)"]
-  V --> R2["Confirmações (Confirmation)"]
-  V --> R3["Comparecimento (Attendance)"]
-  V --> R4["Encaixes e tempo recuperado (Waitlist)"]
-```
-
-Regra observável: Só efeitos confirmados; denominadores explícitos, não classificados separados; sem receita presumida.
-
-| Componente registrado | Proprietário | Pacote |
+| Região | Elementos proprietários | Pacotes |
 |---|---|---|
-| Nenhum componente específico registrado | composição | pendente |
+| REG-10-01 — Período e filtros | SchedulingScopeFilters (UI-FO-06-COMP-01) | @syndes/fo06-ui |
+| REG-10-02 — Ocupação | OccupancySummary (UI-FO-06-03-07) | @syndes/fo06-booking-ui |
+| REG-10-03 — Confirmações | ConfirmationSummary (UI-FO-06-07-03) | @syndes/fo06-confirmation-ui |
+| REG-10-04 — Comparecimento | AttendanceSummary (UI-FO-06-08-04) | @syndes/fo06-attendance-ui |
+| REG-10-05 — Encaixes e tempo recuperado | RecoveredOccupancySummary (UI-FO-06-09-05) | @syndes/fo06-waitlist-ui |
 
-Verificar em F00 a correspondência de todas as regiões a componentes registrados, contratos, estados específicos, design visual, testes e símbolos reais. Componentes de projeção/dashboard e indicadores ainda requerem definição; não ocultar sob Shell. Nenhuma homologação visual declarada.
+A renderização dos dois mapas deriva das coordenadas registradas. Revalidar a semântica e a responsividade em F00; testes visuais de aplicação após implementação.
+
+## Regras de composição
+Agenda consolidada: colunas por recurso, linhas por horário no modo diário; reserva única, disponibilidade não garante ocupação. Wizard publica somente revisão autorizada e válida. Intenção, entrega, presença e condição de encaixe independentes. Oferta não ocupa, aceite exige commit. Indicadores: filtros e denominadores explícitos, N/A quando aplicável, sem dupla contagem ou receita inferida. Nenhuma tela exige criação de outro frontend. A versão final dos desenhos e fontes editáveis históricas permanece pendente.
