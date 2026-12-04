@@ -1,0 +1,683 @@
+{
+  "revision": "0.5",
+  "status": "candidate-layouts-not-approved",
+  "note": "Layout lógico em grade 12×9. A mesma fonte gera wireframe do usuário e mapa técnico; toda região referencia componentes registrados. Shell é externo ao FO-06. As regiões multi-owner são composição, não transferência de autoridade. Projeções consomem dados via portas; fórmula e filtros preservam regras existentes. Não são mockups homologados.",
+  "views": [
+    {
+      "viewId": "VIEW-FO-06-001",
+      "name": "Dashboard",
+      "compositionComponentId": "UI-FO-06-COMP-02",
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-01-01",
+          "label": "Contexto e filtros",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-01-02",
+          "label": "Agenda e ocupação",
+          "componentIds": [
+            "UI-FO-06-03-07"
+          ],
+          "rect": [
+            0,
+            2,
+            6,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-01-03",
+          "label": "Disponibilidade",
+          "componentIds": [
+            "UI-FO-06-02-04"
+          ],
+          "rect": [
+            6,
+            2,
+            6,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-01-04",
+          "label": "Confirmações",
+          "componentIds": [
+            "UI-FO-06-07-03"
+          ],
+          "rect": [
+            0,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-01-05",
+          "label": "Comparecimento",
+          "componentIds": [
+            "UI-FO-06-08-04"
+          ],
+          "rect": [
+            4,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-01-06",
+          "label": "Ocupação recuperada",
+          "componentIds": [
+            "UI-FO-06-09-05"
+          ],
+          "rect": [
+            8,
+            5,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-002",
+      "name": "Agenda",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-02-01",
+          "label": "Período e profissional",
+          "componentIds": [
+            "UI-FO-06-COMP-01",
+            "UI-FO-06-01-01"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-02-02",
+          "label": "Calendário e intervalos",
+          "componentIds": [
+            "UI-FO-06-03-01",
+            "UI-FO-06-02-01",
+            "UI-FO-06-03-02"
+          ],
+          "rect": [
+            0,
+            2,
+            8,
+            7
+          ]
+        },
+        {
+          "regionId": "REG-02-03",
+          "label": "Estados independentes",
+          "componentIds": [
+            "UI-FO-06-07-01",
+            "UI-FO-06-08-01",
+            "UI-FO-06-09-03"
+          ],
+          "rect": [
+            8,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "regionId": "REG-02-04",
+          "label": "Reagendar",
+          "componentIds": [
+            "UI-FO-06-03-04"
+          ],
+          "rect": [
+            8,
+            7,
+            4,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-003",
+      "name": "Nova reserva",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-03-01",
+          "label": "Consumidor e serviço",
+          "componentIds": [
+            "UI-FO-06-03-08"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-03-02",
+          "label": "Profissional",
+          "componentIds": [
+            "UI-FO-06-01-01"
+          ],
+          "rect": [
+            0,
+            2,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-03-03",
+          "label": "Horários disponíveis",
+          "componentIds": [
+            "UI-FO-06-02-01"
+          ],
+          "rect": [
+            0,
+            4,
+            12,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-03-04",
+          "label": "Revisão e confirmação",
+          "componentIds": [
+            "UI-FO-06-03-03"
+          ],
+          "rect": [
+            0,
+            7,
+            12,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-004",
+      "name": "Detalhe da reserva",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-04-01",
+          "label": "Reserva e histórico",
+          "componentIds": [
+            "UI-FO-06-03-06"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-04-02",
+          "label": "Intenção",
+          "componentIds": [
+            "UI-FO-06-07-01"
+          ],
+          "rect": [
+            0,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-04-03",
+          "label": "Presença",
+          "componentIds": [
+            "UI-FO-06-08-01"
+          ],
+          "rect": [
+            4,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-04-04",
+          "label": "Elegibilidade",
+          "componentIds": [
+            "UI-FO-06-09-03"
+          ],
+          "rect": [
+            8,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-04-05",
+          "label": "Cancelar / reagendar",
+          "componentIds": [
+            "UI-FO-06-03-05",
+            "UI-FO-06-03-04"
+          ],
+          "rect": [
+            0,
+            5,
+            6,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-04-06",
+          "label": "Chegada / liberação",
+          "componentIds": [
+            "UI-FO-06-08-02",
+            "UI-FO-06-09-04"
+          ],
+          "rect": [
+            6,
+            5,
+            6,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-005",
+      "name": "Recursos e disponibilidade",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-05-01",
+          "label": "Recursos e serviços",
+          "componentIds": [
+            "UI-FO-06-01-01",
+            "UI-FO-06-01-02"
+          ],
+          "rect": [
+            0,
+            0,
+            5,
+            8
+          ]
+        },
+        {
+          "regionId": "REG-05-02",
+          "label": "Regras de horários",
+          "componentIds": [
+            "UI-FO-06-02-02"
+          ],
+          "rect": [
+            5,
+            0,
+            7,
+            4
+          ]
+        },
+        {
+          "regionId": "REG-05-03",
+          "label": "Bloqueios",
+          "componentIds": [
+            "UI-FO-06-02-03"
+          ],
+          "rect": [
+            5,
+            4,
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-006",
+      "name": "Wizard",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-06-01",
+          "label": "Etapas e rascunho",
+          "componentIds": [
+            "UI-FO-06-05-01"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-06-02",
+          "label": "Recursos",
+          "componentIds": [
+            "UI-FO-06-01-01"
+          ],
+          "rect": [
+            0,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-06-03",
+          "label": "Disponibilidade",
+          "componentIds": [
+            "UI-FO-06-02-02"
+          ],
+          "rect": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-06-04",
+          "label": "Políticas",
+          "componentIds": [
+            "UI-FO-06-05-02"
+          ],
+          "rect": [
+            0,
+            4,
+            12,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-06-05",
+          "label": "Revisar e publicar",
+          "componentIds": [
+            "UI-FO-06-05-03"
+          ],
+          "rect": [
+            0,
+            7,
+            12,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-007",
+      "name": "Pré-confirmações",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-07-01",
+          "label": "Filtros autorizados",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-07-02",
+          "label": "Solicitações / intenção / entrega / reconciliação",
+          "componentIds": [
+            "UI-FO-06-07-02"
+          ],
+          "rect": [
+            0,
+            2,
+            12,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-008",
+      "name": "Check-in",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-08-01",
+          "label": "Filtros e consulta de reserva",
+          "componentIds": [
+            "UI-FO-06-COMP-01",
+            "UI-FO-06-03-09"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-08-02",
+          "label": "Registrar chegada",
+          "componentIds": [
+            "UI-FO-06-08-02"
+          ],
+          "rect": [
+            0,
+            2,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-08-03",
+          "label": "Classificação e correção",
+          "componentIds": [
+            "UI-FO-06-08-03"
+          ],
+          "rect": [
+            0,
+            4,
+            12,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-009",
+      "name": "Fila e encaixe",
+      "compositionComponentId": null,
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-09-01",
+          "label": "Filtros",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-09-02",
+          "label": "Fila, janela, seleção",
+          "componentIds": [
+            "UI-FO-06-09-01"
+          ],
+          "rect": [
+            0,
+            2,
+            7,
+            7
+          ]
+        },
+        {
+          "regionId": "REG-09-03",
+          "label": "Condição e liberação",
+          "componentIds": [
+            "UI-FO-06-09-03",
+            "UI-FO-06-09-04"
+          ],
+          "rect": [
+            7,
+            2,
+            5,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-09-04",
+          "label": "Oferta e resposta",
+          "componentIds": [
+            "UI-FO-06-09-02"
+          ],
+          "rect": [
+            7,
+            5,
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-010",
+      "name": "Indicadores",
+      "compositionComponentId": "UI-FO-06-COMP-02",
+      "grid": [
+        12,
+        9
+      ],
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "regions": [
+        {
+          "regionId": "REG-10-01",
+          "label": "Período e filtros",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ],
+          "rect": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "regionId": "REG-10-02",
+          "label": "Ocupação",
+          "componentIds": [
+            "UI-FO-06-03-07"
+          ],
+          "rect": [
+            0,
+            2,
+            6,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-10-03",
+          "label": "Confirmações",
+          "componentIds": [
+            "UI-FO-06-07-03"
+          ],
+          "rect": [
+            6,
+            2,
+            6,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-10-04",
+          "label": "Comparecimento",
+          "componentIds": [
+            "UI-FO-06-08-04"
+          ],
+          "rect": [
+            0,
+            5,
+            6,
+            3
+          ]
+        },
+        {
+          "regionId": "REG-10-05",
+          "label": "Encaixes e tempo recuperado",
+          "componentIds": [
+            "UI-FO-06-09-05"
+          ],
+          "rect": [
+            6,
+            5,
+            6,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}
