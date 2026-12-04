@@ -2,6 +2,7 @@
 04/12/2026 | Complemento aos sete volumes da edição integrada v0.4 e B01–B12. Aplica [V00-STD-003](../../standard/V00-STD-003.md). Preserva nove módulos, 23 RF, 36 TST, 29 pacotes EAP, 98 tasks, metas, G00–G07 e recorte multiprofissional. G00 pendente. Não declara código, testes ou releases executados. Nomes de pacotes, componentes e alocações abaixo são candidatos; reconciliar em F00.
 
 ## 01 — Negócio e Produto
+<!-- DESIGN: id=FIG-FO06-OV-01; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada -->
 | ID | Módulo | Capacidade e limite |
 |---|---|---|
 | MOD-FO-06-01 | Resource | Recursos exclusivos, profissionais e serviços habilitados; não duplica pessoas/IAM. |
@@ -16,6 +17,7 @@
 Visão integrada: recurso e política permitem consultar disponibilidade; reserva transacional; lembretes, confirmação e comparecimento; eventual liberação e oferta sem dupla ocupação. Indicadores conforme COMPLEMENTOS e revisões v0.3/0.4; sem novas regras ou requisitos. Fichas de atores, regras, RF, indicadores e limites devem referenciar os registros canônicos, não replicar o texto.
 
 ## 02 — Arquitetura
+<!-- DESIGN: id=FIG-FO06-OV-02; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada -->
 Dependências funcionais (não são imports obrigatórios): 02 usa 01/04; 03 usa 02/04; 05 publica configuração para 01/02 e política conforme contrato; 06 agenda e usa FO-01; 07 consulta 03; 08 coordena 03 conforme revisão; 09 solicita 03/08 e consulta janela/elegibilidade; 06 agenda avaliações/ofertas. Composição de liberação 03/08 e aceite 09/03 exige UoW compatível. Não resolver relação circular via import mútuo: contratos/portas e orquestração no host, eventos para efeitos assíncronos. Mapear dependências concretas antes de build. Provedores FO-02/05, FO-01, IAM/CORE e consumidores FO-03/04/10 conforme B06/B08 v0.4. Agendas por recurso, projeção consolidada, sem duplicação.
 ```mermaid
 flowchart TD
@@ -37,6 +39,7 @@ flowchart TD
 Setas indicam colaboração conceitual, não grafo de imports. Manter diagramas de contexto e fronteiras por módulo, com autoridade de dados, portas e falhas; confirmar a direção concreta com contratos. Nenhum novo serviço/container obrigatório.
 
 ## 03 — Engenharia e implementação técnica (IMP)
+<!-- DESIGN: id=FIG-FO06-OV-03; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada -->
 Preservar B09 lógico, B08 contratos e B11 físico. Stack candidata NestJS/Next.js/PostgreSQL e ferramentas existentes, sem migração automática. Inventário de pacotes em MODULAR-REGISTRY-v0.5.json; nomes com namespace candidato. Cada servidor contém domínio, aplicação, portas, adaptadores, exports, migrações aplicáveis e testes. UI não importa servidor. SDK e contratos inicialmente compartilháveis no bloco; separar por módulo quando houver benefício de release/ownership. Host compõe por interfaces; não instalar pacote por tenant. Não duplicar classes já identificadas: reconciliar CLS com símbolos e paths reais.
 | IMP | Especificação a manter |
 |---|---|
@@ -53,6 +56,7 @@ Preservar B09 lógico, B08 contratos e B11 físico. Stack candidata NestJS/Next.
 Cada ficha modular contém ID, responsabilidade, referências, pacote, componentes, dependências, autoridade, implementação prevista/real, testes, release e lacunas. Sem versão publicada presumida.
 
 ## 04 — Design modular e composição
+<!-- DESIGN: id=FIG-FO06-OV-04; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada -->
 Design system global: tokens semânticos e elementos genéricos; design do módulo: componentes de domínio; composição: tela reúne componentes com propriedade preservada. Inventário candidato no registro. Policy e Reminder sem UI direta inicial; configuração/projeção exibida por outros módulos. Não confundir proprietário de UI com autoridade de dados. Cada vista exige desenho de usuário e mapa técnico de regiões, estados e ações. As dez VIEW existentes e seus tasks permanecem em COMPLEMENTOS; matriz candidata de composição no registro.
 Exemplo VIEW-FO-06-002, mapa de propriedade (wireframe de engenharia):
 ```text
@@ -72,12 +76,15 @@ Exemplo VIEW-FO-06-002, mapa de propriedade (wireframe de engenharia):
 A agenda consolidada exibe colunas por recurso na visão diária; mesma reserva não duplica. Cada elemento tem owner, consumidores, estado normal/vazio/loading/erro/conflito/UNKNOWN/sem permissão quando aplicável, ação e contrato. Backend revalida. Mockups das dez vistas ainda precisam reconciliação e fontes versionadas; este mapa não é design homologado.
 
 ## 05 — Gerenciamento
+<!-- DESIGN: id=FIG-FO06-OV-05; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada -->
 Preservar EAP/tasks v0.2 e planejamento por metas; vincular cada tarefa a módulos, pacotes e entregáveis existentes (muitos-para-muitos). Não renumerar ou criar trabalho duplicado; se surgir esforço adicional, registrar mudança formal. Referências iniciais das VIEW e tasks no COMPLEMENTOS; cobertura integral das 98 tasks pendente de importação/reconciliação. F00: validar inventários, contratos, ferramentas, ownership e lacunas; gates G00–G07 mantidos. Acompanhar por dimensão: especificado, implementado, integrado, testado, publicado, homologado e implantado, sem converter checklist em progresso fictício.
 
 ## 06 — Qualidade
+<!-- DESIGN: id=FIG-FO06-OV-06; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada -->
 Por módulo: Resource valida escopo/serviço; Availability janela/bloqueio; Booking concorrência/idempotência/UNKNOWN; Policy regras/limites; Configuration revisão/autoridade; Reminder atraso/duplicação; Confirmation revisão e intenção; Attendance check-in/ausência/correção; Waitlist elegibilidade/oferta/aceite concorrente. Esses são temas de cobertura, não novos TST numerados. Mapear os 36 TST existentes, incluir testes de exports, imports proibidos, contratos e regressão visual onde aplicável. L0–L5 e G03 PostgreSQL preservados. Testes de mocks não provam SQL, autorização real ou entrega. PASS só por evidência de execução. Mudanças em contrato/UI compartilhada exigem regressão de consumidores; CI calcula impacto.
 
 ## 07 — Operação e sustentação
+<!-- DESIGN: id=FIG-FO06-OV-07; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada -->
 Manifesto de composição registra versões exatas de pacotes, commit, lockfile, artefato/digest, migrações, perfil, evidências, gate e compatibilidade. Publicação de pacote não significa deploy. G06 laboratório isolado, G07 integração real; nenhuma produção com fakes. Incidentes relacionam módulo/pacote/componente/versão/contrato/testes. Reconciliar UNKNOWN pela mesma chave; logs sem dados pessoais. Rollback compatível com schema, backup/restore e runbook aprovado antes de produção. As-Designed e As-Built distintos conforme CFG-SYNDES-001.
 
 ## Critério de fechamento documental
