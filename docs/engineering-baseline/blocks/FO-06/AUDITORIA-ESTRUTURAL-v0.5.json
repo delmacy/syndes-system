@@ -1,0 +1,25 @@
+{
+  "revision": "0.5",
+  "validation": "PASS_STRUCTURAL_ONLY",
+  "counts": {
+    "modules": 9,
+    "packages": 20,
+    "components": 47,
+    "views": 10,
+    "requirements": 23,
+    "tests": 36,
+    "tasks": 98,
+    "contracts": 18,
+    "classes": 28
+  },
+  "workPackages": 29,
+  "requirementsWithTestReference": 23,
+  "errors": [],
+  "method": "Read back four JSON files from the PR branch and validate local unique IDs, reference integrity, owner/package equality, view reverse links, expected counts and test status; not semantic or runtime verification.",
+  "remaining": [
+    "unresolved real paths and exports, exact component/contract links, logical class reconciliation",
+    "visual originals and semantic review",
+    "exact package dependencies and compatibility",
+    "G00 and mainline integration pending"
+  ]
+}
