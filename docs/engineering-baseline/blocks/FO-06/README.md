@@ -57,3 +57,6 @@ A norma e os registros acima são complementos da especificação histórica, ai
 ## Coleção documental modular
 
 A edição impressa passa a ser uma coleção de dez PDFs: FO-06 Overview e MOD-FO-06-01 a MOD-FO-06-09. Os sete assuntos são preservados como capítulos. O Overview mantém as informações integradas e proprietários de composição; cada manual projeta os registros do seu módulo e destaca suas regiões de interface e posição na arquitetura. Os nomes incluem IDs estáveis e revisão. O [padrão editorial](../../standard/PADRAO-EDITORIAL-PDF.md) estabelece a regra para os demais blocos. O [gerador da coleção](../../standard/tools/render_fo06_collection.py) executa no CI central, emitindo manifesto de cobertura com hashes e SHA. A coleção é candidata, não homologada. Não elimina a documentação histórica nem a necessidade de reconciliação de suas fontes gráficas e semânticas.
+
+### Decisão editorial atualizada
+A entrega impressa passa a ser **um único PDF integrado por partes**: Overview e nove módulos, todos com sete seções, índice geral, navegação interna e paginação contínua. Substitui a entrega de dez PDFs separados. O gerador existente foi adaptado para esse formato e fichas editoriais; os identificadores e registros canônicos permanecem intactos. A aprovação semântica e G00 ainda estão pendentes.
