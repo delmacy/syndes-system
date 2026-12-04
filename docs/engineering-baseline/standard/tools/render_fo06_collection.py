@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate focused FO-06 manuals from the same versioned records."""
-import argparse, csv, hashlib, json, re, subprocess
+import argparse, csv, hashlib, html, json, re, subprocess
 from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, PageBreak, Spacer
+from reportlab.platypus import SimpleDocTemplate, PageBreak, Spacer, Paragraph
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 from reportlab.pdfbase import pdfmetrics
 from render_fo06_review import ROOT, VOLUMES, ACCENTS, NORMAL, BOLD, styles, p, table, fiche, flow, display_value, visual_layout
@@ -13,53 +13,73 @@ from render_fo06_review import ROOT, VOLUMES, ACCENTS, NORMAL, BOLD, styles, p, 
 def read(root, name):
     return json.loads((root/name).read_text(encoding="utf-8"))
 
-def graph(modules, focus=None):
-    """Conceptual collaborations from FO-06 v0.4 p.20; not code imports."""
-    d=Drawing(490,238)
-    positions={1:(10,170),4:(180,170),5:(350,170),2:(10,112),3:(180,112),8:(350,112),6:(10,54),7:(180,54),9:(350,54)}
-    names={i+1:m["name"].title() for i,m in enumerate(modules)}
-    a=colors.HexColor("#1f4864"); grey=colors.HexColor("#aeb7bf")
-    # Provider → consumer, logical collaboration only.
-    edges=[(1,2),(4,2),(2,3),(4,3),(5,4),(3,8),(3,7),(3,6),(8,9),(3,9),(7,9)]
-    for src,dst in edges:
-        x,y=positions[src]; xx,yy=positions[dst]
-        sx,sy=x+65,y+17; ex,ey=xx+65,yy+17
-        if abs(ex-sx)>abs(ey-sy):
-            sx=x+(130 if ex>sx else 0); ex=xx+(0 if ex>x+65 else 130)
-        else:
-            sy=y+(34 if ey>sy else 0); ey=yy+(0 if ey>y+17 else 34)
+def graph(modules, architecture_text, focus=None):
+    """Parse the actual candidate collaboration diagram, not a second hardcoded edge list."""
+    mermaid=re.search(r"(?ms)^```mermaid\s*\n(.*?)^```",architecture_text)
+    if not mermaid: raise ValueError("Missing canonical architecture diagram")
+    raw=mermaid.group(1)
+    labels={k:v for k,v in re.findall(r"(\w+)\[([^\]]+)\]",raw)}
+    edges=re.findall(r"(?m)^\s*(\w+)(?:\[[^\]]+\])?\s*-->\s*(\w+)(?:\[[^\]]+\])?",raw)
+    positions={1:(10,215),4:(180,215),5:(350,215),2:(10,155),3:(180,155),8:(350,155),6:(10,95),7:(180,95),9:(350,95),"O":(180,45),"U":(180,2)}
+    ids={}
+    for k,v in labels.items():
+        num=re.match(r"^(\d{2})\s+",v)
+        ids[k]=int(num.group(1)) if num else k
+    if set(ids.values())!=set(positions): raise ValueError("Architecture topology changed: update geometry, not edges")
+    d=Drawing(490,263); a=colors.HexColor("#1f4864"); grey=colors.HexColor("#aeb7bf")
+    import math
+    for left,right in edges:
+        src,dst=ids[left],ids[right]
+        x,y=positions[src];xx,yy=positions[dst];dx,dy=xx-x,yy-y
+        # Intersect rectangle edges along the center-to-center ray.
+        scale=min(65/abs(dx) if dx else float("inf"),17/abs(dy) if dy else float("inf"))
+        sx,sy=x+65+dx*scale,y+17+dy*scale
+        ex,ey=xx+65-dx*scale,yy+17-dy*scale
         col=a if focus is None or focus in (src,dst) else grey
-        d.add(Line(sx,sy,ex,ey,strokeColor=col,strokeWidth=1.0))
+        d.add(Line(sx,sy,ex,ey,strokeColor=col,strokeWidth=1.05))
+        ang=math.atan2(ey-sy,ex-sx)
+        d.add(Polygon([ex,ey,ex-6*math.cos(ang-.42),ey-6*math.sin(ang-.42),ex-6*math.cos(ang+.42),ey-6*math.sin(ang+.42)],fillColor=col,strokeColor=col))
+    names={i+1:m["name"].title() for i,m in enumerate(modules)}
     for i,(x,y) in positions.items():
         active=focus is None or i==focus
-        d.add(Rect(x,y,130,34,rx=5,ry=5,fillColor=colors.HexColor("#dce9f1" if active else "#f4f5f5"),strokeColor=a if active else grey,strokeWidth=1.8 if focus==i else .7))
-        d.add(String(x+8,y+20,f"{i:02}  {names[i]}",fontName=BOLD,fontSize=9,fillColor=colors.black))
-        d.add(String(x+8,y+7,"Módulo focal" if focus==i else "FO-06",fontName=NORMAL,fontSize=6.5,fillColor=colors.black))
-    d.add(Rect(10,7,470,29,rx=4,ry=4,fillColor=colors.HexColor("#edf0f2"),strokeColor=grey))
-    d.add(String(20,18,"CORE / IAM / UoW / relógio / outbox / portas externas",fontName=BOLD,fontSize=9,fillColor=colors.black))
+        d.add(Rect(x,y,130,34,rx=4,ry=4,fillColor=colors.HexColor("#dce9f1" if active else "#f4f5f5"),strokeColor=a if active else grey,strokeWidth=1.8 if focus==i else .7))
+        label=f"{i:02} {names[i]}" if isinstance(i,int) else {"O":"Composição autorizada","U":"UoW / portas / outbox"}[i]
+        d.add(String(x+7,y+20,label,fontName=BOLD,fontSize=8.2,fillColor=colors.black))
+        d.add(String(x+7,y+7,"Módulo focal" if focus==i else "FO-06" if isinstance(i,int) else "Fronteira compartilhada",fontName=NORMAL,fontSize=6.5,fillColor=colors.black))
     return d
 
 def highlight(view, reg, mid):
-    # Full screen geometry remains visible; mixed regions have explicit ownership in legend.
-    d=Drawing(490,215); index={c["id"]:c for c in reg["components"]}
-    d.add(Rect(1,1,488,213,rx=5,ry=5,fillColor=colors.white,strokeColor=colors.HexColor("#b8c0c8")))
-    d.add(Rect(1,192,488,22,fillColor=colors.HexColor("#e7ebee"),strokeColor=None))
-    d.add(String(10,200,"SYNDES | "+view["name"],fontName=BOLD,fontSize=9,fillColor=colors.black))
-    cols,rows=view["grid"]; dx,dy=476/cols,180/rows
+    # Use exactly the same drawing and shell as the user view; only region fill/stroke and IDs change.
+    d=visual_layout(view,reg,False)
+    index={c["id"]:c for c in reg["components"]}
+    width,height=485,224
+    cols,rows=view["grid"]; dx,dy=(width-75)/cols,(height-30)/rows
     for r in view["regions"]:
-        x,y,w,h=r["rect"]; hit=any(index[c]["moduleId"]==mid for c in r["componentIds"])
-        x0=7+x*dx; y0=187-(y+h)*dy
-        d.add(Rect(x0,y0,w*dx-3,h*dy-3,rx=3,ry=3,fillColor=colors.HexColor("#e9deef" if hit else "#f5f5f5"),strokeColor=colors.HexColor("#725283" if hit else "#c3c8ce"),strokeWidth=1.8 if hit else .6))
-        words=r["label"].split(); lines=[]; line=""
-        for word in words:
+        x,y,w,h=r["rect"]; x0=70+x*dx+2; y0=height-25-(y+h)*dy+2
+        rw,rh=w*dx-4,h*dy-4
+        hit=any(index[c]["moduleId"]==mid for c in r["componentIds"])
+        edge=colors.HexColor("#725283" if hit else "#c3c8ce")
+        d.add(Rect(x0,y0,rw,rh,rx=3,ry=3,fillColor=colors.HexColor("#e9deef" if hit else "#f5f5f5"),strokeColor=edge,strokeWidth=1.8 if hit else .6))
+        label=r["regionId"]+" "+r["label"]
+        line=""; lines=[]
+        for word in label.split():
             nxt=(line+" "+word).strip()
-            if line and pdfmetrics.stringWidth(nxt,BOLD,7)>w*dx-13:
-                lines.append(line);line=word
+            if line and pdfmetrics.stringWidth(nxt,BOLD,7.2)>rw-10:lines.append(line);line=word
             else:line=nxt
         if line:lines.append(line)
-        for n,line in enumerate([r["regionId"]]+lines):
-            d.add(String(x0+5,y0+h*dy-13-n*9,line,fontName=BOLD if n==0 else NORMAL,fontSize=7,fillColor=colors.black))
+        for j,line in enumerate(lines):
+            d.add(String(x0+5,y0+rh-11-9*j,line,fontName=BOLD if hit else NORMAL,fontSize=7.2,fillColor=colors.black))
     return d
+
+class NavigableDoc(SimpleDocTemplate):
+    def afterFlowable(self, item):
+        if isinstance(item,Paragraph):
+            title=item.getPlainText()
+            match=re.match(r"^(0[1-7]) / ",title)
+            if match:
+                key="chapter-"+match.group(1)
+                self.canv.bookmarkPage(key)
+                self.canv.addOutlineEntry(title,key,level=0,closed=False)
 
 def cards(rows, title, idfield, fields, st, accent):
     out=[p(title,st["head"])]
@@ -92,6 +112,7 @@ def main():
     pindex={x["id"]:x for x in reg["packages"]}; cindex={x["id"]:x for x in reg["components"]}
     modules=reg["modules"]; revision=reg["revision"]; st=styles()
     files=[]
+    architecture_text=(root/"COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md").read_text(encoding="utf-8")
     def filename(m=None):
         return f"SYNDES_{m['id']+'_'+m['name'].upper() if m else 'FO-06_OVERVIEW'}_v{revision}.pdf"
     def cover(title,sub):
@@ -100,7 +121,7 @@ def main():
           p("Revisão Git: "+commit,st["small"]),p("Edição documental: "+revision,st["small"]),
           Spacer(1,9*mm),p("Coleção modular",st["head"]),
           p("Overview e nove manuais. O repositório é a fonte canônica; estes PDFs são representações derivadas. A edição histórica v0.4 permanece referência visual e de reconciliação; seus desenhos editáveis não foram recuperados.",st["body"]),
-          table([["Seção","Assunto"]]+[[str(i+1).zfill(2),v] for i,v in enumerate(VOLUMES)],st,ACCENTS[2])]
+          p("Índice navegável — selecione um capítulo",st["sub"])]+[Paragraph(f'<link href="#chapter-{i+1:02}" color="#000000">{i+1:02} — {html.escape(v)}</link>',st["body"]) for i,v in enumerate(VOLUMES)]
     def section(i):
         return [PageBreak(),p(f"{i:02} / {VOLUMES[i-1]}",st["title"]),
           table([["Perspectiva",VOLUMES[i-1]]],st,ACCENTS[i-1]),Spacer(1,7)]
@@ -110,7 +131,7 @@ def main():
           table([["ID / gate","Atividade","Dependências","Papel"]]+[[r["taskId"]+" / "+original[r["taskId"]]["gate"],original[r["taskId"]]["atividade"],original[r["taskId"]]["dependencias"] or "—",original[r["taskId"]]["papel"]] for r in rows],st,accent)]
     def save(story,m,coverage):
         path=dest/filename(m)
-        doc=SimpleDocTemplate(str(path),pagesize=A4,leftMargin=16*mm,rightMargin=16*mm,topMargin=19*mm,bottomMargin=18*mm,title=(m["id"]+" "+m["name"] if m else "FO-06 Overview"),author="Syndes")
+        doc=NavigableDoc(str(path),pagesize=A4,leftMargin=16*mm,rightMargin=16*mm,topMargin=19*mm,bottomMargin=18*mm,title=(m["id"]+" "+m["name"] if m else "FO-06 Overview"),author="Syndes")
         def frame(c,d):
             w,h=A4;c.setFillColor(colors.HexColor("#1f5f44"));c.rect(0,h-8*mm,w,8*mm,fill=1,stroke=0)
             c.setFillColor(colors.white);c.setFont(BOLD,8);c.drawString(16*mm,h-5*mm,"SYNDES / "+(m["id"] if m else "FO-06 OVERVIEW"))
@@ -126,14 +147,14 @@ def main():
         match=re.search(rf"(?ms)^## {i:02} — .*?\n(.*?)(?=^## |\Z)",overview)
         if match:story+=flow(match.group(1),st,a)
         if i==1:story+=[p("Inventário da revisão",st["head"]),table([["Elemento","Quantidade"]]+[[k,str(len(v))] for k,v in [("Módulos",modules),("Pacotes",reg["packages"]),("Componentes",detail["components"]),("Requisitos",rt["requirements"]),("Testes",rt["tests"]),("Tarefas",task["tasks"]),("Vistas",design["views"])]],st,a)]
-        if i==2:story+=[graph(modules),p("Colaborações lógicas da composição v0.4, p.20; não são imports nem topologia de deploy.",st["small"])]
+        if i==2:story+=[graph(modules,architecture_text),p("Colaborações candidatas do diagrama Mermaid da seção 02 de COMPONENTIZACAO-TRANSVERSAL; não são imports nem topologia de deploy.",st["small"])]
         if i==3:
             story+=cards([x for x in plan["packages"] if pindex[x["packageId"]]["moduleId"] is None],"Pacotes compartilhados","packageId",PF,st,a)
             story+=cards([x for x in detail["components"] if x["moduleId"] is None],"Componentes de composição","componentId",CF,st,a)
             story+=flow((root/"CONTRATOS-DADOS-MIGRACOES-v0.5.md").read_text(encoding="utf-8"),st,a)
         if i==4:
             for v in design["views"]:
-                story += [p(v["viewId"]+" — "+v["name"],st["sub"]),visual_layout(v,reg),Spacer(1,5)]
+                story += [PageBreak(),p(v["viewId"]+" — "+v["name"],st["sub"]),visual_layout(v,reg),p("Mapa de propriedade",st["sub"]),visual_layout(v,reg,True),Spacer(1,5)]
             story+=flow((root/"DESIGN-MAPAS-FO-06-v0.5.md").read_text(encoding="utf-8"),st,a)
         if i==5:
             story+=flow((root/"PLANEJAMENTO-ORIENTADO-A-METAS-FO-06-v0.2.md").read_text(encoding="utf-8"),st,a)
@@ -153,7 +174,7 @@ def main():
         ts=[x for x in task["tasks"] if mid in x["moduleIds"]]
         viewids={v for x in own for v in x["viewIds"]}
         story=cover(mid+" — "+m["name"].title(),m["responsibility"])
-        story+=[p("Posição no bloco",st["head"]),graph(modules,n),p("Destaque do módulo focal. Consultar "+filename()+" para composição, regras transversais e operação integrada.",st["small"])]
+        story+=[p("Posição no bloco",st["head"]),graph(modules,architecture_text,n),p("Destaque do módulo focal. Consultar "+filename()+" para composição, regras transversais e operação integrada.",st["small"])]
         for i in range(1,8):
             a=ACCENTS[i-1];story+=section(i)
             match=re.search(rf"(?ms)^### V{i:02} — .*?\n(.*?)(?=^### V\d\d — |^## |\Z)",blocks[mid])
@@ -177,13 +198,16 @@ def main():
             if i==6:story+=cards([t for t in rt["tests"] if t["id"] in testids],"Testes pertinentes — não executados","id",TST,st,a)
             if i==7:story+=[p("Release independente e composição fixada: ver Overview, seção Operação. Não há versões publicadas, compatibilidade real ou As-Built demonstrado nesta revisão.",st["body"])]
         story+=[PageBreak(),p("Fontes e lacunas",st["head"]),p("Os IDs e vínculos deste manual são projeções dos registros do repositório; nenhuma decisão exclusiva do PDF. A revisão semântica, desenhos definitivos, contratos internos e provas de runtime continuam pendentes.",st["body"])]
-        save(story,m,{"packages":[x["packageId"] for x in ps],"components":[x["componentId"] for x in own],"requirements":sorted(rfids),"contracts":sorted(ctrids),"tests":sorted(testids),"tasks":[x["taskId"] for x in ts],"views":sorted(viewids)})
+        save(story,m,{"classes":[x["classId"] for x in detail["classes"] if mid in x["moduleIds"]],"packages":[x["packageId"] for x in ps],"components":[x["componentId"] for x in own],"requirements":sorted(rfids),"contracts":sorted(ctrids),"tests":sorted(testids),"tasks":[x["taskId"] for x in ts],"views":sorted(viewids)})
     union=lambda key:set().union(*(set(f["coverage"].get(key,[])) for f in files))
     assert len(files)==len(modules)+1
     assert union("packages")|union("sharedPackages")==set(pindex)
     assert union("components")|union("sharedComponents")==set(cindex)
     assert union("requirements")=={r["id"] for r in rt["requirements"]}
     assert union("tests")=={t["id"] for t in rt["tests"]}
+    assert union("contracts")=={c["id"] for c in cc["contracts"]}
+    assert union("classes")=={c["classId"] for c in detail["classes"]}
+    assert union("views")=={v["viewId"] for v in design["views"]}
     assert union("tasks")==set(original)
     (dest/"MANIFESTO.json").write_text(json.dumps({"block":reg["blockId"],"revision":revision,"commit":commit,"status":"candidate-not-homologated","files":files},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Generated",len(files),"PDFs; coverage assertions passed")
