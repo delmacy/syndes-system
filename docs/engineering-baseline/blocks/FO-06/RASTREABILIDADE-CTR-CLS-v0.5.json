@@ -189,7 +189,7 @@
     },
     {
       "id": "CTR-FO-06-012",
-      "operation": "publishOptimizationPolicy",
+      "operation": "scheduling.publishOptimizationPolicy.v1",
       "authorityModuleId": "MOD-FO-06-05",
       "contractPackageId": "PKG-FO-06-composition-contracts",
       "requirementIds": [
@@ -201,11 +201,11 @@
         "TST-FO-06-036"
       ],
       "sourcePage": 44,
-      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+      "allocationStatus": "candidate; name normalized according to B08 v0.4 (prefix scheduling., suffix .v1)"
     },
     {
       "id": "CTR-FO-06-013",
-      "operation": "releaseEligibleSlot",
+      "operation": "scheduling.releaseEligibleSlot.v1",
       "authorityModuleId": "MOD-FO-06-03",
       "contractPackageId": "PKG-FO-06-composition-contracts",
       "requirementIds": [
@@ -221,11 +221,11 @@
         "TST-FO-06-034"
       ],
       "sourcePage": 44,
-      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+      "allocationStatus": "candidate; name normalized according to B08 v0.4 (prefix scheduling., suffix .v1)"
     },
     {
       "id": "CTR-FO-06-014",
-      "operation": "manageWaitlist",
+      "operation": "scheduling.manageWaitlist.v1",
       "authorityModuleId": "MOD-FO-06-09",
       "contractPackageId": "PKG-FO-06-composition-contracts",
       "requirementIds": [
@@ -236,11 +236,11 @@
         "TST-FO-06-036"
       ],
       "sourcePage": 44,
-      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+      "allocationStatus": "candidate; name normalized according to B08 v0.4 (prefix scheduling., suffix .v1)"
     },
     {
       "id": "CTR-FO-06-015",
-      "operation": "listEligibleCandidates",
+      "operation": "scheduling.listEligibleCandidates.v1",
       "authorityModuleId": "MOD-FO-06-09",
       "contractPackageId": "PKG-FO-06-composition-contracts",
       "requirementIds": [
@@ -251,11 +251,11 @@
         "TST-FO-06-028"
       ],
       "sourcePage": 44,
-      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+      "allocationStatus": "candidate; name normalized according to B08 v0.4 (prefix scheduling., suffix .v1)"
     },
     {
       "id": "CTR-FO-06-016",
-      "operation": "issueSlotOffer",
+      "operation": "scheduling.issueSlotOffer.v1",
       "authorityModuleId": "MOD-FO-06-09",
       "contractPackageId": "PKG-FO-06-composition-contracts",
       "requirementIds": [
@@ -267,11 +267,11 @@
         "TST-FO-06-033"
       ],
       "sourcePage": 44,
-      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+      "allocationStatus": "candidate; name normalized according to B08 v0.4 (prefix scheduling., suffix .v1)"
     },
     {
       "id": "CTR-FO-06-017",
-      "operation": "respondSlotOffer",
+      "operation": "scheduling.respondSlotOffer.v1",
       "authorityModuleId": "MOD-FO-06-09",
       "contractPackageId": "PKG-FO-06-composition-contracts",
       "requirementIds": [
@@ -286,11 +286,11 @@
         "TST-FO-06-036"
       ],
       "sourcePage": 44,
-      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+      "allocationStatus": "candidate; name normalized according to B08 v0.4 (prefix scheduling., suffix .v1)"
     },
     {
       "id": "CTR-FO-06-018",
-      "operation": "slotOptimizationChanged",
+      "operation": "scheduling.slotOptimizationChanged.v1",
       "authorityModuleId": "MOD-FO-06-09",
       "contractPackageId": "PKG-FO-06-composition-contracts",
       "requirementIds": [
@@ -305,7 +305,7 @@
         "TST-FO-06-035"
       ],
       "sourcePage": 44,
-      "allocationStatus": "candidate; operation name preserved; v0.4 unversioned names require version confirmation"
+      "allocationStatus": "candidate; name normalized according to B08 v0.4 (prefix scheduling., suffix .v1)"
     }
   ],
   "classes": [
