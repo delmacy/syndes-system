@@ -60,3 +60,6 @@ A edição impressa passa a ser uma coleção de dez PDFs: FO-06 Overview e MOD-
 
 ### Decisão editorial atualizada
 A entrega impressa passa a ser **um único PDF integrado por partes**: Overview e nove módulos, todos com sete seções, índice geral, navegação interna e paginação contínua. Substitui a entrega de dez PDFs separados. O gerador existente foi adaptado para esse formato e fichas editoriais; os identificadores e registros canônicos permanecem intactos. A aprovação semântica e G00 ainda estão pendentes.
+
+## Direção editorial
+[Direção de arte e marcadores](DIRECAO-DE-ARTE-FO-06-v0.5.md). O PDF integrado passa a ser composto editorialmente; CI publica dados e matrizes repetitivas, não substitui o documento de leitura. A apresentação não altera o estado de engenharia.
