@@ -686,6 +686,564 @@
       "focus": "MOD-FO-06-09",
       "format": "svg",
       "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-01-01",
+      "asset": "assets/svg/composition/ui-fo-06-01-01.svg",
+      "title": "ResourceSelector",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-01",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-01-02",
+      "asset": "assets/svg/composition/ui-fo-06-01-02.svg",
+      "title": "ResourceEditor",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-01",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-01",
+      "asset": "assets/svg/composition/ui-fo-06-02-01.svg",
+      "title": "AvailabilityGrid",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-02",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-02",
+      "asset": "assets/svg/composition/ui-fo-06-02-02.svg",
+      "title": "AvailabilityRulesEditor",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-02",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-03",
+      "asset": "assets/svg/composition/ui-fo-06-02-03.svg",
+      "title": "BlockEditor",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-02",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-01",
+      "asset": "assets/svg/composition/ui-fo-06-03-01.svg",
+      "title": "BookingCalendar",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-02",
+      "asset": "assets/svg/composition/ui-fo-06-03-02.svg",
+      "title": "BookingCard",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-03",
+      "asset": "assets/svg/composition/ui-fo-06-03-03.svg",
+      "title": "BookingForm",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-04",
+      "asset": "assets/svg/composition/ui-fo-06-03-04.svg",
+      "title": "RescheduleDialog",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-05",
+      "asset": "assets/svg/composition/ui-fo-06-03-05.svg",
+      "title": "CancelBookingDialog",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-06",
+      "asset": "assets/svg/composition/ui-fo-06-03-06.svg",
+      "title": "BookingDetails",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-05-01",
+      "asset": "assets/svg/composition/ui-fo-06-05-01.svg",
+      "title": "ConfigurationWizard",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-05",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-05-02",
+      "asset": "assets/svg/composition/ui-fo-06-05-02.svg",
+      "title": "PolicySettingsForm",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-05",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-05-03",
+      "asset": "assets/svg/composition/ui-fo-06-05-03.svg",
+      "title": "PublishConfigurationDialog",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-05",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-07-01",
+      "asset": "assets/svg/composition/ui-fo-06-07-01.svg",
+      "title": "ConfirmationBadge",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-07",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-07-02",
+      "asset": "assets/svg/composition/ui-fo-06-07-02.svg",
+      "title": "ConfirmationPanel",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-07",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-01",
+      "asset": "assets/svg/composition/ui-fo-06-08-01.svg",
+      "title": "AttendanceBadge",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-08",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-02",
+      "asset": "assets/svg/composition/ui-fo-06-08-02.svg",
+      "title": "CheckInAction",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-08",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-03",
+      "asset": "assets/svg/composition/ui-fo-06-08-03.svg",
+      "title": "AttendancePanel",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-08",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-01",
+      "asset": "assets/svg/composition/ui-fo-06-09-01.svg",
+      "title": "WaitlistPanel",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-09",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-02",
+      "asset": "assets/svg/composition/ui-fo-06-09-02.svg",
+      "title": "SlotOfferDialog",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-09",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-03",
+      "asset": "assets/svg/composition/ui-fo-06-09-03.svg",
+      "title": "SlotEligibilityBadge",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-09",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-04",
+      "asset": "assets/svg/composition/ui-fo-06-09-04.svg",
+      "title": "ReleaseSlotDialog",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-09",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-07",
+      "asset": "assets/svg/composition/ui-fo-06-03-07.svg",
+      "title": "OccupancySummary",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-04",
+      "asset": "assets/svg/composition/ui-fo-06-02-04.svg",
+      "title": "AvailabilitySummary",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-02",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-07-03",
+      "asset": "assets/svg/composition/ui-fo-06-07-03.svg",
+      "title": "ConfirmationSummary",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-07",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-04",
+      "asset": "assets/svg/composition/ui-fo-06-08-04.svg",
+      "title": "AttendanceSummary",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-08",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-05",
+      "asset": "assets/svg/composition/ui-fo-06-09-05.svg",
+      "title": "RecoveredOccupancySummary",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-09",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-08",
+      "asset": "assets/svg/composition/ui-fo-06-03-08.svg",
+      "title": "BookingPartyFields",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-09",
+      "asset": "assets/svg/composition/ui-fo-06-03-09.svg",
+      "title": "BookingLookup",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-COMP-01",
+      "asset": "assets/svg/composition/ui-fo-06-comp-01.svg",
+      "title": "SchedulingScopeFilters",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-COMP-02",
+      "asset": "assets/svg/composition/ui-fo-06-comp-02.svg",
+      "title": "SchedulingProjectionPanel",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-resource-server",
+      "asset": "assets/svg/composition/pkg-fo-06-resource-server.svg",
+      "title": "@syndes/fo06-resource-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-01",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-resource-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-resource-ui.svg",
+      "title": "@syndes/fo06-resource-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-01",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-availability-server",
+      "asset": "assets/svg/composition/pkg-fo-06-availability-server.svg",
+      "title": "@syndes/fo06-availability-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-02",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-availability-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-availability-ui.svg",
+      "title": "@syndes/fo06-availability-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-02",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-booking-server",
+      "asset": "assets/svg/composition/pkg-fo-06-booking-server.svg",
+      "title": "@syndes/fo06-booking-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-booking-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-booking-ui.svg",
+      "title": "@syndes/fo06-booking-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-03",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-policy-server",
+      "asset": "assets/svg/composition/pkg-fo-06-policy-server.svg",
+      "title": "@syndes/fo06-policy-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-04",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-configuration-server",
+      "asset": "assets/svg/composition/pkg-fo-06-configuration-server.svg",
+      "title": "@syndes/fo06-configuration-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-05",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-configuration-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-configuration-ui.svg",
+      "title": "@syndes/fo06-configuration-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-05",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-reminder-server",
+      "asset": "assets/svg/composition/pkg-fo-06-reminder-server.svg",
+      "title": "@syndes/fo06-reminder-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-06",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-confirmation-server",
+      "asset": "assets/svg/composition/pkg-fo-06-confirmation-server.svg",
+      "title": "@syndes/fo06-confirmation-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-07",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-confirmation-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-confirmation-ui.svg",
+      "title": "@syndes/fo06-confirmation-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-07",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-attendance-server",
+      "asset": "assets/svg/composition/pkg-fo-06-attendance-server.svg",
+      "title": "@syndes/fo06-attendance-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-08",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-attendance-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-attendance-ui.svg",
+      "title": "@syndes/fo06-attendance-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-08",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-waitlist-server",
+      "asset": "assets/svg/composition/pkg-fo-06-waitlist-server.svg",
+      "title": "@syndes/fo06-waitlist-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-09",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-waitlist-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-waitlist-ui.svg",
+      "title": "@syndes/fo06-waitlist-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": "MOD-FO-06-09",
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-contracts",
+      "asset": "assets/svg/composition/pkg-fo-06-composition-contracts.svg",
+      "title": "@syndes/fo06-contracts",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-client",
+      "asset": "assets/svg/composition/pkg-fo-06-composition-client.svg",
+      "title": "@syndes/fo06-client",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-ui",
+      "asset": "assets/svg/composition/pkg-fo-06-composition-ui.svg",
+      "title": "@syndes/fo06-ui",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-server",
+      "asset": "assets/svg/composition/pkg-fo-06-composition-server.svg",
+      "title": "@syndes/fo06-server",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-001",
+      "asset": "assets/svg/composition/view-fo-06-001.svg",
+      "title": "Dashboard",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-002",
+      "asset": "assets/svg/composition/view-fo-06-002.svg",
+      "title": "Agenda",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-003",
+      "asset": "assets/svg/composition/view-fo-06-003.svg",
+      "title": "Nova reserva",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-004",
+      "asset": "assets/svg/composition/view-fo-06-004.svg",
+      "title": "Detalhe da reserva",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-005",
+      "asset": "assets/svg/composition/view-fo-06-005.svg",
+      "title": "Recursos e disponibilidade",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-006",
+      "asset": "assets/svg/composition/view-fo-06-006.svg",
+      "title": "Wizard",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-007",
+      "asset": "assets/svg/composition/view-fo-06-007.svg",
+      "title": "Pré-confirmações",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-008",
+      "asset": "assets/svg/composition/view-fo-06-008.svg",
+      "title": "Check-in",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-009",
+      "asset": "assets/svg/composition/view-fo-06-009.svg",
+      "title": "Fila e encaixe",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-010",
+      "asset": "assets/svg/composition/view-fo-06-010.svg",
+      "title": "Indicadores",
+      "source": "COMPOSICAO-INTERNA-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
     }
   ]
 }

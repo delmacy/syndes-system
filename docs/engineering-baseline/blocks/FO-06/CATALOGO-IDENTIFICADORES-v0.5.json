@@ -8386,6 +8386,2428 @@
       "ownerModuleIds": [
         "MOD-FO-06-09"
       ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-01-01",
+      "displayId": "FIG-COMP-UI-FO-06-01-01:RESOURCESELECTOR",
+      "label": "ResourceSelector",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-01-02",
+      "displayId": "FIG-COMP-UI-FO-06-01-02:RESOURCEEDITOR",
+      "label": "ResourceEditor",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-01",
+      "displayId": "FIG-COMP-UI-FO-06-02-01:AVAILABILITYGRID",
+      "label": "AvailabilityGrid",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-02",
+      "displayId": "FIG-COMP-UI-FO-06-02-02:AVAILABILITYRULESEDITOR",
+      "label": "AvailabilityRulesEditor",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-03",
+      "displayId": "FIG-COMP-UI-FO-06-02-03:BLOCKEDITOR",
+      "label": "BlockEditor",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-01",
+      "displayId": "FIG-COMP-UI-FO-06-03-01:BOOKINGCALENDAR",
+      "label": "BookingCalendar",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-02",
+      "displayId": "FIG-COMP-UI-FO-06-03-02:BOOKINGCARD",
+      "label": "BookingCard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-03",
+      "displayId": "FIG-COMP-UI-FO-06-03-03:BOOKINGFORM",
+      "label": "BookingForm",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-04",
+      "displayId": "FIG-COMP-UI-FO-06-03-04:RESCHEDULEDIALOG",
+      "label": "RescheduleDialog",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-05",
+      "displayId": "FIG-COMP-UI-FO-06-03-05:CANCELBOOKINGDIALOG",
+      "label": "CancelBookingDialog",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-06",
+      "displayId": "FIG-COMP-UI-FO-06-03-06:BOOKINGDETAILS",
+      "label": "BookingDetails",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-05-01",
+      "displayId": "FIG-COMP-UI-FO-06-05-01:CONFIGURATIONWIZARD",
+      "label": "ConfigurationWizard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-05-02",
+      "displayId": "FIG-COMP-UI-FO-06-05-02:POLICYSETTINGSFORM",
+      "label": "PolicySettingsForm",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-05-03",
+      "displayId": "FIG-COMP-UI-FO-06-05-03:PUBLISHCONFIGURATIONDIALOG",
+      "label": "PublishConfigurationDialog",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-07-01",
+      "displayId": "FIG-COMP-UI-FO-06-07-01:CONFIRMATIONBADGE",
+      "label": "ConfirmationBadge",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-07-02",
+      "displayId": "FIG-COMP-UI-FO-06-07-02:CONFIRMATIONPANEL",
+      "label": "ConfirmationPanel",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-01",
+      "displayId": "FIG-COMP-UI-FO-06-08-01:ATTENDANCEBADGE",
+      "label": "AttendanceBadge",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-02",
+      "displayId": "FIG-COMP-UI-FO-06-08-02:CHECKINACTION",
+      "label": "CheckInAction",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-03",
+      "displayId": "FIG-COMP-UI-FO-06-08-03:ATTENDANCEPANEL",
+      "label": "AttendancePanel",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-01",
+      "displayId": "FIG-COMP-UI-FO-06-09-01:WAITLISTPANEL",
+      "label": "WaitlistPanel",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-02",
+      "displayId": "FIG-COMP-UI-FO-06-09-02:SLOTOFFERDIALOG",
+      "label": "SlotOfferDialog",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-03",
+      "displayId": "FIG-COMP-UI-FO-06-09-03:SLOTELIGIBILITYBADGE",
+      "label": "SlotEligibilityBadge",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-04",
+      "displayId": "FIG-COMP-UI-FO-06-09-04:RELEASESLOTDIALOG",
+      "label": "ReleaseSlotDialog",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-07",
+      "displayId": "FIG-COMP-UI-FO-06-03-07:OCCUPANCYSUMMARY",
+      "label": "OccupancySummary",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-02-04",
+      "displayId": "FIG-COMP-UI-FO-06-02-04:AVAILABILITYSUMMARY",
+      "label": "AvailabilitySummary",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-07-03",
+      "displayId": "FIG-COMP-UI-FO-06-07-03:CONFIRMATIONSUMMARY",
+      "label": "ConfirmationSummary",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-08-04",
+      "displayId": "FIG-COMP-UI-FO-06-08-04:ATTENDANCESUMMARY",
+      "label": "AttendanceSummary",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-09-05",
+      "displayId": "FIG-COMP-UI-FO-06-09-05:RECOVEREDOCCUPANCYSUMMARY",
+      "label": "RecoveredOccupancySummary",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-08",
+      "displayId": "FIG-COMP-UI-FO-06-03-08:BOOKINGPARTYFIELDS",
+      "label": "BookingPartyFields",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-03-09",
+      "displayId": "FIG-COMP-UI-FO-06-03-09:BOOKINGLOOKUP",
+      "label": "BookingLookup",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-COMP-01",
+      "displayId": "FIG-COMP-UI-FO-06-COMP-01:SCHEDULINGSCOPEFILTERS",
+      "label": "SchedulingScopeFilters",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-COMP-UI-FO-06-COMP-02",
+      "displayId": "FIG-COMP-UI-FO-06-COMP-02:SCHEDULINGPROJECTIONPANEL",
+      "label": "SchedulingProjectionPanel",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-resource-server",
+      "displayId": "FIG-LIB-PKG-FO-06-resource-server:SYNDES-FO06-RESOURCE-SERVER",
+      "label": "@syndes/fo06-resource-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-resource-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-resource-ui:SYNDES-FO06-RESOURCE-UI",
+      "label": "@syndes/fo06-resource-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-availability-server",
+      "displayId": "FIG-LIB-PKG-FO-06-availability-server:SYNDES-FO06-AVAILABILITY-SERVER",
+      "label": "@syndes/fo06-availability-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-availability-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-availability-ui:SYNDES-FO06-AVAILABILITY-UI",
+      "label": "@syndes/fo06-availability-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-booking-server",
+      "displayId": "FIG-LIB-PKG-FO-06-booking-server:SYNDES-FO06-BOOKING-SERVER",
+      "label": "@syndes/fo06-booking-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-booking-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-booking-ui:SYNDES-FO06-BOOKING-UI",
+      "label": "@syndes/fo06-booking-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-policy-server",
+      "displayId": "FIG-LIB-PKG-FO-06-policy-server:SYNDES-FO06-POLICY-SERVER",
+      "label": "@syndes/fo06-policy-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-04"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-configuration-server",
+      "displayId": "FIG-LIB-PKG-FO-06-configuration-server:SYNDES-FO06-CONFIGURATION-SERVER",
+      "label": "@syndes/fo06-configuration-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-configuration-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-configuration-ui:SYNDES-FO06-CONFIGURATION-UI",
+      "label": "@syndes/fo06-configuration-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-reminder-server",
+      "displayId": "FIG-LIB-PKG-FO-06-reminder-server:SYNDES-FO06-REMINDER-SERVER",
+      "label": "@syndes/fo06-reminder-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-06"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-confirmation-server",
+      "displayId": "FIG-LIB-PKG-FO-06-confirmation-server:SYNDES-FO06-CONFIRMATION-SERVER",
+      "label": "@syndes/fo06-confirmation-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-confirmation-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-confirmation-ui:SYNDES-FO06-CONFIRMATION-UI",
+      "label": "@syndes/fo06-confirmation-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-attendance-server",
+      "displayId": "FIG-LIB-PKG-FO-06-attendance-server:SYNDES-FO06-ATTENDANCE-SERVER",
+      "label": "@syndes/fo06-attendance-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-attendance-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-attendance-ui:SYNDES-FO06-ATTENDANCE-UI",
+      "label": "@syndes/fo06-attendance-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-waitlist-server",
+      "displayId": "FIG-LIB-PKG-FO-06-waitlist-server:SYNDES-FO06-WAITLIST-SERVER",
+      "label": "@syndes/fo06-waitlist-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-waitlist-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-waitlist-ui:SYNDES-FO06-WAITLIST-UI",
+      "label": "@syndes/fo06-waitlist-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-contracts",
+      "displayId": "FIG-LIB-PKG-FO-06-composition-contracts:SYNDES-FO06-CONTRACTS",
+      "label": "@syndes/fo06-contracts",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-client",
+      "displayId": "FIG-LIB-PKG-FO-06-composition-client:SYNDES-FO06-CLIENT",
+      "label": "@syndes/fo06-client",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-ui",
+      "displayId": "FIG-LIB-PKG-FO-06-composition-ui:SYNDES-FO06-UI",
+      "label": "@syndes/fo06-ui",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-LIB-PKG-FO-06-composition-server",
+      "displayId": "FIG-LIB-PKG-FO-06-composition-server:SYNDES-FO06-SERVER",
+      "label": "@syndes/fo06-server",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-001",
+      "displayId": "FIG-TREE-VIEW-FO-06-001:DASHBOARD",
+      "label": "Dashboard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-002",
+      "displayId": "FIG-TREE-VIEW-FO-06-002:AGENDA",
+      "label": "Agenda",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-003",
+      "displayId": "FIG-TREE-VIEW-FO-06-003:NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-004",
+      "displayId": "FIG-TREE-VIEW-FO-06-004:DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-005",
+      "displayId": "FIG-TREE-VIEW-FO-06-005:RECURSOS-E-DISPONIBILIDADE",
+      "label": "Recursos e disponibilidade",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-006",
+      "displayId": "FIG-TREE-VIEW-FO-06-006:WIZARD",
+      "label": "Wizard",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-007",
+      "displayId": "FIG-TREE-VIEW-FO-06-007:PRE-CONFIRMACOES",
+      "label": "Pré-confirmações",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-008",
+      "displayId": "FIG-TREE-VIEW-FO-06-008:CHECK-IN",
+      "label": "Check-in",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-009",
+      "displayId": "FIG-TREE-VIEW-FO-06-009:FILA-E-ENCAIXE",
+      "label": "Fila e encaixe",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "FIG-TREE-VIEW-FO-06-010",
+      "displayId": "FIG-TREE-VIEW-FO-06-010:INDICADORES",
+      "label": "Indicadores",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "composition"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "UI-FO-06-01-01/S01",
+      "displayId": "UI-FO-06-01-01/S01:CAMPO-DE-RECURSO",
+      "label": "Campo de recurso",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-01/S02",
+      "displayId": "UI-FO-06-01-01/S02:OPCOES-ELEGIVEIS",
+      "label": "Opções elegíveis",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-01/S03",
+      "displayId": "UI-FO-06-01-01/S03:SELECAO",
+      "label": "Seleção",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/S01",
+      "displayId": "UI-FO-06-01-02/S01:CAMPOS-DE-VINCULO",
+      "label": "Campos de vínculo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/S02",
+      "displayId": "UI-FO-06-01-02/S02:VALIDACAO",
+      "label": "Validação",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-01-02/S03",
+      "displayId": "UI-FO-06-01-02/S03:SALVAR",
+      "label": "Salvar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-01"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-01/S01",
+      "displayId": "UI-FO-06-02-01/S01:GRADE-DE-INTERVALOS",
+      "label": "Grade de intervalos",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-01/S02",
+      "displayId": "UI-FO-06-02-01/S02:INTERVALO-SELECIONAVEL",
+      "label": "Intervalo selecionável",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-01/S03",
+      "displayId": "UI-FO-06-02-01/S03:ESTADO",
+      "label": "Estado",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02/S01",
+      "displayId": "UI-FO-06-02-02/S01:REGRAS-E-HORARIOS",
+      "label": "Regras e horários",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02/S02",
+      "displayId": "UI-FO-06-02-02/S02:VALIDACAO",
+      "label": "Validação",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-02/S03",
+      "displayId": "UI-FO-06-02-02/S03:APLICAR",
+      "label": "Aplicar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/S01",
+      "displayId": "UI-FO-06-02-03/S01:INTERVALO-E-RECURSO",
+      "label": "Intervalo e recurso",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/S02",
+      "displayId": "UI-FO-06-02-03/S02:VALIDACAO",
+      "label": "Validação",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-03/S03",
+      "displayId": "UI-FO-06-02-03/S03:APLICAR",
+      "label": "Aplicar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-01/S01",
+      "displayId": "UI-FO-06-03-01/S01:CABECALHO-POR-PROFISSIONAL",
+      "label": "Cabeçalho por profissional",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-01/S02",
+      "displayId": "UI-FO-06-03-01/S02:GRADE-TEMPORAL",
+      "label": "Grade temporal",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-01/S03",
+      "displayId": "UI-FO-06-03-01/S03:RESERVA",
+      "label": "Reserva",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-01/S04",
+      "displayId": "UI-FO-06-03-01/S04:INTERVALOS",
+      "label": "Intervalos",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-02/S01",
+      "displayId": "UI-FO-06-03-02/S01:RESUMO",
+      "label": "Resumo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-02/S02",
+      "displayId": "UI-FO-06-03-02/S02:ESTADOS",
+      "label": "Estados",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-02/S03",
+      "displayId": "UI-FO-06-03-02/S03:ABRIR",
+      "label": "Abrir",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/S01",
+      "displayId": "UI-FO-06-03-03/S01:CONSUMIDOR-E-SERVICO",
+      "label": "Consumidor e serviço",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/S02",
+      "displayId": "UI-FO-06-03-03/S02:PROFISSIONAL",
+      "label": "Profissional",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/S03",
+      "displayId": "UI-FO-06-03-03/S03:HORARIO",
+      "label": "Horário",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/S04",
+      "displayId": "UI-FO-06-03-03/S04:ENVIAR",
+      "label": "Enviar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-03/S05",
+      "displayId": "UI-FO-06-03-03/S05:RESULTADO",
+      "label": "Resultado",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/S01",
+      "displayId": "UI-FO-06-03-04/S01:JANELA",
+      "label": "Janela",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/S02",
+      "displayId": "UI-FO-06-03-04/S02:RESERVA-ATUAL",
+      "label": "Reserva atual",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/S03",
+      "displayId": "UI-FO-06-03-04/S03:HORARIO",
+      "label": "Horário",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-04/S04",
+      "displayId": "UI-FO-06-03-04/S04:CONFIRMAR",
+      "label": "Confirmar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05/S01",
+      "displayId": "UI-FO-06-03-05/S01:JANELA",
+      "label": "Janela",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05/S02",
+      "displayId": "UI-FO-06-03-05/S02:MOTIVO",
+      "label": "Motivo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-05/S03",
+      "displayId": "UI-FO-06-03-05/S03:CONFIRMAR",
+      "label": "Confirmar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-06/S01",
+      "displayId": "UI-FO-06-03-06/S01:RESUMO",
+      "label": "Resumo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-06/S02",
+      "displayId": "UI-FO-06-03-06/S02:HISTORICO",
+      "label": "Histórico",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-06/S03",
+      "displayId": "UI-FO-06-03-06/S03:ACOES-INJETADAS",
+      "label": "Ações injetadas",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01/S01",
+      "displayId": "UI-FO-06-05-01/S01:ETAPAS",
+      "label": "Etapas",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01/S02",
+      "displayId": "UI-FO-06-05-01/S02:RASCUNHO",
+      "label": "Rascunho",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-01/S03",
+      "displayId": "UI-FO-06-05-01/S03:AVANCAR-E-SALVAR",
+      "label": "Avançar e salvar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02/S01",
+      "displayId": "UI-FO-06-05-02/S01:PARAMETROS",
+      "label": "Parâmetros",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02/S02",
+      "displayId": "UI-FO-06-05-02/S02:ERROS",
+      "label": "Erros",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-02/S03",
+      "displayId": "UI-FO-06-05-02/S03:ALTERACOES",
+      "label": "Alterações",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03/S01",
+      "displayId": "UI-FO-06-05-03/S01:JANELA",
+      "label": "Janela",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03/S02",
+      "displayId": "UI-FO-06-05-03/S02:REVISAO",
+      "label": "Revisão",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-05-03/S03",
+      "displayId": "UI-FO-06-05-03/S03:PUBLICAR",
+      "label": "Publicar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-05"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-01/S01",
+      "displayId": "UI-FO-06-07-01/S01:INTENCAO",
+      "label": "Intenção",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-01/S02",
+      "displayId": "UI-FO-06-07-01/S02:ENTREGA-E-REVISAO",
+      "label": "Entrega e revisão",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-02/S01",
+      "displayId": "UI-FO-06-07-02/S01:FILTROS",
+      "label": "Filtros",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-02/S02",
+      "displayId": "UI-FO-06-07-02/S02:SOLICITACOES",
+      "label": "Solicitações",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-02/S03",
+      "displayId": "UI-FO-06-07-02/S03:INTENCAO",
+      "label": "Intenção",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-02/S04",
+      "displayId": "UI-FO-06-07-02/S04:RECONCILIAR",
+      "label": "Reconciliar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-01/S01",
+      "displayId": "UI-FO-06-08-01/S01:CLASSIFICACAO",
+      "label": "Classificação",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-01/S02",
+      "displayId": "UI-FO-06-08-01/S02:REVISAO",
+      "label": "Revisão",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-02/S01",
+      "displayId": "UI-FO-06-08-02/S01:REGISTRAR-CHEGADA",
+      "label": "Registrar chegada",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-02/S02",
+      "displayId": "UI-FO-06-08-02/S02:RESULTADO",
+      "label": "Resultado",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/S01",
+      "displayId": "UI-FO-06-08-03/S01:FILTROS",
+      "label": "Filtros",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/S02",
+      "displayId": "UI-FO-06-08-03/S02:REGISTROS",
+      "label": "Registros",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/S03",
+      "displayId": "UI-FO-06-08-03/S03:ESTADO",
+      "label": "Estado",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "domain-component"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-03/S04",
+      "displayId": "UI-FO-06-08-03/S04:CLASSIFICAR-OU-CORRIGIR",
+      "label": "Classificar ou corrigir",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/S01",
+      "displayId": "UI-FO-06-09-01/S01:INTERESSES",
+      "label": "Interesses",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/S02",
+      "displayId": "UI-FO-06-09-01/S02:JANELA",
+      "label": "Janela",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-01/S03",
+      "displayId": "UI-FO-06-09-01/S03:GERENCIAR-E-SELECIONAR",
+      "label": "Gerenciar e selecionar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/S01",
+      "displayId": "UI-FO-06-09-02/S01:JANELA",
+      "label": "Janela",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/S02",
+      "displayId": "UI-FO-06-09-02/S02:RESUMO",
+      "label": "Resumo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-02/S03",
+      "displayId": "UI-FO-06-09-02/S03:RESPONDER",
+      "label": "Responder",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-03/S01",
+      "displayId": "UI-FO-06-09-03/S01:ELEGIBILIDADE",
+      "label": "Elegibilidade",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-03/S02",
+      "displayId": "UI-FO-06-09-03/S02:RAZAO-E-PRAZO",
+      "label": "Razão e prazo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04/S01",
+      "displayId": "UI-FO-06-09-04/S01:JANELA",
+      "label": "Janela",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04/S02",
+      "displayId": "UI-FO-06-09-04/S02:MOTIVO",
+      "label": "Motivo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-04/S03",
+      "displayId": "UI-FO-06-09-04/S03:CONFIRMAR",
+      "label": "Confirmar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-07/S01",
+      "displayId": "UI-FO-06-03-07/S01:METRICA",
+      "label": "Métrica",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-07/S02",
+      "displayId": "UI-FO-06-03-07/S02:PERIODO-E-RECURSO",
+      "label": "Período e recurso",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-04/S01",
+      "displayId": "UI-FO-06-02-04/S01:METRICA",
+      "label": "Métrica",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-02-04/S02",
+      "displayId": "UI-FO-06-02-04/S02:PERIODO",
+      "label": "Período",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-02"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-03/S01",
+      "displayId": "UI-FO-06-07-03/S01:METRICA",
+      "label": "Métrica",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-07-03/S02",
+      "displayId": "UI-FO-06-07-03/S02:REVISAO",
+      "label": "Revisão",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-07"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-04/S01",
+      "displayId": "UI-FO-06-08-04/S01:METRICA",
+      "label": "Métrica",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-08-04/S02",
+      "displayId": "UI-FO-06-08-04/S02:FILTROS",
+      "label": "Filtros",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-08"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-05/S01",
+      "displayId": "UI-FO-06-09-05/S01:METRICA",
+      "label": "Métrica",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-09-05/S02",
+      "displayId": "UI-FO-06-09-05/S02:PERIODO",
+      "label": "Período",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-09"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-08/S01",
+      "displayId": "UI-FO-06-03-08/S01:CONSUMIDOR",
+      "label": "Consumidor",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-08/S02",
+      "displayId": "UI-FO-06-03-08/S02:SERVICO",
+      "label": "Serviço",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-08/S03",
+      "displayId": "UI-FO-06-03-08/S03:REFERENCIA-SELECIONADA",
+      "label": "Referência selecionada",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-09/S01",
+      "displayId": "UI-FO-06-03-09/S01:BUSCA",
+      "label": "Busca",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-09/S02",
+      "displayId": "UI-FO-06-03-09/S02:RESULTADOS",
+      "label": "Resultados",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-03-09/S03",
+      "displayId": "UI-FO-06-03-09/S03:SELECIONAR",
+      "label": "Selecionar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": [
+        "MOD-FO-06-03"
+      ]
+    },
+    {
+      "id": "UI-FO-06-COMP-01/S01",
+      "displayId": "UI-FO-06-COMP-01/S01:ESCOPO",
+      "label": "Escopo",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "UI-FO-06-COMP-01/S02",
+      "displayId": "UI-FO-06-COMP-01/S02:PERIODO",
+      "label": "Período",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "UI-FO-06-COMP-01/S03",
+      "displayId": "UI-FO-06-COMP-01/S03:APLICAR",
+      "label": "Aplicar",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "front-shared-public-export"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "UI-FO-06-COMP-02/S01",
+      "displayId": "UI-FO-06-COMP-02/S01:PROJECOES-INJETADAS",
+      "label": "Projeções injetadas",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": []
+    },
+    {
+      "id": "UI-FO-06-COMP-02/S02",
+      "displayId": "UI-FO-06-COMP-02/S02:PERIODO",
+      "label": "Período",
+      "kind": "slot",
+      "tags": [
+        "slot",
+        "structural-slot-unresolved-adapter"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "ownerModuleIds": []
     }
   ]
 }

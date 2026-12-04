@@ -6,4 +6,7 @@ Preservar a chave canônica imutável. Exibição editorial: ID:TAG (ex.: MOD-FO
 ## Decomposição
 Tela → região → componente de domínio → elementos/slots internos → primitivas/adapters/bibliotecas. Pacote → componente → CLS e métodos → porta/contrato → dependências e exports públicos. Indicar origem: própria do módulo, compartilhada do bloco, compartilhada Syndes fora do bloco, terceiro. Exports observados não comprovam imports. Não inventar classes internas de dependências. Slots e adapters candidatos não ampliam escopo funcional. Figuras SVG e fichas remetem às fontes canônicas.
 
-Catálogo: CATALOGO-IDENTIFICADORES-v0.5.json. Complemento de composição: COMPOSICAO-INTERNA-v0.5.json (a incorporar nesta revisão).
+Catálogo: CATALOGO-IDENTIFICADORES-v0.5.json. Complemento de composição: COMPOSICAO-INTERNA-v0.5.json.
+
+
+Diagramas: 32 árvores internas de UI, 20 bibliotecas, 10 árvores de vista em assets/svg/composition. Catálogo de aliases atualizado com slots e figuras.
