@@ -1,7 +1,7 @@
 {
   "revision": "0.5",
   "source": "FO-06 edição integrada v0.4 pp. 40–48 e revisões Markdown v0.3/v0.4",
-  "note": "Alocação técnica candidata, não altera contrato original. CLS existentes preservados, inclusive IDs com mais de um símbolo; 47 CMP/UI é inventário candidato complementar, não contagem final de classes. Uma porta não equivale a serviço remoto; CLS-023 orquestra 03/08 sem assumir autoridade da ocupação; CLS-022 e CLS-003 alocados a Policy para validação em F00. CTR-013 autoridade Booking, orquestração Waitlist.",
+  "note": "Alocação técnica candidata, não altera contrato original. CLS existentes preservados, inclusive IDs com mais de um símbolo; 47 CMP/UI é inventário candidato complementar, não contagem final de classes. Uma porta não equivale a serviço remoto; CLS-023 orquestra 03/08 sem assumir autoridade da ocupação; CLS-022 e CLS-003 alocados a Policy para validação em F00. CTR-013 autoridade Booking, orquestração Waitlist. Alocação detalhada de CLS: DETALHAMENTO-COMPONENTES-v0.5.json; candidateComponentIds é projeção do mesmo vínculo, validada automaticamente.",
   "contracts": [
     {
       "id": "CTR-FO-06-001",
@@ -324,8 +324,10 @@
         "CTR-FO-06-003",
         "CTR-FO-06-004"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -344,8 +346,10 @@
         "CTR-FO-06-002",
         "CTR-FO-06-004"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -364,8 +368,10 @@
         "CTR-FO-06-003",
         "CTR-FO-06-004"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-04-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -387,7 +393,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-03-02"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -408,8 +414,10 @@
         "CTR-FO-06-013",
         "CTR-FO-06-017"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -426,8 +434,10 @@
       "contractIds": [
         "CTR-FO-06-002"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -445,8 +455,10 @@
         "CTR-FO-06-001",
         "CTR-FO-06-002"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -463,8 +475,10 @@
       "contractIds": [
         "CTR-FO-06-002"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -481,8 +495,10 @@
       "contractIds": [
         "CTR-FO-06-003"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -499,8 +515,10 @@
       "contractIds": [
         "CTR-FO-06-004"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -519,8 +537,10 @@
         "CTR-FO-06-003",
         "CTR-FO-06-004"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -541,8 +561,10 @@
         "CTR-FO-06-004",
         "CTR-FO-06-005"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 45,
       "state": "specified-not-implemented"
     },
@@ -563,7 +585,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-07-01"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -584,7 +606,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-07-02"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -601,8 +623,10 @@
       "contractIds": [
         "CTR-FO-06-007"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-06-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -619,8 +643,10 @@
       "contractIds": [
         "CTR-FO-06-007"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-07-03"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -639,8 +665,10 @@
         "CTR-FO-06-009",
         "CTR-FO-06-011"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-08-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -657,8 +685,10 @@
       "contractIds": [
         "CTR-FO-06-008"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-08-02"
+      ],
+      "resolution": "alias: CheckInUseCase resolves to historical RegisterCheckInUseCase",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -675,8 +705,10 @@
       "contractIds": [
         "CTR-FO-06-009"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-08-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -698,8 +730,11 @@
         "CTR-FO-06-009",
         "CTR-FO-06-010"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-07-03",
+        "CMP-FO-06-08-01"
+      ],
+      "resolution": "split historical ID across two owner-specific ports",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -717,8 +752,10 @@
         "CTR-FO-06-007",
         "CTR-FO-06-010"
       ],
-      "candidateComponentIds": [],
-      "resolution": "preserve-existing-class-id; add or reconcile at implementation",
+      "candidateComponentIds": [
+        "CMP-FO-06-06-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 47,
       "state": "specified-not-implemented"
     },
@@ -739,7 +776,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-04-02"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 48,
       "state": "specified-not-implemented"
     },
@@ -759,7 +796,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-09-01"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 48,
       "state": "specified-not-implemented"
     },
@@ -779,7 +816,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-09-02"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 48,
       "state": "specified-not-implemented"
     },
@@ -799,7 +836,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-09-03"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 48,
       "state": "specified-not-implemented"
     },
@@ -819,7 +856,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-09-04"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 48,
       "state": "specified-not-implemented"
     },
@@ -840,7 +877,7 @@
       "candidateComponentIds": [
         "CMP-FO-06-09-05"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 48,
       "state": "specified-not-implemented"
     },
@@ -863,7 +900,7 @@
         "CMP-FO-06-09-06",
         "CMP-FO-06-09-07"
       ],
-      "resolution": "partial-or-exact-symbol-match",
+      "resolution": "historical unit assigned to component; not a duplicate class",
       "sourcePage": 48,
       "state": "specified-not-implemented"
     }
