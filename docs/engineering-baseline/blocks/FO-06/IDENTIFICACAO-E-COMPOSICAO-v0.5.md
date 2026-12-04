@@ -10,3 +10,6 @@ Catálogo: CATALOGO-IDENTIFICADORES-v0.5.json. Complemento de composição: COMP
 
 
 Diagramas: 32 árvores internas de UI, 20 bibliotecas, 10 árvores de vista em assets/svg/composition. Catálogo de aliases atualizado com slots e figuras.
+
+## Aplicação na edição de leitura
+Apresentar símbolo ou nome junto ao código no contexto de leitura. Nas páginas preservadas e tabelas densas, associar os IDs ao registro exato do índice semântico por links internos; usar legenda contextual onde houver espaço, sem sobrepor conteúdo. Não alterar as chaves, flags ou dados para caber no layout. Verificar cobertura, unicidade, referências de slots, composição acíclica, alocação de classes, dependências de pacote e arquivos SVG no CI. A verificação é documental, não comprova implementação.
