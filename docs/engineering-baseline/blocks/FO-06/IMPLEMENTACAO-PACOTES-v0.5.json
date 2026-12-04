@@ -1,0 +1,398 @@
+{
+  "revision": "0.5",
+  "status": "candidate-pending-ADR",
+  "sourceEvidence": [
+    "modules/README.md",
+    "modules/scheduling/AGENTS.md",
+    "modules/core-crm/package.json",
+    "apps/core-host/package.json",
+    "apps/workspace-web/package.json",
+    "packages/front-shared/package.json",
+    "docs/engineering/ADR-COMPOSICAO-MODULAR-CORE-20261111.md",
+    "AGENTS.md"
+  ],
+  "decision": "Preservar host NestJS e Workspace React/Vite e front-shared; UI de módulo é biblioteca estática, não aplicação autônoma ou plugin remoto. Estrutura existente usa npm e file: dependencies; não impor pnpm/Nx/Next.js ou migração. Registry @syndes e publicação independente exigem ADR de tooling e autorização, pois pacotes existentes são private:true. A fronteira lógica de domínio não obriga import de outro servidor: portas injetadas pelo host e transação compartilhada. Caminhos e exports abaixo são propostas, não arquivos existentes.",
+  "packages": [
+    {
+      "packageId": "PKG-FO-06-resource-server",
+      "name": "@syndes/fo06-resource-server",
+      "proposedPath": "modules/scheduling/packages/resource/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-resource-ui",
+      "name": "@syndes/fo06-resource-ui",
+      "proposedPath": "modules/scheduling/packages/resource/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "FO-06 UI composition; callbacks/slots via contracts, not imports of server",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-availability-server",
+      "name": "@syndes/fo06-availability-server",
+      "proposedPath": "modules/scheduling/packages/availability/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-availability-ui",
+      "name": "@syndes/fo06-availability-ui",
+      "proposedPath": "modules/scheduling/packages/availability/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "FO-06 UI composition; callbacks/slots via contracts, not imports of server",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-booking-server",
+      "name": "@syndes/fo06-booking-server",
+      "proposedPath": "modules/scheduling/packages/booking/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-booking-ui",
+      "name": "@syndes/fo06-booking-ui",
+      "proposedPath": "modules/scheduling/packages/booking/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "FO-06 UI composition; callbacks/slots via contracts, not imports of server",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-policy-server",
+      "name": "@syndes/fo06-policy-server",
+      "proposedPath": "modules/scheduling/packages/policy/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-configuration-server",
+      "name": "@syndes/fo06-configuration-server",
+      "proposedPath": "modules/scheduling/packages/configuration/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-configuration-ui",
+      "name": "@syndes/fo06-configuration-ui",
+      "proposedPath": "modules/scheduling/packages/configuration/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "FO-06 UI composition; callbacks/slots via contracts, not imports of server",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-reminder-server",
+      "name": "@syndes/fo06-reminder-server",
+      "proposedPath": "modules/scheduling/packages/reminder/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-confirmation-server",
+      "name": "@syndes/fo06-confirmation-server",
+      "proposedPath": "modules/scheduling/packages/confirmation/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "name": "@syndes/fo06-confirmation-ui",
+      "proposedPath": "modules/scheduling/packages/confirmation/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "FO-06 UI composition; callbacks/slots via contracts, not imports of server",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-attendance-server",
+      "name": "@syndes/fo06-attendance-server",
+      "proposedPath": "modules/scheduling/packages/attendance/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-attendance-ui",
+      "name": "@syndes/fo06-attendance-ui",
+      "proposedPath": "modules/scheduling/packages/attendance/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "FO-06 UI composition; callbacks/slots via contracts, not imports of server",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-waitlist-server",
+      "name": "@syndes/fo06-waitlist-server",
+      "proposedPath": "modules/scheduling/packages/waitlist/server",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "composition server via public exports; ports bound in Core Host",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "name": "@syndes/fo06-waitlist-ui",
+      "proposedPath": "modules/scheduling/packages/waitlist/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "FO-06 UI composition; callbacks/slots via contracts, not imports of server",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-contracts",
+      "name": "@syndes/fo06-contracts",
+      "proposedPath": "modules/scheduling/packages/contracts",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [],
+      "externalDependencies": [],
+      "consumer": "shared contract types/schemas, no UI/server runtime",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-client",
+      "name": "@syndes/fo06-client",
+      "proposedPath": "modules/scheduling/packages/client",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts"
+      ],
+      "externalDependencies": [],
+      "consumer": "UI uses injected transport, no tenant authority in SDK",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-ui",
+      "name": "@syndes/fo06-ui",
+      "proposedPath": "modules/scheduling/packages/ui",
+      "proposedPublicExports": [
+        "."
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-client",
+        "PKG-FO-06-composition-contracts",
+        "PKG-FO-06-resource-ui",
+        "PKG-FO-06-availability-ui",
+        "PKG-FO-06-booking-ui",
+        "PKG-FO-06-configuration-ui",
+        "PKG-FO-06-confirmation-ui",
+        "PKG-FO-06-attendance-ui",
+        "PKG-FO-06-waitlist-ui"
+      ],
+      "externalDependencies": [
+        "@syndes/front-shared",
+        "react"
+      ],
+      "consumer": "apps/workspace-web, static React feature; no new frontend app",
+      "state": "as-designed-candidate"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-server",
+      "name": "@syndes/fo06-server",
+      "proposedPath": "modules/scheduling",
+      "proposedPublicExports": [
+        ".",
+        "./plugin"
+      ],
+      "packageDependencies": [
+        "PKG-FO-06-composition-contracts",
+        "PKG-FO-06-resource-server",
+        "PKG-FO-06-availability-server",
+        "PKG-FO-06-booking-server",
+        "PKG-FO-06-policy-server",
+        "PKG-FO-06-configuration-server",
+        "PKG-FO-06-reminder-server",
+        "PKG-FO-06-confirmation-server",
+        "PKG-FO-06-attendance-server",
+        "PKG-FO-06-waitlist-server"
+      ],
+      "externalDependencies": [
+        "@syndes/core-kernel"
+      ],
+      "consumer": "apps/core-host, trusted static composition",
+      "state": "as-designed-candidate"
+    }
+  ],
+  "topologicalOrder": [
+    "PKG-FO-06-composition-contracts",
+    "PKG-FO-06-resource-server",
+    "PKG-FO-06-composition-client",
+    "PKG-FO-06-resource-ui",
+    "PKG-FO-06-availability-server",
+    "PKG-FO-06-availability-ui",
+    "PKG-FO-06-booking-server",
+    "PKG-FO-06-booking-ui",
+    "PKG-FO-06-policy-server",
+    "PKG-FO-06-configuration-server",
+    "PKG-FO-06-configuration-ui",
+    "PKG-FO-06-reminder-server",
+    "PKG-FO-06-confirmation-server",
+    "PKG-FO-06-confirmation-ui",
+    "PKG-FO-06-attendance-server",
+    "PKG-FO-06-attendance-ui",
+    "PKG-FO-06-waitlist-server",
+    "PKG-FO-06-waitlist-ui",
+    "PKG-FO-06-composition-ui",
+    "PKG-FO-06-composition-server"
+  ],
+  "checks": {
+    "localDependenciesAcyclic": true,
+    "backendImportedByUi": false
+  },
+  "releasePolicy": {
+    "semver": "independente",
+    "composition": "versões exatas; lockfile e digest",
+    "deployment": "separado de publicação; G06 lab e G07 integrado",
+    "registry": "não selecionado",
+    "compatibility": "testes de contratos e regressão de consumidores; migrations coordenadas",
+    "migration": "schema expand/contract quando aplicável; jamais rollback incompatível"
+  }
+}
