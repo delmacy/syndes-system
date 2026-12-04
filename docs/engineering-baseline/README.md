@@ -60,3 +60,8 @@ As subpastas serão materializadas à medida que receberem arquivos. Este README
 ## Melhorias futuras registradas
 
 - [EVOL-DWF-001 — Syndes Digital Workforce (Força de Trabalho Digital)](global/management/EVOLUCAO-FORCA-DE-TRABALHO-DIGITAL-v0.1.md): gestão e orquestração central de agentes pela Syndes, sustentação e melhoria supervisionadas, assistentes especializados para clientes. Concepção candidata, sem alteração do catálogo de 107 blocos ou autorização de construção.
+
+## Governança e componentização transversal — 04/12/2026
+
+- [V00-STD-003](standard/V00-STD-003.md): fonte canônica exclusiva no repositório, componentização transversal, ownership, pacotes e releases independentes; PDF derivado de revisão Git. Diretriz aplicável aos 107 blocos; FO-06 é piloto.
+- [FO-06 v0.5 — revisão transversal](blocks/FO-06/COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md) e [registro modular candidato](blocks/FO-06/MODULAR-REGISTRY-v0.5.json). Lacunas históricas explicitadas; não substituir as fontes anteriores nem declarar G00 aprovado.
