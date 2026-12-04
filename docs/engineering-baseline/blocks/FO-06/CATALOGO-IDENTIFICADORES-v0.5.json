@@ -16194,6 +16194,156 @@
       ],
       "moduleIds": [],
       "moduleRelation": "focus"
+    },
+    {
+      "id": "VIEW-FO-06-001/ROOT",
+      "displayId": "VIEW-FO-06-001/ROOT:PAGE-DASHBOARD",
+      "label": "Dashboard",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-002/ROOT",
+      "displayId": "VIEW-FO-06-002/ROOT:PAGE-AGENDA",
+      "label": "Agenda",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-003/ROOT",
+      "displayId": "VIEW-FO-06-003/ROOT:MDL-NOVA-RESERVA",
+      "label": "Nova reserva",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "mdl"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-004/ROOT",
+      "displayId": "VIEW-FO-06-004/ROOT:PAGE-DETALHE-DA-RESERVA",
+      "label": "Detalhe da reserva",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-005/ROOT",
+      "displayId": "VIEW-FO-06-005/ROOT:PAGE-RECURSOS-E-DISPONIBILIDADE",
+      "label": "Recursos e disponibilidade",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-006/ROOT",
+      "displayId": "VIEW-FO-06-006/ROOT:PAGE-WIZARD",
+      "label": "Wizard",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-007/ROOT",
+      "displayId": "VIEW-FO-06-007/ROOT:PAGE-PRE-CONFIRMACOES",
+      "label": "Pré-confirmações",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-008/ROOT",
+      "displayId": "VIEW-FO-06-008/ROOT:PAGE-CHECK-IN",
+      "label": "Check-in",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-009/ROOT",
+      "displayId": "VIEW-FO-06-009/ROOT:PAGE-FILA-E-ENCAIXE",
+      "label": "Fila e encaixe",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
+    },
+    {
+      "id": "VIEW-FO-06-010/ROOT",
+      "displayId": "VIEW-FO-06-010/ROOT:PAGE-INDICADORES",
+      "label": "Indicadores",
+      "kind": "view-root",
+      "tags": [
+        "ui-spec",
+        "page"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "composed"
     }
   ]
 }

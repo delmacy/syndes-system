@@ -38,6 +38,8 @@ def main():
     ui_spec=read("ESPECIFICACAO-VIEWS-ELEMENTOS-v0.5.json")
     elements={e["id"]:e for e in ui_spec["elements"]}
     expected|=set(elements)
+    expected|={v["root"]["id"] for v in ui_spec["views"]}
+    assert all(v["root"]["id"]==v["viewId"]+"/ROOT" for v in ui_spec["views"])
     expected|={o["id"] for v in ui_spec["views"] for r in v["regions"] for o in r["occurrences"]}
     assert {v["viewId"] for v in ui_spec["views"]}==set(views)
     for v in ui_spec["views"]:

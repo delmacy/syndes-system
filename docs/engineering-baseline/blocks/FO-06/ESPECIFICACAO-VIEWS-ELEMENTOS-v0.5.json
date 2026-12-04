@@ -36,7 +36,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-01-01/E02",
@@ -70,7 +75,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-01-02/E01",
@@ -100,7 +110,12 @@
       "testIds": [
         "TST-FO-06-007",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-01-02/E02",
@@ -130,7 +145,12 @@
       "testIds": [
         "TST-FO-06-007",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-01-02/E03",
@@ -162,7 +182,12 @@
       "testIds": [
         "TST-FO-06-007",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-01-02/E04",
@@ -197,7 +222,12 @@
       "testIds": [
         "TST-FO-06-007",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-01-02/E05",
@@ -229,7 +259,12 @@
       "testIds": [
         "TST-FO-06-007",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "status / error message",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-01/E01",
@@ -267,6 +302,13 @@
         "TST-FO-06-008",
         "TST-FO-06-011",
         "TST-FO-06-027"
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-001"
       ]
     },
     {
@@ -302,7 +344,12 @@
         "TST-FO-06-008",
         "TST-FO-06-011",
         "TST-FO-06-027"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-01/E03",
@@ -334,7 +381,12 @@
         "TST-FO-06-008",
         "TST-FO-06-011",
         "TST-FO-06-027"
-      ]
+      ],
+      "controlCandidate": "status badge + text",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-02/E01",
@@ -367,7 +419,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-021"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-02/E02",
@@ -398,7 +455,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-021"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-02/E03",
@@ -434,7 +496,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-021"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-02/E04",
@@ -467,7 +534,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-021"
-      ]
+      ],
+      "controlCandidate": "status / error message",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-03/E01",
@@ -500,7 +572,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-027"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-03/E02",
@@ -531,7 +608,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-027"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-03/E03",
@@ -562,7 +644,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-027"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-03/E04",
@@ -598,7 +685,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-027"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-03/E05",
@@ -629,7 +721,12 @@
         "TST-FO-06-007",
         "TST-FO-06-011",
         "TST-FO-06-027"
-      ]
+      ],
+      "controlCandidate": "status / error message",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-01/E01",
@@ -663,7 +760,12 @@
         "TST-FO-06-012",
         "TST-FO-06-035",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-01/E02",
@@ -698,7 +800,12 @@
         "TST-FO-06-012",
         "TST-FO-06-035",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "grid",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-02/E01",
@@ -731,7 +838,12 @@
         "TST-FO-06-010",
         "TST-FO-06-012",
         "TST-FO-06-032"
-      ]
+      ],
+      "controlCandidate": "summary card",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-02/E02",
@@ -765,7 +877,12 @@
         "TST-FO-06-010",
         "TST-FO-06-012",
         "TST-FO-06-032"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-02/E03",
@@ -796,7 +913,12 @@
         "TST-FO-06-010",
         "TST-FO-06-012",
         "TST-FO-06-032"
-      ]
+      ],
+      "controlCandidate": "status badge + text",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-03/E01",
@@ -839,6 +961,13 @@
         "TST-FO-06-005",
         "TST-FO-06-011",
         "TST-FO-06-012"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-002"
       ]
     },
     {
@@ -879,7 +1008,12 @@
         "TST-FO-06-005",
         "TST-FO-06-011",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-03/E03",
@@ -915,7 +1049,12 @@
         "TST-FO-06-005",
         "TST-FO-06-011",
         "TST-FO-06-012"
-      ]
+      ],
+      "controlCandidate": "status / error message",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-04/E01",
@@ -946,7 +1085,12 @@
       "testIds": [
         "TST-FO-06-004",
         "TST-FO-06-018"
-      ]
+      ],
+      "controlCandidate": "dialog",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-04/E02",
@@ -977,7 +1121,12 @@
       "testIds": [
         "TST-FO-06-004",
         "TST-FO-06-018"
-      ]
+      ],
+      "controlCandidate": "summary card",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-04/E03",
@@ -1013,6 +1162,13 @@
       "testIds": [
         "TST-FO-06-004",
         "TST-FO-06-018"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-004"
       ]
     },
     {
@@ -1046,7 +1202,12 @@
       "testIds": [
         "TST-FO-06-004",
         "TST-FO-06-018"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-05/E01",
@@ -1075,7 +1236,12 @@
       "testIds": [
         "TST-FO-06-010",
         "TST-FO-06-018"
-      ]
+      ],
+      "controlCandidate": "dialog",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-05/E02",
@@ -1106,7 +1272,12 @@
       "testIds": [
         "TST-FO-06-010",
         "TST-FO-06-018"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-05/E03",
@@ -1142,6 +1313,13 @@
       "testIds": [
         "TST-FO-06-010",
         "TST-FO-06-018"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-003"
       ]
     },
     {
@@ -1174,7 +1352,12 @@
       "testIds": [
         "TST-FO-06-010",
         "TST-FO-06-018"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-06/E01",
@@ -1208,7 +1391,12 @@
         "TST-FO-06-010",
         "TST-FO-06-032",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "summary card",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-06/E02",
@@ -1241,7 +1429,12 @@
         "TST-FO-06-010",
         "TST-FO-06-032",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-06/E03",
@@ -1274,7 +1467,12 @@
         "TST-FO-06-010",
         "TST-FO-06-032",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "composition container",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-01/E01",
@@ -1309,7 +1507,12 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-01/E02",
@@ -1344,7 +1547,12 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "composition container",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-01/E03",
@@ -1380,7 +1588,12 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-01/E04",
@@ -1418,7 +1631,12 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-02/E01",
@@ -1452,7 +1670,12 @@
         "TST-FO-06-022",
         "TST-FO-06-023",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-02/E02",
@@ -1486,7 +1709,12 @@
         "TST-FO-06-022",
         "TST-FO-06-023",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-02/E03",
@@ -1522,7 +1750,12 @@
         "TST-FO-06-022",
         "TST-FO-06-023",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "status / error message",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-02/E04",
@@ -1560,7 +1793,12 @@
         "TST-FO-06-022",
         "TST-FO-06-023",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-03/E01",
@@ -1594,7 +1832,12 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-034"
-      ]
+      ],
+      "controlCandidate": "dialog",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-03/E02",
@@ -1628,7 +1871,12 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-034"
-      ]
+      ],
+      "controlCandidate": "summary card",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-05-03/E03",
@@ -1673,6 +1921,14 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-034"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-012"
       ]
     },
     {
@@ -1709,7 +1965,12 @@
         "TST-FO-06-007",
         "TST-FO-06-022",
         "TST-FO-06-034"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-07-01/E01",
@@ -1742,7 +2003,12 @@
         "TST-FO-06-015",
         "TST-FO-06-016",
         "TST-FO-06-022"
-      ]
+      ],
+      "controlCandidate": "status badge + text",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-07-01/E02",
@@ -1775,7 +2041,12 @@
         "TST-FO-06-015",
         "TST-FO-06-016",
         "TST-FO-06-022"
-      ]
+      ],
+      "controlCandidate": "status badge + text",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-07-02/E01",
@@ -1812,7 +2083,12 @@
         "TST-FO-06-016",
         "TST-FO-06-019",
         "TST-FO-06-022"
-      ]
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-07-02/E02",
@@ -1850,7 +2126,12 @@
         "TST-FO-06-016",
         "TST-FO-06-019",
         "TST-FO-06-022"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-01/E01",
@@ -1884,7 +2165,12 @@
         "TST-FO-06-017",
         "TST-FO-06-020",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "status badge + text",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-01/E02",
@@ -1918,7 +2204,12 @@
         "TST-FO-06-017",
         "TST-FO-06-020",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-02/E01",
@@ -1953,6 +2244,13 @@
         "TST-FO-06-017",
         "TST-FO-06-019",
         "TST-FO-06-025"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-008"
       ]
     },
     {
@@ -1985,7 +2283,12 @@
         "TST-FO-06-017",
         "TST-FO-06-019",
         "TST-FO-06-025"
-      ]
+      ],
+      "controlCandidate": "status / error message",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-03/E01",
@@ -2020,6 +2323,13 @@
         "TST-FO-06-017",
         "TST-FO-06-019",
         "TST-FO-06-020"
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-010"
       ]
     },
     {
@@ -2052,7 +2362,12 @@
         "TST-FO-06-017",
         "TST-FO-06-019",
         "TST-FO-06-020"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-03/E03",
@@ -2084,7 +2399,12 @@
         "TST-FO-06-017",
         "TST-FO-06-019",
         "TST-FO-06-020"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-03/E04",
@@ -2121,6 +2441,13 @@
         "TST-FO-06-017",
         "TST-FO-06-019",
         "TST-FO-06-020"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-009"
       ]
     },
     {
@@ -2158,6 +2485,13 @@
         "TST-FO-06-017",
         "TST-FO-06-019",
         "TST-FO-06-020"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-009"
       ]
     },
     {
@@ -2193,7 +2527,12 @@
         "TST-FO-06-027",
         "TST-FO-06-028",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-01/E02",
@@ -2227,7 +2566,12 @@
         "TST-FO-06-027",
         "TST-FO-06-028",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "summary card",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-01/E03",
@@ -2259,7 +2603,12 @@
         "TST-FO-06-027",
         "TST-FO-06-028",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-01/E04",
@@ -2297,6 +2646,13 @@
         "TST-FO-06-027",
         "TST-FO-06-028",
         "TST-FO-06-036"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-014"
       ]
     },
     {
@@ -2335,6 +2691,13 @@
         "TST-FO-06-027",
         "TST-FO-06-028",
         "TST-FO-06-036"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-015"
       ]
     },
     {
@@ -2374,6 +2737,13 @@
         "TST-FO-06-027",
         "TST-FO-06-028",
         "TST-FO-06-036"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-016"
       ]
     },
     {
@@ -2407,7 +2777,12 @@
         "TST-FO-06-030",
         "TST-FO-06-031",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "dialog",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-02/E02",
@@ -2440,7 +2815,12 @@
         "TST-FO-06-030",
         "TST-FO-06-031",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "summary card",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-02/E03",
@@ -2478,6 +2858,13 @@
         "TST-FO-06-030",
         "TST-FO-06-031",
         "TST-FO-06-036"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-017"
       ]
     },
     {
@@ -2516,6 +2903,13 @@
         "TST-FO-06-030",
         "TST-FO-06-031",
         "TST-FO-06-036"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-017"
       ]
     },
     {
@@ -2551,7 +2945,12 @@
         "TST-FO-06-030",
         "TST-FO-06-031",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-03/E01",
@@ -2585,7 +2984,12 @@
         "TST-FO-06-024",
         "TST-FO-06-025",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "status badge + text",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-03/E02",
@@ -2619,7 +3023,12 @@
         "TST-FO-06-024",
         "TST-FO-06-025",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-04/E01",
@@ -2652,7 +3061,12 @@
         "TST-FO-06-025",
         "TST-FO-06-031",
         "TST-FO-06-034"
-      ]
+      ],
+      "controlCandidate": "dialog",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-04/E02",
@@ -2687,7 +3101,12 @@
         "TST-FO-06-025",
         "TST-FO-06-031",
         "TST-FO-06-034"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-04/E03",
@@ -2729,6 +3148,13 @@
         "TST-FO-06-025",
         "TST-FO-06-031",
         "TST-FO-06-034"
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": [
+        "CTR-FO-06-013"
       ]
     },
     {
@@ -2765,7 +3191,12 @@
         "TST-FO-06-025",
         "TST-FO-06-031",
         "TST-FO-06-034"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-07/E01",
@@ -2798,7 +3229,12 @@
       "testIds": [
         "TST-FO-06-010",
         "TST-FO-06-035"
-      ]
+      ],
+      "controlCandidate": "read-only metric",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-07/E02",
@@ -2830,7 +3266,12 @@
       "testIds": [
         "TST-FO-06-010",
         "TST-FO-06-035"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-04/E01",
@@ -2862,7 +3303,12 @@
       "testIds": [
         "TST-FO-06-008",
         "TST-FO-06-011"
-      ]
+      ],
+      "controlCandidate": "read-only metric",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-02-04/E02",
@@ -2893,7 +3339,12 @@
       "testIds": [
         "TST-FO-06-008",
         "TST-FO-06-011"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-07-03/E01",
@@ -2926,7 +3377,12 @@
         "TST-FO-06-014",
         "TST-FO-06-016",
         "TST-FO-06-022"
-      ]
+      ],
+      "controlCandidate": "read-only metric",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-07-03/E02",
@@ -2958,7 +3414,12 @@
         "TST-FO-06-014",
         "TST-FO-06-016",
         "TST-FO-06-022"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-04/E01",
@@ -2989,7 +3450,12 @@
       ],
       "testIds": [
         "TST-FO-06-020"
-      ]
+      ],
+      "controlCandidate": "read-only metric",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-08-04/E02",
@@ -3019,7 +3485,12 @@
       ],
       "testIds": [
         "TST-FO-06-020"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-05/E01",
@@ -3050,7 +3521,12 @@
       ],
       "testIds": [
         "TST-FO-06-035"
-      ]
+      ],
+      "controlCandidate": "read-only metric",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-09-05/E02",
@@ -3080,7 +3556,12 @@
       ],
       "testIds": [
         "TST-FO-06-035"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-08/E01",
@@ -3113,7 +3594,12 @@
         "TST-FO-06-001",
         "TST-FO-06-005",
         "TST-FO-06-011"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-08/E02",
@@ -3146,7 +3632,12 @@
         "TST-FO-06-001",
         "TST-FO-06-005",
         "TST-FO-06-011"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-08/E03",
@@ -3176,7 +3667,12 @@
         "TST-FO-06-001",
         "TST-FO-06-005",
         "TST-FO-06-011"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-09/E01",
@@ -3209,7 +3705,12 @@
         "TST-FO-06-005",
         "TST-FO-06-017",
         "TST-FO-06-019"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-09/E02",
@@ -3243,7 +3744,12 @@
         "TST-FO-06-005",
         "TST-FO-06-017",
         "TST-FO-06-019"
-      ]
+      ],
+      "controlCandidate": "list / repeated collection",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "binding-pending",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-03-09/E03",
@@ -3277,7 +3783,12 @@
         "TST-FO-06-005",
         "TST-FO-06-017",
         "TST-FO-06-019"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-COMP-01/E01",
@@ -3313,7 +3824,12 @@
         "TST-FO-06-010",
         "TST-FO-06-019",
         "TST-FO-06-035"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-COMP-01/E02",
@@ -3349,7 +3865,12 @@
         "TST-FO-06-010",
         "TST-FO-06-019",
         "TST-FO-06-035"
-      ]
+      ],
+      "controlCandidate": "input / selector; concrete adapter subject to design",
+      "direction": "input",
+      "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-COMP-01/E03",
@@ -3386,7 +3907,12 @@
         "TST-FO-06-010",
         "TST-FO-06-019",
         "TST-FO-06-035"
-      ]
+      ],
+      "controlCandidate": "button",
+      "direction": "event",
+      "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-COMP-02/E01",
@@ -3421,7 +3947,12 @@
         "TST-FO-06-020",
         "TST-FO-06-035",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "composition container",
+      "direction": "composition",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     },
     {
       "id": "UI-FO-06-COMP-02/E02",
@@ -3456,7 +3987,12 @@
         "TST-FO-06-020",
         "TST-FO-06-035",
         "TST-FO-06-036"
-      ]
+      ],
+      "controlCandidate": "read-only label",
+      "direction": "output",
+      "enabledRule": "Read-only or structural; authorized data only.",
+      "bindingStatus": "candidate",
+      "outputContractRefs": []
     }
   ],
   "views": [
@@ -3663,7 +4199,15 @@
       ],
       "compositionComponentId": "UI-FO-06-COMP-02",
       "rootOwner": "block-shared",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-001/ROOT",
+        "displayId": "VIEW-FO-06-001/ROOT:PAGE-DASHBOARD",
+        "kind": "PAGE",
+        "label": "Dashboard",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-002",
@@ -3923,7 +4467,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-002/ROOT",
+        "displayId": "VIEW-FO-06-002/ROOT:PAGE-AGENDA",
+        "kind": "PAGE",
+        "label": "Agenda",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-003",
@@ -4082,7 +4634,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-003/ROOT",
+        "displayId": "VIEW-FO-06-003/ROOT:MDL-NOVA-RESERVA",
+        "kind": "MDL",
+        "label": "Nova reserva",
+        "closeBehavior": "Fechar sem alterar domínio; preservar/confirmar descarte conforme rascunho; devolver foco ao acionador.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-004",
@@ -4369,7 +4929,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-004/ROOT",
+        "displayId": "VIEW-FO-06-004/ROOT:PAGE-DETALHE-DA-RESERVA",
+        "kind": "PAGE",
+        "label": "Detalhe da reserva",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-005",
@@ -4554,7 +5122,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-005/ROOT",
+        "displayId": "VIEW-FO-06-005/ROOT:PAGE-RECURSOS-E-DISPONIBILIDADE",
+        "kind": "PAGE",
+        "label": "Recursos e disponibilidade",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-006",
@@ -4784,7 +5360,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-006/ROOT",
+        "displayId": "VIEW-FO-06-006/ROOT:PAGE-WIZARD",
+        "kind": "PAGE",
+        "label": "Wizard",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-007",
@@ -4865,7 +5449,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-007/ROOT",
+        "displayId": "VIEW-FO-06-007/ROOT:PAGE-PRE-CONFIRMACOES",
+        "kind": "PAGE",
+        "label": "Pré-confirmações",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-008",
@@ -5026,7 +5618,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-008/ROOT",
+        "displayId": "VIEW-FO-06-008/ROOT:PAGE-CHECK-IN",
+        "kind": "PAGE",
+        "label": "Check-in",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-009",
@@ -5258,7 +5858,15 @@
       ],
       "compositionComponentId": null,
       "rootOwner": "composition; no new domain owner",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-009/ROOT",
+        "displayId": "VIEW-FO-06-009/ROOT:PAGE-FILA-E-ENCAIXE",
+        "kind": "PAGE",
+        "label": "Fila e encaixe",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     },
     {
       "viewId": "VIEW-FO-06-010",
@@ -5432,7 +6040,15 @@
       ],
       "compositionComponentId": "UI-FO-06-COMP-02",
       "rootOwner": "block-shared",
-      "status": "as-designed-candidate"
+      "status": "as-designed-candidate",
+      "root": {
+        "id": "VIEW-FO-06-010/ROOT",
+        "displayId": "VIEW-FO-06-010/ROOT:PAGE-INDICADORES",
+        "kind": "PAGE",
+        "label": "Indicadores",
+        "closeBehavior": "Navegação por rota do Workspace; escopo verificado.",
+        "state": "candidate"
+      }
     }
   ],
   "layerMap": [

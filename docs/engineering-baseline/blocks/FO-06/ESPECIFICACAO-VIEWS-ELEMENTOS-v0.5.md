@@ -59,3 +59,6 @@ Apresentação: page. Página candidata; diálogos internos identificados como M
 - success: somente resultado confirmado; atualizar projeções
 - keyboard: foco, rótulo e status textual; modal retorna foco ao acionador
 Campos de estruturas compostas, tipos definitivos de DTO, validação de schema, ERD, DDL, adapters concretos e vinculação exata de slots continuam pendentes. Não usar o wireframe para inventar semântica ausente. Codex deve seguir o registro, reconciliar PENDING com contratos e testar casos negativos antes de implementar.
+
+## Raiz e wireframe anotado
+Cada view possui /ROOT (PAGE ou MDL), com tipo, nome e comportamento de fechamento. Os SVGs de elementos preservam regiões da grade 12×9, expandindo sua escala para acomodar códigos. Cada ocorrência E possui definição, tipo candidato de controle, direção, binding, evento, regra de habilitação, contratos e estados. A escolha de adaptador e schemas definitivos continua candidata. A raiz é composição, não novo módulo.
