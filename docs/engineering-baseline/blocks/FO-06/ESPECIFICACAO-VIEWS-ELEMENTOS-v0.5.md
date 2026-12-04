@@ -62,3 +62,6 @@ Campos de estruturas compostas, tipos definitivos de DTO, validação de schema,
 
 ## Raiz e wireframe anotado
 Cada view possui /ROOT (PAGE ou MDL), com tipo, nome e comportamento de fechamento. Os SVGs de elementos preservam regiões da grade 12×9, expandindo sua escala para acomodar códigos. Cada ocorrência E possui definição, tipo candidato de controle, direção, binding, evento, regra de habilitação, contratos e estados. A escolha de adaptador e schemas definitivos continua candidata. A raiz é composição, não novo módulo.
+
+## Nova reserva — rastreabilidade de entrada e saída
+E001 consumidor → customerId; E002 serviço → serviceId; E004 recurso → resourceId; E007 intervalo → startInstant; E009 confirmar → idempotencyKey por intenção e CTR-002. E010 fecha edição, não cancela reserva. E011 mostra resultado confirmado ou falha/UNKNOWN; após commit, atualizar projeções autorizadas. Os resultados lógicos dos 18 contratos são referenciados no registro de integração dos controles; tipos definitivos, schemas HTTP e contratos internos não estão homologados.

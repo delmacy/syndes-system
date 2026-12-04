@@ -41,7 +41,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "resourceId",
+        "typeCandidate": "reference identifier",
+        "requiredness": "required for booking; optional for availability query",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-01-01/E02",
@@ -80,7 +94,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:resource-list",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-01-02/E01",
@@ -115,7 +137,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft.resourceRef",
+        "typeCandidate": "reference identifier",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-01-02/E02",
@@ -150,7 +186,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft.serviceRefs",
+        "typeCandidate": "structured value; field schema pending",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-01-02/E03",
@@ -187,7 +237,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft",
+        "typeCandidate": "structured value; field schema pending",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-01-02/E04",
@@ -227,7 +291,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:resource-save",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-01-02/E05",
@@ -264,7 +336,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-01/E01",
@@ -309,7 +389,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-001"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-001",
+          "operation": "scheduling.listAvailable.v1",
+          "authorityModuleId": "MOD-FO-06-02",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "serviceId, intervalo, resourceId opcional, contexto confiável",
+          "logicalResultAndFailures": "intervalos autorizados; vazio não é erro; DEPENDENCY_UNAVAILABLE",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-01/E02",
@@ -349,7 +442,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-01/E03",
@@ -386,7 +487,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-02/E01",
@@ -424,7 +533,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft",
+        "typeCandidate": "structured value; field schema pending",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-02-02/E02",
@@ -460,7 +583,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft.timezone",
+        "typeCandidate": "IANA timezone",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-02-02/E03",
@@ -501,7 +638,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:availability-rule-save",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-02/E04",
@@ -539,7 +684,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-03/E01",
@@ -577,7 +730,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "resourceRef",
+        "typeCandidate": "reference identifier",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-02-03/E02",
@@ -613,7 +780,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft.start",
+        "typeCandidate": "instant with explicit zone",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-02-03/E03",
@@ -649,7 +830,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft.end",
+        "typeCandidate": "instant with explicit zone",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-02-03/E04",
@@ -690,7 +885,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:availability-block-save",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-03/E05",
@@ -726,7 +929,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-01/E01",
@@ -765,7 +976,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-01/E02",
@@ -805,7 +1024,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:booking-calendar-query",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-02/E01",
@@ -843,7 +1070,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-02/E02",
@@ -882,7 +1117,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "NAV",
+          "ref": "NAV:VIEW-FO-06-004",
+          "status": "navigation; destination reauthorizes"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-02/E03",
@@ -918,7 +1161,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-03/E01",
@@ -968,7 +1219,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-002"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-002",
+          "operation": "scheduling.book.v1",
+          "authorityModuleId": "MOD-FO-06-03",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "customerId, serviceId, resourceId, startInstant, idempotencyKey",
+          "logicalResultAndFailures": "bookingId, state, startInstant, endInstant, revision; INVALID_INPUT, FORBIDDEN, NOT_FOUND, SLOT_CONFLICT, DEPENDENCY_UNAVAILABLE, IDEMPOTENCY_MISMATCH",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-03/E02",
@@ -1013,7 +1277,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-03/E03",
@@ -1054,7 +1326,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-04/E01",
@@ -1090,7 +1370,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-04/E02",
@@ -1126,7 +1414,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-04/E03",
@@ -1169,7 +1465,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-004"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-004",
+          "operation": "scheduling.reschedule.v1",
+          "authorityModuleId": "MOD-FO-06-03",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "bookingId, novo instante, revisão, chave",
+          "logicalResultAndFailures": "nova revisão ou original preservado",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-04/E04",
@@ -1207,7 +1516,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-05/E01",
@@ -1241,7 +1558,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-05/E02",
@@ -1277,7 +1602,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "reason",
+        "typeCandidate": "text",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-03-05/E03",
@@ -1320,7 +1659,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-003"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-003",
+          "operation": "scheduling.cancel.v1",
+          "authorityModuleId": "MOD-FO-06-03",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "bookingId, revisão esperada, chave",
+          "logicalResultAndFailures": "cancelada; negado, revisão conflitante ou inexistente",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-05/E04",
@@ -1357,7 +1709,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-06/E01",
@@ -1396,7 +1756,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:booking-detail-query",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-06/E02",
@@ -1434,7 +1802,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-06/E03",
@@ -1472,7 +1848,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-01/E01",
@@ -1512,7 +1896,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-01/E02",
@@ -1552,7 +1944,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-01/E03",
@@ -1593,7 +1993,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-01/E04",
@@ -1636,7 +2044,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:configuration-draft",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-02/E01",
@@ -1675,7 +2091,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft.confirmationPolicy",
+        "typeCandidate": "structured value; field schema pending",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-05-02/E02",
@@ -1714,7 +2144,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "draft.optimizationPolicy",
+        "typeCandidate": "structured value; field schema pending",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-05-02/E03",
@@ -1755,7 +2199,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-02/E04",
@@ -1798,7 +2250,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-03/E01",
@@ -1837,7 +2297,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-03/E02",
@@ -1876,7 +2344,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-03/E03",
@@ -1929,7 +2405,35 @@
       "outputContractRefs": [
         "CTR-FO-06-006",
         "CTR-FO-06-012"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-006",
+          "operation": "scheduling.publishConfirmationPolicy.v1",
+          "authorityModuleId": "MOD-FO-06-05",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "scope, expectedVersion, policy, idempotencyKey",
+          "logicalResultAndFailures": "versão publicada; INVALID_INPUT, CONFLICT, FORBIDDEN",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        },
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-012",
+          "operation": "scheduling.publishOptimizationPolicy.v1",
+          "authorityModuleId": "MOD-FO-06-05",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "scope, expectedVersion, policy, key",
+          "logicalResultAndFailures": "version; INVALID_INPUT, FORBIDDEN, CONFLICT",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        },
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:atomic-publication",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-05-03/E04",
@@ -1970,7 +2474,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-07-01/E01",
@@ -2008,7 +2520,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-07-01/E02",
@@ -2046,7 +2566,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-07-02/E01",
@@ -2088,7 +2616,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:confirmation-list",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-07-02/E02",
@@ -2131,7 +2667,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:confirmation-reconcile",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-01/E01",
@@ -2170,7 +2714,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-01/E02",
@@ -2209,7 +2761,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-02/E01",
@@ -2251,7 +2811,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-008"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-008",
+          "operation": "scheduling.checkIn.v1",
+          "authorityModuleId": "MOD-FO-06-08",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "bookingId, bookingRevision, idempotencyKey, contexto",
+          "logicalResultAndFailures": "AttendanceRecord; FORBIDDEN, INVALID_STATE, STALE_REVISION",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-02/E02",
@@ -2288,7 +2861,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-03/E01",
@@ -2330,7 +2911,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-010"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-010",
+          "operation": "scheduling.getAttendance.v1",
+          "authorityModuleId": "MOD-FO-06-08",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "bookingId ou filtros, contexto",
+          "logicalResultAndFailures": "projeção autorizada de intenção, entrega e presença",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-03/E02",
@@ -2367,7 +2961,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "status",
+        "typeCandidate": "domain enum",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-08-03/E03",
@@ -2404,7 +3012,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "reason",
+        "typeCandidate": "text",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-08-03/E04",
@@ -2448,7 +3070,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-009"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-009",
+          "operation": "scheduling.classifyAttendance.v1",
+          "authorityModuleId": "MOD-FO-06-08",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "bookingId, bookingRevision, status, reason, idempotencyKey, contexto",
+          "logicalResultAndFailures": "estado e revisão; INVALID_STATE, CONFLICT, FORBIDDEN",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-03/E05",
@@ -2492,7 +3127,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-009"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-009",
+          "operation": "scheduling.classifyAttendance.v1",
+          "authorityModuleId": "MOD-FO-06-08",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "bookingId, bookingRevision, status, reason, idempotencyKey, contexto",
+          "logicalResultAndFailures": "estado e revisão; INVALID_STATE, CONFLICT, FORBIDDEN",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-01/E01",
@@ -2532,7 +3180,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:waitlist-query",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-01/E02",
@@ -2571,7 +3227,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-01/E03",
@@ -2608,7 +3272,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "preference",
+        "typeCandidate": "structured value; field schema pending",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-09-01/E04",
@@ -2653,7 +3331,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-014"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-014",
+          "operation": "scheduling.manageWaitlist.v1",
+          "authorityModuleId": "MOD-FO-06-09",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "action, entryId?, preference, revision?, key",
+          "logicalResultAndFailures": "entry; INVALID_INPUT, FORBIDDEN, CONFLICT",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-01/E05",
@@ -2698,7 +3389,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-015"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-015",
+          "operation": "scheduling.listEligibleCandidates.v1",
+          "authorityModuleId": "MOD-FO-06-09",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "resourceId, window, scope",
+          "logicalResultAndFailures": "candidates + reasons; FORBIDDEN, DEPENDENCY_UNAVAILABLE",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-01/E06",
@@ -2744,7 +3448,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-016"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-016",
+          "operation": "scheduling.issueSlotOffer.v1",
+          "authorityModuleId": "MOD-FO-06-09",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "entryId, resourceId, interval, expiresAt, key",
+          "logicalResultAndFailures": "offer; NOT_ELIGIBLE, CONFLICT, FORBIDDEN",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-02/E01",
@@ -2782,7 +3499,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-02/E02",
@@ -2820,7 +3545,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-02/E03",
@@ -2865,7 +3598,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-017"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-017",
+          "operation": "scheduling.respondSlotOffer.v1",
+          "authorityModuleId": "MOD-FO-06-09",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "offerId, revision, intent, responseRef, key",
+          "logicalResultAndFailures": "result + bookingId se aceito; EXPIRED, STALE_REVISION, CONFLICT, FORBIDDEN",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-02/E04",
@@ -2910,7 +3656,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-017"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-017",
+          "operation": "scheduling.respondSlotOffer.v1",
+          "authorityModuleId": "MOD-FO-06-09",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "offerId, revision, intent, responseRef, key",
+          "logicalResultAndFailures": "result + bookingId se aceito; EXPIRED, STALE_REVISION, CONFLICT, FORBIDDEN",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-02/E05",
@@ -2950,7 +3709,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-03/E01",
@@ -2989,7 +3756,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-03/E02",
@@ -3028,7 +3803,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-04/E01",
@@ -3066,7 +3849,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-04/E02",
@@ -3106,7 +3897,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "reason",
+        "typeCandidate": "text",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-09-04/E03",
@@ -3155,7 +3960,20 @@
       "bindingStatus": "candidate",
       "outputContractRefs": [
         "CTR-FO-06-013"
-      ]
+      ],
+      "integration": [
+        {
+          "kind": "contract",
+          "ref": "CTR-FO-06-013",
+          "operation": "scheduling.releaseEligibleSlot.v1",
+          "authorityModuleId": "MOD-FO-06-03",
+          "contractPackageId": "PKG-FO-06-composition-contracts",
+          "logicalInput": "bookingId, revision, key, reason",
+          "logicalResultAndFailures": "releaseId; NOT_ELIGIBLE, STALE_REVISION, FORBIDDEN, CONFLICT",
+          "status": "logical-contract-candidate; DTO/transport unresolved"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-04/E04",
@@ -3196,7 +4014,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-07/E01",
@@ -3234,7 +4060,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:occupancy-projection",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-07/E02",
@@ -3271,7 +4105,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-04/E01",
@@ -3308,7 +4150,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:availability-projection",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-02-04/E02",
@@ -3344,7 +4194,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-07-03/E01",
@@ -3382,7 +4240,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:confirmation-projection",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-07-03/E02",
@@ -3419,7 +4285,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-04/E01",
@@ -3455,7 +4329,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:attendance-projection",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-08-04/E02",
@@ -3490,7 +4372,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-05/E01",
@@ -3526,7 +4416,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:recovery-projection",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-09-05/E02",
@@ -3561,7 +4459,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-08/E01",
@@ -3599,7 +4505,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:customer-lookup",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": {
+        "binding": "customerId",
+        "typeCandidate": "reference identifier",
+        "requiredness": "required for CTR-002",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-03-08/E02",
@@ -3637,7 +4557,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:service-lookup",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": {
+        "binding": "serviceId",
+        "typeCandidate": "reference identifier",
+        "requiredness": "required for CTR-002",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-03-08/E03",
@@ -3672,7 +4606,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-09/E01",
@@ -3710,7 +4652,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "query",
+        "typeCandidate": "text search",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-03-09/E02",
@@ -3749,7 +4705,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "binding-pending",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "PENDING",
+          "ref": "PENDING:booking-lookup",
+          "status": "binding pending; no endpoint assumed"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-03-09/E03",
@@ -3788,7 +4752,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-COMP-01/E01",
@@ -3829,7 +4801,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "scope",
+        "typeCandidate": "verified scope reference",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-COMP-01/E02",
@@ -3870,7 +4856,21 @@
       "direction": "input",
       "enabledRule": "Editable only in authorized scope and not locked by pending operation; preserve draft on validation failure.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": {
+        "binding": "period",
+        "typeCandidate": "time interval",
+        "requiredness": "depends on operation and policy; reconcile",
+        "initialValue": "No implicit default; initialize from authorized draft/context when available.",
+        "normalization": "According to final DTO schema; preserve reference identity and explicit timezone. Server revalidates."
+      }
     },
     {
       "id": "UI-FO-06-COMP-01/E03",
@@ -3912,7 +4912,15 @@
       "direction": "event",
       "enabledRule": "Respect scope, current revision, local validity and operation pending; server independently authorizes. LOCAL dismiss/navigation has no domain effect.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "LOCAL",
+          "ref": "LOCAL",
+          "status": "local presentation; no mutation"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-COMP-02/E01",
@@ -3952,7 +4960,15 @@
       "direction": "composition",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     },
     {
       "id": "UI-FO-06-COMP-02/E02",
@@ -3992,7 +5008,15 @@
       "direction": "output",
       "enabledRule": "Read-only or structural; authorized data only.",
       "bindingStatus": "candidate",
-      "outputContractRefs": []
+      "outputContractRefs": [],
+      "integration": [
+        {
+          "kind": "OUTPUT",
+          "ref": "OUTPUT",
+          "status": "read-only projection; exact schema pending"
+        }
+      ],
+      "dataSpec": null
     }
   ],
   "views": [
@@ -6245,5 +7269,76 @@
     "UNKNOWN: não anunciar sucesso, reconciliar pela mesma chave",
     "success: somente resultado confirmado; atualizar projeções",
     "keyboard: foco, rótulo e status textual; modal retorna foco ao acionador"
-  ]
+  ],
+  "bookingJourney": {
+    "viewId": "VIEW-FO-06-003",
+    "rootId": "VIEW-FO-06-003/ROOT",
+    "formComponentId": "UI-FO-06-03-03",
+    "stateTransitions": [
+      [
+        "rascunho",
+        "validando",
+        "E009 + local checks; no domain authority"
+      ],
+      [
+        "validando",
+        "confirmado",
+        "CTR-002 confirmed committed result"
+      ],
+      [
+        "validando",
+        "conflito",
+        "SLOT_CONFLICT; refresh slots and keep draft"
+      ],
+      [
+        "validando",
+        "UNKNOWN",
+        "transport uncertainty; retain idempotency key and reconcile"
+      ],
+      [
+        "validando",
+        "rascunho inválido",
+        "INVALID_INPUT; associate errors; preserve values"
+      ],
+      [
+        "validando",
+        "negado",
+        "FORBIDDEN; no data leak"
+      ],
+      [
+        "rascunho",
+        "fechado",
+        "E010; no cancellation of existing booking"
+      ]
+    ],
+    "fieldMappings": [
+      {
+        "occurrence": "VIEW-FO-06-003/E001",
+        "dto": "customerId",
+        "source": "FO-02 authorized reference"
+      },
+      {
+        "occurrence": "VIEW-FO-06-003/E002",
+        "dto": "serviceId",
+        "source": "FO-05 authorized reference"
+      },
+      {
+        "occurrence": "VIEW-FO-06-003/E004",
+        "dto": "resourceId",
+        "source": "ResourceSelector; eligibility"
+      },
+      {
+        "occurrence": "VIEW-FO-06-003/E007",
+        "dto": "startInstant",
+        "source": "AvailabilityGrid; candidate interval"
+      },
+      {
+        "occurrence": "VIEW-FO-06-003/E009",
+        "dto": "idempotencyKey",
+        "source": "trusted client operation key per intent; no visible field"
+      }
+    ],
+    "output": "bookingId, state, startInstant, endInstant, revision; update E011 and authorized calendar projection after commit",
+    "reception": "SDK -> CTR-002 -> trusted host adapter -> Block Shell operation context -> Booking authority; exact controller/HTTP DTO pending"
+  }
 }
