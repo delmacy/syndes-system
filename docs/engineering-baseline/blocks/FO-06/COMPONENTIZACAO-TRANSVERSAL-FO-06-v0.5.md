@@ -17,6 +17,9 @@
 Visão integrada: recurso e política permitem consultar disponibilidade; reserva transacional; lembretes, confirmação e comparecimento; eventual liberação e oferta sem dupla ocupação. Indicadores conforme COMPLEMENTOS e revisões v0.3/0.4; sem novas regras ou requisitos. Fichas de atores, regras, RF, indicadores e limites devem referenciar os registros canônicos, não replicar o texto.
 
 ## 02 — Arquitetura
+
+Integração com Core Host: [Block Shell e contextos](INTEGRACAO-BLOCK-SHELL-v0.5.md). A autoridade permanece no host e nos módulos; cápsula lógica, não novo IAM ou container.
+
 <!-- DESIGN: id=FIG-FO06-OV-02; mode=editorial; source=DIRECAO-DE-ARTE-FO-06-v0.5.md; intent=figura contextual e leitura integrada; output=svg; asset=assets/svg/overview/fig-fo06-ov-02-modulos.svg -->
 Dependências funcionais (não são imports obrigatórios): 02 usa 01/04; 03 usa 02/04; 05 publica configuração para 01/02 e política conforme contrato; 06 agenda e usa FO-01; 07 consulta 03; 08 coordena 03 conforme revisão; 09 solicita 03/08 e consulta janela/elegibilidade; 06 agenda avaliações/ofertas. Composição de liberação 03/08 e aceite 09/03 exige UoW compatível. Não resolver relação circular via import mútuo: contratos/portas e orquestração no host, eventos para efeitos assíncronos. Mapear dependências concretas antes de build. Provedores FO-02/05, FO-01, IAM/CORE e consumidores FO-03/04/10 conforme B06/B08 v0.4. Agendas por recurso, projeção consolidada, sem duplicação.
 ```mermaid

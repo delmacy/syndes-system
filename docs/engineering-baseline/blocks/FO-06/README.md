@@ -66,3 +66,6 @@ A entrega impressa passa a ser **um único PDF integrado por partes**: Overview 
 
 ## Identificação semântica e composição
 [Catálogo de identificadores](CATALOGO-IDENTIFICADORES-v0.5.json) e [composição interna](COMPOSICAO-INTERNA-v0.5.json). [Norma local](IDENTIFICACAO-E-COMPOSICAO-v0.5.md). IDs históricos preservados; slots e escolhas de composição candidatos.
+
+## Integração Block Shell
+[Especificação](INTEGRACAO-BLOCK-SHELL-v0.5.md) e [registro de demandas](BLOCK-SHELL-v0.5.json). Cápsula lógica candidata sobre Core Host; perspectivas provedor/consumidor remetem ao mesmo contrato. Sem implementação ou deploy.

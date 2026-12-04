@@ -1,0 +1,376 @@
+{
+  "revision": "0.5",
+  "status": "as-designed-candidate",
+  "blockId": "FO-06",
+  "shellId": "BSH-FO-06-001",
+  "manifestId": "BMF-FO-06-001",
+  "runtimeModuleIdCandidate": "scheduling",
+  "rule": "Fronteira lógica dentro de um host confiável, não sandbox, processo ou autenticação independente. Sem alterações de código, deploy ou direitos. O host atual permanece autoridade de autenticação, composição e autorização. Cache e contratos adicionais dependem de ADR, provas e gates existentes.",
+  "evidence": [
+    "packages/core-kernel/src/contracts.ts",
+    "packages/core-kernel/src/kernel.ts",
+    "packages/core-kernel/src/module-registry.ts",
+    "packages/core-kernel/src/plugin.ts",
+    "docs/engineering/ADR-COMPOSICAO-MODULAR-CORE-20261111.md"
+  ],
+  "contexts": [
+    {
+      "id": "CTX-FO-06-01",
+      "tag": "BLOCK-RUNTIME",
+      "name": "BlockRuntimeContext",
+      "lifetime": "Instância do host / composição do bloco",
+      "data": "Manifesto confiável, versões, bindings de portas, configuração estrutural; sem ator, tenant ativo ou transação.",
+      "origin": "Core Host, composição estática",
+      "rule": "Imutável; validar dependências e falhar na inicialização se indispensáveis ausentes."
+    },
+    {
+      "id": "CTX-FO-06-02",
+      "tag": "TENANT-SCOPE",
+      "name": "TenantContext",
+      "lifetime": "Escopo tenant/org/workspace autorizado",
+      "data": "Identificadores de escopo verificados, entitlement/estado instalado, revisões de configuração e política; cache segmentado.",
+      "origin": "TenancyPort, ModuleAccessPort e providers do host",
+      "rule": "Não confundir cache de metadados com autorização; negar se escopo ou elegibilidade indeterminados."
+    },
+    {
+      "id": "CTX-FO-06-03",
+      "tag": "ACTOR-REQUEST",
+      "name": "ActorContext",
+      "lifetime": "Requisição ou execução de job",
+      "data": "Actor id/kind, escopo autorizado, atributos mínimos, validade, correlação; nunca token/segredo em evento ou cache compartilhado.",
+      "origin": "Adaptador autenticador confiável do host; identidade de serviço para jobs",
+      "rule": "Readonly por requisição; proibir estado global do ator. Verificar validade e revogação conforme política."
+    },
+    {
+      "id": "CTX-FO-06-04",
+      "tag": "OPERATION",
+      "name": "OperationContext",
+      "lifetime": "Comando/consulta individual",
+      "data": "Ação e recurso, decisão de acesso específica, revision, correlationId, chave idempotente quando aplicável, lease transacional quando necessária.",
+      "origin": "CoreKernel.executeModule ou caminho autorizado equivalente; UoW do host",
+      "rule": "Reavaliar quando ação/recurso/escopo mudar; transação pinada apenas durante operação; não propagar capacidade irrestrita."
+    }
+  ],
+  "ports": [
+    {
+      "id": "PRT-FO-06-01",
+      "tag": "TENANCY",
+      "name": "TenancyPort / escopo operacional",
+      "provider": "Core Kernel + Host",
+      "consumers": "Todos",
+      "rule": "Verificar acesso e contexto; negar falha, revogação ou escopo indeterminado.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-02",
+      "tag": "AUTHORIZATION",
+      "name": "AuthorizationPort",
+      "provider": "Core Kernel + Host",
+      "consumers": "Todos",
+      "rule": "Ação/recurso/tenant específicos; reuso local apenas decisão válida e mesma tupla.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-03",
+      "tag": "ENTITLEMENT",
+      "name": "ModuleAccessPort",
+      "provider": "Core Kernel + Control Plane adapter",
+      "consumers": "Todos",
+      "rule": "Presente no perfil E instalado/ENABLED E autorizado; identidade runtime mapeada ao scheduling.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-04",
+      "tag": "TENANT-DATA",
+      "name": "TrustedTenantDatabaseProvider",
+      "provider": "Host",
+      "consumers": "Módulos com persistência",
+      "rule": "Banco canônico selecionado pelo host, nunca DSN do cliente.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-05",
+      "tag": "TRANSACTION",
+      "name": "TrustedTenantTransactionProvider",
+      "provider": "Host",
+      "consumers": "Booking / Attendance / Waitlist / Configuration",
+      "rule": "Lease pinada e commit atômico; não presumir atomicidade distribuída.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-06",
+      "tag": "CONFIG-POLICY",
+      "name": "Configuração e revisão",
+      "provider": "Configuration + Host",
+      "consumers": "Todos conforme política",
+      "rule": "Snapshots versionados; publicação atômica; invalidar cache afetado.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-07",
+      "tag": "EVENTS",
+      "name": "Outbox / eventos",
+      "provider": "Host + autoridade de domínio",
+      "consumers": "Booking / Reminder / Confirmation / Attendance / Waitlist",
+      "rule": "Outbox no mesmo commit; consumidor idempotente, revisão e identidade de serviço.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-08",
+      "tag": "CLOCK-JOBS",
+      "name": "Relógio / scheduler",
+      "provider": "Host / adapter candidato",
+      "consumers": "Availability / Reminder / Confirmation / Attendance / Waitlist",
+      "rule": "UTC, zona IANA, lease/fencing, ownership de jobs; sem sessão do operador.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-09",
+      "tag": "CUSTOMER",
+      "name": "Referência de consumidor FO-02",
+      "provider": "CRM / contrato a reconciliar",
+      "consumers": "Resource/Booking/Waitlist conforme referência",
+      "rule": "Sem duplicar CRM; indisponibilidade explícita.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-10",
+      "tag": "SERVICE",
+      "name": "Catálogo de serviço FO-05",
+      "provider": "Catálogo / contrato a reconciliar",
+      "consumers": "Resource / Availability / Booking / Waitlist",
+      "rule": "Validar serviço e duração; indisponibilidade explícita.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-11",
+      "tag": "NOTIFICATION",
+      "name": "Notificação FO-01",
+      "provider": "Canal / contrato a reconciliar",
+      "consumers": "Reminder / Confirmation / Waitlist conforme fluxo",
+      "rule": "Efeito externo assíncrono; falha não cancela reserva.",
+      "status": "candidate-integration-demand; not approved binding"
+    },
+    {
+      "id": "PRT-FO-06-12",
+      "tag": "TELEMETRY",
+      "name": "Logger / métricas / traces",
+      "provider": "Host / adapter candidato",
+      "consumers": "Todos",
+      "rule": "Correlação sem segredo/PII; revisão, latência e falha; sem logs de tokens.",
+      "status": "candidate-integration-demand; not approved binding"
+    }
+  ],
+  "modules": [
+    {
+      "moduleId": "MOD-FO-06-01",
+      "tag": "RESOURCE",
+      "authority": "Recursos/profissionais e vínculo de serviço",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-09",
+        "PRT-FO-06-10",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Consultar escopo e elegibilidade; não assumir identidade do profissional.",
+      "failure": "Nega escopo inválido; indisponibilidade externa explícita.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-02",
+      "tag": "AVAILABILITY",
+      "authority": "Regras, bloqueios e intervalos candidatos",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-08",
+        "PRT-FO-06-10",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Usa relógio/zona e leitura de ocupação por porta Booking; consulta não reserva.",
+      "failure": "Sem dados confiáveis, não promete horário.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-03",
+      "tag": "BOOKING",
+      "authority": "Autoridade da ocupação, revisão e idempotência",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-09",
+        "PRT-FO-06-10",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Revalidar recurso, política e intervalo na UoW; resultado e outbox atômicos.",
+      "failure": "Conflito não grava; UNKNOWN reconcilia pela chave; original preservado.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-04",
+      "tag": "POLICY",
+      "authority": "Avaliação de política publicada",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-06",
+        "PRT-FO-06-08",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Recebe contexto e snapshot versionado; retorna decisão, não mutação.",
+      "failure": "Política ausente/indeterminada não concede permissão.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-05",
+      "tag": "CONFIGURATION",
+      "authority": "Draft, validação e publicação de revisões",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Validar versão esperada e autorização de gestor; publicar e invalidar cache após commit.",
+      "failure": "Falha mantém rascunho e versão publicada anterior.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-06",
+      "tag": "REMINDER",
+      "authority": "Planejar e reconciliar despachos",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-11",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Worker autenticado como serviço; revalidar revisão, janela e habilitação antes de enviar.",
+      "failure": "Falha de canal não cancela; suprimir jobs obsoletos.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-07",
+      "tag": "CONFIRMATION",
+      "authority": "Intenção por reserva e revisão",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-11",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Callback autenticado e correlacionado; deduplicar; sem confiar no ator do payload.",
+      "failure": "Resposta antiga/expirada não muda reserva; silêncio não é ausência.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-08",
+      "tag": "ATTENDANCE",
+      "authority": "Check-in e classificação por revisão",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Ator operador/serviço autorizado; serializar com Booking e liberação quando necessário.",
+      "failure": "Chegada tardia não restaura ocupação liberada.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    },
+    {
+      "moduleId": "MOD-FO-06-09",
+      "tag": "WAITLIST",
+      "authority": "Interesse, oferta e otimização",
+      "portIds": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-09",
+        "PRT-FO-06-10",
+        "PRT-FO-06-11",
+        "PRT-FO-06-12"
+      ],
+      "usage": "Aceite por CTR-002/Booking e UoW conjunta; job/atendimento com identidade própria.",
+      "failure": "Oferta não bloqueia; corrida/expiração não cria reserva falsa.",
+      "allocation": "candidate-demand; no runtime binding demonstrated"
+    }
+  ],
+  "manifest": {
+    "state": "candidate; runtime ID, versions, schema, API routes and bindings require reconciliation",
+    "contains": [
+      "blockId",
+      "runtimeModuleIdCandidate",
+      "release/digest",
+      "logical modules and versions",
+      "trusted package dependency graph",
+      "required ports",
+      "permissions and resource namespace",
+      "migrations and schema compatibility",
+      "events and workers ownership",
+      "config schema/secret references",
+      "health/readiness"
+    ],
+    "excluded": [
+      "actor",
+      "credentials",
+      "DSN supplied by user",
+      "tenant data",
+      "transaction lease"
+    ],
+    "physicalDeployment": "One statically installed scheduling plugin candidate; nine logical modules do not imply nine ModuleDefinition entries or schemas. No 107 containers."
+  },
+  "checks": [
+    "startup dependency missing/cycle/version incompatible -> not ready",
+    "tenant A/B and actor A/B simultaneous -> no context leak",
+    "tenant/actor/entitlement denied or uncertain -> no handler/effect",
+    "same authenticated request across modules -> no repeated credential authentication; per-action authorization still required",
+    "revocation/config revision change -> invalidation and re-evaluation; no stale grants",
+    "callback/job -> service identity, tenant scope, fresh entitlement, current revision and fencing",
+    "transaction rollback/replay/restart -> original guarantees; no external I/O in UoW",
+    "profile without required capability -> explicit unavailable; no fake production"
+  ],
+  "pending": [
+    "ADR for BlockRuntime placement and typed context; no new framework dependency",
+    "Map document block/module IDs to actual trusted plugin ID and permission namespace",
+    "Policy TTL, revision/invalidation transport and revocation SLA (no values approved)",
+    "Confirm concrete host adapters, route/HTTP DTO schemas, worker lease/fence, ownership and deployment",
+    "Prove G06 lab then G07 real integration; no runtime claim"
+  ]
+}

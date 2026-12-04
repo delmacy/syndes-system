@@ -1244,6 +1244,33 @@
       "focus": null,
       "format": "svg",
       "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-FO06-BSH-01",
+      "asset": "assets/svg/overview/fig-fo06-bsh-01-shell.svg",
+      "title": "Block Shell e Core Host",
+      "source": "BLOCK-SHELL-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-FO06-BSH-02",
+      "asset": "assets/svg/overview/fig-fo06-bsh-02-contextos.svg",
+      "title": "Quatro contextos de execução",
+      "source": "BLOCK-SHELL-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
+    },
+    {
+      "id": "FIG-FO06-BSH-03",
+      "asset": "assets/svg/overview/fig-fo06-bsh-03-lifecycle.svg",
+      "title": "Ciclo de vida e controles",
+      "source": "BLOCK-SHELL-v0.5.json",
+      "focus": null,
+      "format": "svg",
+      "status": "editorial-candidate"
     }
   ]
 }

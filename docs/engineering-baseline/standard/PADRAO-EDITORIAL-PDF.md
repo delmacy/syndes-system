@@ -23,3 +23,6 @@ A entrega única por bloco permanece. A revisão de projeto gráfico e a composi
 
 ## Identificação semântica e árvores de composição
 Exibir ID estável + TAG; flags e relações de propriedade/participação separadas. Diagramas de tela, região, UI e elementos internos; pacote, componente, classe, porta e bibliotecas compartilhadas/externas; registrar exports observados e adapters pendentes. Piloto: FO-06/IDENTIFICACAO-E-COMPOSICAO-v0.5.md.
+
+## Block Shell e perspectiva espelhada de integração
+Todo bloco deve declarar cápsula lógica de execução, quatro contextos por tempo de vida, demanda de portas, manifesto, autorização por operação, cache e invalidação, ciclo de vida, falhas e evidências. A documentação do host referencia o mesmo registro canônico de integração, complementando oferta/binding comprovados. Não duplicar autoridade nem exigir container por bloco. Piloto candidato: FO-06/INTEGRACAO-BLOCK-SHELL-v0.5.md.

@@ -31,6 +31,10 @@ def main():
     expected|={"TASK-"+t["taskId"] for t in tasks["tasks"]}|{"EAP-"+t["workPackageId"] for t in tasks["tasks"]}
     expected|={f["id"] for f in figures}
     expected|={s["slotId"] for u in comp["ui"] for s in u["children"]}
+    shell=read("BLOCK-SHELL-v0.5.json")
+    expected|={shell["shellId"],shell["manifestId"]}|{x["id"] for x in shell["contexts"]+shell["ports"]}
+    assert {m["moduleId"] for m in shell["modules"]}==modules
+    assert all(set(m["portIds"])<={p["id"] for p in shell["ports"]} for m in shell["modules"])
     assert set(aliases)==expected, (expected-set(aliases),set(aliases)-expected)
     for a in aliases.values():
         assert a["displayId"].startswith(a["id"]+":")

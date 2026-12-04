@@ -11408,6 +11408,321 @@
       ],
       "moduleIds": [],
       "moduleRelation": "parent-owner"
+    },
+    {
+      "id": "BSH-FO-06-001",
+      "displayId": "BSH-FO-06-001:BLOCK-SHELL",
+      "label": "Block Shell",
+      "kind": "block-shell",
+      "tags": [
+        "block-shell",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "BMF-FO-06-001",
+      "displayId": "BMF-FO-06-001:BLOCK-MANIFEST",
+      "label": "Manifesto de composição",
+      "kind": "block-manifest",
+      "tags": [
+        "block-manifest",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "CTX-FO-06-01",
+      "displayId": "CTX-FO-06-01:BLOCK-RUNTIME",
+      "label": "BlockRuntimeContext",
+      "kind": "execution-context",
+      "tags": [
+        "execution-context",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "CTX-FO-06-02",
+      "displayId": "CTX-FO-06-02:TENANT-SCOPE",
+      "label": "TenantContext",
+      "kind": "execution-context",
+      "tags": [
+        "execution-context",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "CTX-FO-06-03",
+      "displayId": "CTX-FO-06-03:ACTOR-REQUEST",
+      "label": "ActorContext",
+      "kind": "execution-context",
+      "tags": [
+        "execution-context",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "CTX-FO-06-04",
+      "displayId": "CTX-FO-06-04:OPERATION",
+      "label": "OperationContext",
+      "kind": "execution-context",
+      "tags": [
+        "execution-context",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-01",
+      "displayId": "PRT-FO-06-01:TENANCY",
+      "label": "TenancyPort / escopo operacional",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-02",
+      "displayId": "PRT-FO-06-02:AUTHORIZATION",
+      "label": "AuthorizationPort",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-03",
+      "displayId": "PRT-FO-06-03:ENTITLEMENT",
+      "label": "ModuleAccessPort",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-04",
+      "displayId": "PRT-FO-06-04:TENANT-DATA",
+      "label": "TrustedTenantDatabaseProvider",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-05",
+      "displayId": "PRT-FO-06-05:TRANSACTION",
+      "label": "TrustedTenantTransactionProvider",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-06",
+      "displayId": "PRT-FO-06-06:CONFIG-POLICY",
+      "label": "Configuração e revisão",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-07",
+      "displayId": "PRT-FO-06-07:EVENTS",
+      "label": "Outbox / eventos",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-08",
+      "displayId": "PRT-FO-06-08:CLOCK-JOBS",
+      "label": "Relógio / scheduler",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-09",
+      "displayId": "PRT-FO-06-09:CUSTOMER",
+      "label": "Referência de consumidor FO-02",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-10",
+      "displayId": "PRT-FO-06-10:SERVICE",
+      "label": "Catálogo de serviço FO-05",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-11",
+      "displayId": "PRT-FO-06-11:NOTIFICATION",
+      "label": "Notificação FO-01",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "PRT-FO-06-12",
+      "displayId": "PRT-FO-06-12:TELEMETRY",
+      "label": "Logger / métricas / traces",
+      "kind": "integration-port",
+      "tags": [
+        "integration-port",
+        "block-shell"
+      ],
+      "flags": [
+        "CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "none"
+    },
+    {
+      "id": "FIG-FO06-BSH-01",
+      "displayId": "FIG-FO06-BSH-01:SHELL",
+      "label": "Block Shell e Core Host",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "block-shell"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "FIG-FO06-BSH-02",
+      "displayId": "FIG-FO06-BSH-02:CONTEXTS",
+      "label": "Quatro contextos de execução",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "block-shell"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
+    },
+    {
+      "id": "FIG-FO06-BSH-03",
+      "displayId": "FIG-FO06-BSH-03:LIFECYCLE",
+      "label": "Ciclo de vida e controles",
+      "kind": "figure",
+      "tags": [
+        "figure",
+        "block-shell"
+      ],
+      "flags": [
+        "EDITORIAL_CANDIDATE"
+      ],
+      "moduleIds": [],
+      "moduleRelation": "focus"
     }
   ]
 }
