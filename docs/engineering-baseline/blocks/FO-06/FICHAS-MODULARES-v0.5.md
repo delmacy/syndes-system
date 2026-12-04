@@ -34,7 +34,7 @@ Invariante: Validar escopo, serviço, recurso exclusivo; não duplicar pessoa.
 | CMP-FO-06-01-01 | ResourceService | @syndes/fo06-resource-server |
 | CMP-FO-06-01-02 | ResourceRepositoryPort | @syndes/fo06-resource-server |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 ResourceSelector e ResourceEditor; VIEW-005 e seletores da agenda/wizard.
@@ -88,14 +88,17 @@ Invariante: Calcular janela por recurso e zona, compatibilidade, bloqueios; cons
 | UI-FO-06-02-03 | BlockEditor | @syndes/fo06-availability-ui |
 | CMP-FO-06-02-01 | AvailabilityService | @syndes/fo06-availability-server |
 | CMP-FO-06-02-02 | AvailabilityRepositoryPort | @syndes/fo06-availability-server |
+| UI-FO-06-02-04 | AvailabilitySummary | @syndes/fo06-availability-ui |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 AvailabilityGrid, AvailabilityRulesEditor, BlockEditor.
 - AvailabilityGrid: VIEW-FO-06-002, VIEW-FO-06-003; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - AvailabilityRulesEditor: VIEW-FO-06-005, VIEW-FO-06-006; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - BlockEditor: VIEW-FO-06-005; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+- AvailabilitySummary: VIEW-FO-06-001; "+detail.components.find(c=>c.componentId===x.id).responsibility
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.4, 1.6.2, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -150,8 +153,11 @@ Invariante: Revalidar intervalo no commit; impedir sobreposição; preservar ori
 | UI-FO-06-03-06 | BookingDetails | @syndes/fo06-booking-ui |
 | CMP-FO-06-03-01 | BookingService | @syndes/fo06-booking-server |
 | CMP-FO-06-03-02 | BookingRepositoryPort | @syndes/fo06-booking-server |
+| UI-FO-06-03-07 | OccupancySummary | @syndes/fo06-booking-ui |
+| UI-FO-06-03-08 | BookingPartyFields | @syndes/fo06-booking-ui |
+| UI-FO-06-03-09 | BookingLookup | @syndes/fo06-booking-ui |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 Calendário, cartões, formulário, reagendamento, cancelamento e detalhes.
@@ -161,6 +167,10 @@ Calendário, cartões, formulário, reagendamento, cancelamento e detalhes.
 - RescheduleDialog: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - CancelBookingDialog: VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - BookingDetails: VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+- OccupancySummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
+- BookingPartyFields: VIEW-FO-06-003; "+detail.components.find(c=>c.componentId===x.id).responsibility
+- BookingLookup: VIEW-FO-06-008; "+detail.components.find(c=>c.componentId===x.id).responsibility
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.6.1, 1.6.3, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -230,7 +240,7 @@ Invariante: Negar por padrão, avaliar vigência e elegibilidade sem mutação d
 | CMP-FO-06-04-01 | PolicyEvaluator | @syndes/fo06-policy-server |
 | CMP-FO-06-04-02 | SlotOptimizationPolicy | @syndes/fo06-policy-server |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 N/A direta: parâmetros exibidos por Configuration; decisões por consumidores.
@@ -289,7 +299,7 @@ Invariante: Validar, retomar rascunho e publicar sem estado parcial; autorizaç�
 | CMP-FO-06-05-01 | ConfigurationService | @syndes/fo06-configuration-server |
 | CMP-FO-06-05-02 | ConfigurationRepositoryPort | @syndes/fo06-configuration-server |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 ConfigurationWizard, PolicySettingsForm e PublishConfigurationDialog.
@@ -345,7 +355,7 @@ Invariante: Revalidar revisão, prazo e habilitação; deduplicar; falha de entr
 | CMP-FO-06-06-01 | ReminderPlanner | @syndes/fo06-reminder-server |
 | CMP-FO-06-06-02 | ReminderDispatcher | @syndes/fo06-reminder-server |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 N/A direta: status nas vistas Confirmation/Configuration.
@@ -404,13 +414,16 @@ Invariante: Responder uma vez por revisão; recusa segue fluxo autorizado; confi
 | CMP-FO-06-07-01 | ConfirmationPolicy | @syndes/fo06-confirmation-server |
 | CMP-FO-06-07-02 | ConfirmationPlanner | @syndes/fo06-confirmation-server |
 | CMP-FO-06-07-03 | ConfirmationService | @syndes/fo06-confirmation-server |
+| UI-FO-06-07-03 | ConfirmationSummary | @syndes/fo06-confirmation-ui |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 ConfirmationBadge e ConfirmationPanel.
 - ConfirmationBadge: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - ConfirmationPanel: VIEW-FO-06-007; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+- ConfirmationSummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.5.2, 1.5.4, 1.6.1, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -469,14 +482,17 @@ Invariante: Chegada efetiva, motivo de correção, ausência só conforme regra;
 | UI-FO-06-08-03 | AttendancePanel | @syndes/fo06-attendance-ui |
 | CMP-FO-06-08-01 | AttendanceService | @syndes/fo06-attendance-server |
 | CMP-FO-06-08-02 | CheckInUseCase | @syndes/fo06-attendance-server |
+| UI-FO-06-08-04 | AttendanceSummary | @syndes/fo06-attendance-ui |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 AttendanceBadge, CheckInAction e AttendancePanel.
 - AttendanceBadge: VIEW-FO-06-002, VIEW-FO-06-004; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - CheckInAction: VIEW-FO-06-004, VIEW-FO-06-008; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - AttendancePanel: VIEW-FO-06-008; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+- AttendanceSummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.5.3, 1.5.4, 1.6.1, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -538,8 +554,9 @@ Invariante: Oferta não ocupa horário; revalidar prazo, janela e autoridade; ac
 | CMP-FO-06-09-05 | RespondSlotOfferUseCase | @syndes/fo06-waitlist-server |
 | CMP-FO-06-09-06 | WaitlistRepositoryPort | @syndes/fo06-waitlist-server |
 | CMP-FO-06-09-07 | SlotOfferRepositoryPort | @syndes/fo06-waitlist-server |
+| UI-FO-06-09-05 | RecoveredOccupancySummary | @syndes/fo06-waitlist-ui |
 
-Paths, exports, assinaturas e migrações serão definidos/reconciliados com B08/B09/B11 e ADRs antes de implementação. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
+Paths, exports, assinaturas candidatas e migrações por meta estão em IMPLEMENTACAO-PACOTES, DETALHAMENTO-COMPONENTES e CONTRATOS-DADOS-MIGRACOES; validar semântica antes de implementar. Não inventar classe real a partir de candidato. SDK e contratos de bloco compartilháveis.
 
 ### V04 — Design
 WaitlistPanel, SlotOfferDialog, SlotEligibilityBadge, ReleaseSlotDialog.
@@ -547,6 +564,8 @@ WaitlistPanel, SlotOfferDialog, SlotEligibilityBadge, ReleaseSlotDialog.
 - SlotOfferDialog: VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - SlotEligibilityBadge: VIEW-FO-06-002, VIEW-FO-06-004, VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
 - ReleaseSlotDialog: VIEW-FO-06-004, VIEW-FO-06-009; estados normal, loading, erro e demais aplicáveis; autoridade revalidada no backend.
+
+- RecoveredOccupancySummary: VIEW-FO-06-001, VIEW-FO-06-010; "+detail.components.find(c=>c.componentId===x.id).responsibility
 
 ### V05 — Gerenciamento
 Grupos EAP: 1.1.1, 1.1.2, 1.1.3, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.1, 1.7.2, 1.7.3, 1.7.4. Tasks individuais e precedências em RASTREABILIDADE-TASKS e MATRIZ-METAS; não criar novas tasks por duplicação. Release por pacote após build/teste/aceite; manifesto integrado separado.
@@ -574,3 +593,6 @@ Todos não executados. Perfis, requisitos e tasks no registro de testes. Cobertu
 
 ### V07 — Operação
 Sinais de diagnóstico: Ofertas expiradas, conflitos, tempo recuperado sem dupla contagem; falha de worker. Versão, digest, migração, perfil, evidência e responsável a preencher no As-Built. Correção exige análise de consumidores, regressão, publicação e composição homologada. Sem rollback destrutivo presumido.
+
+## Composição transversal do FO-06
+SchedulingScopeFilters e SchedulingProjectionPanel são de propriedade do pacote @syndes/fo06-ui, não de um módulo de domínio. Referências e consumidores em DESIGN-REGIOES. Contratos e SDK compartilhados permanecem em pacotes próprios. A lista de classes históricas foi alocada em DETALHAMENTO-COMPONENTES; não duplicar símbolos ou tornar CMP uma classe monolítica. Release de pacote não equivale a implantação. Consultar RELEASES-COMPATIBILIDADE.
