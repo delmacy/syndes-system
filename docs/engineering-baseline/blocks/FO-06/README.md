@@ -81,3 +81,7 @@ A edição impressa reúne dez cadernos autônomos (00 Overview + 09 módulos), 
 
 ## Coleção modular e pranchas de interface
 [Rotas candidatas das vistas](PRANCHAS-VIEWS-ESTADOS-v0.5.json), vinculadas à especificação dos elementos. Overview, nove módulos e planejamento geral em PDFs independentes; catálogo de consulta separado. As pranchas apresentam composição, estados e integração; cada módulo recebe recorte de impacto das tarefas originais, não nova alocação.
+
+## Dimensão INF — revisão complementar v0.5-INF.1
+
+[Demandas de infraestrutura por módulo](DEMANDAS-INFRA-FO-06-v0.5.json) é o registro proprietário das necessidades de execução nas sete áreas; [Syndes Infrastructure](../../global/infrastructure/README.md) é a vista global de capacidades e provimento. As portas e falhas seguem BLOCK-SHELL-v0.5.json. A ficha modular referencia a demanda correspondente, sem fixar servidor, região ou novo container. A aplicação das seis dimensões não aumenta escopo nem cria volume. Bindings, SLO, capacidade, RPO/RTO e evidências pendentes; nenhuma ativação. A projeção editorial, os diagramas de implantação e a validação automatizada da nova dimensão precisam ser reconciliados antes de publicar uma nova edição completa do PDF.
