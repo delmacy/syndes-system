@@ -92,3 +92,7 @@ Manifesto de composição registra versões exatas de pacotes, commit, lockfile,
 
 ## Critério de fechamento documental
 Fonte canônica única: main. README existente reconhece falta de importação integral do texto-base v0.2, EAP e fontes gráficas. A revisão v0.5 é complemento, não consolidação integral. Importar e reconciliar fontes ausentes, validar IDs e vínculos de 23 RF/36 TST/98 tasks, produzir mapas das dez vistas e fichas completas, então gerar PDF integrado a partir do commit. Não ocultar lacunas nem declarar G00 aprovado. Não há limite de páginas.
+
+## Complemento transversal INF — v0.5-INF.1
+
+As sete áreas acima passam a considerar FE/BE/DA/INF e os eixos INT/TRV conforme V00-STD-003 seção 9. A [matriz de demanda por módulo](DEMANDAS-INFRA-FO-06-v0.5.json) complementa o Block Shell, sem criar portas de negócio redundantes. A [infraestrutura global](../../global/infrastructure/README.md) consolida capacidades e candidatos de provimento, com separação de topologia lógica e física. A revisão não fixa hosts, não aprova SLO, não altera gates, módulos, requisitos ou contagens. O desenho geral de camadas e a geração editorial precisam incorporar INF antes de nova edição consolidada.
