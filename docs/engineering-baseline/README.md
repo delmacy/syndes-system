@@ -65,3 +65,9 @@ As subpastas serão materializadas à medida que receberem arquivos. Este README
 
 - [V00-STD-003](standard/V00-STD-003.md): fonte canônica exclusiva no repositório, componentização transversal, ownership, pacotes e releases independentes; PDF derivado de revisão Git. Diretriz aplicável aos 107 blocos; FO-06 é piloto.
 - [FO-06 v0.5 — revisão transversal](blocks/FO-06/COMPONENTIZACAO-TRANSVERSAL-FO-06-v0.5.md) e [registro modular candidato](blocks/FO-06/MODULAR-REGISTRY-v0.5.json). Lacunas históricas explicitadas; não substituir as fontes anteriores nem declarar G00 aprovado.
+
+## Infraestrutura e dimensões técnicas — 04/12/2026
+
+- [Syndes Infrastructure](global/infrastructure/README.md): vista global de capacidades, provimento, perfis e continuidade; distinta de manifests reais e arquitetura de deployment.
+- [V00-STD-003, seção 9](standard/V00-STD-003.md#9-dimensões-técnicas-e-infraestrutura--complemento-04122026): sete áreas e seis dimensões (FE, BE, DA, INF, INT, TRV).
+- [Demandas INF do FO-06](blocks/FO-06/DEMANDAS-INFRA-FO-06-v0.5.json): piloto para os nove módulos, sem binding operacional comprovado.
