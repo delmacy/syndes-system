@@ -36,3 +36,6 @@ Verificar cobertura de IDs, provenance, legibilidade de páginas representativas
 
 ## SVGs vetoriais versionados
 As figuras foram realizadas em SVG editável, com título/descrição, setas, sem imagens raster e sem scripts. [Catálogo de figuras](assets/svg/CATALOGO.json) registra fontes e variantes. O destaque de módulo reutiliza a topologia da figura geral e as coordenadas de DESIGN-REGIOES. Usar os arquivos SVG diretamente no PDF em vetor; Mermaid permanece apenas como representação lógica auxiliar. Não usar os desenhos como autoridade normativa. O aceite visual exige revisão do PDF renderizado.
+
+## Identificação visual por badges
+Aplicar o padrão editorial confirmado: código estável + tag semântica completa + badges de classificação independentes, com texto preto, contraste, borda/fundo temático discreto e legenda. Dimensões por extenso: FRONTEND, BACKEND, DATA, INFRASTRUCTURE, INTEGRATION, CROSS-CUTTING. Não reduzir a siglas em figuras, fichas ou tabelas. Distinguir propriedade/origem e estado; manter os valores reais do catálogo e não inventar marcações. Usar texto vetorial pesquisável; ampliar pranchas ou repartir regiões quando necessário para preservar leitura. Validar em PDF renderizado, não apenas no Markdown.
