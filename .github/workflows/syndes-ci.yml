@@ -50,6 +50,26 @@ jobs:
           test -f modules/organizations/sql/manual/activate_multiple_organizations.sql
           echo 'Physical SQL 002 safety lock is still present'
 
+      - name: Validate FO-06 documentary registry
+        if: ${{ hashFiles('docs/engineering-baseline/standard/tools/validate_modular.py') != '' }}
+        run: python3 docs/engineering-baseline/standard/tools/validate_modular.py docs/engineering-baseline/blocks/FO-06
+      - name: Validate FO-06 semantic identifiers and composition
+        run: python3 docs/engineering-baseline/standard/tools/validate_semantic_composition.py docs/engineering-baseline/blocks/FO-06
+      - name: Generate FO-06 repetitive planning tables and source snapshot
+        if: ${{ hashFiles('docs/engineering-baseline/standard/tools/render_fo06_tables.py') != '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fo06-docs-venv"
+          "$RUNNER_TEMP/fo06-docs-venv/bin/python" -m pip install --disable-pip-version-check reportlab==4.2.5
+          "$RUNNER_TEMP/fo06-docs-venv/bin/python" docs/engineering-baseline/standard/tools/render_fo06_tables.py --output-dir artifacts/FO06
+      - name: Upload FO-06 editorial sources and repetitive matrices
+        if: ${{ hashFiles('docs/engineering-baseline/standard/tools/render_fo06_tables.py') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: FO06-editorial-input
+          path: artifacts/FO06/
+          if-no-files-found: error
+          retention-days: 90
+
   impact:
     name: Determine regression impact
     runs-on: ubuntu-latest

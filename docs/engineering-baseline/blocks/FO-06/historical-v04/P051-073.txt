@@ -1,0 +1,964 @@
+# Recuperação textual histórica — páginas 51–73
+
+Fonte: Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, 01/12/2026, 157 páginas. Extração textual automática, não fonte editável original; preservada para reconciliação, sem precedência normativa sobre revisões vigentes. Gráficos, divisórias, estilos e imagens não recuperados; páginas textuais: 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73. Não substituir conteúdo canônico por texto extraído sem revisão.
+
+<PARSED TEXT FOR PAGE: 51 / 157>
+04 / DESIGN · DS-SYNDES-001
+Fundação visual e temas
+Design System mínimo, reutilizável por todos os blocos. Paleta candidata clara e escura; validação
+visual posterior com o usuário.
+Camadas de design
+Camada Regra
+Tokens semânticos background, surface, text, primary, on-primary, border, focus, success, warning,
+danger, info.
+Tokens de escala Tipografia 12/14/16/20/24 px; espaçamento 4, 8, 12, 16, 24, 32, 48 px; raios 4,
+8, 12 px.
+Componentes Button, Input, Select, Dialog, Tabs, Table, Badge, Alert, Skeleton, Calendar, Wizard;
+usar tokens.
+Aplicações Layout e comportamento de domínio nas vistas FO-06; nenhuma cor avulsa para
+indicar estado.
+Tema Alterar tokens, não o código das telas. Modo claro/escuro; personalização por
+tenant futura, sujeita a revisão de contraste.
+Paleta semântica
+background
+#F5F7F6 / #121C17
+surface
+#FFFFFF / #1D2B23
+text
+#193428 / #E7F0E9
+text-muted
+#455C50 / #B6C8BA
+primary
+#28664A / #8ED1A9
+on-primary
+#FFFFFF / #153A29
+focus
+#175A9C / #9DCBFF
+border
+#73877A / #879D8D
+success
+#205C39 / #9DE0AF
+warning
+#805100 / #F2CC7D
+danger
+#A52D37 / #FFB2B7
+info
+#24558A / #A8CDFF
+Implementação candidata
+Next.js + Tailwind + shadcn/ui como base. CSS custom properties --sy-* mapeadas ao tema. O JSON e CSS
+fornecidos são fontes iniciais; mapear aos componentes na task 1.2.4-02 e versionar com revisão. Não exigir
+Storybook como nova dependência do MVP; catálogo visual pode começar no próprio lab.
+WCAG 2.2 AA como alvo: contraste de texto normal 4,5:1, texto grande 3:1; controles e foco perceptíveis,
+navegação por teclado, rótulos acessíveis e nenhum estado apenas por cor. Fonte: https://www.w3.org/TR/
+WCAG22/.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 7 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 7 EDIÇÃO TEMÁTICA  /  051
+<PARSED TEXT FOR PAGE: 52 / 157>
+04 / DESIGN · DS-SYNDES-002
+Componentes e acessibilidade
+Contrato visual dos componentes fundamentais. A regra do domínio continua no backend;
+desabilitar um botão não é autorização.
+Button · variantes e estados
+Confirmar reserva Consultar horários Cancelar reserva Selecione um horário
+Processando… Foco visível
+Estado Comportamento
+Default / hover / pressed Token da variante; hover não confirma operação. Pressed é transitório; ação por
+ativação.
+Focus-visible Contorno perceptível e ordem lógica de tabulação; Enter/Espaço conforme
+elemento.
+Disabled Ação indisponível, motivo compreensível; não dispara comando.
+Loading Evitar envio duplicado; manter chave e payload; informar progresso; não
+presumir sucesso.
+Success / error / UNKNOWN Feedback anunciado; erro específico sem vazamento; UNKNOWN oferece
+reconciliação com chave original.
+Catálogo mínimo reutilizável
+Componente Contrato de interação
+Input / Select Label, obrigatório, descrição e erro associados; vazio/loading/sem resultado.
+Dialog / Drawer Foco inicial/retorno; Escape se seguro; confirmação de ação destrutiva; sem
+perda de draft silenciosa.
+Tabs / Navigation Estado ativo textual; rotas autorizadas; responsivo.
+Badge / Alert Texto + ícone ou padrão; severidade semântica; alerta não desloca foco
+indevidamente.
+Table / Calendar Cabeçalhos, ordenação, foco; alternativa em lista para agenda compacta.
+Wizard Draft, anterior/próximo, revisão e publicar; validação por etapa e retomada.
+Tamanho de controles proposto: 40 px padrão, 44 px para toque; 32 px apenas em densidade controlada.
+Respeitar redução de movimento. Os 22 pares de contraste testados constam no anexo de dados; contraste
+de paleta não prova conformidade integral das telas.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 8 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 8 EDIÇÃO TEMÁTICA  /  052
+<PARSED TEXT FOR PAGE: 53 / 157>
+04 / DESIGN · VIEW-FO-06-001
+Dashboard de agendamento
+Visão inicial, filtros por contexto, atalhos e indicadores progressivos.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Gestor / operador RF-006/016/023 1.3.5-02, 1.5.4-02, 1.6.4-03
+Interações e condições
+Ação Comportamento esperado
+Consultar agenda Abre vista 002 com filtros atuais.
+Pendências de confirmação Abre vista 007; não apresenta dados sem autoridade.
+Indicadores Abre vista 010 quando disponíveis; N/A antes da classificação.
+Estados e erros
+Loading, vazio, dependência indisponível; não simular indicador como dado real.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Dashboard de agendamento
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+Reservas
+12
+Confirmadas
+8
+Comparecimento
+N/A
+Encaixes
+2
+Resumo do período
+Elegíveis
+Confirmadas
+Não classificadas
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 9 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 9 EDIÇÃO TEMÁTICA  /  053
+<PARSED TEXT FOR PAGE: 54 / 157>
+04 / DESIGN · VIEW-FO-06-002
+Agenda diária, semanal e mensal
+Calendário por recurso, navegação temporal e lista alternativa.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Operador / gestor RF-002/003/004/005/006/0
+23
+1.3.5-02, 1.6.4-02
+Interações e condições
+Ação Comportamento esperado
+Nova reserva Abre VIEW-003; seleção não bloqueia janela.
+Selecionar reserva Abre detalhe 004 e revisão atual.
+Dia / Semana / Mês Troca projeção; mantém zona/contexto; mês pode agregar.
+Estados e erros
+Conflito, sem horários, erro de consulta, estado condicional e sobreposição visual não significam reserva
+duplicada.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Agenda diária, semanal e mensal
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+Nova reserva Dia Semana Mês Recurso 01 ▾
+Seg 30 Ter 01 Qua 02 Qui 03 Sex 04
+14h00
+14h30
+15h00
+15h30
+16h00
+Confirmada
+Pendente
+Sujeito a encaixe
+Presente
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 10 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 10 EDIÇÃO TEMÁTICA  /  054
+Vista diária consolidada ∙ todos os profissionais
+Hora Profissional A Profissional B Profissional C
+09:00 Consulta Livre Implante
+09:30 Retorno Avaliação Implante
+10:00 Livre Livre Bloqueado
+Exemplo sintético: atendimentos simultâneos em recursos diferentes são válidos. Alternar individual/consolidada sem
+duplicar reservas; filtros respeitam o contexto e a autoridade.
+<PARSED TEXT FOR PAGE: 55 / 157>
+04 / DESIGN · VIEW-FO-06-003
+Nova reserva
+Selecionar consumidor, serviço, recurso, horário; revisão explícita antes de confirmar.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Operador autorizado RF-002/003 1.3.5-03, 1.3.4-02
+Interações e condições
+Ação Comportamento esperado
+Consultar horários CTR-001; consulta não garante reserva.
+BTN-004 · Agendar horário Sem horário: desabilitado “Selecione um horário”; selecionado: avança à
+revisão.
+Confirmar reserva CTR-002; revalidar, chave idempotente, commit antes do sucesso.
+Estados e erros
+INVALID_INPUT, conflito, negado, UNKNOWN; recuperar mesma chave; draft editável até comando.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Nova reserva
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+1 Serviço → 2 Horário → 3 Revisão
+Consumidor
+Cliente Exemplo
+Serviço
+Consulta • 30 min
+Recurso
+Recurso 01
+Horários disponíveis
+14:00 14:30 15:00 15:30
+Agendar horário
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 11 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 11 EDIÇÃO TEMÁTICA  /  055
+<PARSED TEXT FOR PAGE: 56 / 157>
+04 / DESIGN · VIEW-FO-06-004
+Detalhes do agendamento
+Exibe reserva, intenção, presença, condição e histórico separadamente.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Operador / gestor RF-004/005/006/012/013/0
+19
+1.3.5-02, 1.5.4-02, 1.6.4-02
+Interações e condições
+Ação Comportamento esperado
+Reagendar Abre seleção/revisão; CTR-004; se falhar mantém original.
+Cancelar Confirmação explícita e política; CTR-003; histórico preservado.
+Registrar chegada / proteger Condicionados por autoridade e revisão; liberar somente se elegível.
+Estados e erros
+Loading, conflito de revisão, UNKNOWN, chegada após liberação; histórico não é apagado.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Detalhes do agendamento
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+15h00 • Cliente Exemplo • Revisão 3
+Reserva
+Confirmada
+Intenção
+Pendente
+Presença
+Aguardando
+Encaixe
+Condicional
+Histórico / evidências
+10:00 Pedido de confirmação emitido
+15:10 Limite ilustrativo (não é valor padrão)
+Registrar chegada Reagendar Cancelar Proteger
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 12 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 12 EDIÇÃO TEMÁTICA  /  056
+<PARSED TEXT FOR PAGE: 57 / 157>
+04 / DESIGN · VIEW-FO-06-005
+Recursos e disponibilidades
+Recursos exclusivos, vínculos de serviço, horários e bloqueios.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Gestor / operador
+autorizado
+RF-001/002/007 1.3.1-02, 1.3.3-03
+Interações e condições
+Ação Comportamento esperado
+Adicionar recurso Draft com vínculo válido; sem mutar reservas existentes.
+Editar disponibilidade Validação de zona, intervalo e bloqueios.
+Publicar Versão esperada; conflito com reservas exige revisão.
+Estados e erros
+Sem recursos, serviço inativo, bloqueio conflitante, publicação obsoleta.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Recursos e disponibilidades
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+Adicionar recurso Filtro: todos ▾
+Recurso Serviço Disponibilidade Estado
+Recurso 01 Consulta 08:00–17:00 Ativo
+Recurso 02 Retorno 13:00–18:00 Ativo
+Recurso 03 Consulta Bloqueio Inativo
+Selecionar registro para ver detalhes e ações autorizadas.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 13 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 13 EDIÇÃO TEMÁTICA  /  057
+Configuração e seleção de recursos
+Cada recurso mantém seus serviços habilitados, horários, bloqueios e disponibilidade. A organização pode
+definir parâmetros gerais; precedência e herança de políticas permanecem em revisão com o CORE. A
+consulta pode considerar um profissional preferido ou buscar recursos elegíveis ao serviço; a reserva exige
+seleção e revalidação de um único recurso. Rodízio, balanceamento automático e reservas de múltiplos
+recursos simultâneos não são incluídos por este esclarecimento.
+<PARSED TEXT FOR PAGE: 58 / 157>
+04 / DESIGN · VIEW-FO-06-006
+Wizard de configuração
+WIZ-FO-06-001: contexto, recursos, disponibilidade, políticas e revisão.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Gestor RF-001/007/010/017 1.3.5-03, 1.5.4-02, 1.6.4-02
+Interações e condições
+Ação Comportamento esperado
+Anterior / Próximo Draft e validação por etapa; navegação não publica.
+Salvar rascunho Preservar escolhas e versão-base; sem envio externo.
+Publicar configuração Revisar confirmação, tolerância, aviso e modo de encaixe; autoridade no
+backend.
+Estados e erros
+Validação, versão desatualizada, política contraditória; defaults temporais não aprovados.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Wizard de configuração
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+1 Contexto › 2 Recursos › 3 Disponibilidade › 4 Políticas › 5 Revisão
+Pré-confirmação Dia do atendimento · 10:00 (exemplo)
+Tolerância 10 min (exemplo, configurar)
+Encaixe condicional Desabilitado por padrão proposto
+Modo de liberação Manual / automático conforme política
+Anterior Salvar rascunho Revisar
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 14 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 14 EDIÇÃO TEMÁTICA  /  058
+<PARSED TEXT FOR PAGE: 59 / 157>
+04 / DESIGN · VIEW-FO-06-007
+Controle de pré-confirmações
+Fila de pedidos por revisão e status de entrega; filtros e histórico.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Operador / gestor RF-010/011/012/015 1.5.2-02, 1.5.4-02
+Interações e condições
+Ação Comportamento esperado
+Consultar resultado Distinguir envio, resposta, expiração e UNKNOWN.
+Reconciliar envio Mesma tentativa lógica; não reenviar cegamente.
+Tratar resposta Identidade/vínculo atuais; recusa ou pedido de alteração segue jornada
+própria.
+Estados e erros
+Falha de entrega, resposta antiga, duplicação; silêncio não cancela nem marca presença.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Controle de pré-confirmações
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+Reconciliar Filtro: todos ▾
+Reserva Envio Intenção Revisão
+15h00 · C-01 Entregue Pendente 3
+15h30 · C-02 Entregue Confirmada 1
+16h00 · C-03 UNKNOWN Não solicitada 2
+Selecionar registro para ver detalhes e ações autorizadas.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 15 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 15 EDIÇÃO TEMÁTICA  /  059
+<PARSED TEXT FOR PAGE: 60 / 157>
+04 / DESIGN · VIEW-FO-06-008
+Check-in e comparecimento
+Registro de chegada e classificação; evidência independente da pré-confirmação.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Operador / gestor
+autorizado
+RF-013/014/016 1.5.3-02, 1.5.4-02
+Interações e condições
+Ação Comportamento esperado
+Registrar chegada CTR-008; instante e ator; duplicata recupera efeito.
+Classificar ausência CTR-009 após janela/política; não por falta de resposta.
+Corrigir classificação Motivo obrigatório, autoridade e trilha; não apagar registro original.
+Estados e erros
+Corrida com liberação, revisão obsoleta, janela aberta; atendimento original não reocupa após liberação.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Check-in e comparecimento
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+Registrar chegada Filtro: todos ▾
+Reserva Intenção Chegada Estado
+15h00 · C-01 Confirmada 14:57 Presente
+15h30 · C-02 Pendente — Aguardando
+14h00 · C-03 Confirmada — Ausente
+Selecionar registro para ver detalhes e ações autorizadas.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 16 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 16 EDIÇÃO TEMÁTICA  /  060
+<PARSED TEXT FOR PAGE: 61 / 157>
+04 / DESIGN · VIEW-FO-06-009
+Fila de espera e encaixes
+Fila, janela residual, candidato compatível, oferta e aceite.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Operador / gestor RF-017/018/019/020/021/0
+22
+1.6.2-02, 1.6.3-03, 1.6.4-02
+Interações e condições
+Ação Comportamento esperado
+Proteger / liberar horário Proteger: ação autorizada; liberar: CTR-013, após limite, sem check-in e
+com aviso e política válidos.
+Emitir oferta CTR-016 candidato; validade e janela; oferta não é reserva.
+Aceitar encaixe CTR-017; revalidar e criar por Booking/CTR-002; só um commit compatível.
+Estados e erros
+Sem candidato, oferta expirada, resposta tardia, dois aceites, UNKNOWN. Janela total deve caber antes do
+compromisso seguinte; não prometer ausência de atraso operacional.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Fila de espera e encaixes
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+Emitir oferta Filtro: todos ▾
+Interessado Duração total Janela Elegibilidade
+Cliente F 15 min 15:10–15:30 Compatível
+Cliente G 30 min 15:10–15:30 Não cabe
+Cliente H 20 min 15:10–15:30 Compatível
+Selecionar registro para ver detalhes e ações autorizadas.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 17 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 17 EDIÇÃO TEMÁTICA  /  061
+<PARSED TEXT FOR PAGE: 62 / 157>
+04 / DESIGN · VIEW-FO-06-010
+Indicadores de ocupação
+Métricas calculadas sobre dados e filtros autorizados, sem receita presumida.
+Wireframe de referência, dados fictícios. Rótulos e disposição candidatos; não é tela implementada.
+Atores Referências Tasks existentes
+Gestor RF-016/023 1.6.4-03, 1.6.4-04
+Interações e condições
+Ação Comportamento esperado
+Filtrar período / recurso Denominadores e zona explícitos; sem dados de outro tenant.
+Consultar composição Cancelados, não classificados, liberados, encaixes e concluídos separados.
+Revisar janela Ocupação recuperada limitada ao intervalo efetivamente aproveitado.
+Estados e erros
+N/A em denominador zero, dados insuficientes ou erro; não confundir oferta com reserva aceita.
+Aceite visual: teclado e foco, contraste, mensagens compreensíveis, contexto autorizado; ações de escrita exigem
+revisão/validação no backend. Preservar identificadores já existentes e reconciliar estes VIEW candidatos em F00.
+SYNDES / FRONT OFFICE Empresa A · Operador
+Visão geral
+Agenda
+Reservas
+Recursos
+Configuração
+Confirmações
+Comparecimento
+Fila de espera
+Indicadores
+Indicadores de ocupação
+Workspace exemplo / 01 dez 2026 / dados sintéticos
+Reservas
+12
+Confirmadas
+8
+Comparecimento
+N/A
+Encaixes
+2
+Resumo do período
+Elegíveis
+Confirmadas
+Não classificadas
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 18 / 27
+04 / DESIGN SYNDES  /  FO‐06
+Complementos v0.1 • p. 18 EDIÇÃO TEMÁTICA  /  062
+<PARSED TEXT FOR PAGE: 63 / 157>
+Etapa Validação de saída
+3 — Disponibilidade Horários, zona temporal e bloqueios coerentes
+4 — Políticas Restrições dentro das opções suportadas
+5 — Revisão Exibir mudanças, conflitos e consequências
+6 — Publicação Revalidar versão-base e autorização; publicar atomicamente
+O Wizard é registrado no mecanismo compartilhado. As validações de domínio pertencem ao FO-06; o
+frontend não é fonte de autoridade. Rascunhos não alteram a agenda ativa. A configuração avançada de
+integração externa e de lembretes pode ter Wizards próprios em releases posteriores.
+Condição de revisão: protótipo de navegação, estados vazios, erros, permissões e passos de configuração
+avaliados por operador/gestor.
+Glossário local: Shell = estrutura comum de aplicações; Wizard = configuração orientada em etapas; Data
+Grid = tabela operacional interativa.
+Wireframe de referência — Agenda e nova reserva
+Wireframe estático ilustrativo, não tela homologada. A vista do consumidor pode ocorrer via canal autorizado, sem portal
+público.
+Componente / estado Comportamento
+BTN-004 / sem horário Desabilitado; texto “Selecione um horário”
+BTN-004 / horário escolhido Habilitado; texto “Agendar horário”
+Confirmação em progresso Loading; impedir duplicação de comando; preservar chave
+UNKNOWN Mostrar resultado desconhecido; ação de recuperação
+Conflito Exibir alternativa; reconsultar horários
+Foco/hover/blur Feedback visual; não cria etapa confirmada
+Os IDs do demonstrador e as classes do futuro design system devem ser vinculados à especificação de UI.
+Operação por teclado, foco visível, rótulos e feedback acessível são critérios de aceite; não foram
+homologados.
+SYNDES / Front Office / Agenda
+Agenda
+Reservas
+Recursos
+Configuração
+Semana • recurso selecionado
+Reserva
+Nova reserva
+Consumidor
+Serviço
+Recurso
+Horário
+Confirmar reserva
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 18 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 18 / 42
+04 / DESIGN SYNDES  /  FO‐06
+Engenharia v0.4 • p. 18 EDIÇÃO TEMÁTICA  /  063
+<PARSED TEXT FOR PAGE: 64 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B10
+Aplicações e configuração
+O Wizard WIZ-FO-06-001 é ampliado na etapa Políticas, sem novo método de elicitação nem novo portal
+público. A Agenda e o Detalhe da reserva passam a apresentar estados independentes.
+SYNDES / Agenda / Detalhe da reserva
+15h00 | Serviço Exemplo
+Reserva
+Confirmada
+Pré-confirmação
+Pendente
+Comparecimento
+Aguardando
+Próximo pedido: hoje, 10h00 · Entrega: pendente Registrar chegada
+Campo / interação Regra de interface e validação
+Ativar pré-confirmação Exigir canal disponível e autorizado antes de publicar; preview em draft não
+envia.
+Dia anterior / mesmo dia /
+antecedência
+Permitir regras locais e relativas; validar zona, janelas e horários proibidos.
+Somente pendentes Padrão proposto para reforço no mesmo dia; não enviar nova solicitação a
+quem confirmou.
+Janela de resposta / tolerância Configuração separada; não usar ausência de resposta como ausência física.
+BTN-FO-06-005 · Registrar chegada Exibir se autoridade e estado permitem; loading; confirmação ou erro;
+backend revalida.
+Correção de presença Ação explícita, motivo obrigatório e histórico; não apagar evidência original.
+Mensagem ilustrativa: “Olá, bom dia! Seu agendamento está marcado para hoje, às 15h. Você poderá
+comparecer?” Opções: Confirmar presença · Reagendar · Cancelar. A UI deve indicar que se trata de
+intenção, não de chegada; evitar detalhes sensíveis. O canal e formato de botões dependem do contrato
+FO-01.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 33 / 42
+04 / DESIGN SYNDES  /  FO‐06
+Engenharia v0.4 • p. 33 EDIÇÃO TEMÁTICA  /  064
+<PARSED TEXT FOR PAGE: 66 / 157>
+SYNDES / PROJECT ENGINEERING PDC-FO-06-001
+FO-06
+Plano diretor de
+construção
+Central de Agendamento • primeiro bloco funcional da Syndes
+Objetivo do projeto. Construir do zero o primeiro bloco funcional, usando apenas a fundação necessária para que
+suas operações reais possam ser demonstradas, testadas e homologadas. Evoluir a Syndes por composição de
+blocos, sem antecipar toda a plataforma.
+09
+módulos lógicos
+07
+fases até aceite isolado
+16
+semanas de referência
+Controle do documento
+Elemento Definição
+Referência técnica FO-06 — Especificação de Engenharia v0.4.0, 56 páginas. V00-STD-001 / 002 e Stage Assembly
+v0.6 preservados.
+Ponto de partida Código e fundação construtiva considerados inexistentes. Repositório documental e
+especificação são referências; não pressupor reaproveitamento de runtime legado.
+Entrega principal FO-06 homologado isoladamente, em laboratório reproduzível via GitHub Actions. Integração
+definitiva é etapa posterior sem data.
+Autoridade Proprietário do produto: aprovação de recorte, orçamento, mudanças e gates. Liderança técnica:
+construção, evidência e previsão; papéis a designar.
+Cronograma Cenário de 16 semanas sequenciais + reserva gerencial indicativa de 2 semanas. Não é estimativa
+validada ou compromisso.
+Limite desta edição: planejamento por fases e entregáveis. Não há tarefas, subtarefas, sprints, estimativas por pessoa,
+workflow instalado ou implantação executada. A data zero e a capacidade serão aprovadas em F00.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0  |  01.12.2026  |  Revisão de construção por contratos
+01 / 13
+REVISÃO v0.2 — Acrescenta a regra contract‐first, gates de substituição incremental e ficha de acompanhamento (pp.
+11–13). O cenário de 16 + 2 semanas e o recorte permanecem referenciais.
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 1 EDIÇÃO TEMÁTICA  /  066
+<PARSED TEXT FOR PAGE: 67 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+01 / TERMO DE ABERTURA
+Escopo e fronteiras
+A fundação cresce a partir das necessidades do bloco, não a partir de uma lista de tecnologias.
+SYNDES · FRONT OFFICE
+FO-06 — primeiro bloco a construir; demais setores fora do recorte
+FO-06 / implementação real
+01 · Resource 02 · Availability 03 · Booking
+04 · Policy 05 · Configuration 06 · Reminder
+07 · Confirmation 08 · Attendance 09 · Waitlist
+CORE mínimo / portas transversais
+Contexto, identidade/autoridade, clock, IDs, erros, UoW/repositórios, eventos/outbox e correlação. Implementar apenas o
+necessário e manter interfaces estáveis.
+ADAPTADORES DE LABORATÓRIO
+IAM/Core, CRM FO-02, Catálogo FO-05, Comunicação FO-01 e consumidores FO-03/04/10 simulados. Persistência em
+memória; PostgreSQL efêmero na fase própria.
+Incluído e excluído do primeiro projeto
+Incluído até G06 Fora do recorte de aceite isolado
+Nove módulos FO-06; agenda, reserva, wizard, confirmação,
+check-in, ausência, encaixes e indicadores locais.
+IAM completo, gestão de usuários e organizações,
+CRM/catálogo reais, WhatsApp/e-mail reais, motor genérico
+e demais blocos.
+Shell mínimo, UI e API reais, contratos e fixtures; CI, perfis de
+teste e evidências.
+Multi-recurso, pagamentos, capacidade coletiva, recorrência,
+portal público e agenda externa autoritativa.
+Infra efêmera de engenharia; persistência física candidata
+testada no CI.
+Produção, dados de clientes, comercialização, provedor
+definitivo ou homologação integrada.
+Condição de arquitetura: domínio e casos de uso não conhecem se o adapter é fake ou real. Nenhum login falso ou seletor de
+tenant disponível no perfil de produção.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+02 / 13
+Regra transversal: contratos de blocos e módulos são especificados antes do consumo. Simuladores reproduzem a
+semântica observável. Provedor real homologado substitui o adapter quando disponível; não esperar F07. Ver pp. 11–13.
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 2 EDIÇÃO TEMÁTICA  /  067
+<PARSED TEXT FOR PAGE: 68 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+02 / ROTEIRO DE ENTREGA
+Fases de construção I
+Macroentregas até a primeira fundação e a agenda funcional. Cada fase termina com decisão explícita de aceite.
+F00 | Enquadramento e baseline S01 · 1 sem.
+Entrada: — Saída: G00
+Entregável: Recorte e critérios aprovados para construir
+Recorte: Escopo v0.4 reconciliado, QST bloqueantes identificadas, capacidade e janela de referência aprovadas.
+Sem reabrir V00.
+Condições: B01–B05, B12; decisão SQLite/PostgreSQL; aprovações e versão de trabalho.
+Evidência de saída: Ata de aceite de escopo, referência à especificação e decisão de início.
+F01 | Fundação mínima e laboratório S02–03 · 2 sem.
+Entrada: G00 Saída: G01
+Entregável: Base executável com CI
+Recorte: Shell de laboratório, API e composition root; contexto, autoridade, dados de referência e clock simulados;
+testes oficiais no CI.
+Condições: Portas essenciais e adaptadores fake; UI/HTTP inicial de prova; isolamento do perfil lab.
+Evidência de saída: Runner constrói e executa teste vertical simples; fixtures A/B e negação; evidência por SHA.
+F02 | Agenda e reserva essencial S04–06 · 3 sem.
+Entrada: G01 Saída: G02
+Entregável: Primeiro incremento vertical funcional
+Recorte: Resource, Availability, Booking, Policy e Configuration (MOD-01–05); consulta, reserva, cancelamento,
+reagendamento, histórico e wizard essencial.
+Condições: Regras de duração, intervalos, escopo, revisão e concorrência; dependências FO-02/05 simuladas.
+Evidência de saída: Jornadas principais e alternativas em UI/API real; TST de base aplicáveis em L1–L3, sem falsa
+garantia SQL.
+F03 | Persistência de engenharia S07–08 · 2 sem.
+Entrada: G02 Saída: G03
+Entregável: Adapter PostgreSQL verificável no CI
+Recorte: Perfil em memória preservado; schema, migrações e adapter PostgreSQL efêmero, UoW/constraints,
+idempotência e outbox. Não é banco produtivo.
+Condições: Decisão de ORM e modelo físico; suíte de contrato reutilizada; SQLite apenas se substituição aprovada.
+Evidência de saída: Testes com PostgreSQL real comprovam corrida, rollback, replay e reinício aplicáveis;
+integração IAM ainda pendente.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+03 / 13
+G01–G03: incluir suíte contratual comum e evidência de equivalência de cada substituição. O repositório em memória
+permanece como fake; PostgreSQL efêmero exige testes físicos próprios. Aplicar a regra transversal (p. 12).
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 3 EDIÇÃO TEMÁTICA  /  068
+<PARSED TEXT FOR PAGE: 69 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+03 / ROTEIRO DE ENTREGA
+Fases de construção II
+Extensões funcionais, regressão e aceite; o cronograma termina no G06, não na produção.
+F04 | Confirmação e comparecimento S09–11 · 3 sem.
+Entrada: G03 Saída: G04
+Entregável: Ciclo de presença verificável
+Recorte: Reminder, Confirmation e Attendance (MOD-06–08); política de envio, respostas, expiração, check-in,
+ausência, correções.
+Condições: Regras de tempo configuráveis; canal e callback fake; evoluir persistência e histórico nos dois perfis.
+Evidência de saída: TST-013–022 aplicáveis; relógio controlado, falhas, revisão antiga, ausência não inferida de
+silêncio.
+F05 | Ocupação e encaixes S12–14 · 3 sem.
+Entrada: G04 Saída: G05
+Entregável: Agenda otimizada sem sobreposição
+Recorte: Waitlist & Slot Optimization (MOD-09) integrado a MOD-03/04/05/06/07/08; política, tolerância, fila,
+seleção e ofertas.
+Condições: Sem liberar antes do limite; proteger check-in/confirmado; janela residual com duração e buffers;
+oferta não reserva.
+Evidência de saída: TST-023–036 aplicáveis; concorrência de aceites, chegada versus liberação, recuperação e
+autorização.
+F06 | Homologação isolada e entrega S15–16 · 2 sem.
+Entrada: G05 Saída: G06
+Entregável: FO-06 homologado isoladamente
+Recorte: Nove módulos integrados, UI/API real, adapters externos simulados, perfis de persistência verificados;
+documentação rastreável e artefato versionado.
+Condições: Regressão, critérios aplicáveis B12, cenários negativos, relatório de divergências, riscos e lacunas de
+integração.
+Evidência de saída: L0–L3 aplicáveis aprovados, L4-dados previsto em F03 reexecutado; zero bloqueante; aceite
+formal por SHA/versão.
+F07 — Integração definitiva (não calendarizada)
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+04 / 13
+F07 consolida as integrações restantes, não concentra todas as substituições. As trocas podem ocorrer em F01–F06 sempre
+que o provedor real estiver disponível e homologado pela suíte contratual comum, integração e regressão. G07 exige L4
+completo e L5 aplicáveis, segurança, recuperação e isolamento reais; perfil de produção sem fakes. Produção exige decisão
+própria.
+G04–G06: manter os contratos versionados e registrar quais adapters são simulados, quais já são reais e as evidências de
+substituição. A falta de provedor externo não impede aceite isolado, mas impede afirmar integração completa.
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 4 EDIÇÃO TEMÁTICA  /  069
+<PARSED TEXT FOR PAGE: 70 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+04 / PLANEJAMENTO DE PRAZO
+Cronograma macro referencial
+Semanas relativas à data zero aprovada em F00. Durações ilustrativas; não derivadas de estimativas de tarefas.
+Hipótese de sequência: fases em término-início, com capacidade concentrada em um bloco. Agentes podem
+apoiar a execução, mas não são considerados recursos independentes garantidos. A capacidade líquida semanal,
+calendário, restrições e custo serão validados em F00 e recalibrados em G01.
+Fase / marco 01
+S
+02
+S
+03
+S
+04
+S
+05
+S
+06
+S
+07
+S
+08
+S
+09
+S
+10
+S
+11
+S
+12
+S
+13
+S
+14
+S
+15
+S
+16
+S
+17
+R
+18
+R
+F00 Enquadramento
+F01 Fundação mínima
+F02 Agenda essencial
+F03 Persistência
+F04 Confirmação
+F05 Encaixes
+F06 Homologação
+Reserva gerencial
+Legenda: S = semana referencial; R = reserva indicativa; losango = decisão de gate no fim da fase. F07 não possui barra nem data,
+pois depende de blocos futuros.
+Sequência de dependências
+F00
+G00
+F01
+G01
+F02
+G02
+F03
+G03
+F04
+G04
+F05
+G05
+F06
+G06
+Caminho crítico preliminar: F00 → F01 → F02 → F03 → F04 → F05 → F06 (16 semanas no cenário). Não há
+folga entre fases nesse desenho sequencial. Recalcular caminho crítico e dependências após o detalhamento e a
+capacidade real; não confundir reserva gerencial com folga.
+Reserva: 2 semanas indicativas para incerteza (até S18, se autorizadas). Não é contingência calculada por análise
+probabilística. Uso requer justificativa, nova previsão e decisão. Se a previsão mudar, preservar a baseline aprovada e
+registrar revisão.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+05 / 13
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 5 EDIÇÃO TEMÁTICA  /  070
+<PARSED TEXT FOR PAGE: 71 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+05 / GESTÃO DA QUALIDADE
+Qualidade e critérios de aceite
+Aceitar apenas a garantia que cada ambiente efetivamente consegue comprovar. A homologação é baseada em evidências do CI,
+não em demonstração visual isolada.
+Nível O que comprova Aplicação / gate
+L0 · documentação Schemas, referências, critérios e requisitos da versão de
+trabalho.
+Todos os gates; revisão humana
+necessária.
+L1 · unidade Regras, decisões, invariantes, relógio e funções puras. F02–F06; módulos afetados.
+L2 · componente Casos de uso e composição com fakes de semântica
+realista; erros e concorrência controlada.
+F01–F06; aceitar módulo no seu recorte.
+L3 · API e E2E
+isolados
+API, frontend e jornadas reais em browser; respostas e
+autorização simulada.
+F01–F06; conjunto aplicável para G06.
+L4-dados · parcial Adapter PostgreSQL efêmero real, transações,
+constraints, idempotência, recuperação e migrações.
+F03, estendido em F04/F05 e regressão
+em G06. Não equivale a IAM/CRM reais.
+L4 / L5 · integrado Dependências definitivas, segurança, contratos de
+provedores, staging e qualidade operacional.
+F07; não bloqueia G06 por dependência
+externa inexistente.
+Política de evidência e homologação
+Todos os testes oficiais pelo GitHub Actions: execução efêmera no runner Linux, sem exigir bateria local. Fixtures
+sintéticas; relógio controlado; perfis lab-memory e lab-postgres; navegador real e relatórios por SHA, baseline,
+cenário, adapter e ambiente. Ferramentas candidatas: Vitest/Jest, Supertest, Playwright. O banco PostgreSQL
+pode ser um contêiner de serviço do job.
+36 cenários TST-FO-06-001–036: preservar a matriz da v0.4, implementar e decompor depois. Selecionar os
+aplicáveis por fase e repetir regressão; não alegar PASS em teste não executado. TST-008 (desempenho)
+permanece pendente para ambiente adequado. Evidências de L4/L5 externas ficam explicitamente pendentes.
+Regras de aprovação
+Marco Condição de aprovação
+Módulo isolado Responsabilidades, regras/contratos e testes L1/L2 aplicáveis aprovados; nenhuma
+divergência bloqueante.
+G06 · bloco isolado 9 módulos do recorte integrados; L0–L3 aplicáveis e perfil de dados previsto aprovados; UI
+real, versão e evidências; pendências externas não disfarçadas.
+G07 · bloco integrado L4 completo e L5 aplicáveis aprovados, autorização/contexto reais, restauração,
+concorrência e perfis de teste excluídos da produção.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+06 / 13
+Gate recorrente: contrato → simulador → consumidor real → provedor real → suíte comum → integração/regressão →
+decisão de troca. Aplique aos módulos internos e blocos externos; registre a ficha na p. 13.
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 6 EDIÇÃO TEMÁTICA  /  071
+<PARSED TEXT FOR PAGE: 72 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+06 / CONTROLE FÍSICO E TEMPORAL
+Painel de acompanhamento
+Preencha os campos após cada revisão. Atualize o realizado e a previsão sem sobrescrever a linha de base aprovada.
+Data zero aprovada Horas líquidas / semana Baseline / versão aprovada
+Data de corte da revisão Responsável pela revisão Previsão atual G06 (data/sem.)
+Acompanhamento por fase e marco
+Fase / gate Plano ref. Início real Fim real Fim previsto Situação¹
+F00 / G00
+Enquadramento
+S01
+F01 / G01
+Fundação
+S02–03
+F02 / G02
+Agenda
+S04–06
+F03 / G03
+Persistência
+S07–08
+F04 / G04
+Confirmação
+S09–11
+F05 / G05
+Encaixes
+S12–14
+F06 / G06
+Homologação
+S15–16
+¹ NI = não iniciado; EA = em andamento; B = bloqueado; RV = em revisão; A = aceito. Registrar A apenas após evidência e decisão do gate. F07
+não é medido no cronograma isolado.
+Indicadores independentes na data de corte
+Gates aceitos / 7 Módulos aceitos / 9
+Critérios aprovados / aplicáveis Testes aplicáveis PASS / total
+Regra de medição: gates e módulos são contagens, não percentual de esforço. Para os 72 critérios, excluir somente N/A
+aprovado; para testes, informar PASS, FAIL, SKIP e ainda não executados. Conformidade e integração permanecem
+distintas. Não usar número de commits como progresso.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+07 / 13
+PendenteNI NI NI NI NI NI NI 0 / 7 0 / 9 Não avaliado Não executado
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 7 EDIÇÃO TEMÁTICA  /  072
+<PARSED TEXT FOR PAGE: 73 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+07 / REGISTRO DE ACOMPANHAMENTO
+Relatório periódico de status
+Modelo preenchível para revisão semanal ou de gate. Salve uma cópia por data de corte, vinculada ao SHA e à baseline.
+Período / semana Fase / gate atual Situação geral (V/A/R)
+Commit / execução Actions / baseline
+Entregáveis concluídos e evidências (links / SHA / IDs)
+Desvios de prazo, escopo ou qualidade / impacto no próximo gate
+Riscos, impedimentos e decisões necessárias (responsável e prazo)
+Previsão revisada e foco da próxima fase (não detalhar tarefas aqui)
+Resumo de testes / qualidade
+PASS FAIL SKIP Não exec. Aplicáveis
+Níveis / perfil (L0–L3, L4-dados, L4/L5; memory/postgres)
+Semáforo: V = próxima entrega viável sem bloqueante; A = risco de atraso/qualidade, ação definida; R = gate comprometido ou bloqueante.
+Campo preenchível é manual; não calcula status automaticamente.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+08 / 13
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 8 EDIÇÃO TEMÁTICA  /  073

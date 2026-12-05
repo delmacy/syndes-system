@@ -1,0 +1,990 @@
+# Recuperação textual histórica — páginas 96–118
+
+Fonte: Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, 01/12/2026, 157 páginas. Extração textual automática, não fonte editável original; preservada para reconciliação, sem precedência normativa sobre revisões vigentes. Gráficos, divisórias, estilos e imagens não recuperados; páginas textuais: 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118. Não substituir conteúdo canônico por texto extraído sem revisão.
+
+<PARSED TEXT FOR PAGE: 96 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.4.1 / F03 → G03 / 3 TASKS
+Modelo físico e migrações
+Grupo 1.4: Persistência de engenharia · Adaptador PostgreSQL efêmero aprovado para o recorte inicial; perfil em memória
+preservado.
+Papel responsável: Dados | Pré-requisitos: G02
+Referências: B07/B11; QST-005
+Escopo do pacote: Esquema PostgreSQL inicial, mapeamento lógico/físico, constraints, índices, isolamento e
+migrações versionadas; ORM decidido.
+Aceite do pacote: Banco efêmero criado do zero, migrações reproduzíveis; integridade referencial e proteção
+de intervalos especificadas e verificadas.
+Task / precedência Entregável / condição de conclusão Aceite
+1.4.1-01 — Decidir mapeamento
+PostgreSQL e ORM
+Dep.: G02
+ADR com ORM/SQL, isolamento, constraints de intervalo,
+transações e versões; sem adapter SQLite descartável salvo
+decisão aprovada.
+[ ]
+NI
+1.4.1-02 — Criar esquema e migrações
+iniciais
+Dep.: 1.4.1-01
+Migrações versionadas para recursos, política, reserva,
+histórico e suportes; FK, índices, revisão e proteção de
+intervalo.
+[ ]
+NI
+1.4.1-03 — Verificar esquema do zero
+Dep.: 1.4.1-02
+PostgreSQL efêmero no Actions cria schema limpo; teste
+positivo/negativo de constraint e isolamento físico aplicável,
+versões registradas.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 18 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 18 EDIÇÃO TEMÁTICA  /  096
+<PARSED TEXT FOR PAGE: 97 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.4.2 / F03 → G03 / 3 TASKS
+Adaptador de repositórios e UoW
+Grupo 1.4: Persistência de engenharia · Adaptador PostgreSQL efêmero aprovado para o recorte inicial; perfil em memória
+preservado.
+Papel responsável: Dados | Pré-requisitos: 1.4.1
+Referências: RF-003–006/008; TST-002/004/005/010
+Escopo do pacote: Portas implementadas com PostgreSQL, revisão, atomicidade e persistência de histórico;
+mesma suíte contratual dos fakes.
+Aceite do pacote: Contrato comum PASS em memória e PostgreSQL; corrida/rollback reais, acesso por
+contexto e durabilidade conforme recorte.
+Task / precedência Entregável / condição de conclusão Aceite
+1.4.2-01 — Implementar repositories
+SQL
+Dep.: 1.4.1-03
+Mapeamentos e consultas autorizadas, identidade e revisão,
+mesma semântica dos contratos em memória.
+[ ]
+NI
+1.4.2-02 — Implementar Unit of Work e
+concorrência
+Dep.: 1.4.2-01
+Transação real, rollback, locks/constraint e histórico;
+conflitos retornam erros contratuais.
+[ ]
+NI
+1.4.2-03 — Executar suíte comum e
+testes SQL
+Dep.: 1.4.2-02
+Fake e SQL conformes; TST-002/004/005/010 aplicáveis
+com sessões independentes; evidência de uma reserva,
+rollback e contexto.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 19 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 19 EDIÇÃO TEMÁTICA  /  097
+<PARSED TEXT FOR PAGE: 98 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.4.3 / F03 → G03 / 3 TASKS
+Registro idempotente e outbox duráveis
+Grupo 1.4: Persistência de engenharia · Adaptador PostgreSQL efêmero aprovado para o recorte inicial; perfil em memória
+preservado.
+Papel responsável: Dados | Pré-requisitos: 1.4.2
+Referências: B08/B11; TST-003/006
+Escopo do pacote: Persistência de operação, fingerprint, recuperação do resultado, eventos e histórico com
+fronteira transacional.
+Aceite do pacote: Replay, timeout pós-commit, falha externa, restart e deduplicação; reserva/registro/evento
+atômicos conforme contrato.
+Task / precedência Entregável / condição de conclusão Aceite
+1.4.3-01 — Persistir registro
+idempotente
+Dep.: 1.4.2-03
+Chave e fingerprint, estado/resultado, replay autorizado e
+conteúdo divergente; política de retenção conforme
+decisão.
+[ ]
+NI
+1.4.3-02 — Persistir outbox e histórico
+atômicos
+Dep.: 1.4.3-01
+Reserva + histórico + registro + outbox no commit local;
+worker posterior com deduplicação e falha externa isolada.
+[ ]
+NI
+1.4.3-03 — Verificar perda de resposta
+e recuperação
+Dep.: 1.4.3-02
+TST-003/006 no PostgreSQL, restart, rollback e timeout
+pós-commit; uma operação lógica, sem promessa
+exactly-once de canal.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 20 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 20 EDIÇÃO TEMÁTICA  /  098
+<PARSED TEXT FOR PAGE: 99 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.4.4 / F03 → G03 / 3 TASKS
+Perfil de dados homologado
+Grupo 1.4: Persistência de engenharia · Adaptador PostgreSQL efêmero aprovado para o recorte inicial; perfil em memória
+preservado.
+Papel responsável: Qualidade | Pré-requisitos: 1.4.1–1.4.3
+Referências: PDC G03; B12; TST-001–007/010/011
+Escopo do pacote: Runner PostgreSQL efêmero, suíte física, integração API e regressão do recorte; ficha de
+substituição e decisão.
+Aceite do pacote: L4-dados aplicável PASS; evidência por SHA e versão de migration; perfil lab-memory
+mantido; não comprova IAM real.
+Task / precedência Entregável / condição de conclusão Aceite
+1.4.4-01 — Configurar perfil
+lab-postgres no CI
+Dep.: 1.4.1-03, 1.4.2-03, 1.4.3-03
+Serviço PostgreSQL efêmero versionado, migrations e
+seeds; perfil lab-memory continua executável.
+[ ]
+NI
+1.4.4-02 — Reexecutar contrato, API e
+regressão
+Dep.: 1.4.4-01
+L4-dados e L1–L3 pertinentes em ambos perfis; resultados,
+migration e SHA separados; nenhuma alegação IAM real.
+[ ]
+NI
+1.4.4-03 — Homologar substituição da
+persistência
+Dep.: 1.4.4-02
+Ficha de troca com equivalência, divergências tratadas,
+limites e aceite; decisão G03 proposta; perfil anterior só no
+laboratório.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 21 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 21 EDIÇÃO TEMÁTICA  /  099
+<PARSED TEXT FOR PAGE: 100 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.5.1 / F04 → G04 / 4 TASKS
+Políticas temporais e Reminder
+Grupo 1.5: Confirmação e comparecimento · MOD-06–08 integrados ao Booking; estado de intenção, entrega e presença
+independentes.
+Papel responsável: Engenharia | Pré-requisitos: G03
+Referências: RF-009–011/015; TST-009/013/014/018/021
+Escopo do pacote: MOD-06: programação, lembrete opcional, dispatch, revalidação da revisão e callback via
+canal fake; config MOD-05 estendida.
+Aceite do pacote: Clock controlado; dia anterior/mesmo dia/antecedência, supressão e falhas/UNKNOWN;
+nenhuma mensagem real.
+Task / precedência Entregável / condição de conclusão Aceite
+1.5.1-01 — Formalizar fronteira
+temporal e dispatch
+Dep.: G03
+Contrato Reminder/Confirmation, janela, clock, revisão,
+callback e erro; política candidata aprovada ou pendência
+bloqueante.
+[ ]
+NI
+1.5.1-02 — Implementar programação e
+revalidação
+Dep.: 1.5.1-01
+Planejamento de lembrete e pré-confirmação, dia
+anterior/mesmo dia/antecedência, revisão obsoleta
+suprimida, clock controlável.
+[ ]
+NI
+1.5.1-03 — Implementar dispatch e
+reconciliação
+Dep.: 1.5.1-02
+Chave lógica, callback, UNKNOWN e retry conforme
+contrato FO-01 simulado; falha não altera reserva, sem
+envio real.
+[ ]
+NI
+1.5.1-04 — Verificar Reminder nos
+perfis
+Dep.: 1.5.1-03
+TST-009/013/014/018/021 pertinentes em memória;
+testes físicos após migrações em 1.5.4.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 22 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 22 EDIÇÃO TEMÁTICA  /  100
+<PARSED TEXT FOR PAGE: 101 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.5.2 / F04 → G04 / 4 TASKS
+Confirmação antecipada
+Grupo 1.5: Confirmação e comparecimento · MOD-06–08 integrados ao Booking; estado de intenção, entrega e presença
+independentes.
+Papel responsável: Engenharia | Pré-requisitos: 1.5.1 (contrato)
+Referências: RF-012/015; TST-015/016/019
+Escopo do pacote: MOD-07: pedido, expiração, resposta, vínculo à revisão e encaminhamento de
+cancelamento/reagendamento.
+Aceite do pacote: Resposta única e autorizada; revisão antiga rejeitada; silêncio não cancela; recusa não
+substitui comando de reserva.
+Task / precedência Entregável / condição de conclusão Aceite
+1.5.2-01 — Formalizar contrato de
+pré-confirmação
+Dep.: 1.5.1-01
+Estado de intenção, vínculo à revisão, expiração e resposta;
+comportamento positivo/negativo e oráculos.
+[ ]
+NI
+1.5.2-02 — Implementar solicitação e
+resposta
+Dep.: 1.5.2-01
+Pedido e resposta autorizada, deduplicação,
+recusa/intenção e silêncio; versão antiga rejeitada e reserva
+não cancelada implicitamente.
+[ ]
+NI
+1.5.2-03 — Integrar Reminder e
+Booking
+Dep.: 1.5.2-02, 1.5.1-03
+Disparos e reprogramação por revisão; intenção de
+cancelar/reagendar delegada ao comando Booking
+autorizado.
+[ ]
+NI
+1.5.2-04 — Verificar Confirmation
+Dep.: 1.5.2-03
+TST-015/016/019, revisão antiga, duplicação, silêncio e
+autoridade; suíte comum e evidências do recorte.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 23 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 23 EDIÇÃO TEMÁTICA  /  101
+<PARSED TEXT FOR PAGE: 102 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.5.3 / F04 → G04 / 4 TASKS
+Check-in e classificação
+Grupo 1.5: Confirmação e comparecimento · MOD-06–08 integrados ao Booking; estado de intenção, entrega e presença
+independentes.
+Papel responsável: Engenharia | Pré-requisitos: G03; 1.5.2 (contrato)
+Referências: RF-013/014/016; TST-017/019/020
+Escopo do pacote: MOD-08: chegada efetiva, presença/ausência, correção auditada, consulta e indicadores
+locais.
+Aceite do pacote: Check-in e pré-confirmação separados; ausência só após política; correção com motivo;
+cancelados excluídos dos indicadores.
+Task / precedência Entregável / condição de conclusão Aceite
+1.5.3-01 — Formalizar contrato de
+comparecimento
+Dep.: G03, 1.5.2-01
+Check-in, ausência, tolerância, correção e indicadores;
+estados separados da pré-confirmação e cancelados
+excluídos.
+[ ]
+NI
+1.5.3-02 — Implementar chegada e
+classificação
+Dep.: 1.5.3-01
+Registro autorizado e idempotente, ausência após janela e
+política, correção com motivo e histórico; concorrência
+controlada.
+[ ]
+NI
+1.5.3-03 — Implementar consultas de
+comparecimento
+Dep.: 1.5.3-02
+Projeção e indicadores com denominador explícito, não
+classificados separados, sem inferir presença da intenção.
+[ ]
+NI
+1.5.3-04 — Verificar Attendance
+Dep.: 1.5.3-03, 1.5.2-04
+TST-017/019/020, chegada/ausência concorrentes e
+correção; comprovar diferença entre intenção e presença.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 24 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 24 EDIÇÃO TEMÁTICA  /  102
+<PARSED TEXT FOR PAGE: 103 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.5.4 / F04 → G04 / 3 TASKS
+Incremento de comparecimento integrado
+Grupo 1.5: Confirmação e comparecimento · MOD-06–08 integrados ao Booking; estado de intenção, entrega e presença
+independentes.
+Papel responsável: Qualidade | Pré-requisitos: 1.5.1–1.5.3
+Referências: B05/B07/B10–B12; G04
+Escopo do pacote: UI/API agenda, wizard e jornadas UC-006–008; migrações/adapters ampliados nos dois
+perfis e regressão.
+Aceite do pacote: TST-009/013–022 aplicáveis em L1–L3 e L4-dados; persistência e corrida verificadas;
+entrega fake explicitada.
+Task / precedência Entregável / condição de conclusão Aceite
+1.5.4-01 — Ampliar persistência e
+adapters
+Dep.: 1.5.1-04, 1.5.2-04, 1.5.3-04
+Migrações aditivas e portas de
+Confirmation/Attendance/dispatch em memória e
+PostgreSQL; constraints, histórico e outbox coerentes.
+[ ]
+NI
+1.5.4-02 — Integrar API, agenda e
+wizard
+Dep.: 1.5.4-01
+UC-006–008 com política configurável, estado de
+entrega/intenção/presença, check-in, correção e falha
+legível; ações autorizadas.
+[ ]
+NI
+1.5.4-03 — Homologar incremento de
+comparecimento
+Dep.: 1.5.4-02
+TST-009/013–022 aplicáveis, L1–L3 e L4-dados,
+concorrência/replay e acessibilidade; regressão e decisão
+G04 proposta.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 25 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 25 EDIÇÃO TEMÁTICA  /  103
+<PARSED TEXT FOR PAGE: 104 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.6.1 / F05 → G05 / 3 TASKS
+Política de encaixe e liberação
+Grupo 1.6: Ocupação e encaixes · MOD-09 integrado; liberar e preencher janelas sem sobreposição, com proteção da
+reserva original.
+Papel responsável: Engenharia | Pré-requisitos: G04
+Referências: RF-017–019; TST-023–025/034
+Escopo do pacote: MOD-09 + Booking/Policy/Attendance: elegibilidade por política/aviso, tolerância e
+liberação manual ou automática auditada.
+Aceite do pacote: Antes do limite nunca libera; confirmação/check-in protege; corrida liberação/chegada
+coerente; silêncio não é falta automática.
+Task / precedência Entregável / condição de conclusão Aceite
+1.6.1-01 — Formalizar liberação e
+política de encaixe
+Dep.: G04
+Contratos, avisos, condição, prazo, proteção, tolerância e
+autoridade; dez minutos é exemplo, não regra fixa.
+[ ]
+NI
+1.6.1-02 — Implementar elegibilidade e
+liberação
+Dep.: 1.6.1-01
+Sujeito a encaixe não é cancelado; liberação após limite com
+ausência e revalidação, manual/automática conforme
+política; histórico e outbox.
+[ ]
+NI
+1.6.1-03 — Verificar proteção e corrida
+de chegada
+Dep.: 1.6.1-02
+TST-023–025/034 pertinentes; antes do limite nega,
+chegada válida protege, autorização atual; persistência física
+integrada em 1.6.4.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 26 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 26 EDIÇÃO TEMÁTICA  /  104
+<PARSED TEXT FOR PAGE: 105 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.6.2 / F05 → G05 / 3 TASKS
+Fila e seleção compatível
+Grupo 1.6: Ocupação e encaixes · MOD-09 integrado; liberar e preencher janelas sem sobreposição, com proteção da
+reserva original.
+Papel responsável: Engenharia | Pré-requisitos: 1.6.1 (contrato)
+Referências: RF-020/021; TST-026–028
+Escopo do pacote: MOD-09: entrada/retirada/expiração, janela residual, duração total e buffers, prioridade e
+desempate.
+Aceite do pacote: Candidato autorizado e ativo; serviço cabe integralmente; prioridade determinística e
+bloqueios reavaliados.
+Task / precedência Entregável / condição de conclusão Aceite
+1.6.2-01 — Formalizar fila e seleção de
+candidatos
+Dep.: 1.6.1-01
+Entrada, retirada, expiração, prioridade, empate, duração
+total e buffers; oferta não garante reserva.
+[ ]
+NI
+1.6.2-02 — Implementar fila e
+elegibilidade
+Dep.: 1.6.2-01
+Interesse ativo por contexto; compatibilidade de serviço,
+recurso e janela residual; ordenação determinística.
+[ ]
+NI
+1.6.2-03 — Verificar seleção e
+bloqueios
+Dep.: 1.6.2-02, 1.6.1-03
+TST-026–028; janela 15h10–15h30, candidatos
+compatíveis, bloqueio novo e tenant errado; não gerar
+atraso subsequente.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 27 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 27 EDIÇÃO TEMÁTICA  /  105
+<PARSED TEXT FOR PAGE: 106 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.6.3 / F05 → G05 / 4 TASKS
+Oferta e reserva substituta
+Grupo 1.6: Ocupação e encaixes · MOD-09 integrado; liberar e preencher janelas sem sobreposição, com proteção da
+reserva original.
+Papel responsável: Engenharia | Pré-requisitos: 1.6.1, 1.6.2
+Referências: RF-022; TST-029–034
+Escopo do pacote: MOD-09 + Booking: oferta, prazo, aceite/recusa, replay, revalidação da janela e reserva
+atômica via contrato.
+Aceite do pacote: Oferta não reserva; concorrência com outros aceites/reservas gera no máximo uma nova
+reserva; original não reocupa.
+Task / precedência Entregável / condição de conclusão Aceite
+1.6.3-01 — Formalizar contrato de
+oferta e aceite
+Dep.: 1.6.1-03, 1.6.2-03
+Prazo, estado, revisão, replay, recusa e compatibilidade; sem
+pré-reserva implícita.
+[ ]
+NI
+1.6.3-02 — Implementar emissão e ciclo
+de ofertas
+Dep.: 1.6.3-01
+Oferta enviada por porta fake, expiração, retirada e
+deduplicação; nenhum bloqueio de intervalo só por emissão.
+[ ]
+NI
+1.6.3-03 — Implementar aceite e
+reserva substituta
+Dep.: 1.6.3-02
+Revalidar janela e Booking na mesma UoW aplicável, um
+aceite vencedor, histórico e outbox; chegada tardia não
+reocupa.
+[ ]
+NI
+1.6.3-04 — Verificar ofertas e
+concorrência
+Dep.: 1.6.3-03
+TST-029–034 aplicáveis, timeout, aceites concorrentes,
+reserva comum e resposta velha; garantia física na
+integração.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 28 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 28 EDIÇÃO TEMÁTICA  /  106
+<PARSED TEXT FOR PAGE: 107 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.6.4 / F05 → G05 / 4 TASKS
+Ocupação integrada e indicadores
+Grupo 1.6: Ocupação e encaixes · MOD-09 integrado; liberar e preencher janelas sem sobreposição, com proteção da
+reserva original.
+Papel responsável: Qualidade | Pré-requisitos: 1.6.1–1.6.3
+Referências: RF-023; B05/B07/B10–B12; G05
+Escopo do pacote: Agenda/wizard/fila/oferta UI/API, indicadores RF-023, migrações e adapters ampliados,
+regressão em ambos perfis.
+Aceite do pacote: TST-023–036 aplicáveis; ocupação recuperada sem dupla contagem, histórico preservado;
+UX e concorrência reais de dados.
+Task / precedência Entregável / condição de conclusão Aceite
+1.6.4-01 — Ampliar persistência de
+otimização
+Dep.: 1.6.1-03, 1.6.2-03, 1.6.3-04
+Migrações, repos/constraints para fila, ofertas, políticas e
+liberação; memória e PostgreSQL usam contratos comuns.
+[ ]
+NI
+1.6.4-02 — Integrar agenda, fila e oferta
+na UI/API
+Dep.: 1.6.4-01
+UC-009–011, configuração de política, estado sujeito a
+encaixe, lista e aceite; erro, UNKNOWN e intervenção
+auditada.
+[ ]
+NI
+1.6.4-03 — Implementar indicadores de
+ocupação
+Dep.: 1.6.4-01, 1.6.4-02
+RF-023 com encaixes reservados/concluídos distintos,
+janela recuperada sem dupla contagem, denominador e
+filtros definidos.
+[ ]
+NI
+1.6.4-04 — Homologar incremento de
+ocupação
+Dep.: 1.6.4-03
+TST-023–036 aplicáveis em L1–L3/L4-dados; corrida SQL,
+UX e regressão do bloco, decisão G05 proposta.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 29 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 29 EDIÇÃO TEMÁTICA  /  107
+<PARSED TEXT FOR PAGE: 108 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.7.1 / F06 → G06 / 3 TASKS
+Pacote de conformidade técnica
+Grupo 1.7: Homologação isolada e entrega · 9 módulos reais; aceite isolado formal, sem confundir com implantação
+comercial ou G07.
+Papel responsável: Qualidade | Pré-requisitos: G05
+Referências: B12; L0; V00-STD-001/002
+Escopo do pacote: Matriz RF/contrato/módulo/teste/SHA, revisão dos critérios documentais aplicáveis,
+divergências e dependências simuladas/reais.
+Aceite do pacote: Todos os RF-001–023 alocados; TST-001–036 com resultado ou pendência justificada; zero
+bloqueante de G06.
+Task / precedência Entregável / condição de conclusão Aceite
+1.7.1-01 — Consolidar matriz de
+conformidade
+Dep.: G05
+RF-001–023, contratos, módulos, TST-001–036, evidência
+e SHA reconciliados; nenhuma evidência presumida.
+[ ]
+NI
+1.7.1-02 — Revisar dependências e
+divergências
+Dep.: 1.7.1-01
+Inventário real/fake por perfil, versões e trocas; 72 critérios
+aplicáveis revisados, pendências externas e riscos com
+disposição.
+[ ]
+NI
+1.7.1-03 — Validar prontidão para
+regressão
+Dep.: 1.7.1-02
+Zero bloqueante de G06 no escopo, oráculos e perfis
+aprovados; TST-008/L4/L5 externos com justificativa, não
+PASS.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 30 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 30 EDIÇÃO TEMÁTICA  /  108
+<PARSED TEXT FOR PAGE: 109 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.7.2 / F06 → G06 / 3 TASKS
+Regressão do bloco completo
+Grupo 1.7: Homologação isolada e entrega · 9 módulos reais; aceite isolado formal, sem confundir com implantação
+comercial ou G07.
+Papel responsável: Qualidade | Pré-requisitos: 1.7.1; G05
+Referências: PDC G06; TST-001–036
+Escopo do pacote: Execução oficial GitHub Actions L0–L3 e L4-dados aplicáveis; nove módulos, UI/API, perfis
+e cenários de falha.
+Aceite do pacote: Relatório por SHA, perfil e ambiente; testes requeridos PASS; TST-008 e L4/L5 externos
+pendentes explicitamente quando não aplicáveis ao aceite isolado.
+Task / precedência Entregável / condição de conclusão Aceite
+1.7.2-01 — Executar regressão oficial
+completa
+Dep.: 1.7.1-03
+Actions L0–L3 e L4-dados aplicáveis, nove módulos, API/UI
+real, dois perfis, falhas e segurança do laboratório.
+[ ]
+NI
+1.7.2-02 — Tratar falhas e reexecutar
+verificações
+Dep.: 1.7.2-01
+Divergências corrigidas no pacote proprietário; reexecução
+no SHA candidato, sem relaxar critérios; se não houver
+falhas registrar N/A.
+[ ]
+NI
+1.7.2-03 — Consolidar resultado da
+homologação
+Dep.: 1.7.2-02
+Relatórios, logs/traces relevantes, PASS/FAIL/SKIP
+justificado por teste/perfil; nenhum teste obrigatório falho
+ou omitido.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 31 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 31 EDIÇÃO TEMÁTICA  /  109
+<PARSED TEXT FOR PAGE: 110 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.7.3 / F06 → G06 / 3 TASKS
+Artefato reproduzível de entrega
+Grupo 1.7: Homologação isolada e entrega · 9 módulos reais; aceite isolado formal, sem confundir com implantação
+comercial ou G07.
+Papel responsável: DevOps | Pré-requisitos: 1.7.2
+Referências: B11/B12; PDC G06
+Escopo do pacote: Código/versão, build verificável, configuração lab, seeds e instruções de reprodução,
+inventário de contratos e adapters.
+Aceite do pacote: Artefato vinculado a SHA homologado; reprodução em runner; nenhuma configuração fake
+no perfil real; sem deploy produtivo.
+Task / precedência Entregável / condição de conclusão Aceite
+1.7.3-01 — Gerar artefato versionado
+Dep.: 1.7.2-03
+Build reproduzível vinculado ao SHA homologado,
+dependências fixadas e inventário de contratos/adapters;
+sem deploy comercial.
+[ ]
+NI
+1.7.3-02 — Documentar reprodução do
+laboratório
+Dep.: 1.7.3-01
+Instruções, seed, perfis e ambiente efêmero; nenhum
+segredo nem fake carregável no perfil real.
+[ ]
+NI
+1.7.3-03 — Verificar artefato em runner
+limpo
+Dep.: 1.7.3-02
+Execução a partir do artefato e configuração documentada
+reproduz smoke; versão, checksum/identificador e
+evidência registrada.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 32 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 32 EDIÇÃO TEMÁTICA  /  110
+<PARSED TEXT FOR PAGE: 111 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.7.4 / F06 → G06 / 2 TASKS
+Registro de aceite e transição
+Grupo 1.7: Homologação isolada e entrega · 9 módulos reais; aceite isolado formal, sem confundir com implantação
+comercial ou G07.
+Papel responsável: Produto | Pré-requisitos: 1.7.1–1.7.3; 1.1.3 (fechamento)
+Referências: B12; G06; PDC p.13
+Escopo do pacote: Decisão do proprietário, limites, riscos residuais, pendências externas e referência ao plano
+de integração F07; fechamento do controle transversal.
+Aceite do pacote: Aceite isolado assinado/registrado; inventário de trocas e pendências; versão aprovada; não
+declara G07 ou produção.
+Task / precedência Entregável / condição de conclusão Aceite
+1.7.4-01 — Preparar decisão e transição
+Dep.: 1.7.1-03, 1.7.2-03, 1.7.3-03,
+1.1.3-03
+Dossiê G06, limitações de homologação isolada, riscos e
+dependências F07, inventário de substituições; sem afirmar
+produção.
+[ ]
+NI
+1.7.4-02 — Registrar aceite isolado e
+encerrar
+Dep.: 1.7.4-01
+Decisão do proprietário registrada (aprovar/rejeitar),
+versão/data/evidências; controle transversal encerrado
+somente se aceito; rejeição retorna ao pacote responsável.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 33 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 33 EDIÇÃO TEMÁTICA  /  111
+<PARSED TEXT FOR PAGE: 112 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+MARCOS E CONTROLE
+Aceite da construção
+Saídas mínimas por gate. Os predecessores transitivos, critérios do plano diretor e decisão formal continuam
+exigidos.
+Gate Saídas mínimas
+G00 1.1.1-03, 1.1.2-03, 1.1.3-01
+G01 1.2.1-03, 1.2.2-04, 1.2.3-05, 1.2.4-03, 1.2.5-03
+G02 1.3.1-03, 1.3.2-03, 1.3.3-04, 1.3.4-05, 1.3.5-04
+G03 1.4.1-03, 1.4.2-03, 1.4.3-03, 1.4.4-03
+G04 1.5.1-04, 1.5.2-04, 1.5.3-04, 1.5.4-03
+G05 1.6.1-03, 1.6.2-03, 1.6.3-04, 1.6.4-04
+G06 1.7.1-03, 1.7.2-03, 1.7.3-03, 1.7.4-02
+Fronteira de homologação
+G06 encerra a entrega isolada, não a integração definitiva. F07 depende de IAM/CORE, FO-02/05/01 e
+demais consumidores aplicáveis, com L4/L5 externos e operação. Não faz parte dos 29 pacotes.
+Registro de aprovação da EAP e catálogo
+Campo Registro manual
+Decisão (aprovar / revisar)
+Versão / data
+Responsável / aprovação
+Pendências / ressalvas
+Referências documentais
+PDC-FO-06-001 v0.2; Especificação FO-06 v0.4; EAP e Catálogo v0.1; V00-STD-001/002; Stage Assembly v0.6. PMI: What
+Is a Work Breakdown Structure? NASA: PP&C; Glossary.
+Próxima etapa: estimativas de esforço e capacidade, blocos de sprint e baseline do cronograma. Nenhum código, task
+executada ou workflow é entregue por este documento.
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 34 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 34 EDIÇÃO TEMÁTICA  /  112
+<PARSED TEXT FOR PAGE: 113 / 157>
+05 / GERENCIAMENTO · GES-FO-06-001
+Roteiro para cronograma executivo
+O plano de 16 semanas + 2 de reserva permanece cenário referencial. Não há datas ou sprints
+comprometidos sem capacidade líquida e estimativas.
+Controle Preenchimento / regra
+Capacidade Horas efetivas por semana, disponibilidade de revisão, limites de agentes e
+orçamento de CI; descontar interrupções e manutenção.
+Estimativa Por task: otimista O, provável M, pessimista P em horas; expectativa (O + 4M + P)/6
+se premissas coerentes. Separar horas humanas, agente e espera.
+Rede Manter IDs e precedências da EAP. G00–G06 são decisões; 1.1.3-02 é recorrente;
+não colocar fechamento de controles no caminho inicial.
+Sprint Duração candidata 1 ou 2 semanas a aprovar. Selecionar trabalho pronto por
+dependências e capacidade; definição de pronto e concluído.
+Progresso Aceite por evidência, não número de commits. Medir esforço realizado, aceites,
+desvios, riscos; reestimar remanescente.
+Baseline Aprovar datas, custo e marcos só após estimativa e nivelamento. Revisar mudanças
+com decisão explícita; F07 sem prazo.
+Ficha de premissas para preencher
+Campo Registro manual
+Data zero / calendário ____________________________________________
+Horas humanas líquidas/semana ____________________________________________
+Capacidade de agente / orçamento ____________________________________________
+Duração do sprint / janela de revisão ____________________________________________
+Responsável / aprovador ____________________________________________
+Baseline aprovada / data ____________________________________________
+A planilha CSV incluída contém as 98 tasks existentes com IDs e dependências, campos de esforço, sprint, previsão e
+evidência. Está vazia de estimativas por decisão: evitar falsa precisão. Nenhuma tarefa nova foi criada.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 19 / 27
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Complementos v0.1 • p. 19 EDIÇÃO TEMÁTICA  /  113
+HISTÓRICO ? Orientação temporal substituída pelas metas v0.2 (p. 114-117).
+<PARSED TEXT FOR PAGE: 114 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Construção orientada a metas
+GES-FO-06-001 • Revisão v0.2 • 01.12.2026
+Planejamento por metas v0.2 • Abordagem aprovada • Gates pendentes 114 / 157
+Diretriz global aprovada quanto à abordagem de gerenciamento. Substitui a orientação temporal da revisão
+v0.1. A aprovação do modelo não autoriza G00, não aprova orçamento nem declara construção ou testes
+executados.
+Princípio de planejamento
+A Syndes evolui por blocos de capacidades: 107 previstos em 9 setores. As metas e as dependências
+ordenam a construção; tempo é variável de observação e previsão, não requisito de aceite. Não extrapolar a
+duração de um bloco para os demais. Medir o reúso das fundações.
+Nível Função
+Programa e roadmap de
+capacidades
+Priorizar valor e evolução da plataforma.
+Bloco e metas (gates) Entregáveis verificáveis e decisões de aceite.
+Pacotes EAP e tasks Unidades de construção, com IDs e precedências originais.
+Evidências Testes, revisão, artefatos, SHA e aceite registrado.
+Três roadmaps distintos
+Produto: evolução de capacidades. Engenharia: construção, integração e amadurecimento técnico.
+Comercial: soluções comercializáveis e validação de mercado. A comercialização não exige concluir os 107
+blocos; exige validação própria.
+Preservação do histórico
+Os estudos de 16 + 2 e 28 + 6 semanas são referências não vinculantes. As 14 páginas da v0.1 permanecem
+a seguir como histórico de capacidade. Não alteram escopo, requisitos, contratos, 29 pacotes, 98 tasks, 36
+TST ou 18 QST. G07 continua sem prazo.
+Fonte oficial: GitHub, docs/engineering-baseline/global/management/PLANEJAMENTO-ORIENTADO-A-METAS-v0.1.md.
+<PARSED TEXT FOR PAGE: 115 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Roadmap de metas do FO-06
+M01–M07: rótulos de acompanhamento; sem renumerar a EAP
+Planejamento por metas v0.2 • Abordagem aprovada • Gates pendentes 115 / 157
+Meta / gate EAP / tasks Resultado verificável
+M01 / G00 1.1.1–1.1.3 / 9 Recorte, baseline de metas, decisões iniciais e controles instalados.
+M02 / G01 1.2.1–1.2.5 / 18 Fundação mínima, CORE, simuladores contratuais, Shell e CI.
+M03 / G02 1.3.1–1.3.5 / 19 Agenda essencial, disponibilidade, políticas, configuração e reservas
+em memória.
+M04 / G03 1.4.1–1.4.4 / 12 PostgreSQL, migrações, concorrência, idempotência, outbox e
+regressão.
+M05 / G04 1.5.1–1.5.4 / 15 Lembretes, pré-confirmação, check-in e comparecimento.
+M06 / G05 1.6.1–1.6.4 / 14 Liberação condicionada, fila, ofertas, encaixes e indicadores.
+M07 / G06 1.7.1–1.7.4 / 11 Regressão, artefato reproduzível, evidências e As-Built isolado.
+F07 / G07 Fora da EAP inicial Provedores reais, L4/L5 externos e As-Built integrado.
+Condições de aceite
+G00 exige 1.1.1-03, 1.1.2-03 e 1.1.3-01, com seus predecessores. A task 1.1.3-02 é transversal e 1.1.3-03
+encerra controles em G06. Assim, G00 não depende de 9/9 tasks encerradas. G01–G06 mantêm as saídas
+mínimas da p. 112, incluindo predecessores transitivos e critérios originais. A rejeição de um gate exige
+correção ou replanejamento explícito.
+Estado inicial desta edição: 0/98 tasks e 0/7 gates aceitos registrados; sem inferir resultados de software.
+<PARSED TEXT FOR PAGE: 116 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Ciclo de execução e medição
+Pronto → execução → verificação → aceite
+Planejamento por metas v0.2 • Abordagem aprovada • Gates pendentes 116 / 157
+Escolher o próximo incremento pelas dependências aceitas, decisões bloqueantes resolvidas e
+capacidade/orçamento disponíveis. Revisar a cada ciclo; revisão semanal é cadência candidata de controle,
+não duração obrigatória. Estimar apenas trabalho próximo. Ajustar WIP pela capacidade real.
+Controle Regra
+Pronto Fontes e contratos identificados, dependências aceitas, critérios claros, QST bloqueantes
+resolvidas.
+Concluído Critérios cumpridos, testes, evidências por SHA/versão/ambiente, revisão e aceite. Merge
+não é homologação.
+Estados NI, pronto, em execução, bloqueado, em verificação, aceito. Falha retorna à execução.
+Progresso Gate e contagem de tasks aceitas são métricas separadas; contagem não pondera esforço.
+Capacidade 15 h humanas/semana e 2 agentes: hipótese a confirmar, não compromisso. Teto de custo
+antes de G00.
+Indicadores de produtividade
+Indicador Medição
+Lead / cycle time Liberação → aceite / início → aceite.
+Throughput / first pass yield Aceites por período / aceites na primeira verificação ÷ verificações iniciais.
+H/A/W e retrabalho Horas efetivas humanas, agentes e espera; esforço de correção e tempo
+bloqueado.
+Custo e reúso Tokens, custo por entrega, CI; itens reutilizados ÷ itens elegíveis (denominador
+definido por bloco).
+Registrar datas reais, evidências e decisões. N/A quando denominador zero. Previsões e PERT são opcionais e não
+vinculantes. Prazos comerciais/contratuais, quando existirem, exigem planejamento separado.
+<PARSED TEXT FOR PAGE: 117 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Ficha de acompanhamento
+Controle físico • preencher a cada revisão de meta
+Planejamento por metas v0.2 • Abordagem aprovada • Gates pendentes 117 / 157
+Fase Tasks vinculadas Aceitas Gate / decisão
+F00 / M01 9 ____ G00 / ________
+F01 / M02 18 ____ G01 / ________
+F02 / M03 19 ____ G02 / ________
+F03 / M04 12 ____ G03 / ________
+F04 / M05 15 ____ G04 / ________
+F05 / M06 14 ____ G05 / ________
+F06 / M07 11 ____ G06 / ________
+Total 98 ____ ____ / 7 gates
+Atenção: F00 inclui as duas tasks transversais; sua contagem não condiciona G00. A homologação depende dos critérios
+de aceite, não apenas da contagem.
+Registro do ciclo
+Campo Registro manual
+Meta ativa / tasks prontas ________________________________________
+Impedimento / responsável ________________________________________
+Esforço H/A/W / custo ________________________________________
+Evidência / SHA / decisão ________________________________________
+Próxima entrega / QST ________________________________________
+Revisão / responsável ________________________________________
+Condições para G00
+Aprovar baseline de metas, responsáveis, capacidade disponível, teto de custo, tecnologias da fundação e
+questões críticas. Sem duração total obrigatória. Manter histórico de alterações e As-Built; G06 entrega
+isolada, G07 integração posterior.
+Matriz vigente: MATRIZ-METAS-FO-06-v0.2.csv. O estudo PERT v0.1 permanece histórico. Próxima atividade: fechar
+condições de G00 e selecionar primeiro incremento de F01 após aceite.
+<PARSED TEXT FOR PAGE: 118 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Planejamento executivo
+GES-FO-06-001 • complemento v0.1 • 01.12.2026
+Objetivo: converter as 98 tasks e os sete gates originais em uma referência executável, sem
+mudar requisitos, contratos, escopo ou aceite. A proposta não autoriza G00 nem comprova
+construção.
+Indicador Cenário calculado
+Tasks / pacotes / gates 98 / 29 / G00–G06
+Horizonte de execução 28 sprints semanais (G06 na semana 28)
+Reserva gerencial 6 semanas inteiras (20% de 28, arredondado para cima)
+Horizonte com reserva 34 semanas; F07 excluída
+PERT não recorrente 137,58 h humanas; 440,38 h agentes; 69,33 h espera
+Capacidade provisionada 181 h humanas e 501,75 h agentes, incluindo arredondamento,
+gates e reservas semanais
+Caminho crítico sem nivelamento 561,25 h úteis; 22,45 semanas a 25 h úteis/semana
+O referencial anterior de 16 + 2 semanas não é substituído como compromisso. A diferença decorre de
+precedências, janelas humanas diárias, espera e validações. O plano é conservador, recalibrável com
+evidências do primeiro sprint. Não encurtar gates apenas para caber no prazo.
+Fontes: FO-06 Engenharia v0.4; PDC v0.2; EAP/tasks v0.2, fichas nas páginas originais 83–111; GES-FO-06-001, p.
+113. GitHub: referência documental conhecida 8c52abca152265365f51b0c3f5b5ee506201bce8. IDs e
+precedências extraídos da EAP anexada. Não foi confirmada a presença integral do catálogo no GitHub.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 01 • Edição temática / 114 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 118 / 157

@@ -29,3 +29,5 @@ Usar [matriz de metas](MATRIZ-METAS-FO-06-v0.2.csv) para execução; manter matr
 
 ## Estado e fontes
 Aprovação da abordagem por solicitação de ajuste em 01/12/2026. Não aprova G00, não fecha QST nem declara teste/código implementado. Preservar histórico v0.1 e atualizar As-Built durante a construção. Próximo trabalho: fechar condições de G00 e selecionar primeiro incremento de F01 após aceite.
+
+<!-- DESIGN: id=AUTO-FO06-TASK; mode=auto; source=MATRIZ-METAS-FO-06-v0.2.csv; intent=metas, tarefas e precedências sem inventar datas ou sprints -->

@@ -1,0 +1,29 @@
+{
+  "revision": "0.5",
+  "validation": "PASS_STRUCTURAL_ONLY",
+  "counts": {
+    "modules": 9,
+    "packages": 20,
+    "components": 56,
+    "views": 10,
+    "requirements": 23,
+    "tests": 36,
+    "tasks": 98,
+    "contracts": 18,
+    "classes": 28
+  },
+  "workPackages": 29,
+  "requirementsWithTestReference": 23,
+  "detailedComponents": 56,
+  "allocatedHistoricalClasses": 28,
+  "layoutRegions": 42,
+  "errors": [],
+  "method": "Read-back of six versioned records; uniqueness, component detail refs, owner alignment, class mapping, view coverage and grid geometry. Full Python validator runs in mainline CI. Earlier read-back at 47 components remains in git history.",
+  "remaining": [
+    "semantic approval of candidate contracts and allocations",
+    "historical original editable diagrams",
+    "final UI approval and responsive runtime tests",
+    "registry/tooling ADR and actual package release compatibility",
+    "G00 and mainline integration"
+  ]
+}

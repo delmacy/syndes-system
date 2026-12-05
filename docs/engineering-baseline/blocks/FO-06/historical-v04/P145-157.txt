@@ -1,0 +1,756 @@
+# Recuperação textual histórica — páginas 145–157
+
+Fonte: Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, 01/12/2026, 157 páginas. Extração textual automática, não fonte editável original; preservada para reconciliação, sem precedência normativa sobre revisões vigentes. Gráficos, divisórias, estilos e imagens não recuperados; páginas textuais: 145, 146, 147, 148, 150, 151, 152, 153, 154, 155, 156, 157. Não substituir conteúdo canônico por texto extraído sem revisão.
+
+<PARSED TEXT FOR PAGE: 145 / 157>
+Critério Tema Condição de completude Estado
+B03-
+C02
+Cobertura
+funcional
+Não há necessidade incluída sem resposta, nem RF sem origem
+justificada.
+Não
+avaliado
+B03-
+C03
+Entradas e
+resultados
+Resultado normal, rejeição e efeitos relevantes especificados. Não
+avaliado
+B03-
+C04
+Alocação Responsável primário definido; dependências referenciadas; sem
+requisito órfão.
+Não
+avaliado
+B03-
+C05
+Critérios de aceite Cada RF tem cenário verificável, não expressão vaga como “funcionar
+corretamente”.
+Não
+avaliado
+B04 — Requisitos não funcionais
+Critério Tema Condição de completude Estado
+B04-
+C01
+Segurança e
+privacidade
+Isolamento, autorização, proteção, minimização e testes negativos
+definidos.
+Não
+avaliado
+B04-
+C02
+Desempenho e
+capacidade
+Metas têm unidade, condição, método e limite; desconhecido marcado
+como pendente.
+Não
+avaliado
+B04-
+C03
+Confiabilidade Objetivos aplicáveis têm medida e cenário de falha; não prometer
+disponibilidade sem base.
+Não
+avaliado
+B04-
+C04
+Usabilidade e
+acessibilidade
+Critérios mensuráveis aplicáveis a telas e interações; exceções
+justificadas.
+Não
+avaliado
+B04-
+C05
+Operabilidade e
+evolução
+Eventos/métricas, limites, compatibilidade e portabilidade definidos
+quando aplicáveis.
+Não
+avaliado
+B04-
+C06
+Restrições herdadas Herança identificada por versão; conflitos e dispensas aprovados. Não
+avaliado
+B05 — Jornadas, decisões e exceções
+Critério Tema Condição de completude Estado
+B05-
+C01
+Inventário de
+jornadas
+Cada capacidade é alcançável por jornada ou contrato; caminho principal
+e alternativos.
+Não
+avaliado
+B05-
+C02
+Stage Assembly Cada etapa identifica o que confirma a montagem; draft e eventos
+técnicos separados.
+Não
+avaliado
+B05-
+C03
+Decisões Guardas exclusivas ou precedência definida; vazio/nulo/indisponível
+tratados.
+Não
+avaliado
+B05-
+C04
+Exceções e
+recuperação
+Cada exceção tem ponto, efeito, estado real/observado, mensagem,
+recuperação e teste.
+Não
+avaliado
+B05-
+C05
+Retorno e
+retomada
+Retorno visual não desfaz persistência; compensação ou nova operação
+explicitada.
+Não
+avaliado
+B05-
+C06
+Concorrência e
+cobertura
+Sem nós órfãos, transições indefinidas ou loops sem condição de saída;
+cenários materiais cobertos.
+Não
+avaliado
+B05-
+C07
+Separação de
+camadas
+Nenhum estado técnico é confundido com resultado empresarial;
+UNKNOWN não equivale a falha.
+Não
+avaliado
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 24 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 38 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 38 EDIÇÃO TEMÁTICA  /  127 141 EDIÇÃO TEMÁTICA / 145
+<PARSED TEXT FOR PAGE: 146 / 157>
+B06 — Arquitetura lógica
+Critério Tema Condição de completude Estado
+B06-
+C01
+Contexto e domínios Cada domínio possui dono e interface; bloco não equivale
+automaticamente a microserviço.
+Não
+avaliado
+B06-
+C02
+Decomposição e
+dependências
+Direção explícita; ciclos indevidos, acesso direto a dado alheio e
+duplicação de autoridade tratados.
+Não
+avaliado
+B06-
+C03
+Colaboração Sequência normal e falhas relevantes vinculadas a jornadas e
+contratos.
+Não
+avaliado
+B06-
+C04
+Modos de operação Dependência indisponível não produz sucesso fictício; impacto e
+retomada definidos.
+Não
+avaliado
+B06-
+C05
+Segurança e
+inteligência
+A IA não contorna regras; comandos sensíveis passam pela autoridade
+do domínio.
+Não
+avaliado
+B06-
+C06
+Decisões arquiteturais Decisões materiais justificadas; propostas não aprovadas
+identificadas.
+Não
+avaliado
+B07 — Informação e dados
+Critério Tema Condição de completude Estado
+B07-
+C01
+Entidades e relações Identificadores, relações, obrigatoriedade e unicidade explícitos. Não
+avaliado
+B07-
+C02
+Autoridade e
+proveniência
+Uma autoridade por fato/escopo; réplicas e projeções identificadas. Não
+avaliado
+B07-
+C03
+Ciclo de vida e
+privacidade
+Políticas por categoria, inclusive histórico, backups e exceções
+legais.
+Não
+avaliado
+B07-
+C04
+Qualidade e
+temporalidade
+Unidades, fusos, versões, valores nulos e histórico definidos. Não
+avaliado
+B07-
+C05
+Dados de execução Separação de identidade, versão, estado e autoridade; retomada
+identificável.
+Não
+avaliado
+B07-
+C06
+Consistência e
+integridade
+Consistência forte/eventual e regras de reconciliação explicitadas
+por relação.
+Não
+avaliado
+B08 — Contratos e integrações
+Critério Tema Condição de completude Estado
+B08-
+C01
+Inventário e
+propriedade
+Proprietário único e versão referenciada; sem duplicar contrato externo. Não
+avaliado
+B08-
+C02
+Semântica Exemplos válidos e inválidos; contrato independe de transporte quando
+possível.
+Não
+avaliado
+B08-
+C03
+Identidade e
+autorização
+Backend valida autoridade; nenhuma confiança cega em tenant
+informado pelo cliente.
+Não
+avaliado
+B08-
+C04
+Falhas e repetição Erro de domínio distinto de falha técnica; retry seguro e resolução de
+resultado incerto definidos.
+Não
+avaliado
+B08-
+C05
+Eventos e
+consistência
+Garantias explícitas; consumidor tolera duplicatas quando aplicável;
+efeitos externos rastreados.
+Não
+avaliado
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 25 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 39 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 39 EDIÇÃO TEMÁTICA  /  128 142 EDIÇÃO TEMÁTICA / 146
+<PARSED TEXT FOR PAGE: 147 / 157>
+Critério Tema Condição de completude Estado
+B08-
+C06
+Compatibilidade Mudanças incompatíveis identificadas; testes de contrato especificados;
+mock não prova integração.
+Não
+avaliado
+B09 — Módulos, componentes e classes
+Critério Tema Condição de completude Estado
+B09-
+C01
+Inventário
+técnico
+Cada módulo tem propósito, fronteira, dono e dependências; não duplicar
+módulo CORE.
+Não
+avaliado
+B09-
+C02
+Classes e
+interfaces
+Responsabilidade coesa, portas claras; granularidade proporcional à
+complexidade.
+Não
+avaliado
+B09-
+C03
+Operações
+críticas
+Comportamento crítico suficientemente definido; não documentar getters
+triviais individualmente.
+Não
+avaliado
+B09-
+C04
+Composição Pontos de extensão, injeção e reutilização definidos; sem acoplamento
+oculto.
+Não
+avaliado
+B09-
+C05
+Alocação
+técnica
+Cada obrigação tem responsável; UI não é única garantia de regra crítica. Não
+avaliado
+B10 — Aplicações e configuração
+Critério Tema Condição de completude Estado
+B10-
+C01
+Mapa de aplicações Cada jornada humana tem entrada, saída e caminho de recuperação. Não
+avaliado
+B10-
+C02
+Componentes e
+interação
+Elementos acionáveis têm IDs, condição, ação, resposta e estado
+acessível.
+Não
+avaliado
+B10-
+C03
+Estados de
+interface
+Cada estado relevante é distinguível; erro indica próxima ação sem expor
+segredos.
+Não
+avaliado
+B10-
+C04
+Autoridade e
+contexto
+Interface acompanha autoridade, sem substituir validação backend. Não
+avaliado
+B10-
+C05
+Configuração e
+wizard
+Publicação revalida autoridade/versão; rascunho não altera configuração
+ativa.
+Não
+avaliado
+B10-
+C06
+Design e
+acessibilidade
+Reutilização, navegação teclado, foco e textos definidos; visualização não
+é fonte duplicada da regra.
+Não
+avaliado
+B11 — Implementação física e implantação
+Critério Tema Condição de completude Estado
+B11-
+C01
+Tecnologia e
+compatibilidade
+Candidato distinto de decisão; versões verificadas antes da baseline
+construtiva.
+Não
+avaliado
+B11-
+C02
+Persistência física Integridade implementável; segregação por tenant e mudanças
+compatíveis especificadas.
+Não
+avaliado
+B11-
+C03
+Transações e
+concorrência
+Conflito, rollback, retry e efeito parcial têm comportamento definido;
+prova técnica quando risco material.
+Não
+avaliado
+B11-
+C04
+Persistência da
+execução
+Versão fixada por instância; consistência, checkpoint, histórico e
+recuperação explicitados; não exige motor genérico.
+Não
+avaliado
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 26 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 40 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 40 EDIÇÃO TEMÁTICA  /  129 143 EDIÇÃO TEMÁTICA / 147
+<PARSED TEXT FOR PAGE: 148 / 157>
+Critério Tema Condição de completude Estado
+B11-
+C05
+Falhas distribuídas Falha após commit não implica rollback; retomada/reconciliação e
+intervenção humana definidas.
+Não
+avaliado
+B11-
+C06
+Topologia e
+ambientes
+Separação de dados/credenciais; serviços privados; sem segredos no
+documento.
+Não
+avaliado
+B11-
+C07
+Operação e
+recuperação
+Métricas/alertas e política de restauração definidos; rollback distingue
+código e dados.
+Não
+avaliado
+B12 — Composição, aceite e rastreabilidade
+Critério Tema Condição de completude Estado
+B12-
+C01
+Composição
+funcional
+Provedores obrigatórios/opcionais, versões e limites identificados;
+mocks marcados.
+Não
+avaliado
+B12-
+C02
+Especificações de
+verificação
+RF/RNF/INV e exceções materiais têm verificação prevista; teste
+especificado não é executado.
+Não
+avaliado
+B12-
+C03
+Rastreabilidade Sem referências órfãs; cobertura bidirecional por obrigação, não relação
+artificial 1:1.
+Não
+avaliado
+B12-
+C04
+Baseline e revisão Versões e referências fixadas; aprovação humana e exceções explícitas;
+sem aprovação automática por checklist.
+Não
+avaliado
+B12-
+C05
+Confronto com
+implementação
+Resultado distingue não avaliado, conforme, divergente e não aplicável;
+não altera baseline silenciosamente.
+Não
+avaliado
+B12-
+C06
+Questões
+remanescentes
+Nenhuma pendência bloqueante em baseline aprovada para o recorte;
+aceite explícito de riscos residuais.
+Não
+avaliado
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 27 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 41 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 41 EDIÇÃO TEMÁTICA  /  130 144 EDIÇÃO TEMÁTICA / 148
+<PARSED TEXT FOR PAGE: 150 / 157>
+B 1 1 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Implementação física e implantação
+Seleção tecnológica, persistência física e conexões de implantação. Referências: V19, V20, V21, V22. Candidatos
+sujeitos à compatibilidade com o repositório real.
+Responsabilidade Tecnologia candidata
+Interface TypeScript, Next.js, componentes do Design System
+Aplicação e domínio TypeScript, NestJS no monólito modular
+Persistência PostgreSQL por tenant, schema scheduling, Drizzle/SQL (candidato; ORM ainda em decisão
+global)
+Validação de
+interfaces
+Validação de entrada no backend e documentação OpenAPI para HTTP
+Eventos Outbox no mesmo banco da reserva; worker compartilhado
+Testes Vitest e PostgreSQL de teste, Testcontainers quando disponível
+Modelo físico proposto: tabelas resources, availability_rules, availability_exceptions, bookings, 
+booking_history, operation_records, configuration_drafts; outbox em estrutura compartilhada no mesmo
+banco do tenant. Instantes em timestamptz; guardar zona IANA separadamente para regras locais. IDs
+estáveis, chaves, checks, índices por recurso/período e versionamento de configuração. A unicidade de
+operação idempotente é imposta por chave composta adequada ao escopo.
+Concorrência: avaliar restrição de exclusão de intervalos ativos por recurso (GiST, extensão btree_gist quando
+necessária), combinada com transação que serializa alterações de configuração e reserva por recurso.
+Reagendamento deve atualizar o intervalo na mesma transação e reverter ao falhar. Confirmar suporte a
+extensões, estratégia de bloqueios e comportamento de isolamento em prova técnica antes de aprovar. Não
+basta verificar disponibilidade no código antes de inserir.
+Conexões físicas candidatas: navegador → edge HTTPS/443 → Shell/API; API e worker → PostgreSQL privado/
+TCP 5432; worker → provedor autorizado via HTTPS, se habilitado. Portas internas de API e configuração de
+rede dependem da topologia global. Banco sem exposição pública; credenciais por mecanismo de segredos,
+nunca no documento. Chamadas intra-processo não exigem portas de rede.
+Integração externa: no MVP, agenda nativa é fonte de verdade. Futuro Google Calendar exige política de
+sincronização, mapeamento de IDs, tratamento de alterações externas e reconciliação. Uma sincronização
+eventual não garante exclusividade global entre sistemas independentes.
+Condição de revisão: ADRs aprovados, prova técnica de concorrência realizada, migrations e topologia
+identificadas, riscos de implementação conhecidos.
+Glossário local: SQL = linguagem de consulta estruturada; HTTPS = HTTP protegido por TLS; TCP = protocolo
+de transporte; GiST = estrutura de índice generalizada; IANA = autoridade que mantém identificadores de
+zonas temporais; migration = alteração versionada de schema; CI/CD = integração e entrega contínuas.
+Diretriz de implantação acordada. Provedor e mecanismo de deploy ainda indefinidos.
+PC
+Desenvolvimento
+GitHub
+Código
+Actions
+Build / CI
+Staging
+Homologação
+Produção
+Hospedagem
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 19 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 19 / 42
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 19 EDIÇÃO TEMÁTICA  /  132 146 EDIÇÃO TEMÁTICA / 150
+<PARSED TEXT FOR PAGE: 151 / 157>
+Fronteira da transação
+A reserva, histórico, registro idempotente e outbox fazem parte do mesmo commit local. Worker posterior; falha externa não
+desfaz reserva.
+Ambiente Dados e execução
+DEV PC local; mocks/dados sintéticos; dependências remotas isoladas se necessário
+STG Plataforma gerenciada; banco/segredos próprios; artefato versionado e testes integrados
+PRD Plataforma gerenciada; mesmos artefatos homologados quando suportado; dados reais isolados
+Redes privadas para APIs e bancos; apenas borda HTTPS pública. Não expor portas de administração, valores
+de segredos ou dados reais. Estratégia de migração, rollback compatível, recuperação e observabilidade
+depende das decisões globais e testes.
+API
+Autorizar
+UoW
+Revalidar
+PostgreSQL
+Reserva + histórico
+Commit
+Operação + outbox
+Worker
+Evento externo
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 20 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 20 / 42
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 20 EDIÇÃO TEMÁTICA  /  133 147 EDIÇÃO TEMÁTICA / 151
+<PARSED TEXT FOR PAGE: 152 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B11
+Implementação física e implantação
+Mantém NestJS modular, PostgreSQL por tenant, worker, outbox e ambientes já propostos. Esta extensão
+não altera topologia nem provedor de hospedagem. Tabelas e constraints abaixo são candidatas.
+Objeto físico candidato Integridade / controle
+confirmation_policies Chave escopo + versão; vigência explícita e uma publicação ativa por escopo
+aplicável.
+confirmation_requests FK booking e revisão de referência; status efetivo consistente; índice de
+expiração.
+confirmation_dispatches Unique lógico (bookingId, bookingRevision, policyVersion, ruleId, dueAt); índice
+de dueAt/state; claim/lease e fencing.
+confirmation_responses Unique por origem/evento externo no tenant; vínculo com request e revisão;
+histórico auditável.
+attendance_records / history Unique bookingId + bookingRevision para estado efetivo; revisão otimista/lock,
+histórico no mesmo commit.
+Fronteiras transacionais e recuperação
+T1: criar reserva ou nova revisão e outbox bookingChanged na mesma transação. T2: consumidor
+idempotente cria/invalida planejamento após evento; revalida revisão atual. T3: claim/lease transacional e
+revalidação imediatamente antes da tentativa externa; envio fora do commit. T4: persistir retorno/status,
+reconciliar UNKNOWN quando provedor suporta; sem suporte, sinalizar resultado incerto para
+política/operador, evitando reenvio cego. T5: resposta/check-in/classificação persistem estado e histórico
+atomicamente, com autorização atual e revisão esperada.
+Cancelamento/reagendamento pode competir com envio já em trânsito. Não prometer entrega
+exatamente uma vez nem recolhimento de mensagem; token de revisão evita efeitos obsoletos. Na
+retomada, reprocessar jobs elegíveis, suprimir vencidos e reconciliar claims expirados.
+Observabilidade e implantação
+Métricas: pedidos planejados/enviados/suprimidos, atraso, falhas, UNKNOWN, respostas obsoletas,
+deduplicações e divergência de classificação. CorrelationId conecta outbox, dispatch e callback.
+Migrações aditivas versionadas, staging com dados sintéticos e provedor mock/sandbox identificado;
+produção só após homologação. Sem segredos, números reais ou dados sensíveis no GitHub.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 34 / 42
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 34 EDIÇÃO TEMÁTICA  /  134 148 EDIÇÃO TEMÁTICA / 152
+<PARSED TEXT FOR PAGE: 153 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 53
+REVISÃO FUNCIONAL E DE TESTES / B11
+Persistência, implantação e laboratório isolado
+Browser / HTTP de teste
+UI, DTOs e handlers reais
+FO-06 REAL
+Domínio · regras · casos de uso · autorização
+decisões, exceções e efeitos
+Portas estáveis · composition root por perfil
+Fake IAM
+identidade / deny
+Fake repository
+UoW / histórico
+Fake clock
+scheduler / outbox
+Stubs CRM / catálogo
+fixtures sintéticas
+Fake FO-01
+falha / callback
+Spy / collector
+evidências
+Adapters substituíveis; nenhuma chamada externa real
+Figura 05 · Laboratório isolado. O bloco é real; apenas as dependências são simuladas.
+Arquitetura hexagonal: domínio e casos de uso reais, adaptadores substituíveis. No laboratório FO-06, usar
+NestJS (contexto mínimo) e UI real do recorte, portas para dependências; não construir IAM/CRM/Core
+completos. Em produção a mesma lógica de domínio usa adaptadores definitivos. Ambiente DEV isolado,
+fixtures sintéticas; nenhuma mensagem real, segredo, login de produção ou dados reais. Adapter de
+identidade de teste não pode ser registrado no perfil de produção; inicialização deve falhar se configuração
+proibida. Não aceitar identidade/tenant arbitrário enviado pelo cliente como autorização real.
+Dependência Substituto de teste Limite
+IAM / contexto Core Fake de identidade e política; tenants
+A/B, gestor, operador, consumidor,
+worker, deny/revogação; fixtures de
+claims
+Não testa assinatura JWT, sessão, revogação
+distribuída ou OpenFGA/Keycloak.
+Repositórios / UoW Fake in-memory com isolamento por
+tenant, snapshots/rollback, revisão e
+mutex por recurso ou serialização global
+controlada
+Não prova SQL, locks reais, transação,
+durabilidade ou restart de processo.
+FO-02 / FO-05 Fixtures e stubs de consumidores,
+serviços, duração e indisponibilidade
+Não prova contratos/ACL reais dos provedores.
+FO-01 Spy/fake de envio, callbacks, falhas,
+timeout antes/depois de efeito,
+deduplicação
+Não envia WhatsApp/e-mail real; não comprova
+entrega física.
+Clock / scheduler / outbox Relógio controlável, avanço explícito,
+worker tick, fila/outbox em memória e
+falhas injetadas
+Não prova execução durável, perda de nó,
+timezone de infra ou recuperação real.
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 53 EDIÇÃO TEMÁTICA  /  135 149 EDIÇÃO TEMÁTICA / 153
+<PARSED TEXT FOR PAGE: 154 / 157>
+07 / OPERAÇÃO E SUSTENTAÇÃO · OPS-FO-06-001
+Operação do laboratório e entrega
+Runbook inicial de G06: reproduzir, observar e recuperar o laboratório. Não é runbook de produção
+homologado.
+Procedimento Passos / evidência
+Preparar Checkout SHA aprovado; instalar dependências pelo lockfile; escolher lab-memory
+ou lab-postgres; validar ausência de segredos/dados reais.
+Executar CI sobe serviços efêmeros, aplica migrations, fixtures e clock; build e smoke; testes;
+exportar relatório; encerrar recursos.
+Falha de inicialização Inspecionar log sem conteúdo sensível; conferir perfil e compatibilidade de
+migrations; não habilitar fake em perfil real.
+Falha de operação Correlation ID, estado observado e evidência persistida; reconciliar chave original
+quando UNKNOWN; não repetir cegamente.
+Falha de job/outbox Revalidar revisão e janela; evitar duplicação; restaurar processamento de claims
+conforme contrato.
+Rollback de lab Voltar ao SHA/artefato conhecido em ambiente descartável; recriar fixtures; nunca
+presumir rollback de banco real.
+Entrega G06 Artefato reproduzível, versão, digest quando aplicável, inventário fake/real,
+relatório e limitações. Tasks 1.7.3-01–03.
+Preparação de G07 — sem antecipar infraestrutura
+Validar provedor gerenciado, rede privada, secret manager, IAM real, backups e restauração, políticas de
+retenção, monitoramento e alertas. Definir responsáveis, SLO, RPO e RTO por QST. Não expor serviços de
+laboratório ao público, nem dados/credenciais reais em repositório.
+Em G06, o FO-06 pode estar homologado com dependências simuladas. Em G07, somente produção após testes
+aplicáveis e proteção contra perfil fake. Não existe evidência de deploy ou restore nesta edição.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 24 / 27
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 24 EDIÇÃO TEMÁTICA  /  136 150 EDIÇÃO TEMÁTICA / 154
+<PARSED TEXT FOR PAGE: 155 / 157>
+07 / OPERAÇÃO E SUSTENTAÇÃO · CFG-SYNDES-001
+As-Designed → As-Built
+Regra de governança transversal aos sete grupos. As perspectivas são estados da mesma
+documentação, não novos volumes.
+Estado Fonte / condição
+As-Designed Concepção aprovada ou proposta, versão e escopo explícitos.
+Baseline Recorte autorizado, contratos, EAP e decisões congelados por versão; QST
+classificados.
+As-Developed PR/commit vincula task, RF/CTR/TST, mudança e evidência; divergência
+relevante registrada.
+As-Tested Resultados do CI por SHA e perfil; limitações e SKIP explícitos.
+As-Built G06 Consolidação do que existe no release isolado, incluindo adaptadores simulados.
+As-Built G07 Consolidação da integração real e configuração implantada, com provas
+adicionais.
+As-Maintained Revisões, incidentes, migrações, alterações de configuração e novas releases.
+Regra de mudança durante o desenvolvimento
+Mudanças de requisito, contrato, estado, arquitetura, comportamento visível, persistência ou segurança
+exigem análise de impacto e decisão antes da incorporação. Refatorações sem efeito observável podem ser
+registradas no PR. Preserve baseline original, evite sobrescrever o histórico. Em cada gate: reconciliar
+planejado x realizado, aprovar desvios ou corrigir, indicar fonte e commit. Task 1.1.3-02 mantém o histórico;
+1.7.1-01/02 e 1.7.4-01/02 consolidam.
+Ficha de registro de alteração (copiar por ocorrência)
+Campo Registro
+ID / data / origem ____________________________________________
+Baseline / item afetado ____________________________________________
+Previsto → realizado ____________________________________________
+Motivo / impacto / alternativas ____________________________________________
+Decisão / aprovador / data ____________________________________________
+PR / SHA / teste / rollback ____________________________________________
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 25 / 27
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 25 EDIÇÃO TEMÁTICA  /  137 151 EDIÇÃO TEMÁTICA / 155
+<PARSED TEXT FOR PAGE: 156 / 157>
+07 / OPERAÇÃO E SUSTENTAÇÃO · ASB-FO-06-001
+Ficha de consolidação As-Built
+Modelo a preencher somente no aceite G06 ou G07. Nenhum campo constitui aprovação
+automática.
+Campo Registro manual
+Gate / versão / data ____________________________________________
+Baseline As-Designed ____________________________________________
+Release SHA / artefato / digest ____________________________________________
+Responsáveis / aprovador ____________________________________________
+Ambiente / perfil / banco / migrations ____________________________________________
+Vínculo relatório Actions ____________________________________________
+Riscos, limitações, divergências aceitas ____________________________________________
+Inventário das fronteiras
+Provedor / função Contrato / versão Fake / Real Evidência
+CORE contexto ____________ ____________ ____________
+IAM autoridade ____________ ____________ ____________
+FO-02 CRM ____________ ____________ ____________
+FO-05 catálogo ____________ ____________ ____________
+FO-01 comunicação ____________ ____________ ____________
+FO-03/04 consumidores ____________ ____________ ____________
+FO-10 projeções ____________ ____________ ____________
+Persistência / UoW ____________ ____________ ____________
+Jobs / outbox ____________ ____________ ____________
+Condições de encerramento
+□ Escopo e nove módulos reconciliados □ Evidências por requisito e teste
+□ Telas/tokens reais registrados □ Inventário e limitações explícitos
+□ Aprovação do gate e desvios □ Reprodução/rollback documentados
+Assinatura / data: __________________________________________________________________
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 26 / 27
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 26 EDIÇÃO TEMÁTICA  /  138 152 EDIÇÃO TEMÁTICA / 156
+<PARSED TEXT FOR PAGE: 157 / 157>
+07 / OPERAÇÃO E SUSTENTAÇÃO · ASB-FO-06-002
+Registro de conformidade e substituição
+Ficha reproduzível por requisito, componente ou fronteira; complementar a matriz B12 e a ficha do
+Plano Diretor v0.2.
+Item Registro
+ID RF/RNF/CTR/VIEW/TST ____________________________________________
+Task / pacote / fase ____________________________________________
+Versão do contrato ____________________________________________
+Implementação / símbolo / caminho ____________________________________________
+Provedor anterior → atual ____________________________________________
+Oráculo e perfil fake ____________________________________________
+Oráculo e perfil real ____________________________________________
+Resultado de integração e regressão ____________________________________________
+Divergência / QST / ADR / exceção ____________________________________________
+SHA / CI / evidência ____________________________________________
+Decisão / responsável / data ____________________________________________
+Recuperação / reversão ____________________________________________
+Estado de conformidade
+□ Não avaliado □ Conforme □ Divergente □ N/A justificado
+□ Substituição pendente □ Aprovada □ Rejeitada □ Revertida
+Em produção, reversão exige compatibilidade de dados e procedimento aprovado; nunca substituição por fake. Em
+laboratório, preserve o perfil de teste e evidências anteriores.
+Anotações
+___________________________________________________________________________________
+___________________________________________________________________________________
+___________________________________________________________________________________
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 27 / 27
+07 / OPERAÇÃO E SUSTENTAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 27 EDIÇÃO TEMÁTICA  /  139 153 EDIÇÃO TEMÁTICA / 157

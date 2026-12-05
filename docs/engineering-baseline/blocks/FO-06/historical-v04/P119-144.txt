@@ -1,0 +1,1001 @@
+# Recuperação textual histórica — páginas 119–144
+
+Fonte: Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, 01/12/2026, 157 páginas. Extração textual automática, não fonte editável original; preservada para reconciliação, sem precedência normativa sobre revisões vigentes. Gráficos, divisórias, estilos e imagens não recuperados; páginas textuais: 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144. Não substituir conteúdo canônico por texto extraído sem revisão.
+
+<PARSED TEXT FOR PAGE: 119 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Premissas e cálculo
+Estimativas candidatas • unidades em horas
+Calendário relativo: cinco dias úteis por semana; janela de 5 h/dia para dois agentes simultâneos (50
+h/semana); humano disponível nas primeiras 3 h/dia (15 h/semana). Sem feriados ou datas civis até
+aprovação de D0.
+Estimativa por atividade: M é hipótese de esforço provável, selecionada conforme tipo e complexidade. O =
+0,5 × M; P = 2 × M; E = (O + 4M + P)/6 = 13M/12. Aplicar separadamente a H (humano), A (agente), W
+(espera). Não representa distribuição calibrada. Arredondar E de cada categoria para cima em slots de 15
+minutos para o cronograma.
+Cada task segue preparação humana (metade dos slots, arredondada para baixo), execução A, espera W e
+revisão humana (saldo). Pode pausar entre janelas; não executar uma task antes de concluir seus
+predecessores. Espera não consome H/A. Gates consomem 15 min H adicionais; rejeição requer
+replanejamento.
+Nivelamento por maior duração remanescente na rede, empate por ID. Em cada slot, no máximo 1 humano e
+2 agentes; reservar 1 h H e 2 h A em toda semana para 1.1.3-02 (controle recorrente), inclusive antes de
+G00 por prudência. Recorrência não é uma task de caminho inicial; reconciliar em 1.1.3-03 após 1.7.3-03 e
+registros periódicos. O/M/P não se aplicam à reserva semanal fixa.
+Caminho crítico calculado por maior cadeia de precedências com durações arredondadas, sem restrição de
+recursos, desconsiderando a recorrência fixa; o prazo nivelado é distinto. Slots iniciam em zero; 100 slots =
+uma semana; fim exclusivo. Sprint S = piso(início/100)+1; sprint final = teto(fim/100).
+Custo: não há tarifa contratada por hora de agente. Modelo incremental = 501,75 × tarifa equivalente por h
+de agente + custos de CI/infra + tributos aplicáveis. A R$ 1/3/5 por h, apenas agentes: R$ 501,75 / 1.505,25
+/ 2.508,75. Valores ilustrativos, não preços de fornecedores. Medir tokens, chamadas, minutos CI e custos no
+S01; definir teto antes de G00.
+Controle: WIP máx. 2 execuções automatizadas; prioridade ao caminho crítico; PR por incremento,
+aprovação explícita e SHA + execução Actions + evidência. Registrar H/A/W realizados, desvios e nova
+previsão a cada sprint. Reserva somente por decisão registrada.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 02 • Edição temática / 115 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 119 / 157
+<PARSED TEXT FOR PAGE: 120 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Cronograma e marcos
+Cenário nivelado • semanas relativas à data zero
+Fase Gate S original* S fim E H / A / W (h)
+F00 Governança G00 1 2 9.2 / 16.2 / 2.2
+F01 Fundação G01 3 6 22.8 / 72.6 / 11.9
+F02 Agenda G02 6 11 28.2 / 94.2 / 14.6
+F03 Persistência G03 8 16 19.5 / 69.3 / 10.8
+F04 Comparecimento G04 11 20 21.7 / 72.6 / 10.3
+F05 Encaixes G05 14 24 22.8 / 76.9 / 10.8
+F06 Homologação G06 16 28 13.5 / 38.5 / 8.7
+* Marco cumulativo do referencial de 16 semanas. Esforços por fase seguem classificação original, inclusive fechamento
+transversal em F00; calendário desloca fechamento para G06.
+1 4 8 12 16 20 24 28 32
+F00 Governança
+F01 Fundação
+F02 Agenda
+F03 Persistência
+F04 Comparecimento
+F05 Encaixes
+F06 Homologação
+Reserva
+Paralelismo disponível: F01 estrutura/CI e contratos CORE, depois simuladores; F02 Resource e Policy; F04
+Reminder, Confirmation e Attendance; F05 liberação e fila. F03 possui cadeia praticamente serial; qualquer
+decomposição adicional exige decisão de mudança da EAP.
+Gates: G00 recorte e baseline; G01 laboratório; G02 agenda essencial; G03 PostgreSQL; G04 confirmação e
+comparecimento; G05 encaixes e ocupação; G06 entrega isolada. G07 integração posterior sem data.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 03 • Edição temática / 116 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 120 / 157
+<PARSED TEXT FOR PAGE: 121 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Blocos semanais de sprint
+Carga nivelada • H/A sem reservas semanais • W = espera acumulada
+Sprint Tasks previstas para terminar (IDs existentes) H / A / W (h) Gate
+S01 1.1.1-01, 1.1.1-02, 1.1.1-03, 1.1.2-01 6 / 8.25 / 2.5 —
+S02 1.1.2-02, 1.1.2-03, 1.1.3-01, 1.2.1-01, 1.2.2-01 7.25 / 17.25 / 2.5 G00
+S03 1.2.1-02, 1.2.1-03, 1.2.2-02, 1.2.2-03, 1.2.2-04 9.5 / 28.75 / 4.5 —
+S04 1.2.3-01, 1.2.3-02, 1.2.3-03, 1.2.3-04, 1.2.3-05, 1.2.5-01 6.25 / 20.75 / 5 —
+S05 1.2.4-01, 1.2.4-02, 1.2.4-03, 1.2.5-02 5.25 / 13.5 / 3.25 —
+S06 1.2.5-03, 1.3.1-01, 1.3.1-02, 1.3.3-01 7.25 / 19.5 / 5.25 G01
+S07 1.3.1-03, 1.3.2-01, 1.3.2-02, 1.3.3-02, 1.3.3-03, 1.3.3-04 8 / 22.75 / 4 —
+S08 1.3.2-03, 1.3.4-01 3.75 / 14.25 / 3 —
+S09 1.3.4-02, 1.3.4-03 4.75 / 13.25 / 2 —
+S10 1.3.4-04, 1.3.4-05, 1.3.5-01 3.5 / 14.25 / 2.75 —
+S11 1.3.5-02, 1.3.5-03, 1.3.5-04 5.5 / 12 / 2.5 G02
+S12 1.4.1-01, 1.4.1-02 4.75 / 15.25 / 2 —
+S13 1.4.1-03, 1.4.2-01 4 / 16.25 / 2 —
+S14 1.4.2-02, 1.4.2-03 3.25 / 15.5 / 3.25 —
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 04 • Edição temática / 117 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 121 / 157
+<PARSED TEXT FOR PAGE: 122 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Blocos semanais (continuação)
+S15–S28 • conclusão prevista por dependências
+Sprint Tasks previstas para terminar (IDs existentes) H / A / W (h) Gate
+S15 1.4.3-01, 1.4.3-02, 1.4.3-03 5 / 14.5 / 2.5 —
+S16 1.4.4-01, 1.4.4-02, 1.4.4-03, 1.5.1-01 5.25 / 11.75 / 4 G03
+S17 1.5.1-02, 1.5.1-03, 1.5.2-01, 1.5.2-02 8.75 / 26 / 3.75 —
+S18 1.5.1-04, 1.5.2-03, 1.5.2-04, 1.5.3-01, 1.5.3-02, 1.5.3-03 7.75 / 27.25 / 5 —
+S19 1.5.3-04, 1.5.4-01, 1.5.4-02 4.75 / 16.25 / 2.75 —
+S20 1.5.4-03, 1.6.1-01, 1.6.2-01 6.5 / 24 / 4.5 G04
+S21 1.6.1-02, 1.6.1-03, 1.6.2-02, 1.6.2-03, 1.6.3-01 7 / 9.75 / 3.25 —
+S22 1.6.3-02 2.75 / 17.5 / 2 —
+S23 1.6.3-03, 1.6.3-04, 1.6.4-01 5.25 / 13 / 2 —
+S24 1.6.4-02, 1.6.4-03, 1.6.4-04 5 / 15.25 / 2.75 G05
+S25 1.7.1-01, 1.7.1-02, 1.7.1-03, 1.7.2-01 5.5 / 9.75 / 3.75 —
+S26 1.7.2-02, 1.7.2-03 3.25 / 16.25 / 2.5 —
+S27 1.1.3-03, 1.7.3-01, 1.7.3-02, 1.7.3-03 5.25 / 12.25 / 4 —
+S28 1.7.4-01, 1.7.4-02 2 / 0.75 / 1 G06
+S29–S34: reserva gerencial, sem alocação prévia de novas funcionalidades. Manutenção dos controles é
+recorrente. Aceites previstos não significam aceites realizados. Definição de pronto: dependências aceitas,
+decisões críticas resolvidas, critério de saída verificável. Definição de concluído: evidências válidas, revisão e
+aceite registrados; não apenas merge.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 05 • Edição temática / 118 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 122 / 157
+<PARSED TEXT FOR PAGE: 123 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Pendências e decisões
+QST originais • encaminhamento candidato • todas abertas
+QST Questão resumida Papel proposto Resolver antes
+001 Chave, reconciliação e retries FO-06 / CORE Antes CTR/Booking (F01–F02)
+002 Cancelamento, lead time, bloqueios e zona Produto / domínio F02
+003 Autoridade contextual e delegação IAM / Produto F01
+004 CRM e catálogo: contrato real FO-02 / FO-05 Fake F01; real F07
+005 Concorrência, ORM e migrações Arquitetura / Dados F03; invariantes F02
+006 Privacidade, recuperação, observabilidade,
+capacidade
+CORE / Operação Mínimo F01; dados F03; F06
+007 Jornadas 002–005 e classes FO-06 F02; completar por incremento
+008 Provedor, promoção e rollback Infraestrutura Laboratório F01; produção F07
+009 Horários padrão e janelas locais Produto / FO-06 F02
+010 Confirmação, tolerância, check-in, ausência Produto / FO-06 F04
+011 Canal, template, opt-in, callbacks FO-01 / Produto Fake F04; real F07
+012 Retenção, retry, UNKNOWN, restore jobs CORE / FO-06 F03/F04
+013 Precedência e autoridade das políticas Produto / IAM F02; ampliar F04
+014 Condição, tolerância, comunicação e modo Produto / FO-06 F05
+015 Prioridade, desempate, oferta e validade Produto / FO-06 F05
+016 Janela residual, buffers, constraint, correção Arquitetura / Produto F03/F05
+017 CORE mínimo, IAM, contratos e teste Arquitetura / CORE F01; troca F07
+018 Retenção evidência, recuperação jobs, metas Qualidade / Operação F01/F04/F05/F06
+F00: confirmar classificação e responsáveis nominais; autorizar recorte, capacidade, teto de custo, D0 e calendário.
+Resolver as decisões necessárias à F01 antes de sua implementação. Não inventar valores de política. QST externos
+seguem abertos até F07.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 06 • Edição temática / 119 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 123 / 157
+<PARSED TEXT FOR PAGE: 124 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Matriz de tasks — F00
+Governança • M e E em horas (H / A / W) • * = caminho crítico lógico
+ID / atividade original Precedências M (H/A/W) E (H/A/W) Sprint
+1.1.1-01 * Reconciliar a especificação vigente — 1/2/0.25 1.08/2.17/0.27 S01–01
+1.1.1-02 * Dispor questões abertas e fronteiras 1.1.1-01 1.5/2/0.25 1.62/2.17/0.27 S01–01
+1.1.1-03 * Registrar aprovação do recorte 1.1.1-02 0.5/0.5/0.25 0.54/0.54/0.27 S01–01
+1.1.2-01 * Revisar e aprovar EAP e catálogo de tasks 1.1.1-03 1/2/0.25 1.08/2.17/0.27 S01–01
+1.1.2-02 * Definir premissas de execução 1.1.2-01 1/0.5/0.25 1.08/0.54/0.27 S01–02
+1.1.2-03 * Estimar e estabelecer baseline executiva 1.1.2-02 2/4/0.25 2.17/4.33/0.27 S02–02
+1.1.3-01 * Instalar controles de projeto 1.1.2-03 0.5/2/0.25 0.54/2.17/0.27 S02–02
+1.1.3-02 Manter controles por incremento 1.1.3-01 1/2/0 /sem fixo /sem S02–27
+1.1.3-03 * Reconciliar e encerrar controles 1.7.3-03, 1.1.3-02 1/2/0.25 1.08/2.17/0.27 S27–27
+O = 0,5M; P = 2M; E = 13M/12. A matriz CSV contém valores explícitos, slots, papéis e página de referência. Estado de execução:
+não iniciado / sem evidência de aceite. 1.1.3-02 é reserva semanal fixa.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 07 • Edição temática / 120 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 124 / 157
+<PARSED TEXT FOR PAGE: 125 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Matriz de tasks — F01
+Fundação • M e E em horas (H / A / W) • * = caminho crítico lógico
+ID / atividade original Precedências M (H/A/W) E (H/A/W) Sprint
+1.2.1-01 Criar estrutura limpa do projeto G00 1/4/0.5 1.08/4.33/0.54 S02–02
+1.2.1-02 Configurar build e ambientes 1.2.1-01 1/4/0.5 1.08/4.33/0.54 S03–03
+1.2.1-03 Criar pipeline inicial de CI 1.2.1-02 1/4/0.5 1.08/4.33/0.54 S03–03
+1.2.2-01 * Especificar contexto e autoridade G00 1.5/3/0.5 1.62/3.25/0.54 S02–02
+1.2.2-02 * Especificar erros e serviços transversais 1.2.2-01 1.5/3/0.5 1.62/3.25/0.54 S02–03
+1.2.2-03 * Especificar persistência e eventos 1.2.2-01, 1.2.2-02 2/4/0.5 2.17/4.33/0.54 S03–03
+1.2.2-04 * Revisar portas externas mínimas 1.2.2-01, 1.2.2-02, 1.2.2-03 1.5/3/0.5 1.62/3.25/0.54 S03–03
+1.2.3-01 * Implementar fake de contexto e IAM 1.2.2-04 1/4/0.5 1.08/4.33/0.54 S03–04
+1.2.3-02 Implementar fakes de CRM e catálogo 1.2.2-04 1/4/0.5 1.08/4.33/0.54 S03–04
+1.2.3-03 Implementar fake de comunicação e
+eventos
+1.2.2-04 1/4/0.5 1.08/4.33/0.54 S03–04
+1.2.3-04 Implementar fakes transversais com
+estado
+1.2.2-04 1/4/0.5 1.08/4.33/0.54 S03–04
+1.2.3-05 * Verificar simuladores contra contratos 1.2.3-01, 1.2.3-02, 1.2.3-03, 1.2.3-04 1/3/1 1.08/3.25/1.08 S04–04
+1.2.4-01 * Montar composition root e perfis 1.2.1-03, 1.2.2-04, 1.2.3-05 1.5/6/0.5 1.62/6.50/0.54 S04–05
+1.2.4-02 * Construir Shell de laboratório 1.2.4-01 1/4/0.5 1.08/4.33/0.54 S05–05
+1.2.4-03 * Executar prova vertical de integração 1.2.4-02 1/3/1 1.08/3.25/1.08 S05–05
+1.2.5-01 Configurar harness unitário e de
+componente
+1.2.1-03, 1.2.2-04, 1.2.3-05 1/4/0.5 1.08/4.33/0.54 S04–04
+1.2.5-02 * Configurar harness HTTP e browser 1.2.4-03, 1.2.5-01 1/3/1 1.08/3.25/1.08 S05–05
+1.2.5-03 * Integrar evidências ao CI e aceitar
+fundação
+1.2.5-02 1/3/1 1.08/3.25/1.08 S05–06
+O = 0,5M; P = 2M; E = 13M/12. A matriz CSV contém valores explícitos, slots, papéis e página de referência. Estado de execução:
+não iniciado / sem evidência de aceite. 1.1.3-02 é reserva semanal fixa.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 08 • Edição temática / 121 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 125 / 157
+<PARSED TEXT FOR PAGE: 126 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Matriz de tasks — F02
+Agenda • M e E em horas (H / A / W) • * = caminho crítico lógico
+ID / atividade original Precedências M (H/A/W) E (H/A/W) Sprint
+1.3.1-01 * Formalizar fronteira Resource G01 1.5/3/0.5 1.62/3.25/0.54 S06–06
+1.3.1-02 Implementar Resource e persistência em
+memória
+1.3.1-01 1/4/0.5 1.08/4.33/0.54 S06–06
+1.3.1-03 Verificar Resource e publicar interface 1.3.1-02 1/3/1 1.08/3.25/1.08 S06–07
+1.3.2-01 Formalizar contrato de disponibilidade 1.3.1-03, 1.3.3-01 1.5/3/0.5 1.62/3.25/0.54 S07–07
+1.3.2-02 * Implementar cálculo de horários 1.3.2-01, 1.3.3-03 1.5/6/0.5 1.62/6.50/0.54 S07–07
+1.3.2-03 * Expor consulta e verificar Availability 1.3.2-02 1/3/1 1.08/3.25/1.08 S07–08
+1.3.3-01 * Formalizar contratos Policy/Configuration G01, 1.3.1-01 1.5/3/0.5 1.62/3.25/0.54 S06–06
+1.3.3-02 * Implementar regras de política vigentes 1.3.3-01 1/4/0.5 1.08/4.33/0.54 S06–07
+1.3.3-03 * Implementar draft, validação e
+publicação
+1.3.3-02 1.5/6/0.5 1.62/6.50/0.54 S07–07
+1.3.3-04 Verificar wizard e configuração 1.3.3-03, 1.3.1-03 1/3/1 1.08/3.25/1.08 S07–07
+1.3.4-01 * Formalizar contrato e invariantes Booking 1.3.1-03, 1.3.2-03, 1.3.3-04 1.5/3/0.5 1.62/3.25/0.54 S08–08
+1.3.4-02 * Implementar criação e exclusividade 1.3.4-01 2.5/10/1 2.71/10.83/1.08 S08–09
+1.3.4-03 * Implementar cancelamento e
+reagendamento
+1.3.4-02 2/8/1 2.17/8.67/1.08 S09–09
+1.3.4-04 * Implementar consulta e recuperação de
+operação
+1.3.4-03 1/4/0.5 1.08/4.33/0.54 S09–10
+1.3.4-05 * Verificar Booking no perfil em memória 1.3.4-04 1/3/1 1.08/3.25/1.08 S10–10
+1.3.5-01 * Compor APIs reais da agenda 1.3.1-03, 1.3.2-03, 1.3.3-04, 1.3.4-05 1/4/0.5 1.08/4.33/0.54 S10–10
+1.3.5-02 * Construir Agenda e detalhe da reserva 1.3.5-01 1.5/6/0.5 1.62/6.50/0.54 S10–11
+1.3.5-03 * Construir wizard e jornadas essenciais 1.3.5-01, 1.3.5-02 2/8/1 2.17/8.67/1.08 S11–11
+1.3.5-04 * Homologar incremento essencial 1.3.5-03 1/3/1 1.08/3.25/1.08 S11–11
+O = 0,5M; P = 2M; E = 13M/12. A matriz CSV contém valores explícitos, slots, papéis e página de referência. Estado de execução:
+não iniciado / sem evidência de aceite. 1.1.3-02 é reserva semanal fixa.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 09 • Edição temática / 122 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 126 / 157
+<PARSED TEXT FOR PAGE: 127 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Matriz de tasks — F03
+Persistência • M e E em horas (H / A / W) • * = caminho crítico lógico
+ID / atividade original Precedências M (H/A/W) E (H/A/W) Sprint
+1.4.1-01 * Decidir mapeamento PostgreSQL e ORM G02 2/4/0.5 2.17/4.33/0.54 S11–12
+1.4.1-02 * Criar esquema e migrações iniciais 1.4.1-01 2/8/1 2.17/8.67/1.08 S12–12
+1.4.1-03 * Verificar esquema do zero 1.4.1-02 2/8/1 2.17/8.67/1.08 S12–13
+1.4.2-01 * Implementar repositories SQL 1.4.1-03 1.5/6/0.5 1.62/6.50/0.54 S13–13
+1.4.2-02 * Implementar Unit of Work e concorrência 1.4.2-01 2/8/1 2.17/8.67/1.08 S13–14
+1.4.2-03 * Executar suíte comum e testes SQL 1.4.2-02 1/3/1 1.08/3.25/1.08 S14–14
+1.4.3-01 * Persistir registro idempotente 1.4.2-03 1.5/6/0.5 1.62/6.50/0.54 S14–15
+1.4.3-02 * Persistir outbox e histórico atômicos 1.4.3-01 2/8/1 2.17/8.67/1.08 S15–15
+1.4.3-03 * Verificar perda de resposta e recuperação 1.4.3-02 1/3/1 1.08/3.25/1.08 S15–15
+1.4.4-01 * Configurar perfil lab-postgres no CI 1.4.1-03, 1.4.2-03, 1.4.3-03 1/4/0.5 1.08/4.33/0.54 S15–16
+1.4.4-02 * Reexecutar contrato, API e regressão 1.4.4-01 1/3/1 1.08/3.25/1.08 S16–16
+1.4.4-03 * Homologar substituição da persistência 1.4.4-02 1/3/1 1.08/3.25/1.08 S16–16
+O = 0,5M; P = 2M; E = 13M/12. A matriz CSV contém valores explícitos, slots, papéis e página de referência. Estado de execução:
+não iniciado / sem evidência de aceite. 1.1.3-02 é reserva semanal fixa.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 10 • Edição temática / 123 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 127 / 157
+<PARSED TEXT FOR PAGE: 128 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Matriz de tasks — F04
+Comparecimento • M e E em horas (H / A / W) • * = caminho crítico lógico
+ID / atividade original Precedências M (H/A/W) E (H/A/W) Sprint
+1.5.1-01 * Formalizar fronteira temporal e dispatch G03 1.5/3/0.5 1.62/3.25/0.54 S16–16
+1.5.1-02 * Implementar programação e revalidação 1.5.1-01 1.5/6/0.5 1.62/6.50/0.54 S17–17
+1.5.1-03 * Implementar dispatch e reconciliação 1.5.1-02 1.5/6/0.5 1.62/6.50/0.54 S17–17
+1.5.1-04 Verificar Reminder nos perfis 1.5.1-03 1/3/1 1.08/3.25/1.08 S18–18
+1.5.2-01 Formalizar contrato de pré-confirmação 1.5.1-01 1.5/3/0.5 1.62/3.25/0.54 S17–17
+1.5.2-02 Implementar solicitação e resposta 1.5.2-01 1.5/6/0.5 1.62/6.50/0.54 S17–17
+1.5.2-03 * Integrar Reminder e Booking 1.5.2-02, 1.5.1-03 1.5/6/0.5 1.62/6.50/0.54 S17–18
+1.5.2-04 * Verificar Confirmation 1.5.2-03 1/3/1 1.08/3.25/1.08 S18–18
+1.5.3-01 Formalizar contrato de comparecimento G03, 1.5.2-01 1.5/3/0.5 1.62/3.25/0.54 S17–18
+1.5.3-02 Implementar chegada e classificação 1.5.3-01 1.5/6/0.5 1.62/6.50/0.54 S18–18
+1.5.3-03 Implementar consultas de comparecimento 1.5.3-02 1/4/0.5 1.08/4.33/0.54 S18–18
+1.5.3-04 * Verificar Attendance 1.5.3-03, 1.5.2-04 1/3/1 1.08/3.25/1.08 S18–19
+1.5.4-01 * Ampliar persistência e adapters 1.5.1-04, 1.5.2-04, 1.5.3-04 1.5/6/0.5 1.62/6.50/0.54 S19–19
+1.5.4-02 * Integrar API, agenda e wizard 1.5.4-01 1.5/6/0.5 1.62/6.50/0.54 S19–19
+1.5.4-03 * Homologar incremento de
+comparecimento
+1.5.4-02 1/3/1 1.08/3.25/1.08 S19–20
+O = 0,5M; P = 2M; E = 13M/12. A matriz CSV contém valores explícitos, slots, papéis e página de referência. Estado de execução:
+não iniciado / sem evidência de aceite. 1.1.3-02 é reserva semanal fixa.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 11 • Edição temática / 124 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 128 / 157
+<PARSED TEXT FOR PAGE: 129 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Matriz de tasks — F05
+Encaixes • M e E em horas (H / A / W) • * = caminho crítico lógico
+ID / atividade original Precedências M (H/A/W) E (H/A/W) Sprint
+1.6.1-01 * Formalizar liberação e política de encaixe G04 1.5/3/0.5 1.62/3.25/0.54 S20–20
+1.6.1-02 * Implementar elegibilidade e liberação 1.6.1-01 2.5/10/1 2.71/10.83/1.08 S20–21
+1.6.1-03 * Verificar proteção e corrida de chegada 1.6.1-02 1/3/1 1.08/3.25/1.08 S21–21
+1.6.2-01 Formalizar fila e seleção de candidatos 1.6.1-01 1.5/3/0.5 1.62/3.25/0.54 S20–20
+1.6.2-02 Implementar fila e elegibilidade 1.6.2-01 1.5/6/0.5 1.62/6.50/0.54 S20–21
+1.6.2-03 * Verificar seleção e bloqueios 1.6.2-02, 1.6.1-03 1/3/1 1.08/3.25/1.08 S21–21
+1.6.3-01 * Formalizar contrato de oferta e aceite 1.6.1-03, 1.6.2-03 1.5/3/0.5 1.62/3.25/0.54 S21–21
+1.6.3-02 * Implementar emissão e ciclo de ofertas 1.6.3-01 1.5/6/0.5 1.62/6.50/0.54 S21–22
+1.6.3-03 * Implementar aceite e reserva substituta 1.6.3-02 2.5/10/1 2.71/10.83/1.08 S22–23
+1.6.3-04 * Verificar ofertas e concorrência 1.6.3-03 1/3/1 1.08/3.25/1.08 S23–23
+1.6.4-01 * Ampliar persistência de otimização 1.6.1-03, 1.6.2-03, 1.6.3-04 1.5/6/0.5 1.62/6.50/0.54 S23–23
+1.6.4-02 * Integrar agenda, fila e oferta na UI/API 1.6.4-01 1.5/6/0.5 1.62/6.50/0.54 S23–24
+1.6.4-03 * Implementar indicadores de ocupação 1.6.4-01, 1.6.4-02 1.5/6/0.5 1.62/6.50/0.54 S24–24
+1.6.4-04 * Homologar incremento de ocupação 1.6.4-03 1/3/1 1.08/3.25/1.08 S24–24
+O = 0,5M; P = 2M; E = 13M/12. A matriz CSV contém valores explícitos, slots, papéis e página de referência. Estado de execução:
+não iniciado / sem evidência de aceite. 1.1.3-02 é reserva semanal fixa.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 12 • Edição temática / 125 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 129 / 157
+<PARSED TEXT FOR PAGE: 130 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Matriz de tasks — F06
+Homologação • M e E em horas (H / A / W) • * = caminho crítico lógico
+ID / atividade original Precedências M (H/A/W) E (H/A/W) Sprint
+1.7.1-01 * Consolidar matriz de conformidade G05 1.5/3/0.5 1.62/3.25/0.54 S24–25
+1.7.1-02 * Revisar dependências e divergências 1.7.1-01 1/2/0.25 1.08/2.17/0.27 S25–25
+1.7.1-03 * Validar prontidão para regressão 1.7.1-02 1/3/1 1.08/3.25/1.08 S25–25
+1.7.2-01 * Executar regressão oficial completa 1.7.1-03 1/3/1 1.08/3.25/1.08 S25–25
+1.7.2-02 * Tratar falhas e reexecutar verificações 1.7.2-01 2/8/1 2.17/8.67/1.08 S25–26
+1.7.2-03 * Consolidar resultado da homologação 1.7.2-02 1/3/1 1.08/3.25/1.08 S26–26
+1.7.3-01 * Gerar artefato versionado 1.7.2-03 1/4/0.5 1.08/4.33/0.54 S26–27
+1.7.3-02 * Documentar reprodução do laboratório 1.7.3-01 1/3/1 1.08/3.25/1.08 S27–27
+1.7.3-03 * Verificar artefato em runner limpo 1.7.3-02 1/3/1 1.08/3.25/1.08 S27–27
+1.7.4-01 * Preparar decisão e transição 1.7.1-03, 1.7.2-03, 1.7.3-03, 1.1.3-03 1.5/3/0.5 1.62/3.25/0.54 S27–28
+1.7.4-02 * Registrar aceite isolado e encerrar 1.7.4-01 0.5/0.5/0.25 0.54/0.54/0.27 S28–28
+O = 0,5M; P = 2M; E = 13M/12. A matriz CSV contém valores explícitos, slots, papéis e página de referência. Estado de execução:
+não iniciado / sem evidência de aceite. 1.1.3-02 é reserva semanal fixa.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 13 • Edição temática / 126 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 130 / 157
+<PARSED TEXT FOR PAGE: 131 / 157>
+05 / GERENCIAMENTO SYNDES / FO-06
+Controle e aprovação
+Fechamento do planejamento • a preencher no G00
+Campo Registro
+Versão / data zero ____________________________________________
+Responsável técnico / Produto ____________________________________________
+Capacidade / janela humana ____________________________________________
+Agentes / limites / teto R$ ____________________________________________
+Tecnologias da fundação ____________________________________________
+Baseline / decisão / data ____________________________________________
+Ressalvas e risco residual ____________________________________________
+Riscos: limites e quotas de IA; retrabalho em contratos; conflitos de merge; indisponibilidade CI; política
+indefinida; isolamento e concorrência; revisão humana concentrada. Mitigação: branches pequenas,
+testes contratuais comuns, WIP limitado, evidência por SHA e gates. Após S01 recalibrar distribuição
+O/M/P e janela de revisão; medir lead time e custo real. A construção não começa antes do G00.
+Glossário: EAP = Estrutura Analítica do Projeto; PERT = estimativa de três pontos; H/A/W = horas
+humanas/agentes/espera; WIP = trabalho em andamento; CI = integração contínua; SHA = identificador do
+commit; QST = questão em aberto; gate = decisão formal de aceite; D0 = início relativo; CPM = caminho crítico;
+G06 = homologação isolada; G07 = homologação integrada.
+Planejamento executivo v0.1 • PROPOSTA / NÃO APROVADA Complemento 14 • Edição temática / 127 Estudo de capacidade v0.1 ? HISTÓRICO / NÃO VINCULANTE 131 / 157
+<PARSED TEXT FOR PAGE: 133 / 157>
+06 / QUALIDADE E HOMOLOGAÇÃO · QA-FO-06-001
+Plano de verificação e qualidade
+Homologar módulo e bloco isolados sem esperar os outros provedores. A mesma suíte contratual
+acompanha as substituições.
+Perfil Verificação Limite / gate
+L0 · documentação Schemas, IDs e vínculos; aprovação de QST Não comprova runtime; G00/
+G06
+L1 · unitário Domínio, políticas, estados, clock controlado Não comprova infra; G01+
+L2 · componente Módulos reais, fakes com estado, oráculos e falhas Não comprova SQL/IAM real;
+G02+
+L3 · API/UI API real, frontend real, Playwright/HTTP, fixtures Não comprova provedor
+externo; G02+
+L4-dados · PG PostgreSQL efêmero no Actions, migração, lock,
+constraints, rollback, replay, restart
+G03; repetir extensões F04/
+F05
+L4/L5 integrado IAM, Core, canal sandbox/real, carga, restauração e
+segurança
+G07 para dependências
+restantes
+Regras de evidência e decisão
+Cada execução oficial no GitHub Actions registra SHA, baseline, versão do contrato, perfil, dados sintéticos,
+versão de dependências, resultado e link do run. PASS é somente execução aprovada; FAIL bloqueia escopo
+afetado; SKIP justificado e NÃO EXECUTADO não são PASS. A matriz abaixo associa os 36 testes às tasks
+existentes; 1.7.2-01 regressão global repete os aplicáveis.
+Gate de substituição
+Fake e real cumprem o mesmo contrato; executar a suíte comum e testes específicos do adapter, integração e
+regressão. Não copiar defeitos do simulador. Fakes não podem ser carregados em produção; inicialização
+proibida deve falhar. Registre a decisão, sem exigir que todos os provedores existam em G06.
+Todos os 36 cenários permanecem NÃO EXECUTADOS. A matriz é uma especificação de acompanhamento, não
+relatório de resultados. TST-008 desempenho depende de meta/cenário e ambiente aprovado.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 20 / 27
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 20 EDIÇÃO TEMÁTICA  /  115 129 EDIÇÃO TEMÁTICA / 133
+<PARSED TEXT FOR PAGE: 134 / 157>
+06 / QUALIDADE E HOMOLOGAÇÃO · QA-FO-06-M01
+Matriz de testes 01–12
+Referências abreviadas TST-FO-06-xxx e IDs da EAP. Todos não executados; espaço para anotação
+no fichário.
+TST Cenário / oráculo Task(s) / perfil Resultado
+001 Reserva válida e persistida — Uma reserva,
+histórico e resultado coerentes
+1.3.4-05 / L2/L3; PG G03 □ PASS
+□ FAIL
+□ SKIP
+002 20 reservas concorrentes — No máximo uma
+ativa no intervalo
+1.3.4-05; 1.4.2-03 / L2; PG G03 □ PASS
+□ FAIL
+□ SKIP
+003 Replay / fingerprint diferente — Mesmo
+resultado; diferente rejeitado
+1.4.3-03 / L2; PG G03 □ PASS
+□ FAIL
+□ SKIP
+004 Reagendamento falho — Original preservado 1.3.4-05; 1.4.4-02 / L2/L3; PG G03 □ PASS
+□ FAIL
+□ SKIP
+005 Acesso cruzado — Negado sem alteração/
+vazamento
+1.2.3-05; 1.4.4-02 / L2/L3; PG G03;
+IAM G07
+□ PASS
+□ FAIL
+□ SKIP
+006 Atomicidade reserva/histórico/outbox — Commit
+único; falha de envio não desfaz
+1.4.3-03 / L2; PG G03 □ PASS
+□ FAIL
+□ SKIP
+007 Wizard e publicação — Retoma; sem publicação
+parcial
+1.3.3-04; 1.3.5-04 / L2/L3 □ PASS
+□ FAIL
+□ SKIP
+008 Latência p95 — Ambiente/meta definidos e
+evidência
+1.7.2-03 / L5 G07 pendente □ PASS
+□ FAIL
+□ SKIP
+009 Lembrete falhou — Falha visível, reserva
+preservada
+1.5.1-04 / L2/L3; provedor G07 □ PASS
+□ FAIL
+□ SKIP
+010 Cancelar e consultar histórico — Histórico e
+autorização
+1.3.4-05; 1.3.5-04 / L2/L3; PG G03 □ PASS
+□ FAIL
+□ SKIP
+011 Dependência/horário ambíguo — Erro explícito,
+sem reserva falsa
+1.3.2-03; 1.3.5-04 / L1/L2/L3 □ PASS
+□ FAIL
+□ SKIP
+012 Teclado e mensagens — Operação acessível e
+compreensível
+1.3.5-04 / L3; L5 G07 □ PASS
+□ FAIL
+□ SKIP
+Execução Actions / SHA: _______________________________________________________________
+Divergências / observações: ___________________________________________________________
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 21 / 27
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 21 EDIÇÃO TEMÁTICA  /  116 130 EDIÇÃO TEMÁTICA / 134
+<PARSED TEXT FOR PAGE: 135 / 157>
+06 / QUALIDADE E HOMOLOGAÇÃO · QA-FO-06-M02
+Matriz de testes 13–24
+Referências abreviadas TST-FO-06-xxx e IDs da EAP. Todos não executados; espaço para anotação
+no fichário.
+TST Cenário / oráculo Task(s) / perfil Resultado
+013 Disparo programado — 15h / 10h; um disparo
+elegível
+1.5.1-04 / L1/L2 □ PASS
+□ FAIL
+□ SKIP
+014 Falha/timeout de envio — Reconciliar; reserva
+preservada
+1.5.1-04; 1.5.4-03 / L2/L3; provedor
+G07
+□ PASS
+□ FAIL
+□ SKIP
+015 Resposta repetida/antiga — Um efeito válido;
+antigo não altera
+1.5.2-04 / L2; PG F04; provedor G07 □ PASS
+□ FAIL
+□ SKIP
+016 Silêncio / recusa — Reserva mantida até
+comando válido
+1.5.2-04 / L2/L3 □ PASS
+□ FAIL
+□ SKIP
+017 Check-in / ausência concorrentes — Intenção
+distinta; estado único
+1.5.3-04 / L2; PG F04 □ PASS
+□ FAIL
+□ SKIP
+018 Reagendar/cancelar x job — Suprime futuro;
+resposta velha rejeitada
+1.5.4-03 / L2; PG F04; provedor G07 □ PASS
+□ FAIL
+□ SKIP
+019 Vínculo/tenant inválido — Negar sem vazamento 1.5.4-03 / L2/L3; IAM G07 □ PASS
+□ FAIL
+□ SKIP
+020 Correção / indicadores — Motivo e histórico;
+denominadores corretos
+1.5.3-04 / L2/L3 □ PASS
+□ FAIL
+□ SKIP
+021 Zona / job atrasado — Política válida ou
+supressão
+1.5.1-04 / L1/L2 □ PASS
+□ FAIL
+□ SKIP
+022 Wizard acessível / privacidade — Teclado, rótulo
+e dados mínimos
+1.5.4-03 / L3; L5 G07 □ PASS
+□ FAIL
+□ SKIP
+023 Política off / proteção — Não liberar sem
+condições
+1.6.1-03 / L1/L2; PG F05 □ PASS
+□ FAIL
+□ SKIP
+024 Limite exato de tolerância — Antes não; no limite
+só elegível
+1.6.1-03 / L1/L2; PG F05 □ PASS
+□ FAIL
+□ SKIP
+Execução Actions / SHA: _______________________________________________________________
+Divergências / observações: ___________________________________________________________
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 22 / 27
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 22 EDIÇÃO TEMÁTICA  /  117 131 EDIÇÃO TEMÁTICA / 135
+<PARSED TEXT FOR PAGE: 136 / 157>
+06 / QUALIDADE E HOMOLOGAÇÃO · QA-FO-06-M03
+Matriz de testes 25–36
+Referências abreviadas TST-FO-06-xxx e IDs da EAP. Todos não executados; espaço para anotação
+no fichário.
+TST Cenário / oráculo Task(s) / perfil Resultado
+025 Check-in x liberação — Um efeito compatível;
+sem reocupação
+1.6.1-03 / L2; PG F05 □ PASS
+□ FAIL
+□ SKIP
+026 Fila e escopo — Retirada/expiração; isolamento 1.6.2-03 / L2/L3; IAM G07 □ PASS
+□ FAIL
+□ SKIP
+027 Janela residual e bloqueio — 15/20 cabem; 30
+não; revalida
+1.6.2-03 / L1/L2; PG F05 □ PASS
+□ FAIL
+□ SKIP
+028 Prioridade / empate — Ordenação determinística 1.6.2-03 / L1/L2 □ PASS
+□ FAIL
+□ SKIP
+029 Aceites concorrentes — No máximo uma reserva
+nova
+1.6.3-04 / L2; PG F05 □ PASS
+□ FAIL
+□ SKIP
+030 Oferta expirada/replay — Rejeitar inválida; replay
+seguro
+1.6.3-04 / L2/L3; PG F05 □ PASS
+□ FAIL
+□ SKIP
+031 Quatro cenários UNKNOWN — Mesma chave;
+nenhuma duplicação
+1.6.3-04 / L2/L3; PG F05 □ PASS
+□ FAIL
+□ SKIP
+032 Chegada após encaixe — Nova opção sem
+sobreposição
+1.6.4-04 / L2/L3; PG F05 □ PASS
+□ FAIL
+□ SKIP
+033 Job/callback/revisão — Suprimir obsoleto, sem
+resposta falsa
+1.6.4-04 / L2; PG F05; provedor G07 □ PASS
+□ FAIL
+□ SKIP
+034 Revogação e perfil fake — Negar na ação; fake
+não produtivo
+1.6.4-04 / L2/L3; IAM G07 □ PASS
+□ FAIL
+□ SKIP
+035 Indicadores de ocupação — Só commits; não
+dupla contagem
+1.6.4-04 / L1/L2; PG F05 □ PASS
+□ FAIL
+□ SKIP
+036 Wizard/agenda/fila/aceite — Teclado, estados e
+UNKNOWN legíveis
+1.6.4-04 / L3; L5 G07 □ PASS
+□ FAIL
+□ SKIP
+Execução Actions / SHA: _______________________________________________________________
+Divergências / observações: ___________________________________________________________
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 23 / 27
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Complementos v0.1 • p. 23 EDIÇÃO TEMÁTICA  /  118 132 EDIÇÃO TEMÁTICA / 136
+<PARSED TEXT FOR PAGE: 137 / 157>
+B 1 2 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Composição, aceite e rastreabilidade
+Matriz de verificação (amostra)
+Teste Referências Resultado esperado
+TST-FO-06-001 RF-003, RN-001/002 Reserva válida persistida e confirmada
+TST-FO-06-002 RF-003, EC-001, RNF-CON-001 20 solicitações concorrentes, uma reserva ativa
+TST-FO-06-003 EC-002, RNF-REL-001 Repetição sem duplicar; conteúdo diferente rejeitado
+TST-FO-06-004 RF-005, EC-004 Reagendamento falho preserva reserva original
+TST-FO-06-005 EC-006, RNF-SEC-001 Negativa de acesso cruzado e sem vazamento
+TST-FO-06-006 RF-008 Reserva, histórico e evento atômicos; falha externa não desfaz reserva
+TST-FO-06-007 RF-001/007, EC-008/009 Wizard retoma, valida conflitos e publica sem estado parcial
+TST-FO-06-008 RF-002, RNF-PER-001 Medição de p95 no cenário e ambiente definidos
+TST-FO-06-009 RF-009, EC-007 Falha de lembrete registrada, reserva preservada (se habilitado)
+TST-FO-06-010 RF-004/006, RNF-OBS-001 Cancelamento, histórico e auditoria acessíveis sob autorização
+TST-FO-06-011 EC-003/005 Dependência indisponível e horário ambíguo tratados explicitamente
+TST-FO-06-012 RNF-USA-001 Operação básica por teclado e mensagens compreensíveis
+Os IDs abreviados nesta matriz pertencem ao FO-06. Status de todos os testes: NÃO EXECUTADOS. Evidências
+esperadas: resultado de CI, versão de commit, ambiente, logs sanitizados e relatório de carga. A matriz deverá
+ser expandida para cobertura completa antes de declarar o bloco verificado.
+Rastreabilidade demonstrativa
+FO-06 → BPM-FO-06-001 → RN-FO-06-004 → RF-FO-06-003 → UC-FO-06-001 / EC-FO-06-001 → CTR-FO-06-002 →
+CLS-FO-06-008 → TST-FO-06-002
+O percurso é uma amostra de relações muitos-para-muitos. O registro oficial não duplica os textos dos
+requisitos: usa referências identificáveis e versões.
+Decisões, pendências e conclusão
+Item Estado neste rascunho
+ADR-FO-06-001 — agenda nativa como autoridade inicial PROPOSED
+ADR-FO-06-002 — estratégia de exclusão e transação PROPOSED; prova técnica pendente
+ADR-FO-06-003 — Wizard compartilhado com regras locais PROPOSED
+Contratos FO-02 e FO-05 A validar com seus proprietários
+Requisitos globais de segurança e recuperação A referenciar quando aprovados
+Código, infraestrutura, benchmarks e testes Não inspecionados / não executados
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 21 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 21 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 21 EDIÇÃO TEMÁTICA  /  119 133 EDIÇÃO TEMÁTICA / 137
+<PARSED TEXT FOR PAGE: 138 / 157>
+Definition of Done: todos os requisitos obrigatórios do recorte aprovados e verificados; testes contratuais
+com provedores reais; isolamento comprovado nos cenários de teste; interface e configuração operáveis;
+migrações, release, monitoramento e recuperação revisados; evidências registradas. Dependências opcionais
+ausentes declaradas. A conclusão não é inferida pela existência de um documento.
+Glossário local: PR = pull request, proposta de alteração de código; double = substituto de dependência em
+teste; regressão = quebra de comportamento anteriormente válido; Definition of Done = critérios objetivos de
+conclusão; release = versão entregue.
+Questões abertas do recorte (QST candidatos)
+ID Questão / impacto Responsável a
+confirmar
+QST￾FO-06-001
+Retenção da chave, prazo de reconciliação e retries; bloqueia contrato
+operacional
+FO-06 + CORE
+QST￾FO-06-002
+Políticas de cancelamento, lead time, bloqueios, calendário e zona; bloqueia
+regras finais
+Produto / domínio
+QST￾FO-06-003
+Autoridade contextual e delegação; bloqueia aprovação de acesso IAM + produto
+QST￾FO-06-004
+Contratos de CRM/catálogo; bloqueia integração real FO-02/FO-05
+QST￾FO-06-005
+Estratégia de concorrência, ORM, migrações e versões; exige prova técnica Arquitetura/dados
+QST￾FO-06-006
+Retenção, privacidade, recuperação, observabilidade e capacidade CORE / operação
+QST￾FO-06-007
+Jornadas completas 002–005 e inventário de classes restantes FO-06
+QST￾FO-06-008
+Provedor gerenciado e deploy, regras de promoção/rollback Infraestrutura
+Confronto da implementação com a baseline
+Dimensão Estado desta edição Evidência necessária
+Completude documental Em revisão 72 critérios com referências e aprovação
+Cobertura de implementação Não avaliada Commit e símbolos vinculados ao requisito
+Conformidade Não avaliada Resultado de verificação e divergências explícitas
+Integração Não avaliada Contratos reais e testes em ambiente identificado
+Registrar commit, baseline e resultado por requisito/contrato. Nenhum status de execução é inferido de
+schema, protótipo ou documento. As quatro dimensões são independentes.
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 22 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 22 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 22 EDIÇÃO TEMÁTICA  /  120 134 EDIÇÃO TEMÁTICA / 138
+<PARSED TEXT FOR PAGE: 139 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B12
+Composição, aceite e rastreabilidade
+Testes abaixo são especificados, não executados. Mantêm a estrutura do padrão mestre e o confronto por
+commit/iteração, sem criar planejamento ou cronograma.
+ID Rastreabilidade Cenário / oráculo
+TST-FO-06-013 RF-010/011 · RN-008 ·
+AC-002
+Reserva 15h; regra 10h local → um disparo elegível às 10h,
+nunca após início; testar dia anterior e antecedência.
+TST-FO-06-014 RF-011/015 · EC-010/013 ·
+AC-004
+Falha/timeout de envio → reserva preservada, status
+recuperável; reconciliar antes de repetir.
+TST-FO-06-015 RF-012 · INV-006/009 ·
+EC-011/012 · AC-003/006
+Resposta duplicada e resposta de revisão antiga → um
+efeito válido, nenhum efeito obsoleto.
+TST-FO-06-016 RF-012/015 · RN-010/012 ·
+EC-015
+Sem resposta/recusa → reserva mantida até comando
+autorizado; estado explícito.
+TST-FO-06-017 RF-013/014 · INV-008/010 ·
+EC-014 · AC-005/006
+Confirmou sem chegar → não PRESENTE; check-in
+concorrente/duplicado e classificação respeitam estado
+único.
+TST-FO-06-018 RF-011/012 · RN-011 ·
+EC-012/016
+Reagendar/cancelar concorrente com job → suprimir
+futuro; resposta antiga não altera reserva.
+TST-FO-06-019 RF-012/013/016 · EC-017 ·
+RNF-SEC-001
+Tenant, identidade e vínculo incorretos → negar sem
+vazamento ou alteração.
+TST-FO-06-020 RF-014/016 · RN-013/014 Correção com motivo e autoridade; indicadores excluem
+cancelados, mantêm não classificados separados.
+TST-FO-06-021 RF-010/011 · RNF-TIM-001 Zona ambígua/inválida, job atrasado, reserva próxima →
+regra publicada ou supressão explícita.
+TST-FO-06-022 RF-010/015 ·
+RNF-USA-001/PRV-001
+Wizard e interface por teclado, estados com texto,
+mensagem minimizada; publicação válida.
+Composição e aceite
+RF-010/011 → MOD-05/06/07 → CTR-006 + porta FO-01; RF-012/015 → MOD-07 → CTR-007/010;
+RF-013/014/016 → MOD-08 → CTR-008/009/010/011. Cada teste é ligado à revisão da especificação
+e ao SHA quando executado. O confronto permanece não avaliado.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 35 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 35 EDIÇÃO TEMÁTICA  /  121 135 EDIÇÃO TEMÁTICA / 139
+<PARSED TEXT FOR PAGE: 140 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B12
+Questões abertas e revisão documental
+A inclusão funcional foi autorizada pelo proprietário nesta conversa. Os valores exatos, contratos de
+provedor e políticas de operação ainda exigem aprovação. Nenhum teste de runtime foi realizado.
+ID Questão em aberto / efeito
+QST-FO-06-009 Horários padrão, zona, janelas locais permitidas, antecedência mínima/máxima, regra para
+agendamentos muito próximos e mudança de horário de verão.
+QST-FO-06-010 Prazo de confirmação, tolerância de atraso, check-in antecipado, critérios de ausência,
+classificação manual ou automática, correções e conclusão do serviço.
+QST-FO-06-011 Canal e template, opt-in/autorização de envio, identificação do destinatário, semântica de
+botões, callbacks e reconciliação conforme provedor FO-01.
+QST-FO-06-012 Retenção de solicitação/evento/chave, limites de retry e atraso, política de resultado incerto
+e restore de jobs.
+QST-FO-06-013 Precedência de políticas por organização/workspace/recurso, revisão de reservas existentes
+e autoridade de operador, consumidor e gestor.
+Indicadores de comparecimento
+Proposta: taxa de confirmação = reservas elegíveis com intenção CONFIRMADA / reservas elegíveis
+solicitadas. Taxa de no-show = AUSENTE / (PRESENTE + AUSENTE), considerando apenas revisões
+válidas, janela encerrada e escopo/período definido. Cancelados, reagendados superados e não
+classificados devem aparecer separadamente. Denominador zero: não aplicável, não 0%. Política final a
+validar em QST-010.
+Revisão dos 72 critérios
+Os critérios do Anexo A continuam idênticos. A revisão anterior não foi homologada. Reavaliar
+especialmente B01 (escopo/capacidades), B02 (estados/regras/autoridade), B03–B05 (RF/RNF/jornadas),
+B06–B09 (contratos, dados, componentes), B10 (Wizard), B11 (transação, falhas, operação) e B12
+(aceite/rastreabilidade). Não alterar o status para aprovado sem evidência documental suficiente.
+Glossário adicional
+Pré-confirmação: intenção futura. Check-in: registro de chegada efetiva. No-show: ausência classificada
+conforme política. Dispatch: tentativa de envio planejada. Fence: verificação de revisão/claim para
+impedir processamento obsoleto. Lease: concessão temporária de processamento. UNKNOWN: resultado
+não conclusivo para o observador.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 36 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 36 EDIÇÃO TEMÁTICA  /  122 136 EDIÇÃO TEMÁTICA / 140
+<PARSED TEXT FOR PAGE: 141 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 54
+Dependência Substituto de teste Limite
+IDs / observabilidade Geradores determinísticos e coletor de
+eventos em memória
+Não comprova pipeline de logs/telemetria real.
+Shell / outros blocos Host de teste com seletor de persona,
+tenant e cenário, sem login real
+Rotas e componentes FO-06 reais; seletor
+exclusivo de DEV/test.
+O fake deve representar a semântica do contrato, não devolver sucesso incondicional. Usar stubs para
+respostas programadas, spies para observar chamadas, mocks para expectativas de interação, fakes para
+comportamento com estado. Injetar adapters no composition root por perfis test/lab/real. Mesmos DTOs,
+portas, guards de domínio e testes de contrato; evitar if(mock) na lógica empresarial. Uma barreira de
+concorrência em memória permite teste determinístico de regras, não homologação PostgreSQL.
+Persistência candidata: optimization_policies, waitlist_entries, slot_offers, slot_release_history; unique por
+versão e identidade/escopo; índices de expiração; controle de revisão, FK e constraint de ocupação quando
+aplicável. T6: lock/fence da reserva/revisão, revalidar autoridade, instante, confirmação, presença e
+proteção; liberar + classificar ausência + histórico + outbox + operação na mesma transação. T7: validar
+oferta/prazo e janela, criar Booking via mesma UoW e marcar oferta aceita/entrada atendida + histórico +
+outbox + operação. Nenhuma chamada de canal no commit; publicar após. Se não for possível compartilhar
+transação com adapter futuro, reavaliar contrato e mecanismo de compensação, não presumir atomicidade.
+Replay após timeout usa registro de operação, fingerprint e autoridade atual.
+REVISÃO FUNCIONAL E DE TESTES / B12
+Estratégia de testes, composição e aceite
+Teste o bloco real contra dependências controladas. O Stage Assembly é especificação/simulação de
+comportamento, não prova de código executado. Matriz de níveis: L0 validação de documentos/schemas; L1
+unitário (domínio puro e relógio); L2 componente (casos de uso reais + fake repositories/UoW/ports); L3 API
+e E2E isolados (HTTP e UI reais do FO-06 + adapters simulados); L4 integração real (PostgreSQL, IAM/Core,
+provedores sandbox e contratos reais); L5 homologação staging (sistema integrado, dados sintéticos,
+desempenho, restauração e segurança). L4/L5 não são exigidos para provar lógica isolada, mas são
+obrigatórios antes de declarar integração/produção nos requisitos aplicáveis.
+Evidência Níveis isolados Homologação exigida
+Regras, decisões, estados,
+autorização da aplicação
+L1/L2/L3, positivos/negativos L4 para identidade e contexto reais
+Transações, concorrência e
+idempotência
+L2/L3 simulam interleaving, rollback e
+perda de resposta
+L4 PostgreSQL real, paralelismo independente e
+restart
+Disparos, atraso, falhas e
+replay
+L1/L2 com relógio e fault injection, L3 UX L4 worker/outbox e provedor sandbox; L5
+restore
+UI, jornada, acessibilidade L3 browser real; Playwright candidato L5 Smoke integrado; auditoria contextual
+Desempenho e isolamento L2/L3 sem alegar p95 ou segurança de
+infraestrutura
+L4/L5 com volumes, ambiente e identidades reais
+de teste
+Ferramentas candidatas: Jest ou Vitest conforme repo; Supertest para HTTP Nest; Playwright para browser;
+JSON Schema e validador existente para docs. Contratos comuns com suíte reutilizável para fake e adapter
+real; resultados de cada perfil registrados separadamente. Fixtures reiniciadas a cada teste, clock congelado e
+seed conhecida; não dormir minutos nem depender da rede. Casos concorrentes com barreiras controladas.
+CI por commit/PR executa níveis disponíveis, publica relatórios por SHA, baseline, perfil de adapter e
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 54 EDIÇÃO TEMÁTICA  /  123 137 EDIÇÃO TEMÁTICA / 141
+<PARSED TEXT FOR PAGE: 142 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 55
+ambiente; falha bloqueia escopo afetado; teste não executado é PENDENTE/SKIP justificado, nunca PASS.
+O mesmo teste roda com adapter real quando disponível; divergência corrige adapter ou revisão
+explicitamente aprovada, não relaxar oráculo para passar. Nenhum workflow criado nesta revisão.
+REVISÃO FUNCIONAL E DE TESTES / B12
+Matriz de testes de referência
+TST-001–012 (base) e TST-013–022 (v0.3) preservados. Níveis iniciais: 001–007, 009–011, 013–021 em
+L1/L2 e cenários selecionados L3; 012/022 em L3. TST-008 desempenho fica pendente de L5 (p95
+candidato); 002/003/005/006/014/015/017/018/019 exigem repetição L4 para garantias de banco, IAM,
+outbox e provedor aplicáveis. Demais contratos/UX repetidos na integração conforme dependência.
+ID RF / EC Cenário e oráculo Nível inicial /
+definitivo
+TST-FO-06-023 RF-017/018;
+EC-019
+Política off/aviso ausente/proteção → não liberar;
+confirmação anterior remove condição.
+L1/L2 → L4
+TST-FO-06-024 RF-019; AC-007 14:59, 15:09:59, 15:10:00; liberar somente a partir
+do limite com condições satisfeitas.
+L1/L2 → L4
+TST-FO-06-025 RF-019; EC-018 Check-in antes da disputa preserva; se liberação
+primeiro, chegada posterior não reocupa; nenhum
+estado incompatível.
+L2 → L4
+TST-FO-06-026 RF-020; EC-026 Interesse ativo, retirada, expiração; tenant errado
+não lê/escreve.
+L2/L3 → L4
+TST-FO-06-027 RF-021; AC-008 15:10–15:30: 15/20 min elegíveis se total cabe; 30
+min excluído; bloqueio novo invalida.
+L1/L2 → L4
+TST-FO-06-028 RF-021; RN-020 Prioridade e empate determinísticos; candidato
+incompatível excluído.
+L1/L2
+TST-FO-06-029 RF-022; EC-021 Dois aceites concorrentes e reserva comum
+competindo → no máximo uma reserva nova no
+intervalo.
+L2 → L4
+TST-FO-06-030 RF-022; EC-022 Oferta não bloqueia; prazo expirado/revisão
+obsoleta rejeitados; duplicata recupera resultado.
+L2/L3 → L4
+TST-FO-06-031 RF-019/022;
+EC-023
+Timeout após commit, antes de commit, em
+progresso e não recebido; mesma chave e
+fingerprint; sem duplicação.
+L2/L3 → L4
+TST-FO-06-032 RF-019/023;
+EC-024
+Original chega após liberação/encaixe; novo
+horário sem sobreposição; histórico preservado.
+L2/L3 → L4
+TST-FO-06-033 RF-018/022;
+EC-025
+Job/FO-01 falha, replay de callback,
+reagendamento/cancelamento concorrente;
+suprimir obsoletos, não fabricar resposta.
+L2 → L4/L5
+TST-FO-06-034 RF-017/019/022;
+EC-026
+Revogação de autorização após seleção; negar na
+ação; seletor fake indisponível em produção.
+L2/L3 → L4
+TST-FO-06-035 RF-023 Contar encaixes somente após commit; duração
+recuperada não excede janela; excluir cancelados e
+separar não classificados.
+L1/L2 → L4
+TST-FO-06-036 RF-017/018/020/0
+22; USA-001
+Wizard, agenda, fila e aceite por teclado, estados
+textuais, conflitos e UNKNOWN legíveis.
+L3 → L5
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 55 EDIÇÃO TEMÁTICA  /  124 138 EDIÇÃO TEMÁTICA / 142
+<PARSED TEXT FOR PAGE: 143 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 56
+Rastreabilidade: CAP-009 → RF-017–019 → UC-009 → DEC-003/INV-011–012 → CTR-012/013 →
+MOD-03/04/08/09 → CLS-022/023 → TST-023–025/031/034. CAP-010 → RF-020–022 → UC-010/011
+→ DEC-004 → CTR-014–017 → MOD-09/03 → CLS-024–028 → TST-026–034. CAP-011 → RF-023 →
+CTR-018 + consultas → TST-035/036. Cobertura inicial não é conclusão: distinguir completude documental,
+implementação, conformidade isolada e integração real.
+REVISÃO FUNCIONAL E DE TESTES / B12
+Pendências, indicadores e decisão de aceite
+QST-FO-06-014: tolerância, prazo da condição, precedência por escopo, aceitação/comunicação verificável
+e modo padrão (manual/automático); dez minutos ilustrativos. QST-015: política de prioridade, desempate,
+oferta simultânea ou sequencial, validade e retirada; não oferecer como reserva garantida. QST-016:
+definição exata da janela residual e buffers por recurso/serviço, escolha de constraint física e correção tardia.
+QST-017: contratos do Core mínimo, IAM, CRM, catálogo, comunicação e framework de teste reais;
+homologar substituição dos adapters e impedir perfil fake fora do laboratório. QST-018: retenção das
+evidências, recuperação de jobs, métricas de ocupação e metas. Todas mantêm estado aberto; decisões de
+escopo autorizadas não equivalem a aprovação de detalhes.
+Indicadores propostos: reservas elegíveis, liberadas por ausência, ofertas emitidas/aceitas/expiradas,
+encaixes efetivamente reservados e concluídos separadamente; ocupação recuperada = interseção do
+intervalo efetivamente aproveitado com a janela liberada, por recurso, sem dupla contagem; no-show
+conforme política anterior; taxa de aproveitamento = janelas liberadas com encaixe efetivo / janelas liberadas
+elegíveis; denominador zero N/A. Receita requer fonte financeira e não integra MVP.
+Revisão dos 72 critérios: reavaliar B01–B12 afetados. Sem alterar o padrão, nem marcar critérios aprovados
+por mera existência de documento. Aceite do laboratório: executar domínio e API/UI reais, testar todos os
+caminhos aplicáveis, registrar PASS/FAIL/SKIP por perfil e SHA, mostrar limitações. Aceite integrado:
+adapters reais, migrações/constraints, IAM e contratos, corrida, idempotência, restart, restauração, métricas
+e autorização; nenhuma produção com fake habilitado. Não há planejamento, cronograma, deploy nem
+resultados de teste executado neste caderno.
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 56 EDIÇÃO TEMÁTICA  /  125 139 EDIÇÃO TEMÁTICA / 143
+<PARSED TEXT FOR PAGE: 144 / 157>
+A N E XO A / F I C H A D E R E V I S ÃO
+Revisão dos 72 critérios
+Checklist integral do V00-STD-001. Todas as linhas permanecem não avaliadas formalmente nesta edição: a
+presença de conteúdo no PDF não significa critério aprovado. As condições de completude são reproduzidas
+para orientar a avaliação, com o volume como endereço inicial. Pendências QST estão em B12.
+B01 — Negócio, escopo e capacidades
+Critério Tema Condição de completude Estado
+B01-
+C01
+Problema e valor Cada capacidade tem uma necessidade identificada e resultado
+observável.
+Não
+avaliado
+B01-
+C02
+Partes
+interessadas
+Atores humanos, sistemas, agentes e externos aplicáveis têm objetivos e
+responsabilidades.
+Não
+avaliado
+B01-
+C03
+Fronteiras Não há responsabilidade ambígua com outro bloco; exclusões explícitas. Não
+avaliado
+B01-
+C04
+Capacidades Cada capacidade tem proprietário, necessidade, resultado e limite. Não
+avaliado
+B01-
+C05
+Contexto e
+variantes
+Variantes suportadas e não suportadas distinguidas; defaults definidos. Não
+avaliado
+B01-
+C06
+Premissas e
+riscos
+Hipóteses e lacunas materiais não são tratadas como fatos aprovados. Não
+avaliado
+B02 — Processos, regras e estados
+Critério Tema Condição de completude Estado
+B02-
+C01
+Processos Processos têm início, resultado, responsáveis e alternativas. Não
+avaliado
+B02-
+C02
+Regras e
+precedência
+Regras conflitantes têm precedência ou rejeição explícita; sem condições
+indefinidas.
+Não
+avaliado
+B02-
+C03
+Invariantes Cada invariante tem ponto de garantia e critério negativo. Não
+avaliado
+B02-
+C04
+Ciclo de vida Transições proibidas, estados terminais e exceções especificados; não
+confundir com estado da tela.
+Não
+avaliado
+B02-
+C05
+Autoridade
+empresarial
+Ações sensíveis têm papel/relação, contexto e condições; conflito de
+autoridade resolvido.
+Não
+avaliado
+B02-
+C06
+Tempo e
+variações
+Fronteiras temporais, efeitos das mudanças e casos-limite definidos. Não
+avaliado
+B03 — Requisitos funcionais
+Critério Tema Condição de completude Estado
+B03-
+C01
+Requisitos
+atômicos
+Cada RF é singular, inequívoco, identificável, necessário e verificável. Não
+avaliado
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 23 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 37 / 42
+06 / QUALIDADE E HOMOLOGAÇÃO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 37 EDIÇÃO TEMÁTICA  /  126 140 EDIÇÃO TEMÁTICA / 144

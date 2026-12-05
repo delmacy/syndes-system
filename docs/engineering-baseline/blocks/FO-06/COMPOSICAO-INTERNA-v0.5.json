@@ -1,0 +1,2151 @@
+{
+  "revision": "0.5",
+  "status": "candidate",
+  "note": "Projeções dos registros existentes e slots internos propostos. Não são novos CMP de domínio nem imports comprovados. CLS e métodos históricos preservados. Exports públicos observados não demonstram uso; sem inventar internals de terceiros. Slots native têm adapter pendente.",
+  "ui": [
+    {
+      "componentId": "UI-FO-06-01-01",
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-01-01/S01",
+          "role": "Campo de recurso",
+          "ref": "Input",
+          "usage": "serviceId",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-01-01/S02",
+          "role": "Opções elegíveis",
+          "ref": "native:list",
+          "usage": "resourceId",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-01-01/S03",
+          "role": "Seleção",
+          "ref": "Button",
+          "usage": "onChange",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-01-02",
+      "ownerModuleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-01-02/S01",
+          "role": "Campos de vínculo",
+          "ref": "Input",
+          "usage": "draft",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-01-02/S02",
+          "role": "Validação",
+          "ref": "native:text",
+          "usage": "errors",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-01-02/S03",
+          "role": "Salvar",
+          "ref": "Button",
+          "usage": "onSave",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-02-01",
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-02-01/S01",
+          "role": "Grade de intervalos",
+          "ref": "native:grid",
+          "usage": "slots",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-02-01/S02",
+          "role": "Intervalo selecionável",
+          "ref": "Button",
+          "usage": "onSelect",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-02-01/S03",
+          "role": "Estado",
+          "ref": "Badge",
+          "usage": "selected",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-02-02",
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-02-02/S01",
+          "role": "Regras e horários",
+          "ref": "Input",
+          "usage": "draft",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-02-02/S02",
+          "role": "Validação",
+          "ref": "native:text",
+          "usage": "validation",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-02-02/S03",
+          "role": "Aplicar",
+          "ref": "Button",
+          "usage": "onChange",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-02-03",
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-02-03/S01",
+          "role": "Intervalo e recurso",
+          "ref": "Input",
+          "usage": "resourceRef / draft",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-02-03/S02",
+          "role": "Validação",
+          "ref": "native:text",
+          "usage": "estado do formulário",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-02-03/S03",
+          "role": "Aplicar",
+          "ref": "Button",
+          "usage": "onChange",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-01",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-01/S01",
+          "role": "Cabeçalho por profissional",
+          "ref": "native:heading",
+          "usage": "resources",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-03-01/S02",
+          "role": "Grade temporal",
+          "ref": "native:grid",
+          "usage": "period",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-03-01/S03",
+          "role": "Reserva",
+          "ref": "UI-FO-06-03-02",
+          "usage": "bookings",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-03-01/S04",
+          "role": "Intervalos",
+          "ref": "UI-FO-06-02-01",
+          "usage": "seleção candidata",
+          "origin": "domain-component"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-02",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-02/S01",
+          "role": "Resumo",
+          "ref": "Card",
+          "usage": "bookingSummary",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-02/S02",
+          "role": "Estados",
+          "ref": "native:slot",
+          "usage": "slots",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-03-02/S03",
+          "role": "Abrir",
+          "ref": "Button",
+          "usage": "onOpen",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-03",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-03/S01",
+          "role": "Consumidor e serviço",
+          "ref": "UI-FO-06-03-08",
+          "usage": "draft",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-03-03/S02",
+          "role": "Profissional",
+          "ref": "UI-FO-06-01-01",
+          "usage": "draft",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-03-03/S03",
+          "role": "Horário",
+          "ref": "UI-FO-06-02-01",
+          "usage": "draft",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-03-03/S04",
+          "role": "Enviar",
+          "ref": "Button",
+          "usage": "onSubmit",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-03/S05",
+          "role": "Resultado",
+          "ref": "native:text",
+          "usage": "operationState",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-04",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-04/S01",
+          "role": "Janela",
+          "ref": "native:dialog",
+          "usage": "adapter a definir",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-03-04/S02",
+          "role": "Reserva atual",
+          "ref": "Card",
+          "usage": "booking",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-04/S03",
+          "role": "Horário",
+          "ref": "UI-FO-06-02-01",
+          "usage": "candidateSlot",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-03-04/S04",
+          "role": "Confirmar",
+          "ref": "Button",
+          "usage": "onSubmit",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-05",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-05/S01",
+          "role": "Janela",
+          "ref": "native:dialog",
+          "usage": "adapter a definir",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-03-05/S02",
+          "role": "Motivo",
+          "ref": "Input",
+          "usage": "reason",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-05/S03",
+          "role": "Confirmar",
+          "ref": "Button",
+          "usage": "onConfirm",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-06",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-06/S01",
+          "role": "Resumo",
+          "ref": "Card",
+          "usage": "booking",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-06/S02",
+          "role": "Histórico",
+          "ref": "native:list",
+          "usage": "history",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-03-06/S03",
+          "role": "Ações injetadas",
+          "ref": "native:slot",
+          "usage": "actionSlots",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-05-01",
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-05-01/S01",
+          "role": "Etapas",
+          "ref": "native:list",
+          "usage": "currentStep",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-05-01/S02",
+          "role": "Rascunho",
+          "ref": "native:slot",
+          "usage": "draft",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-05-01/S03",
+          "role": "Avançar e salvar",
+          "ref": "Button",
+          "usage": "onAdvance / onSave",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-05-02",
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-05-02/S01",
+          "role": "Parâmetros",
+          "ref": "Input",
+          "usage": "draft",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-05-02/S02",
+          "role": "Erros",
+          "ref": "native:text",
+          "usage": "errors",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-05-02/S03",
+          "role": "Alterações",
+          "ref": "Button",
+          "usage": "onChange",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-05-03",
+      "ownerModuleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-05-03/S01",
+          "role": "Janela",
+          "ref": "native:dialog",
+          "usage": "adapter a definir",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-05-03/S02",
+          "role": "Revisão",
+          "ref": "Card",
+          "usage": "draft / expectedVersion",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-05-03/S03",
+          "role": "Publicar",
+          "ref": "Button",
+          "usage": "onConfirm",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-07-01",
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-07-01/S01",
+          "role": "Intenção",
+          "ref": "Badge",
+          "usage": "intent",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-07-01/S02",
+          "role": "Entrega e revisão",
+          "ref": "native:text",
+          "usage": "deliveryState / revision",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-07-02",
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-07-02/S01",
+          "role": "Filtros",
+          "ref": "UI-FO-06-COMP-01",
+          "usage": "filters",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-07-02/S02",
+          "role": "Solicitações",
+          "ref": "native:list",
+          "usage": "items",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-07-02/S03",
+          "role": "Intenção",
+          "ref": "UI-FO-06-07-01",
+          "usage": "composição candidata",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-07-02/S04",
+          "role": "Reconciliar",
+          "ref": "Button",
+          "usage": "onReconcile",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-08-01",
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-08-01/S01",
+          "role": "Classificação",
+          "ref": "Badge",
+          "usage": "attendance",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-08-01/S02",
+          "role": "Revisão",
+          "ref": "native:text",
+          "usage": "revision",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-08-02",
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-08-02/S01",
+          "role": "Registrar chegada",
+          "ref": "Button",
+          "usage": "onCheckIn",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-08-02/S02",
+          "role": "Resultado",
+          "ref": "native:text",
+          "usage": "bookingRef / revision",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-08-03",
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-08-03/S01",
+          "role": "Filtros",
+          "ref": "UI-FO-06-COMP-01",
+          "usage": "filters",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-08-03/S02",
+          "role": "Registros",
+          "ref": "native:list",
+          "usage": "items",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-08-03/S03",
+          "role": "Estado",
+          "ref": "UI-FO-06-08-01",
+          "usage": "composição candidata",
+          "origin": "domain-component"
+        },
+        {
+          "slotId": "UI-FO-06-08-03/S04",
+          "role": "Classificar ou corrigir",
+          "ref": "Button",
+          "usage": "onClassify / onCorrect",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-09-01",
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-09-01/S01",
+          "role": "Interesses",
+          "ref": "native:list",
+          "usage": "entries",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-09-01/S02",
+          "role": "Janela",
+          "ref": "Card",
+          "usage": "window",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-09-01/S03",
+          "role": "Gerenciar e selecionar",
+          "ref": "Button",
+          "usage": "onManage / onSelect",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-09-02",
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-09-02/S01",
+          "role": "Janela",
+          "ref": "native:dialog",
+          "usage": "adapter a definir",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-09-02/S02",
+          "role": "Resumo",
+          "ref": "Card",
+          "usage": "offer",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-09-02/S03",
+          "role": "Responder",
+          "ref": "Button",
+          "usage": "onRespond",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-09-03",
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-09-03/S01",
+          "role": "Elegibilidade",
+          "ref": "Badge",
+          "usage": "eligibility",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-09-03/S02",
+          "role": "Razão e prazo",
+          "ref": "native:text",
+          "usage": "reason / deadline",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-09-04",
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-09-04/S01",
+          "role": "Janela",
+          "ref": "native:dialog",
+          "usage": "adapter a definir",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-09-04/S02",
+          "role": "Motivo",
+          "ref": "Input",
+          "usage": "reason",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-09-04/S03",
+          "role": "Confirmar",
+          "ref": "Button",
+          "usage": "onConfirm",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-07",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-07/S01",
+          "role": "Métrica",
+          "ref": "Card",
+          "usage": "metrics",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-07/S02",
+          "role": "Período e recurso",
+          "ref": "native:text",
+          "usage": "period / resourceFilter",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-02-04",
+      "ownerModuleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-02-04/S01",
+          "role": "Métrica",
+          "ref": "Card",
+          "usage": "availability",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-02-04/S02",
+          "role": "Período",
+          "ref": "native:text",
+          "usage": "period",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-07-03",
+      "ownerModuleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-07-03/S01",
+          "role": "Métrica",
+          "ref": "Card",
+          "usage": "metrics",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-07-03/S02",
+          "role": "Revisão",
+          "ref": "native:text",
+          "usage": "revisionScope",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-08-04",
+      "ownerModuleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-08-04/S01",
+          "role": "Métrica",
+          "ref": "Card",
+          "usage": "metrics",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-08-04/S02",
+          "role": "Filtros",
+          "ref": "native:text",
+          "usage": "filters",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-09-05",
+      "ownerModuleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-09-05/S01",
+          "role": "Métrica",
+          "ref": "Card",
+          "usage": "metrics",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-09-05/S02",
+          "role": "Período",
+          "ref": "native:text",
+          "usage": "period",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-08",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-08/S01",
+          "role": "Consumidor",
+          "ref": "Input",
+          "usage": "customerRef",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-08/S02",
+          "role": "Serviço",
+          "ref": "Input",
+          "usage": "serviceRef",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-08/S03",
+          "role": "Referência selecionada",
+          "ref": "native:text",
+          "usage": "onChange",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-03-09",
+      "ownerModuleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-03-09/S01",
+          "role": "Busca",
+          "ref": "Input",
+          "usage": "query",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-03-09/S02",
+          "role": "Resultados",
+          "ref": "native:list",
+          "usage": "seleção",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-03-09/S03",
+          "role": "Selecionar",
+          "ref": "Button",
+          "usage": "onSelect",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-COMP-01",
+      "ownerModuleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-COMP-01/S01",
+          "role": "Escopo",
+          "ref": "Input",
+          "usage": "scope",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-COMP-01/S02",
+          "role": "Período",
+          "ref": "Input",
+          "usage": "period",
+          "origin": "front-shared-public-export"
+        },
+        {
+          "slotId": "UI-FO-06-COMP-01/S03",
+          "role": "Aplicar",
+          "ref": "Button",
+          "usage": "onChange",
+          "origin": "front-shared-public-export"
+        }
+      ]
+    },
+    {
+      "componentId": "UI-FO-06-COMP-02",
+      "ownerModuleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "status": "proposed-composition-not-import-graph",
+      "children": [
+        {
+          "slotId": "UI-FO-06-COMP-02/S01",
+          "role": "Projeções injetadas",
+          "ref": "native:slot",
+          "usage": "slots",
+          "origin": "structural-slot-unresolved-adapter"
+        },
+        {
+          "slotId": "UI-FO-06-COMP-02/S02",
+          "role": "Período",
+          "ref": "native:text",
+          "usage": "period",
+          "origin": "structural-slot-unresolved-adapter"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "viewId": "VIEW-FO-06-001",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": "UI-FO-06-COMP-02",
+      "regions": [
+        {
+          "regionId": "REG-01-01",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ]
+        },
+        {
+          "regionId": "REG-01-02",
+          "componentIds": [
+            "UI-FO-06-03-07"
+          ]
+        },
+        {
+          "regionId": "REG-01-03",
+          "componentIds": [
+            "UI-FO-06-02-04"
+          ]
+        },
+        {
+          "regionId": "REG-01-04",
+          "componentIds": [
+            "UI-FO-06-07-03"
+          ]
+        },
+        {
+          "regionId": "REG-01-05",
+          "componentIds": [
+            "UI-FO-06-08-04"
+          ]
+        },
+        {
+          "regionId": "REG-01-06",
+          "componentIds": [
+            "UI-FO-06-09-05"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-002",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-02-01",
+          "componentIds": [
+            "UI-FO-06-COMP-01",
+            "UI-FO-06-01-01"
+          ]
+        },
+        {
+          "regionId": "REG-02-02",
+          "componentIds": [
+            "UI-FO-06-03-01",
+            "UI-FO-06-02-01",
+            "UI-FO-06-03-02"
+          ]
+        },
+        {
+          "regionId": "REG-02-03",
+          "componentIds": [
+            "UI-FO-06-07-01",
+            "UI-FO-06-08-01",
+            "UI-FO-06-09-03"
+          ]
+        },
+        {
+          "regionId": "REG-02-04",
+          "componentIds": [
+            "UI-FO-06-03-04"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-003",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-03-01",
+          "componentIds": [
+            "UI-FO-06-03-08"
+          ]
+        },
+        {
+          "regionId": "REG-03-02",
+          "componentIds": [
+            "UI-FO-06-01-01"
+          ]
+        },
+        {
+          "regionId": "REG-03-03",
+          "componentIds": [
+            "UI-FO-06-02-01"
+          ]
+        },
+        {
+          "regionId": "REG-03-04",
+          "componentIds": [
+            "UI-FO-06-03-03"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-004",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-04-01",
+          "componentIds": [
+            "UI-FO-06-03-06"
+          ]
+        },
+        {
+          "regionId": "REG-04-02",
+          "componentIds": [
+            "UI-FO-06-07-01"
+          ]
+        },
+        {
+          "regionId": "REG-04-03",
+          "componentIds": [
+            "UI-FO-06-08-01"
+          ]
+        },
+        {
+          "regionId": "REG-04-04",
+          "componentIds": [
+            "UI-FO-06-09-03"
+          ]
+        },
+        {
+          "regionId": "REG-04-05",
+          "componentIds": [
+            "UI-FO-06-03-05",
+            "UI-FO-06-03-04"
+          ]
+        },
+        {
+          "regionId": "REG-04-06",
+          "componentIds": [
+            "UI-FO-06-08-02",
+            "UI-FO-06-09-04"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-005",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-05-01",
+          "componentIds": [
+            "UI-FO-06-01-01",
+            "UI-FO-06-01-02"
+          ]
+        },
+        {
+          "regionId": "REG-05-02",
+          "componentIds": [
+            "UI-FO-06-02-02"
+          ]
+        },
+        {
+          "regionId": "REG-05-03",
+          "componentIds": [
+            "UI-FO-06-02-03"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-006",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-06-01",
+          "componentIds": [
+            "UI-FO-06-05-01"
+          ]
+        },
+        {
+          "regionId": "REG-06-02",
+          "componentIds": [
+            "UI-FO-06-01-01"
+          ]
+        },
+        {
+          "regionId": "REG-06-03",
+          "componentIds": [
+            "UI-FO-06-02-02"
+          ]
+        },
+        {
+          "regionId": "REG-06-04",
+          "componentIds": [
+            "UI-FO-06-05-02"
+          ]
+        },
+        {
+          "regionId": "REG-06-05",
+          "componentIds": [
+            "UI-FO-06-05-03"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-007",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-07-01",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ]
+        },
+        {
+          "regionId": "REG-07-02",
+          "componentIds": [
+            "UI-FO-06-07-02"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-008",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-08-01",
+          "componentIds": [
+            "UI-FO-06-COMP-01",
+            "UI-FO-06-03-09"
+          ]
+        },
+        {
+          "regionId": "REG-08-02",
+          "componentIds": [
+            "UI-FO-06-08-02"
+          ]
+        },
+        {
+          "regionId": "REG-08-03",
+          "componentIds": [
+            "UI-FO-06-08-03"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-009",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": null,
+      "regions": [
+        {
+          "regionId": "REG-09-01",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ]
+        },
+        {
+          "regionId": "REG-09-02",
+          "componentIds": [
+            "UI-FO-06-09-01"
+          ]
+        },
+        {
+          "regionId": "REG-09-03",
+          "componentIds": [
+            "UI-FO-06-09-03",
+            "UI-FO-06-09-04"
+          ]
+        },
+        {
+          "regionId": "REG-09-04",
+          "componentIds": [
+            "UI-FO-06-09-02"
+          ]
+        }
+      ]
+    },
+    {
+      "viewId": "VIEW-FO-06-010",
+      "shell": "apps/workspace-web; global layout, not FO-06 domain",
+      "compositionComponentId": "UI-FO-06-COMP-02",
+      "regions": [
+        {
+          "regionId": "REG-10-01",
+          "componentIds": [
+            "UI-FO-06-COMP-01"
+          ]
+        },
+        {
+          "regionId": "REG-10-02",
+          "componentIds": [
+            "UI-FO-06-03-07"
+          ]
+        },
+        {
+          "regionId": "REG-10-03",
+          "componentIds": [
+            "UI-FO-06-07-03"
+          ]
+        },
+        {
+          "regionId": "REG-10-04",
+          "componentIds": [
+            "UI-FO-06-08-04"
+          ]
+        },
+        {
+          "regionId": "REG-10-05",
+          "componentIds": [
+            "UI-FO-06-09-05"
+          ]
+        }
+      ]
+    }
+  ],
+  "libraries": [
+    {
+      "packageId": "PKG-FO-06-resource-server",
+      "ownerModuleId": "MOD-FO-06-01",
+      "componentIds": [
+        "CMP-FO-06-01-01",
+        "CMP-FO-06-01-02"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-resource-ui",
+      "ownerModuleId": "MOD-FO-06-01",
+      "componentIds": [
+        "UI-FO-06-01-01",
+        "UI-FO-06-01-02"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-availability-server",
+      "ownerModuleId": "MOD-FO-06-02",
+      "componentIds": [
+        "CMP-FO-06-02-01",
+        "CMP-FO-06-02-02"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-availability-ui",
+      "ownerModuleId": "MOD-FO-06-02",
+      "componentIds": [
+        "UI-FO-06-02-01",
+        "UI-FO-06-02-02",
+        "UI-FO-06-02-03",
+        "UI-FO-06-02-04"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-booking-server",
+      "ownerModuleId": "MOD-FO-06-03",
+      "componentIds": [
+        "CMP-FO-06-03-01",
+        "CMP-FO-06-03-02"
+      ],
+      "classes": [
+        {
+          "classId": "CLS-FO-06-001",
+          "symbol": "Booking",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-002",
+          "symbol": "BookingPeriod",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-004",
+          "symbol": "BookingRepositoryPort",
+          "componentIds": [
+            "CMP-FO-06-03-02"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-005",
+          "symbol": "BookingUnitOfWork",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-006",
+          "symbol": "CustomerLookupPort",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-007",
+          "symbol": "ServiceCatalogPort",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-008",
+          "symbol": "CreateBookingUseCase",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-009",
+          "symbol": "CancelBookingUseCase",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-010",
+          "symbol": "RescheduleBookingUseCase",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-011",
+          "symbol": "BookingController",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-012",
+          "symbol": "BookingModule",
+          "componentIds": [
+            "CMP-FO-06-03-01"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-booking-ui",
+      "ownerModuleId": "MOD-FO-06-03",
+      "componentIds": [
+        "UI-FO-06-03-01",
+        "UI-FO-06-03-02",
+        "UI-FO-06-03-03",
+        "UI-FO-06-03-04",
+        "UI-FO-06-03-05",
+        "UI-FO-06-03-06",
+        "UI-FO-06-03-07",
+        "UI-FO-06-03-08",
+        "UI-FO-06-03-09"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-policy-server",
+      "ownerModuleId": "MOD-FO-06-04",
+      "componentIds": [
+        "CMP-FO-06-04-01",
+        "CMP-FO-06-04-02"
+      ],
+      "classes": [
+        {
+          "classId": "CLS-FO-06-003",
+          "symbol": "BookingPolicy",
+          "componentIds": [
+            "CMP-FO-06-04-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-022",
+          "symbol": "SlotOptimizationPolicy",
+          "componentIds": [
+            "CMP-FO-06-04-02"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-configuration-server",
+      "ownerModuleId": "MOD-FO-06-05",
+      "componentIds": [
+        "CMP-FO-06-05-01",
+        "CMP-FO-06-05-02"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-configuration-ui",
+      "ownerModuleId": "MOD-FO-06-05",
+      "componentIds": [
+        "UI-FO-06-05-01",
+        "UI-FO-06-05-02",
+        "UI-FO-06-05-03"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-reminder-server",
+      "ownerModuleId": "MOD-FO-06-06",
+      "componentIds": [
+        "CMP-FO-06-06-01",
+        "CMP-FO-06-06-02"
+      ],
+      "classes": [
+        {
+          "classId": "CLS-FO-06-015",
+          "symbol": "DispatchConfirmationUseCase",
+          "componentIds": [
+            "CMP-FO-06-06-02"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-021",
+          "symbol": "ConfirmationChannelPort",
+          "componentIds": [
+            "CMP-FO-06-06-02"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-confirmation-server",
+      "ownerModuleId": "MOD-FO-06-07",
+      "componentIds": [
+        "CMP-FO-06-07-01",
+        "CMP-FO-06-07-02",
+        "CMP-FO-06-07-03"
+      ],
+      "classes": [
+        {
+          "classId": "CLS-FO-06-013",
+          "symbol": "ConfirmationPolicy",
+          "componentIds": [
+            "CMP-FO-06-07-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-014",
+          "symbol": "ConfirmationPlanner",
+          "componentIds": [
+            "CMP-FO-06-07-02"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-016",
+          "symbol": "RecordConfirmationResponseUseCase",
+          "componentIds": [
+            "CMP-FO-06-07-03"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-020",
+          "symbol": "ConfirmationRepositoryPort / AttendanceRepositoryPort",
+          "componentIds": [
+            "CMP-FO-06-07-03"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "ownerModuleId": "MOD-FO-06-07",
+      "componentIds": [
+        "UI-FO-06-07-01",
+        "UI-FO-06-07-02",
+        "UI-FO-06-07-03"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-attendance-server",
+      "ownerModuleId": "MOD-FO-06-08",
+      "componentIds": [
+        "CMP-FO-06-08-01",
+        "CMP-FO-06-08-02"
+      ],
+      "classes": [
+        {
+          "classId": "CLS-FO-06-017",
+          "symbol": "AttendanceRecord",
+          "componentIds": [
+            "CMP-FO-06-08-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-018",
+          "symbol": "RegisterCheckInUseCase",
+          "componentIds": [
+            "CMP-FO-06-08-02"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-019",
+          "symbol": "ClassifyAttendanceUseCase",
+          "componentIds": [
+            "CMP-FO-06-08-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-020",
+          "symbol": "ConfirmationRepositoryPort / AttendanceRepositoryPort",
+          "componentIds": [
+            "CMP-FO-06-08-01"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-attendance-ui",
+      "ownerModuleId": "MOD-FO-06-08",
+      "componentIds": [
+        "UI-FO-06-08-01",
+        "UI-FO-06-08-02",
+        "UI-FO-06-08-03",
+        "UI-FO-06-08-04"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-waitlist-server",
+      "ownerModuleId": "MOD-FO-06-09",
+      "componentIds": [
+        "CMP-FO-06-09-01",
+        "CMP-FO-06-09-02",
+        "CMP-FO-06-09-03",
+        "CMP-FO-06-09-04",
+        "CMP-FO-06-09-05",
+        "CMP-FO-06-09-06",
+        "CMP-FO-06-09-07"
+      ],
+      "classes": [
+        {
+          "classId": "CLS-FO-06-023",
+          "symbol": "ReleaseEligibleSlotUseCase",
+          "componentIds": [
+            "CMP-FO-06-09-01"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-024",
+          "symbol": "WaitlistEntry / ManageWaitlistUseCase",
+          "componentIds": [
+            "CMP-FO-06-09-02"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-025",
+          "symbol": "CandidateMatcher",
+          "componentIds": [
+            "CMP-FO-06-09-03"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-026",
+          "symbol": "IssueSlotOfferUseCase",
+          "componentIds": [
+            "CMP-FO-06-09-04"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-027",
+          "symbol": "RespondSlotOfferUseCase",
+          "componentIds": [
+            "CMP-FO-06-09-05"
+          ]
+        },
+        {
+          "classId": "CLS-FO-06-028",
+          "symbol": "WaitlistRepositoryPort / SlotOfferRepositoryPort",
+          "componentIds": [
+            "CMP-FO-06-09-06",
+            "CMP-FO-06-09-07"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "ownerModuleId": "MOD-FO-06-09",
+      "componentIds": [
+        "UI-FO-06-09-01",
+        "UI-FO-06-09-02",
+        "UI-FO-06-09-03",
+        "UI-FO-06-09-04",
+        "UI-FO-06-09-05"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-contracts",
+      "ownerModuleId": null,
+      "componentIds": [],
+      "classes": [],
+      "dependencies": [],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-client",
+      "ownerModuleId": null,
+      "componentIds": [],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-ui",
+      "ownerModuleId": null,
+      "componentIds": [
+        "UI-FO-06-COMP-01",
+        "UI-FO-06-COMP-02"
+      ],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-client",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-resource-ui",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-availability-ui",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-booking-ui",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-configuration-ui",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-confirmation-ui",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-attendance-ui",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-waitlist-ui",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/front-shared",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "react",
+          "origin": "third-party",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    },
+    {
+      "packageId": "PKG-FO-06-composition-server",
+      "ownerModuleId": null,
+      "componentIds": [],
+      "classes": [],
+      "dependencies": [
+        {
+          "ref": "PKG-FO-06-composition-contracts",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-resource-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-availability-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-booking-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-policy-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-configuration-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-reminder-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-confirmation-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-attendance-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "PKG-FO-06-waitlist-server",
+          "origin": "block-shared-or-other-module",
+          "kind": "declared-package-dependency",
+          "version": null
+        },
+        {
+          "ref": "@syndes/core-kernel",
+          "origin": "syndes-shared-outside-block",
+          "kind": "declared-package-dependency",
+          "version": null
+        }
+      ],
+      "state": "candidate; actual import and pinned version not demonstrated"
+    }
+  ],
+  "externalLibraries": [
+    {
+      "name": "@syndes/front-shared",
+      "versionObserved": "0.1.0",
+      "origin": "syndes-shared-outside-block",
+      "source": "packages/front-shared/src/index.ts",
+      "exportsSource": "export {Button,buttonVariants} from \"./components/button.js\";\nexport {Input} from \"./components/input.js\";\nexport {Badge,badgeVariants} from \"./components/badge.js\";\nexport {Card,CardHeader,CardTitle,CardDescription,CardAction,CardContent,CardFooter} from \"./components/card.js\";\nexport {Separator} from \"./components/separator.js\";\nexport {cn} from \"./lib/utils.js\";\n",
+      "dependencies": {
+        "class-variance-authority": "0.7.1",
+        "cn": "0.5.1"
+      },
+      "peerDependencies": {
+        "@base-ui/react": "^1.9.0",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0"
+      }
+    },
+    {
+      "name": "@syndes/core-kernel",
+      "versionObserved": "0.1.0",
+      "origin": "syndes-shared-outside-block",
+      "source": "packages/core-kernel/src/index.ts",
+      "exportsSource": "/**\n * Public API. Consumers import only from @syndes/core-kernel.\n * Internal files are not supported extension points.\n */\nexport { CoreKernel } from \"./kernel.js\";\nexport { ModuleRegistry } from \"./module-registry.js\";\nexport { AccessDeniedError, PINNED_TENANT_TRANSACTION } from \"./contracts.js\";\nexport {resolveSelectedOperationalScope} from \"./operational-scope.js\";\nexport {accountRolePermits} from \"./account-roles.js\";\nexport type {AccountRole, AccountRoleState, AccountCapability, VerifiedTenantMembership, VerifiedAccountGrant, AccountCapabilityRequest} from \"./account-roles.js\";\nexport type {RequestedOperationalScope,AuthorizedOperationalScope} from \"./operational-scope.js\";\n\nexport type { TenantDatabase, TrustedTenantDatabaseProvider, Actor, TenancyPort, TenantAccessQuery, AuthorizationPort,\n  AuthorizationQuery, AuthorizationRequest, TenantTransaction, TrustedTenantTransactionProvider } from \"./contracts.js\";\nexport type { CoreKernelOptions } from \"./kernel.js\";\nexport type { ModuleDefinition, ModuleInitializationContext } from \"./module-registry.js\";\n\nexport {defineSyndesModule} from \"./plugin.js\";\nexport type {SyndesPlugin} from \"./plugin.js\";\nexport {requireModuleAccess} from \"./module-access.js\";\nexport type {ModuleAccessPort, ModuleAccessRequest, ModuleAuthorizationRequest} from \"./module-access.js\";\n\nexport {resolveApprovedModules} from \"./module-catalog.js\";\nexport type {CatalogApprovalRow, AvailableModule, ModuleCatalogPort} from \"./module-catalog.js\";\n\nexport {projectTenantModuleStates} from \"./module-lifecycle.js\";\nexport type {ModuleEntitlementState,ModuleInstallState,ModuleLifecycleRow,TenantModuleState,TenantModuleLifecyclePort} from \"./module-lifecycle.js\";\n\nexport {platformEventTypes,validatePlatformEvent} from \"./platform-events.js\";\nexport {controlPlaneEventTypes,validateControlPlaneEvent} from \"./control-plane-events.js\";\nexport type {ControlPlaneEventType,ControlPlaneOperation,ControlPlaneModuleEvent} from \"./control-plane-events.js\";\nexport type {PlatformEventType,EventProducer,PublishPlatformEvent,StoredPlatformEvent,TransactionalEventPublisher} from \"./platform-events.js\";\n"
+    },
+    {
+      "name": "react",
+      "origin": "third-party",
+      "versionObservedInWorkspace": "^19.3.1",
+      "source": "apps/workspace-web/package.json",
+      "note": "API específica por componente FO-06 não demonstrada."
+    }
+  ]
+}

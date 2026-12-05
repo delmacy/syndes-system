@@ -1,0 +1,1 @@
+sprint_id,iteracao,task_id,data_inicio_planejada,data_fim_planejada,inicio_real,fim_real,estado,responsavel,dificuldade,acao_corretiva,dependencia_pendente,H_real,A_real,W_real,tempo_bloqueado_h,tokens,custo_BRL,SHA,evidencia,aceite,decisao_gate,retrospectiva,carry_over

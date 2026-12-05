@@ -1,0 +1,2057 @@
+{
+  "revision": "0.5",
+  "state": "candidate",
+  "note": "Cada CMP é uma unidade de responsabilidade que pode conter várias classes. Não é obrigatório que o símbolo CMP seja uma classe concreta. CLS históricos mantêm identidade; sem duplicar CheckInUseCase. Interfaces de código, caminhos e vínculos detalhados são propostas, não APIs homologadas; contratos históricos prevalecem. Ausência de CTR público indica porta interna ou projeção a especificar, não dispensa validação. Os paths são pontos de entrada candidatos, não garantia de arquivo único.",
+  "components": [
+    {
+      "componentId": "UI-FO-06-01-01",
+      "symbol": "ResourceSelector",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "proposedSource": "modules/scheduling/packages/resource/ui/src/components/ResourceSelector.tsx",
+      "responsibility": "Selecionar recurso elegível e autorizado; não editar cadastro externo.",
+      "interfaceCandidate": [
+        "resourceId?",
+        "serviceId",
+        "onChange"
+      ],
+      "statesOrInvariant": "lista/selecionado/vazio/indisponível",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-006"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-012"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-003",
+        "VIEW-FO-06-005",
+        "VIEW-FO-06-006"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-01-02",
+      "symbol": "ResourceEditor",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-ui",
+      "proposedSource": "modules/scheduling/packages/resource/ui/src/components/ResourceEditor.tsx",
+      "responsibility": "Editar vínculos e atributos agendáveis; serviço/identidade externa por referência.",
+      "interfaceCandidate": [
+        "draft",
+        "onSave",
+        "errors"
+      ],
+      "statesOrInvariant": "rascunho/inválido/conflito/salvo",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-012"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-005"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-01-01",
+      "symbol": "ResourceService",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-server",
+      "proposedSource": "modules/scheduling/packages/resource/server/src/components/ResourceService.ts",
+      "responsibility": "Gerenciar recursos e verificar elegibilidade em escopo autorizado.",
+      "interfaceCandidate": [
+        "listEligible(context, serviceRef)",
+        "validateResource(context, resourceRef)"
+      ],
+      "statesOrInvariant": "não possui identidade ou ocupação",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002",
+        "RF-FO-06-003"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001",
+        "CTR-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-007",
+        "TST-FO-06-011"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-01-02",
+      "symbol": "ResourceRepositoryPort",
+      "moduleId": "MOD-FO-06-01",
+      "packageId": "PKG-FO-06-resource-server",
+      "proposedSource": "modules/scheduling/packages/resource/server/src/components/ResourceRepositoryPort.ts",
+      "responsibility": "Persistir recurso e vínculo; sem acesso às tabelas de outros módulos.",
+      "interfaceCandidate": [
+        "findById(scope,id)",
+        "listEligible(scope,serviceRef)",
+        "save(scope,resource,revision)"
+      ],
+      "statesOrInvariant": "isolamento e revisão",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-007"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-02-01",
+      "symbol": "AvailabilityGrid",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "proposedSource": "modules/scheduling/packages/availability/ui/src/components/AvailabilityGrid.tsx",
+      "responsibility": "Exibir intervalos consultados e selecionar candidato; não garante reserva.",
+      "interfaceCandidate": [
+        "slots",
+        "selected",
+        "onSelect"
+      ],
+      "statesOrInvariant": "livre/bloqueado/ocupado/desatualizado",
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-005"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001"
+      ],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-003"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-02-02",
+      "symbol": "AvailabilityRulesEditor",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "proposedSource": "modules/scheduling/packages/availability/ui/src/components/AvailabilityRulesEditor.tsx",
+      "responsibility": "Editar regras de horário como draft.",
+      "interfaceCandidate": [
+        "draft",
+        "onChange",
+        "validation"
+      ],
+      "statesOrInvariant": "vigência/zona/inválido",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-021"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-005",
+        "VIEW-FO-06-006"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-02-03",
+      "symbol": "BlockEditor",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "proposedSource": "modules/scheduling/packages/availability/ui/src/components/BlockEditor.tsx",
+      "responsibility": "Editar exceções e bloqueios por recurso.",
+      "interfaceCandidate": [
+        "resourceRef",
+        "draft",
+        "onChange"
+      ],
+      "statesOrInvariant": "conflito/revisão/inválido",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-005"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-02-01",
+      "symbol": "AvailabilityService",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-server",
+      "proposedSource": "modules/scheduling/packages/availability/server/src/components/AvailabilityService.ts",
+      "responsibility": "Calcular intervalos com regras, bloqueios, ocupação via porta de leitura, duração e zona.",
+      "interfaceCandidate": [
+        "listAvailable(query,context)",
+        "revalidate(interval,context)"
+      ],
+      "statesOrInvariant": "consulta é fotografia; revalidar no commit",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-005",
+        "RF-FO-06-021"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001"
+      ],
+      "testIds": [
+        "TST-FO-06-002",
+        "TST-FO-06-008",
+        "TST-FO-06-011",
+        "TST-FO-06-027"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-02-02",
+      "symbol": "AvailabilityRepositoryPort",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-server",
+      "proposedSource": "modules/scheduling/packages/availability/server/src/components/AvailabilityRepositoryPort.ts",
+      "responsibility": "Persistir regras e exceções; ler configuração vigente sem adquirir autoridade de Booking.",
+      "interfaceCandidate": [
+        "readRules(scope,resource,revision)",
+        "readBlocks(scope,interval)",
+        "saveRules(scope,draft,revision)"
+      ],
+      "statesOrInvariant": "não grava ocupação",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-002",
+        "RF-FO-06-007"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-007",
+        "TST-FO-06-011"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-01",
+      "symbol": "BookingCalendar",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingCalendar.tsx",
+      "responsibility": "Projetar agenda autorizada por recurso/período.",
+      "interfaceCandidate": [
+        "bookings",
+        "resources",
+        "period",
+        "onSelect"
+      ],
+      "statesOrInvariant": "vazio/ocupado/filtrado/revisão",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-012",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-02",
+      "symbol": "BookingCard",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingCard.tsx",
+      "responsibility": "Exibir resumo e ações da reserva; compor badges externos.",
+      "interfaceCandidate": [
+        "bookingSummary",
+        "onOpen",
+        "slots"
+      ],
+      "statesOrInvariant": "ativo/cancelado/realizado/liberado",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-012",
+        "TST-FO-06-032"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-03",
+      "symbol": "BookingForm",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingForm.tsx",
+      "responsibility": "Selecionar consumidor, serviço, recurso e intervalo; revisar e enviar comando idempotente.",
+      "interfaceCandidate": [
+        "draft",
+        "onSubmit",
+        "operationState"
+      ],
+      "statesOrInvariant": "rascunho/validando/conflito/UNKNOWN/confirmado",
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001",
+        "CTR-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-002",
+        "TST-FO-06-003",
+        "TST-FO-06-005",
+        "TST-FO-06-011",
+        "TST-FO-06-012"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-003"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-04",
+      "symbol": "RescheduleDialog",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/RescheduleDialog.tsx",
+      "responsibility": "Confirmar novo intervalo; preservar original em falha.",
+      "interfaceCandidate": [
+        "booking",
+        "candidateSlot",
+        "onSubmit"
+      ],
+      "statesOrInvariant": "rascunho/conflito/UNKNOWN/confirmado",
+      "requirementIds": [
+        "RF-FO-06-005"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001",
+        "CTR-FO-06-004"
+      ],
+      "testIds": [
+        "TST-FO-06-004",
+        "TST-FO-06-018"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-05",
+      "symbol": "CancelBookingDialog",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/CancelBookingDialog.tsx",
+      "responsibility": "Confirmar cancelamento auditável de revisão atual.",
+      "interfaceCandidate": [
+        "booking",
+        "reason",
+        "onConfirm"
+      ],
+      "statesOrInvariant": "pendente/conflito/UNKNOWN/cancelado",
+      "requirementIds": [
+        "RF-FO-06-004"
+      ],
+      "contractIds": [
+        "CTR-FO-06-003"
+      ],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-018"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-004"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-06",
+      "symbol": "BookingDetails",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingDetails.tsx",
+      "responsibility": "Exibir histórico autorizado e composição de estados sem fundi-los.",
+      "interfaceCandidate": [
+        "booking",
+        "history",
+        "actionSlots"
+      ],
+      "statesOrInvariant": "ativo/cancelado/realizado/liberado",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-032",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-004"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-03-01",
+      "symbol": "BookingService",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-server",
+      "proposedSource": "modules/scheduling/packages/booking/server/src/components/BookingService.ts",
+      "responsibility": "Agrupar entidades e casos de uso históricos CLS-001–012, exceto Policy e repositório proprietário; não criar classe monolítica duplicada.",
+      "interfaceCandidate": [
+        "create(input,context)",
+        "cancel(input,context)",
+        "reschedule(input,context)",
+        "recoverOperation(key,context)"
+      ],
+      "statesOrInvariant": "fachada candidata; invariantes em entidades e UoW",
+      "requirementIds": [
+        "RF-FO-06-003",
+        "RF-FO-06-004",
+        "RF-FO-06-005",
+        "RF-FO-06-006",
+        "RF-FO-06-008",
+        "RF-FO-06-019",
+        "RF-FO-06-022"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004",
+        "CTR-FO-06-005",
+        "CTR-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-002",
+        "TST-FO-06-003",
+        "TST-FO-06-004",
+        "TST-FO-06-005",
+        "TST-FO-06-006",
+        "TST-FO-06-010",
+        "TST-FO-06-025",
+        "TST-FO-06-029",
+        "TST-FO-06-031"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-03-02",
+      "symbol": "BookingRepositoryPort",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-server",
+      "proposedSource": "modules/scheduling/packages/booking/server/src/components/BookingRepositoryPort.ts",
+      "responsibility": "Ler, inserir e atualizar Booking por escopo/revisão em UoW.",
+      "interfaceCandidate": [
+        "findById()",
+        "insert()",
+        "update()"
+      ],
+      "statesOrInvariant": "constraint de exclusão e revisão no adaptador SQL",
+      "requirementIds": [
+        "RF-FO-06-003",
+        "RF-FO-06-004",
+        "RF-FO-06-005",
+        "RF-FO-06-019",
+        "RF-FO-06-022"
+      ],
+      "contractIds": [
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004",
+        "CTR-FO-06-013",
+        "CTR-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-002",
+        "TST-FO-06-004",
+        "TST-FO-06-006",
+        "TST-FO-06-025",
+        "TST-FO-06-029"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-04-01",
+      "symbol": "PolicyEvaluator",
+      "moduleId": "MOD-FO-06-04",
+      "packageId": "PKG-FO-06-policy-server",
+      "proposedSource": "modules/scheduling/packages/policy/server/src/components/PolicyEvaluator.ts",
+      "responsibility": "Validar regras vigentes de reserva e política; agrupa BookingPolicy CLS-003.",
+      "interfaceCandidate": [
+        "assertAllowed(input,policy,context)"
+      ],
+      "statesOrInvariant": "nega por padrão; sem mutar reserva",
+      "requirementIds": [
+        "RF-FO-06-002",
+        "RF-FO-06-003",
+        "RF-FO-06-004",
+        "RF-FO-06-005",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "contractIds": [
+        "CTR-FO-06-001",
+        "CTR-FO-06-002",
+        "CTR-FO-06-003",
+        "CTR-FO-06-004",
+        "CTR-FO-06-006",
+        "CTR-FO-06-012"
+      ],
+      "testIds": [
+        "TST-FO-06-002",
+        "TST-FO-06-007",
+        "TST-FO-06-021",
+        "TST-FO-06-023"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-04-02",
+      "symbol": "SlotOptimizationPolicy",
+      "moduleId": "MOD-FO-06-04",
+      "packageId": "PKG-FO-06-policy-server",
+      "proposedSource": "modules/scheduling/packages/policy/server/src/components/SlotOptimizationPolicy.ts",
+      "responsibility": "Avaliar tolerância, proteção, confirmação, chegada e aviso prévio.",
+      "interfaceCandidate": [
+        "evaluate(snapshot,now,policy)"
+      ],
+      "statesOrInvariant": "resultado decisão; não libera por si",
+      "requirementIds": [
+        "RF-FO-06-017",
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "contractIds": [
+        "CTR-FO-06-012",
+        "CTR-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-05-01",
+      "symbol": "ConfigurationWizard",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "proposedSource": "modules/scheduling/packages/configuration/ui/src/components/ConfigurationWizard.tsx",
+      "responsibility": "Conduzir contexto, recursos, horários, políticas, revisão e publicação.",
+      "interfaceCandidate": [
+        "draft",
+        "currentStep",
+        "onAdvance",
+        "onSave"
+      ],
+      "statesOrInvariant": "rascunho/validação/publicação parcial proibida",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-012"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-006"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-05-02",
+      "symbol": "PolicySettingsForm",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "proposedSource": "modules/scheduling/packages/configuration/ui/src/components/PolicySettingsForm.tsx",
+      "responsibility": "Editar parâmetros de política sem fixar valores não aprovados.",
+      "interfaceCandidate": [
+        "draft",
+        "onChange",
+        "errors"
+      ],
+      "statesOrInvariant": "desativado/rascunho/inválido",
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-012"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-021",
+        "TST-FO-06-022",
+        "TST-FO-06-023",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-006"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-05-03",
+      "symbol": "PublishConfigurationDialog",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-ui",
+      "proposedSource": "modules/scheduling/packages/configuration/ui/src/components/PublishConfigurationDialog.tsx",
+      "responsibility": "Revisar e publicar configuração por versão esperada.",
+      "interfaceCandidate": [
+        "draft",
+        "expectedVersion",
+        "onConfirm"
+      ],
+      "statesOrInvariant": "loading/conflito/UNKNOWN/publicado",
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-012"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-034"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-006"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-05-01",
+      "symbol": "ConfigurationService",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-server",
+      "proposedSource": "modules/scheduling/packages/configuration/server/src/components/ConfigurationService.ts",
+      "responsibility": "Validar rascunho e coordenar publicação autorizada de configuração.",
+      "interfaceCandidate": [
+        "saveDraft(input,context)",
+        "validateDraft(input,context)",
+        "publish(input,context)"
+      ],
+      "statesOrInvariant": "atomicidade, revisão e autorização",
+      "requirementIds": [
+        "RF-FO-06-001",
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-012"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022",
+        "TST-FO-06-034"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-05-02",
+      "symbol": "ConfigurationRepositoryPort",
+      "moduleId": "MOD-FO-06-05",
+      "packageId": "PKG-FO-06-configuration-server",
+      "proposedSource": "modules/scheduling/packages/configuration/server/src/components/ConfigurationRepositoryPort.ts",
+      "responsibility": "Persistir rascunho e revisão publicada; preservar histórico.",
+      "interfaceCandidate": [
+        "getDraft(scope)",
+        "saveDraft(scope,draft,revision)",
+        "publish(scope,expectedVersion)"
+      ],
+      "statesOrInvariant": "sem estado publicado parcial",
+      "requirementIds": [
+        "RF-FO-06-007",
+        "RF-FO-06-010",
+        "RF-FO-06-017"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-012"
+      ],
+      "testIds": [
+        "TST-FO-06-007",
+        "TST-FO-06-022"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-06-01",
+      "symbol": "ReminderPlanner",
+      "moduleId": "MOD-FO-06-06",
+      "packageId": "PKG-FO-06-reminder-server",
+      "proposedSource": "modules/scheduling/packages/reminder/server/src/components/ReminderPlanner.ts",
+      "responsibility": "Agendar e suprimir jobs por revisão, janela e habilitação.",
+      "interfaceCandidate": [
+        "plan(bookingEvent,policy)",
+        "suppress(bookingRef,revision)"
+      ],
+      "statesOrInvariant": "job lógico idempotente",
+      "requirementIds": [
+        "RF-FO-06-009",
+        "RF-FO-06-011"
+      ],
+      "contractIds": [
+        "CTR-FO-06-005"
+      ],
+      "testIds": [
+        "TST-FO-06-009",
+        "TST-FO-06-013",
+        "TST-FO-06-018",
+        "TST-FO-06-021"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-06-02",
+      "symbol": "ReminderDispatcher",
+      "moduleId": "MOD-FO-06-06",
+      "packageId": "PKG-FO-06-reminder-server",
+      "proposedSource": "modules/scheduling/packages/reminder/server/src/components/ReminderDispatcher.ts",
+      "responsibility": "Despachar via porta e reconciliar UNKNOWN; agrupa CLS-015/021.",
+      "interfaceCandidate": [
+        "dispatch(job,context)",
+        "reconcile(operationRef,context)"
+      ],
+      "statesOrInvariant": "sem enviar em transação Booking",
+      "requirementIds": [
+        "RF-FO-06-009",
+        "RF-FO-06-011",
+        "RF-FO-06-015",
+        "RF-FO-06-022"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007",
+        "CTR-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-009",
+        "TST-FO-06-014",
+        "TST-FO-06-018",
+        "TST-FO-06-021",
+        "TST-FO-06-033"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-07-01",
+      "symbol": "ConfirmationBadge",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "proposedSource": "modules/scheduling/packages/confirmation/ui/src/components/ConfirmationBadge.tsx",
+      "responsibility": "Mostrar intenção atual, não presença.",
+      "interfaceCandidate": [
+        "intent",
+        "revision",
+        "deliveryState"
+      ],
+      "statesOrInvariant": "não solicitada/pendente/confirmada/recusada/expirada",
+      "requirementIds": [
+        "RF-FO-06-012",
+        "RF-FO-06-015"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007",
+        "CTR-FO-06-010"
+      ],
+      "testIds": [
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-07-02",
+      "symbol": "ConfirmationPanel",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "proposedSource": "modules/scheduling/packages/confirmation/ui/src/components/ConfirmationPanel.tsx",
+      "responsibility": "Consultar solicitação e status de entrega, tratar revisão e reconciliação.",
+      "interfaceCandidate": [
+        "items",
+        "filters",
+        "onReconcile"
+      ],
+      "statesOrInvariant": "entrega e intenção separadas",
+      "requirementIds": [
+        "RF-FO-06-011",
+        "RF-FO-06-012",
+        "RF-FO-06-015"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007",
+        "CTR-FO-06-010"
+      ],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-019",
+        "TST-FO-06-022"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-007"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-07-01",
+      "symbol": "ConfirmationPolicy",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-server",
+      "proposedSource": "modules/scheduling/packages/confirmation/server/src/components/ConfirmationPolicy.ts",
+      "responsibility": "Calcular janelas e elegibilidade de pré-confirmação.",
+      "interfaceCandidate": [
+        "evaluate(booking,policy,now)"
+      ],
+      "statesOrInvariant": "prazo e zona explícitos",
+      "requirementIds": [
+        "RF-FO-06-010",
+        "RF-FO-06-011"
+      ],
+      "contractIds": [
+        "CTR-FO-06-006",
+        "CTR-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-013",
+        "TST-FO-06-021",
+        "TST-FO-06-022"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-07-02",
+      "symbol": "ConfirmationPlanner",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-server",
+      "proposedSource": "modules/scheduling/packages/confirmation/server/src/components/ConfirmationPlanner.ts",
+      "responsibility": "Planejar e suprimir solicitações por revisão.",
+      "interfaceCandidate": [
+        "plan(booking,policy)"
+      ],
+      "statesOrInvariant": "idempotente; coordena Reminder",
+      "requirementIds": [
+        "RF-FO-06-010",
+        "RF-FO-06-011"
+      ],
+      "contractIds": [
+        "CTR-FO-06-005",
+        "CTR-FO-06-006",
+        "CTR-FO-06-007"
+      ],
+      "testIds": [
+        "TST-FO-06-013",
+        "TST-FO-06-018",
+        "TST-FO-06-021"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-07-03",
+      "symbol": "ConfirmationService",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-server",
+      "proposedSource": "modules/scheduling/packages/confirmation/server/src/components/ConfirmationService.ts",
+      "responsibility": "Registrar intenção e deduplicar resposta; agrupa CLS-016 e porta de confirmação.",
+      "interfaceCandidate": [
+        "recordResponse(input,context)",
+        "getStatus(query,context)"
+      ],
+      "statesOrInvariant": "resposta antiga não modifica atual",
+      "requirementIds": [
+        "RF-FO-06-012",
+        "RF-FO-06-015",
+        "RF-FO-06-018"
+      ],
+      "contractIds": [
+        "CTR-FO-06-007",
+        "CTR-FO-06-010"
+      ],
+      "testIds": [
+        "TST-FO-06-015",
+        "TST-FO-06-016",
+        "TST-FO-06-019",
+        "TST-FO-06-023"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-08-01",
+      "symbol": "AttendanceBadge",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "proposedSource": "modules/scheduling/packages/attendance/ui/src/components/AttendanceBadge.tsx",
+      "responsibility": "Exibir estado real de chegada/classificação.",
+      "interfaceCandidate": [
+        "attendance",
+        "revision"
+      ],
+      "statesOrInvariant": "aguardando/presente/ausente",
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "contractIds": [
+        "CTR-FO-06-008",
+        "CTR-FO-06-009",
+        "CTR-FO-06-010"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-020",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-08-02",
+      "symbol": "CheckInAction",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "proposedSource": "modules/scheduling/packages/attendance/ui/src/components/CheckInAction.tsx",
+      "responsibility": "Solicitar check-in da revisão autorizada.",
+      "interfaceCandidate": [
+        "bookingRef",
+        "revision",
+        "onCheckIn"
+      ],
+      "statesOrInvariant": "loading/conflito/UNKNOWN/presente",
+      "requirementIds": [
+        "RF-FO-06-013"
+      ],
+      "contractIds": [
+        "CTR-FO-06-008"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-025"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-004",
+        "VIEW-FO-06-008"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-08-03",
+      "symbol": "AttendancePanel",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "proposedSource": "modules/scheduling/packages/attendance/ui/src/components/AttendancePanel.tsx",
+      "responsibility": "Consultar, classificar e corrigir presença/ausência com motivo.",
+      "interfaceCandidate": [
+        "items",
+        "filters",
+        "onClassify",
+        "onCorrect"
+      ],
+      "statesOrInvariant": "não classificados explícitos",
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016"
+      ],
+      "contractIds": [
+        "CTR-FO-06-008",
+        "CTR-FO-06-009",
+        "CTR-FO-06-010"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-020"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-008"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-08-01",
+      "symbol": "AttendanceService",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-server",
+      "proposedSource": "modules/scheduling/packages/attendance/server/src/components/AttendanceService.ts",
+      "responsibility": "Agrupar AttendanceRecord, classificação e porta de persistência; preserva CLS-017/019/020.",
+      "interfaceCandidate": [
+        "classify(input,context)",
+        "correct(input,context)",
+        "query(input,context)"
+      ],
+      "statesOrInvariant": "sem reocupação após liberação",
+      "requirementIds": [
+        "RF-FO-06-013",
+        "RF-FO-06-014",
+        "RF-FO-06-016",
+        "RF-FO-06-019"
+      ],
+      "contractIds": [
+        "CTR-FO-06-009",
+        "CTR-FO-06-010",
+        "CTR-FO-06-011",
+        "CTR-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-020",
+        "TST-FO-06-025",
+        "TST-FO-06-032"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-08-02",
+      "symbol": "CheckInUseCase",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-server",
+      "proposedSource": "modules/scheduling/packages/attendance/server/src/components/CheckInUseCase.ts",
+      "responsibility": "Alias de planejamento reconciliado com RegisterCheckInUseCase CLS-018; não implementar duplicata.",
+      "interfaceCandidate": [
+        "execute(input,context)"
+      ],
+      "statesOrInvariant": "transacional e idempotente",
+      "requirementIds": [
+        "RF-FO-06-013"
+      ],
+      "contractIds": [
+        "CTR-FO-06-008"
+      ],
+      "testIds": [
+        "TST-FO-06-017",
+        "TST-FO-06-019",
+        "TST-FO-06-025"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-09-01",
+      "symbol": "WaitlistPanel",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "proposedSource": "modules/scheduling/packages/waitlist/ui/src/components/WaitlistPanel.tsx",
+      "responsibility": "Gerenciar interesse, seleção e motivos de exclusão.",
+      "interfaceCandidate": [
+        "entries",
+        "window",
+        "onManage",
+        "onSelect"
+      ],
+      "statesOrInvariant": "ativo/retirado/expirado/atendido",
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "contractIds": [
+        "CTR-FO-06-014",
+        "CTR-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027",
+        "TST-FO-06-028",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-009"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-09-02",
+      "symbol": "SlotOfferDialog",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "proposedSource": "modules/scheduling/packages/waitlist/ui/src/components/SlotOfferDialog.tsx",
+      "responsibility": "Mostrar oferta, validade, condições e resposta autorizada.",
+      "interfaceCandidate": [
+        "offer",
+        "onRespond"
+      ],
+      "statesOrInvariant": "pendente/aceita/recusada/expirada/invalidada/UNKNOWN",
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "contractIds": [
+        "CTR-FO-06-016",
+        "CTR-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-009"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-09-03",
+      "symbol": "SlotEligibilityBadge",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "proposedSource": "modules/scheduling/packages/waitlist/ui/src/components/SlotEligibilityBadge.tsx",
+      "responsibility": "Exibir condição de encaixe independente da ocupação.",
+      "interfaceCandidate": [
+        "eligibility",
+        "reason",
+        "deadline"
+      ],
+      "statesOrInvariant": "protegida/sujeita a encaixe",
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "contractIds": [
+        "CTR-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-004",
+        "VIEW-FO-06-009"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-09-04",
+      "symbol": "ReleaseSlotDialog",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "proposedSource": "modules/scheduling/packages/waitlist/ui/src/components/ReleaseSlotDialog.tsx",
+      "responsibility": "Confirmar proteção/liberação autorizada conforme revisão.",
+      "interfaceCandidate": [
+        "bookingRef",
+        "revision",
+        "reason",
+        "onConfirm"
+      ],
+      "statesOrInvariant": "conflito/UNKNOWN/liberado",
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "contractIds": [
+        "CTR-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-031",
+        "TST-FO-06-034"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-004",
+        "VIEW-FO-06-009"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-09-01",
+      "symbol": "ReleaseEligibleSlotUseCase",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "proposedSource": "modules/scheduling/packages/waitlist/server/src/components/ReleaseEligibleSlotUseCase.ts",
+      "responsibility": "Orquestrar autorização, revalidação e UoW Booking/Attendance; não assumir propriedade da ocupação.",
+      "interfaceCandidate": [
+        "execute(input,context)"
+      ],
+      "statesOrInvariant": "um efeito compatível; liberação só elegível",
+      "requirementIds": [
+        "RF-FO-06-018",
+        "RF-FO-06-019"
+      ],
+      "contractIds": [
+        "CTR-FO-06-013"
+      ],
+      "testIds": [
+        "TST-FO-06-023",
+        "TST-FO-06-024",
+        "TST-FO-06-025",
+        "TST-FO-06-031",
+        "TST-FO-06-032",
+        "TST-FO-06-034"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-09-02",
+      "symbol": "ManageWaitlistUseCase",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "proposedSource": "modules/scheduling/packages/waitlist/server/src/components/ManageWaitlistUseCase.ts",
+      "responsibility": "Agrupar entidade WaitlistEntry e comandos de interesse (CLS-024).",
+      "interfaceCandidate": [
+        "execute(input,context)"
+      ],
+      "statesOrInvariant": "escopo e validade",
+      "requirementIds": [
+        "RF-FO-06-020"
+      ],
+      "contractIds": [
+        "CTR-FO-06-014"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-09-03",
+      "symbol": "CandidateMatcher",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "proposedSource": "modules/scheduling/packages/waitlist/server/src/components/CandidateMatcher.ts",
+      "responsibility": "Classificar candidatos por janela, duração, compatibilidade e ordem determinística.",
+      "interfaceCandidate": [
+        "rank(candidates,window,policy)"
+      ],
+      "statesOrInvariant": "motivos de exclusão explícitos",
+      "requirementIds": [
+        "RF-FO-06-021"
+      ],
+      "contractIds": [
+        "CTR-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-027",
+        "TST-FO-06-028"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-09-04",
+      "symbol": "IssueSlotOfferUseCase",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "proposedSource": "modules/scheduling/packages/waitlist/server/src/components/IssueSlotOfferUseCase.ts",
+      "responsibility": "Criar oferta sem bloquear intervalo.",
+      "interfaceCandidate": [
+        "execute(input,context)"
+      ],
+      "statesOrInvariant": "validade e emissão rastreáveis",
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "contractIds": [
+        "CTR-FO-06-016"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-033"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-09-05",
+      "symbol": "RespondSlotOfferUseCase",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "proposedSource": "modules/scheduling/packages/waitlist/server/src/components/RespondSlotOfferUseCase.ts",
+      "responsibility": "Aceitar/recusar e solicitar CTR-002 em UoW; commit antes de aceitar.",
+      "interfaceCandidate": [
+        "execute(input,context)"
+      ],
+      "statesOrInvariant": "revalidação e idempotência",
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "contractIds": [
+        "CTR-FO-06-017",
+        "CTR-FO-06-002"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031",
+        "TST-FO-06-033",
+        "TST-FO-06-034",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-09-06",
+      "symbol": "WaitlistRepositoryPort",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "proposedSource": "modules/scheduling/packages/waitlist/server/src/components/WaitlistRepositoryPort.ts",
+      "responsibility": "Persistir interesse por escopo e revisão.",
+      "interfaceCandidate": [
+        "findById(scope,id)",
+        "listEligible(scope,window)",
+        "save(scope,entry,revision)"
+      ],
+      "statesOrInvariant": "isolamento e retirada/expiração",
+      "requirementIds": [
+        "RF-FO-06-020",
+        "RF-FO-06-021"
+      ],
+      "contractIds": [
+        "CTR-FO-06-014",
+        "CTR-FO-06-015"
+      ],
+      "testIds": [
+        "TST-FO-06-026",
+        "TST-FO-06-027"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "CMP-FO-06-09-07",
+      "symbol": "SlotOfferRepositoryPort",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-server",
+      "proposedSource": "modules/scheduling/packages/waitlist/server/src/components/SlotOfferRepositoryPort.ts",
+      "responsibility": "Persistir oferta, revisão, resposta e expiração.",
+      "interfaceCandidate": [
+        "findById(scope,id)",
+        "insert(scope,offer)",
+        "update(scope,offer,revision)"
+      ],
+      "statesOrInvariant": "aceite único e resultado atômico",
+      "requirementIds": [
+        "RF-FO-06-022"
+      ],
+      "contractIds": [
+        "CTR-FO-06-016",
+        "CTR-FO-06-017"
+      ],
+      "testIds": [
+        "TST-FO-06-029",
+        "TST-FO-06-030",
+        "TST-FO-06-031"
+      ],
+      "viewIds": [],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-07",
+      "symbol": "OccupancySummary",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/OccupancySummary.tsx",
+      "responsibility": "Projetar ocupação e denominador por recurso/período; não calcular receita.",
+      "interfaceCandidate": [
+        "metrics",
+        "period",
+        "resourceFilter"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-010",
+        "TST-FO-06-035"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-02-04",
+      "symbol": "AvailabilitySummary",
+      "moduleId": "MOD-FO-06-02",
+      "packageId": "PKG-FO-06-availability-ui",
+      "proposedSource": "modules/scheduling/packages/availability/ui/src/components/AvailabilitySummary.tsx",
+      "responsibility": "Projetar disponibilidade e bloqueios autorizados.",
+      "interfaceCandidate": [
+        "availability",
+        "period"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-002"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-008",
+        "TST-FO-06-011"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-07-03",
+      "symbol": "ConfirmationSummary",
+      "moduleId": "MOD-FO-06-07",
+      "packageId": "PKG-FO-06-confirmation-ui",
+      "proposedSource": "modules/scheduling/packages/confirmation/ui/src/components/ConfirmationSummary.tsx",
+      "responsibility": "Projetar intenção e entrega, sem inferir presença.",
+      "interfaceCandidate": [
+        "metrics",
+        "revisionScope"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-015"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-014",
+        "TST-FO-06-016",
+        "TST-FO-06-022"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-08-04",
+      "symbol": "AttendanceSummary",
+      "moduleId": "MOD-FO-06-08",
+      "packageId": "PKG-FO-06-attendance-ui",
+      "proposedSource": "modules/scheduling/packages/attendance/ui/src/components/AttendanceSummary.tsx",
+      "responsibility": "Exibir classificados, não classificados e denominadores de comparecimento.",
+      "interfaceCandidate": [
+        "metrics",
+        "filters"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-016"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-020"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-09-05",
+      "symbol": "RecoveredOccupancySummary",
+      "moduleId": "MOD-FO-06-09",
+      "packageId": "PKG-FO-06-waitlist-ui",
+      "proposedSource": "modules/scheduling/packages/waitlist/ui/src/components/RecoveredOccupancySummary.tsx",
+      "responsibility": "Exibir encaixes efetivos e tempo recuperado sem dupla contagem.",
+      "interfaceCandidate": [
+        "metrics",
+        "period"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-035"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-08",
+      "symbol": "BookingPartyFields",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingPartyFields.tsx",
+      "responsibility": "Selecionar referências de consumidor e serviço via portas FO-02/05; não duplicar cadastros.",
+      "interfaceCandidate": [
+        "customerRef",
+        "serviceRef",
+        "onChange"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-003"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-001",
+        "TST-FO-06-005",
+        "TST-FO-06-011"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-003"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-03-09",
+      "symbol": "BookingLookup",
+      "moduleId": "MOD-FO-06-03",
+      "packageId": "PKG-FO-06-booking-ui",
+      "proposedSource": "modules/scheduling/packages/booking/ui/src/components/BookingLookup.tsx",
+      "responsibility": "Consultar reserva autorizada para identificar check-in, sem registrar chegada.",
+      "interfaceCandidate": [
+        "query",
+        "onSelect"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-013"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-017",
+        "TST-FO-06-019"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-008"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-COMP-01",
+      "symbol": "SchedulingScopeFilters",
+      "moduleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "proposedSource": "modules/scheduling/packages/ui/src/components/SchedulingScopeFilters.tsx",
+      "responsibility": "Compor filtros por período/recurso/contexto já autorizado; não determinar autorização.",
+      "interfaceCandidate": [
+        "scope",
+        "period",
+        "onChange"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-015",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-005",
+        "TST-FO-06-010",
+        "TST-FO-06-019",
+        "TST-FO-06-035"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-002",
+        "VIEW-FO-06-007",
+        "VIEW-FO-06-008",
+        "VIEW-FO-06-009",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    },
+    {
+      "componentId": "UI-FO-06-COMP-02",
+      "symbol": "SchedulingProjectionPanel",
+      "moduleId": null,
+      "packageId": "PKG-FO-06-composition-ui",
+      "proposedSource": "modules/scheduling/packages/ui/src/components/SchedulingProjectionPanel.tsx",
+      "responsibility": "Compor projeções proprietárias, manter denominadores e estados de carregamento independentes.",
+      "interfaceCandidate": [
+        "slots",
+        "period"
+      ],
+      "statesOrInvariant": "normal/vazio/loading/erro/sem permissão; indicadores N/A quando denominador zero",
+      "requirementIds": [
+        "RF-FO-06-006",
+        "RF-FO-06-016",
+        "RF-FO-06-023"
+      ],
+      "contractIds": [],
+      "testIds": [
+        "TST-FO-06-012",
+        "TST-FO-06-020",
+        "TST-FO-06-035",
+        "TST-FO-06-036"
+      ],
+      "viewIds": [
+        "VIEW-FO-06-001",
+        "VIEW-FO-06-010"
+      ],
+      "state": "as-designed-candidate"
+    }
+  ],
+  "classes": [
+    {
+      "classId": "CLS-FO-06-001",
+      "symbol": "Booking",
+      "methodNames": "create(), cancel(), reschedule()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-002",
+      "symbol": "BookingPeriod",
+      "methodNames": "create(), overlaps()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-003",
+      "symbol": "BookingPolicy",
+      "methodNames": "assertAllowed()",
+      "moduleIds": [
+        "MOD-FO-06-04"
+      ],
+      "componentIds": [
+        "CMP-FO-06-04-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-004",
+      "symbol": "BookingRepositoryPort",
+      "methodNames": "findById(), insert(), update()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-005",
+      "symbol": "BookingUnitOfWork",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-006",
+      "symbol": "CustomerLookupPort",
+      "methodNames": "findActive()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-007",
+      "symbol": "ServiceCatalogPort",
+      "methodNames": "findActive()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-008",
+      "symbol": "CreateBookingUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-009",
+      "symbol": "CancelBookingUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-010",
+      "symbol": "RescheduleBookingUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-011",
+      "symbol": "BookingController",
+      "methodNames": "book(), cancel(), reschedule()",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-012",
+      "symbol": "BookingModule",
+      "methodNames": "registrar portas e implementações",
+      "moduleIds": [
+        "MOD-FO-06-03"
+      ],
+      "componentIds": [
+        "CMP-FO-06-03-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-013",
+      "symbol": "ConfirmationPolicy",
+      "methodNames": "evaluate()",
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "componentIds": [
+        "CMP-FO-06-07-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-014",
+      "symbol": "ConfirmationPlanner",
+      "methodNames": "plan()",
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "componentIds": [
+        "CMP-FO-06-07-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-015",
+      "symbol": "DispatchConfirmationUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-06"
+      ],
+      "componentIds": [
+        "CMP-FO-06-06-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-016",
+      "symbol": "RecordConfirmationResponseUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-07"
+      ],
+      "componentIds": [
+        "CMP-FO-06-07-03"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-017",
+      "symbol": "AttendanceRecord",
+      "methodNames": "checkIn(), classify(), correct()",
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "componentIds": [
+        "CMP-FO-06-08-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-018",
+      "symbol": "RegisterCheckInUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "componentIds": [
+        "CMP-FO-06-08-02"
+      ],
+      "resolution": "alias: CheckInUseCase resolves to historical RegisterCheckInUseCase",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-019",
+      "symbol": "ClassifyAttendanceUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-08"
+      ],
+      "componentIds": [
+        "CMP-FO-06-08-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-020",
+      "symbol": "ConfirmationRepositoryPort / AttendanceRepositoryPort",
+      "methodNames": "persistência abstrata",
+      "moduleIds": [
+        "MOD-FO-06-07",
+        "MOD-FO-06-08"
+      ],
+      "componentIds": [
+        "CMP-FO-06-07-03",
+        "CMP-FO-06-08-01"
+      ],
+      "resolution": "split historical ID across two owner-specific ports",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-021",
+      "symbol": "ConfirmationChannelPort",
+      "methodNames": "send(), reconcile()",
+      "moduleIds": [
+        "MOD-FO-06-06"
+      ],
+      "componentIds": [
+        "CMP-FO-06-06-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-022",
+      "symbol": "SlotOptimizationPolicy",
+      "methodNames": "evaluate()",
+      "moduleIds": [
+        "MOD-FO-06-04"
+      ],
+      "componentIds": [
+        "CMP-FO-06-04-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-023",
+      "symbol": "ReleaseEligibleSlotUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "componentIds": [
+        "CMP-FO-06-09-01"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-024",
+      "symbol": "WaitlistEntry / ManageWaitlistUseCase",
+      "methodNames": "interesse, retirada e expiração",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "componentIds": [
+        "CMP-FO-06-09-02"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-025",
+      "symbol": "CandidateMatcher",
+      "methodNames": "rank()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "componentIds": [
+        "CMP-FO-06-09-03"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-026",
+      "symbol": "IssueSlotOfferUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "componentIds": [
+        "CMP-FO-06-09-04"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-027",
+      "symbol": "RespondSlotOfferUseCase",
+      "methodNames": "execute()",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "componentIds": [
+        "CMP-FO-06-09-05"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    },
+    {
+      "classId": "CLS-FO-06-028",
+      "symbol": "WaitlistRepositoryPort / SlotOfferRepositoryPort",
+      "methodNames": "persistência abstrata",
+      "moduleIds": [
+        "MOD-FO-06-09"
+      ],
+      "componentIds": [
+        "CMP-FO-06-09-06",
+        "CMP-FO-06-09-07"
+      ],
+      "resolution": "historical unit assigned to component; not a duplicate class",
+      "state": "candidate"
+    }
+  ]
+}

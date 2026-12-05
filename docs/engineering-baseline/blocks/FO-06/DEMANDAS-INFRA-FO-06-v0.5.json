@@ -1,0 +1,682 @@
+{
+  "schemaVersion": "0.1",
+  "revision": "0.5-INF.1",
+  "blockId": "FO-06",
+  "status": "as-designed-candidate",
+  "canonicalRule": "Autoridade das demandas INF por módulo; portas e semântica de falha em BLOCK-SHELL-v0.5.json; capacidade/provedor em ../../global/infrastructure/README.md. Sem binding verificado. Applicability candidate-required não constitui aprovação operacional; cache é otimização condicional. Rede/segredos/deploy são capacidades de host, não novos serviços por módulo.",
+  "modules": [
+    {
+      "id": "INF-DEM-FO-06-01",
+      "moduleId": "MOD-FO-06-01",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-09",
+        "PRT-FO-06-10",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Disponibilidade de recursos e profissionais; publicação consistente",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "Persistir referência e vínculo de serviço sem duplicar identidade; rede para FO-05/FO-02 via contrato",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Isolamento de consultas e publicação; falha externa explícita",
+      "operation": "Proteger referência e monitorar falhas de catálogo/identidade",
+      "failureRef": "MOD-FO-06-01",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-02",
+      "moduleId": "MOD-FO-06-02",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-08",
+        "PRT-FO-06-10",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-TIME",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Consultar janelas sem prometer reserva",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "Leitura consistente de bloqueios e ocupação autorizada; relógio confiável e timezone; cache só derivado",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Consulta sob carga, isolamento, revisão e bloqueios; dado indeterminado não promete horário",
+      "operation": "Latência de consulta, dependências e dados obsoletos",
+      "failureRef": "MOD-FO-06-02",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-03",
+      "moduleId": "MOD-FO-06-03",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-09",
+        "PRT-FO-06-10",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-EVENTS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-TIME",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Impedir sobreposição, preservar reserva original e resultado idempotente",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "UoW com lease fixada e persistência de ocupação, revisão, resultado e outbox; sem I/O externo no commit; relógio quando aplicável",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Concorrência real, rollback, timeout pós-commit, restart e restauração; L4/L5 para durabilidade",
+      "operation": "Monitorar conflitos, UNKNOWN, latência e replay; reconciliar pela chave original",
+      "failureRef": "MOD-FO-06-03",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-04",
+      "moduleId": "MOD-FO-06-04",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-06",
+        "PRT-FO-06-08",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-TIME",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Avaliar exclusivamente política vigente; negar se indeterminada",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "Snapshot versionado e relógio; módulo não exige banco próprio nem cache distribuído",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Invalidação, revisão e falha segura; sem política antiga concedendo acesso",
+      "operation": "Monitorar versões, falhas de resolução e deriva temporal",
+      "failureRef": "MOD-FO-06-04",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-05",
+      "moduleId": "MOD-FO-06-05",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Publicar configuração consistente e manter versão anterior em falha",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "Transação de publicação, revisão e invalidação pós-commit; não depender do cache como fonte",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Conflito de versão, rollback e recuperação; sem publicação parcial",
+      "operation": "Reconciliar versão publicada e cache, recuperar configuração",
+      "failureRef": "MOD-FO-06-05",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-06",
+      "moduleId": "MOD-FO-06-06",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-11",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-EVENTS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-JOBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-TIME",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Lembretes e reconciliação sem comprometer a reserva",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "Job durável, identidade de serviço, clock, outbox e canal FO-01; fencing e deduplicação",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Atraso, duplicação, canal indisponível, restart e jobs vencidos",
+      "operation": "Backlog, atraso, falha de envio e reconciliação; não cancela reserva",
+      "failureRef": "MOD-FO-06-06",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-07",
+      "moduleId": "MOD-FO-06-07",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-11",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-EVENTS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-JOBS",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-TIME",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Intenção vinculada à revisão, não comparecimento",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "Persistência de resposta, callback autenticado, eventos, tempo e correlação; canal quando automatizado",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Replay, expiração, resposta antiga e isolamento; silêncio não é ausência",
+      "operation": "Acompanhar callbacks, duplicações e expiração sem registrar PII desnecessária",
+      "failureRef": "MOD-FO-06-07",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-08",
+      "moduleId": "MOD-FO-06-08",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-EVENTS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-JOBS",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-TIME",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Check-in e classificação consistentes com ocupação",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "UoW conjunta com Booking quando aplicável, histórico e clock do servidor; eventos",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Corrida check-in/liberação, rollback e chegada tardia; sem reocupação indevida",
+      "operation": "Monitorar conflitos e correções; preservar histórico e reconciliar",
+      "failureRef": "MOD-FO-06-08",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INF-DEM-FO-06-09",
+      "moduleId": "MOD-FO-06-09",
+      "portRefs": [
+        "PRT-FO-06-01",
+        "PRT-FO-06-02",
+        "PRT-FO-06-03",
+        "PRT-FO-06-04",
+        "PRT-FO-06-05",
+        "PRT-FO-06-06",
+        "PRT-FO-06-07",
+        "PRT-FO-06-08",
+        "PRT-FO-06-09",
+        "PRT-FO-06-10",
+        "PRT-FO-06-11",
+        "PRT-FO-06-12"
+      ],
+      "capacityRefs": [
+        {
+          "capabilityId": "INF-CAP-AUTHZ",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-CACHE",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-COMPUTE",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DATA",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-DEPLOY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-EVENTS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-IDENTITY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-JOBS",
+          "applicability": "conditional"
+        },
+        {
+          "capabilityId": "INF-CAP-NETWORK",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-OBS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-RECOVERY",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-SECRETS",
+          "applicability": "candidate-required"
+        },
+        {
+          "capabilityId": "INF-CAP-TIME",
+          "applicability": "candidate-required"
+        }
+      ],
+      "business": "Oferta sem ocupação; aceite único dentro da janela",
+      "architecture": "Executar via composição confiável do Core Host; UI quando aplicável no Workspace. Portas e autoridade conforme Block Shell; topologia física não fixada.",
+      "engineering": "Persistência de interesse e oferta, UoW com Booking, clock, jobs, eventos e canal condicional",
+      "design": "Representar módulo, host, capacidades, fronteiras de confiança e fluxos por porta; nenhuma seta implica serviço independente.",
+      "management": "Vincular às metas, tarefas e gates existentes após análise de impacto; não provisionar antes de aceite; binding e limites pendentes.",
+      "quality": "Concorrência de aceites, expiração, revisão e perda de resposta; sem reserva falsa",
+      "operation": "Backlog de ofertas, expiração, conflitos e retomada; suprimir vencidos",
+      "failureRef": "MOD-FO-06-09",
+      "capacityTargets": null,
+      "bindingStatus": "pending",
+      "evidence": []
+    }
+  ],
+  "openQuestions": [
+    "Reconciliar binding e ownership real por ambiente",
+    "Aprovar SLO, carga, RPO/RTO, TTL e requisitos de capacidade por perfil; não inventar números",
+    "Reconciliar scheduler de Confirmation/Attendance/Waitlist conforme fluxos efetivamente aprovados",
+    "Verificar atomicidade, isolamento, segurança, recuperação e regressão no nível pertinente",
+    "Atualizar geradores e validação documental para incluir a dimensão INF e cobertura das sete áreas"
+  ]
+}

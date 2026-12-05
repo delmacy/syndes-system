@@ -1,0 +1,972 @@
+# Recuperação textual histórica — páginas 1–28
+
+Fonte: Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, 01/12/2026, 157 páginas. Extração textual automática, não fonte editável original; preservada para reconciliação, sem precedência normativa sobre revisões vigentes. Gráficos, divisórias, estilos e imagens não recuperados; páginas textuais: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28. Não substituir conteúdo canônico por texto extraído sem revisão.
+
+<PARSED TEXT FOR PAGE: 1 / 157>
+SYNDES / FRONT OFFICE DOCUMENTAÇÃO DE BLOCO
+FO-06
+Central de
+Agendamento
+Documentação integrada de produto, arquitetura, engenharia, design,
+gerenciamento, qualidade e operação.
+9
+módulos
+23
+requisitos funcionais
+36
+cenários de teste
+29
+pacotes de trabalho
+98
+tasks
+7
+volumes temáticos
+Primeiro bloco funcional da Syndes. Construção incremental, orientada a contratos e metas de
+entrega, com homologação isolada em G06 e integração definitiva em G07.
+01.12.2026 • Planejamento por metas vigente. Aprovação G00 pendente. Não comprova implementação ou
+homologação.
+Edição integrada v0.4 • 01.12.2026 • Cópia de trabalho 1 / 157
+EDIÇÃO INTEGRADA ∙ V0.4
+<PARSED TEXT FOR PAGE: 2 / 157>
+SYNDES / FO-06 / INTRODUÇÃO 01 / CONTEXTO
+Apresentação do bloco
+O que o FO-06 entrega, para quem e com quais fronteiras de atuação.
+O FO-06 na Syndes
+A Syndes é uma plataforma empresarial modular de 9 setores e 107 blocos de capacidades previstos. O
+FO-06 integra o Front Office e é o primeiro bloco escolhido para construção, acompanhado das
+fundações transversais estritamente necessárias.
+Problema e proposta de valor
+Organizar a disponibilidade de recursos e transformar solicitações em compromissos consistentes. Reduzir
+conflitos de agenda, trabalho manual de confirmação e ociosidade; registrar chegada, comparecimento e
+oportunidades de recuperação de horários.
+ATORES E RESPONSABILIDADES
+Operador / atendente Consulta, reserva, reagenda, cancela, registra chegada e trata exceções.
+Gestor Configura recursos, políticas e regras; acompanha indicadores.
+Consumidor Solicita horário, confirma intenção e aceita ofertas por canal autorizado.
+Assistente de IA Consulta e solicita operações autorizadas, sem contornar o domínio.
+RECORTE VIGENTE
+Inclui agenda por recurso exclusivo, disponibilidade, bloqueios, reserva, cancelamento, reagendamento,
+políticas, configuração, lembretes, confirmação antecipada, check-in, comparecimento, liberação
+condicionada, fila de espera, ofertas e indicadores.
+Fora do recorte: pagamentos, recorrência, capacidade coletiva, múltiplos recursos por reserva, portal público
+de autoagendamento e agenda externa como autoridade. A aceitação comercial é distinta do gate G06.
+Limite de autoridade
+Booking é a autoridade da ocupação. A confirmação de intenção não comprova presença, e uma consulta de
+disponibilidade não garante reserva.
+Edição integrada v0.4 • 01.12.2026 • Cópia de trabalho 2 / 157
+Agendas individuais e gestão consolidada
+Uma organização pode habilitar vários recursos agendáveis (profissionais ou ativos exclusivos). Cada recurso tem
+serviços habilitados, disponibilidade, bloqueios e reservas próprios. A central FO‐06 reúne as agendas autorizadas
+em uma visão empresarial; não é uma segunda agenda nem exige uma instalação por profissional. Cada reserva
+ocupa um único recurso no recorte vigente.
+<PARSED TEXT FOR PAGE: 3 / 157>
+SYNDES / FO-06 / INTRODUÇÃO 02 / COMPOSIÇÃO
+Arquitetura e capacidades
+Visão de contexto e responsabilidades internas. Os módulos não são microserviços independentes.
+Shell / FO-03 / FO-04 Solicitam operações
+FO-06 · Central de Agendamento
+Autoridade da agenda, confirmação e encaixe
+FO-02 / FO-05
+CRM e catálogo
+FO-01
+Comunicação condicional
+FO-10
+Indicadores / eventos*
+CORE transversal Contexto · IAM · dados · execução
+* FO-10 conforme referência de engenharia v0.4; nomenclatura final sujeita ao catálogo global. Relações lógicas, não topologia de
+deploy.
+NOVE MÓDULOS INTERNOS
+01 Resource Recursos exclusivos e vínculos a serviços.
+02 Availability Janelas consultáveis e disponibilidade.
+03 Booking Reserva, cancelamento, reagendamento e liberação.
+04 Policy Políticas e restrições vigentes.
+05 Configuration Configuração, validação e publicação.
+06 Reminder Planejamento, disparo e reconciliação.
+07 Confirmation Intenção vinculada à revisão da reserva.
+08 Attendance Chegada, ausência, correções e projeções.
+09 Waitlist & Slot Optimization Fila, compatibilidade, ofertas e encaixes.
+Arquitetura lógica de referência: monólito modular, portas e adaptadores, contratos explícitos e domínio real. As
+tecnologias e a topologia física são registradas conforme sua aprovação e implementação.
+Edição integrada v0.4 • 01.12.2026 • Cópia de trabalho 3 / 157
+<PARSED TEXT FOR PAGE: 4 / 157>
+SYNDES / FO-06 / INTRODUÇÃO 03 / EXECUÇÃO
+Construção e homologação
+O avanço depende de entregas verificáveis e decisões de aceite, não de semanas comprometidas.
+A construção começa pelo domínio real, com CORE mínimo e simuladores comportamentais das dependências
+externas. A persistência em memória é substituída por PostgreSQL na etapa prevista; a mesma suíte
+contratual verifica os adaptadores simulados e reais.
+ROADMAP DE METAS
+G00
+Construção autorizada
+Recorte, baseline de metas e controles.
+G01
+Fundação operacional
+CORE mínimo, laboratório, contratos, simuladores e CI.
+G02
+Agenda funcional
+Recursos, disponibilidade, políticas e reservas.
+G03
+Persistência confiável
+PostgreSQL, migrações, integridade e concorrência.
+G04
+Controle de comparecimento
+Lembretes, confirmação, check-in e classificação.
+G05
+Otimização de ocupação
+Liberação, fila de espera, ofertas e encaixes.
+G06
+Homologação isolada
+Regressão, evidências, artefatos e As-Built.
+G07
+Integração definitiva
+Provedores reais e homologação integrada; fora da EAP inicial.
+Qualidade: L0 documental, L1 unitário, L2 componentes com dependências simuladas, L3 API/interface,
+L4-dados e integrações reais, L5 staging. GitHub Actions registra evidências; o aceite requer critérios cumpridos
+e revisão.
+As-Designed → Baseline → As-Developed → As-Tested → As-Built → As-Maintained. Os cenários temporais
+anteriores são referências históricas, não compromissos de prazo.
+Edição integrada v0.4 • 01.12.2026 • Cópia de trabalho 4 / 157
+<PARSED TEXT FOR PAGE: 5 / 157>
+SYNDES / FO-06 / INTRODUÇÃO 04 / NAVEGAÇÃO
+Índice geral
+Os sete volumes são perspectivas complementares de um único bloco. Clique em uma seção para navegar.
+01
+Negócio e Produto 7–12
+Recorte, capacidades e medidas de valor.
+Ficha de produto • B01/B02
+02
+Arquitetura 13–20
+Contexto, fronteiras, módulos e dependências.
+Posicionamento • Composição • B06
+03
+Engenharia 21–49
+Regras, requisitos, jornadas, dados e contratos.
+Contrato • B02–B09 • Glossário
+04
+Design 50–64
+Temas, componentes, wireframes e interações.
+Design System • 10 vistas • B10
+05
+Gerenciamento 65–131
+Plano Diretor, EAP, tasks e metas.
+Diretriz vigente: metas (114–117) • Histórico (118–131)
+06
+Qualidade e Homologação 132–148
+Testes, critérios, rastreabilidade e evidências.
+Matriz de 36 testes • B12 • 72 critérios
+07
+Operação e Sustentação 149–157
+Implantação, runbook e controle As-Built.
+B11 • Laboratório • Fichas As-Built
+Introdução integrada: páginas 1–6. A página seguinte identifica as fontes e explica a precedência das revisões. A
+numeração dos volumes permanece inalterada.
+Edição integrada v0.4 • 01.12.2026 • Cópia de trabalho 5 / 157
+<PARSED TEXT FOR PAGE: 6 / 157>
+SYNDES / FO-06 / INTRODUÇÃO 05 / GOVERNANÇA
+Controle documental
+Uma edição de leitura; as fontes versionadas continuam sendo a referência oficial de engenharia.
+FONTES E VIGÊNCIA
+Engenharia FO-06 v0.4
+Texto-base v0.2, revisão v0.3 e atualização v0.4. A revisão v0.4 prevalece nas alterações expressas (encaixe, fila,
+contexto e laboratório).
+Plano Diretor v0.2 / EAP v0.2
+29 pacotes e 98 tasks; IDs, dependências e critérios de aceite preservados. Gates G00–G06, integração G07
+separada.
+Complementos v0.1
+Fichas de produto, arquitetura, design, qualidade e sustentação já integradas aos volumes correspondentes. Não
+constituem outro bloco.
+Planejamento por metas v0.2
+Diretriz vigente no Volume 05, p. 114–117. Estudos de duração e matriz PERT continuam históricos (p. 113 e
+118–131).
+REFERÊNCIAS CRUZADAS
+B02 — processos e regras iniciados em Negócio 10, 12
+B05 — jornada em Arquitetura; B07 — dados 16, 20
+B06 — modo degradado; B10 — configuração 39, 46, 48
+B11 — persistência e simuladores em Qualidade 141
+Critérios de aceite e substituição de adaptadores 71, 77, 78, 112
+Governança e fichas As-Built em Operação 155–157
+As sete divisórias não substituem os 12 volumes de engenharia, V00-STD-001/002, Stage Assembly v0.6 ou os 72
+critérios de revisão. Cabeçalhos e números de origem foram preservados no corpo técnico para rastreabilidade.
+Edição integrada v0.4 • 01.12.2026 • Cópia de trabalho 6 / 157
+Repositório oficial: github.com/delmacy/syndes‐system — docs/engineering‐baseline/. Edição v0.4: esclarecimento
+multiprofissional. G00 permanece pendente; não comprova implementação.
+Esclarecimento de escopo ∙ agendas multiprofissionais
+A edição v0.4 explicita a unidade de ocupação (Resource), a visão consolidada e a separação entre usuário, profissional e
+recurso. Ver p. 2, 15, 54 e 57. Mantém RF‐001/002/003/006, a EAP e os gates; sem evidência de implementação.
+Apresentação ∙ p. 2 Arquitetura ∙ p. 15 Agenda ∙ p. 54 Recursos ∙ p. 57
+<PARSED TEXT FOR PAGE: 8 / 157>
+01 / NEGÓCIO E PRODUTO · NP-FO-06-001
+Ficha de produto e recorte
+Primeiro bloco funcional a construir, com entrega isolada em G06. Não é um lançamento comercial
+da plataforma inteira.
+Elemento Definição de referência
+Problema Ociosidade, conflitos de agenda, confirmação manual e falta de evidência de
+comparecimento.
+Usuários Operador/atendente; gestor de organização/workspace; consumidor via canal
+autorizado. Platform Manager não tem acesso automático ao conteúdo.
+Resultado Reserva consistente; confirmação antecipada; check-in; classificação; liberação
+condicionada; oferta compatível e indicadores.
+Escopo FO-06 v0.4: 9 módulos, RF-001–023, TST-001–036; CORE mínimo, demais
+provedores simulados até disponíveis.
+Não incluído Pagamento, capacidade coletiva, multi-recurso, recorrência, calendário externo
+autoritativo e portal público. Receita recuperada exige fonte financeira.
+Aceite comercial Fora de G06: validar necessidades e disposição a pagar com clientes; não presumir
+mercado ou faturamento a partir da homologação.
+Critérios de valor e medidas
+Medida Definição / fonte
+Conflitos Reservas ativas sobrepostas por recurso exclusivo: zero; evidência em teste SQL.
+Confirmação Confirmadas / solicitações elegíveis; não confundir com presença.
+Comparecimento Presentes / classificados elegíveis; cancelados e não classificados separados.
+Ocupação recuperada Interseção entre janela liberada e intervalo efetivamente aproveitado, sem dupla
+contagem.
+Aproveitamento Janelas elegíveis liberadas com encaixe efetivo / total elegível liberado; N/A se
+denominador zero.
+Metas de negócio permanecem a validar; tolerância, política de liberação e limites de envio constam das QST-009–
+018. Não criar novos requisitos por meio de uma tela ou indicador.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 3 / 27
+01 / NEGÓCIO E PRODUTO SYNDES  /  FO‐06
+Complementos v0.1 • p. 3 EDIÇÃO TEMÁTICA  /  008
+<PARSED TEXT FOR PAGE: 9 / 157>
+B 0 1 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Negócio, escopo e capacidades
+Objetivo empresarial, fronteiras e resultado esperado. Referências: V01, V02, V03.
+A central permite a uma prestadora de serviços organizar os horários dos seus recursos e transformar uma
+solicitação em um compromisso confirmado, sem depender de anotações paralelas ou da memória do
+atendente.
+Ator Necessidade
+Operador autorizado Consultar horários, reservar, cancelar e reagendar
+Gestor Configurar serviços, recursos, disponibilidade e políticas
+Consumidor Solicitar um horário e receber confirmação através do atendimento
+Assistente de IA Consultar e solicitar operações permitidas, sem contornar as regras do domínio
+Recorte inicial: agenda por recurso exclusivo (um profissional ou recurso por reserva), duração obtida do
+catálogo, horários de atendimento, bloqueios, consulta de disponibilidade, reserva, cancelamento e
+reagendamento. Lembretes por integração opcional; confirmação disponível no próprio sistema. O histórico
+deve ser consultável conforme autorização.
+Fora do recorte inicial: pagamentos, fila de espera, reservas recorrentes, capacidade coletiva, múltiplos
+recursos na mesma reserva, agenda externa como autoridade e portal público de autoagendamento. Não
+substitui gestão de escalas ou frequência de pessoal.
+Dependência Natureza
+CORE Obrigatória: contexto autenticado, autorização, persistência e Shell
+FO-02 — CRM Obrigatória: contrato de consulta de consumidor
+FO-05 — Catálogo Obrigatória: contrato de consulta de serviço e duração
+FO-01 — Comunicação Opcional para notificações externas; não para reservar
+Google Calendar / outro Opcional após definição de consistência e autoridade
+Condição de revisão: escopo aprovado, atores e dependências conhecidos; demonstração final deve permitir
+reservar um horário válido e impedir conflito concorrente.
+Glossário local: recurso = pessoa ou ativo reservável; consumidor = destinatário do serviço; recorte =
+conjunto delimitado de entregas de uma versão.
+Catálogo de capacidades (proposta)
+Capacidade candidata Necessidade / resultado Alocação
+CAP-FO-06-001 · Criar reserva Consumidor/operador: compromisso confirmado ou
+rejeição explícita
+RF-003 · MOD-03
+CAP-FO-06-002 · Consultar Operador: disponibilidade e histórico autorizados RF-002/006 ·
+MOD-02/03
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 3 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 3 / 42
+01 / NEGÓCIO E PRODUTO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 3 EDIÇÃO TEMÁTICA  /  009
+<PARSED TEXT FOR PAGE: 10 / 157>
+Capacidade candidata Necessidade / resultado Alocação
+CAP-FO-06-003 · Alterar
+compromisso
+Operador: cancelar ou reagendar sem perda indevida RF-004/005 · MOD-03
+CAP-FO-06-004 · Configurar Gestor: recursos e regras publicáveis RF-001/007 ·
+MOD-01/05
+CAP-FO-06-005 · Notificar Consumidor: informação sobre compromisso; lembretes
+opcionais
+RF-008/009 ·
+MOD-03/06
+Contexto funcional simplificado. CORE fornece identidade e contexto a todos; FO-01 é opcional. As setas mostram a leitura
+sequencial desta visão, não dependência de código.
+Variantes: recurso humano ou ativo exclusivo; configuração por organização/workspace autorizado.
+Capacidade coletiva, multi-recurso e agenda externa autoritativa não fazem parte do recorte. A regra de
+herança entre organizações precisa de validação com CORE.
+B 0 2 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Processos, regras e estados
+Fluxos de trabalho e invariantes empresariais. Referências: V04, V05.
+BPM-FO-06-001 — Reservar horário
+Operador identifica consumidor e serviço → consulta disponibilidade → seleciona recurso e horário →
+confirma → sistema revalida → registra reserva → disponibiliza confirmação. Se a disponibilidade mudou,
+oferece nova consulta, sem registrar reserva incompatível.
+ID Regra de negócio proposta
+RN￾FO-06-001
+Reserva exige consumidor e serviço ativos, recurso habilitado e duração válida.
+RN￾FO-06-002
+Horário deve estar dentro da disponibilidade configurada, sem bloqueios e sem sobreposição com
+reserva ativa do recurso.
+RN￾FO-06-003
+Intervalos são semiabertos: [início, fim). Reservas contíguas são permitidas.
+RN￾FO-06-004
+Consulta não garante reserva. Confirmação revalida conflitos e registra atomicamente.
+RN￾FO-06-005
+Cancelamento mantém histórico. Reagendamento é atômico: se falhar, a reserva anterior permanece
+válida.
+RN￾FO-06-006
+Duração e política aplicadas são registradas na reserva; mudanças posteriores não a alteram
+silenciosamente.
+RN￾FO-06-007
+Alterações de configuração que afetem reservas existentes exigem revisão explícita.
+FO-02
+Consumidor
+FO-05
+Serviço
+FO-06
+Agenda
+FO-03
+Atendimento
+FO-01
+Comunicação*
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 4 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 4 / 42
+01 / NEGÓCIO E PRODUTO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 4 EDIÇÃO TEMÁTICA  /  010
+<PARSED TEXT FOR PAGE: 11 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B01
+Negócio, escopo e capacidades
+Evolução aprovada de escopo: confirmação antecipada, check-in efetivo e controle de comparecimento. A
+pré-confirmação não é uma nova reserva e não comprova presença física.
+Alterações sobre o texto-base
+O recorte passa a incluir as capacidades abaixo. FO-01 continua opcional para criar e administrar reservas,
+mas é dependência obrigatória da confirmação automatizada por canal externo quando essa função
+estiver habilitada. Sem canal operacional, o gestor/operador pode consultar a pendência e registrar
+resposta por meio autorizado. O portal público continua fora do recorte.
+ID Capacidade e resultado Alocação
+CAP-FO-06-006 Solicitar e registrar confirmação antecipada de comparecimento
+para a revisão atual da reserva.
+RF-010–012, 015 /
+MOD-06, 07
+CAP-FO-06-007 Registrar chegada real mediante check-in de ator autorizado. RF-013 / MOD-08
+CAP-FO-06-008 Registrar comparecimento ou ausência e consultar indicadores
+operacionais.
+RF-014, 016 /
+MOD-08
+Atores e fronteiras
+Ator / bloco Responsabilidade
+Consumidor Confirmar intenção, solicitar cancelamento ou reagendamento pelo canal autorizado.
+Operador Consultar pendências, registrar check-in, tratar respostas e corrigir classificações
+conforme autoridade.
+Gestor Publicar política de envio, acompanhar indicadores e autorizar regras de encerramento.
+FO-06 Proprietário da confirmação, presença, regras e agenda; não duplica mensagens nem
+cadastro do cliente.
+FO-01 / FO-03 / FO-04 Comunicação, contexto de atendimento, tratamento determinístico ou IA/humano;
+nenhuma gravação direta nas entidades de agenda.
+Ficam preservadas as exclusões da v0.2: pagamentos, fila de espera, recorrência, capacidade coletiva,
+multi-recurso e calendário externo autoritativo. A chegada não equivale à execução completa do serviço.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 23 / 42
+01 / NEGÓCIO E PRODUTO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 23 EDIÇÃO TEMÁTICA  /  011
+<PARSED TEXT FOR PAGE: 12 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 43
+REVISÃO FUNCIONAL E DE TESTES / B01
+Negócio, escopo e capacidades
+A lista de espera deixa de ser uma exclusão do recorte. Pagamentos, recorrência, capacidade coletiva,
+múltiplos recursos por reserva, portal público e agenda externa como autoridade continuam fora. A
+otimização é opcional por empresa/escopo. Não cria overbooking nem um estado de pré-reserva.
+ID Capacidade Resultado
+CAP-FO-06-009 Encaixe condicional Liberar horário não confirmado e sem chegada
+após tolerância, somente segundo política
+publicada.
+CAP-FO-06-010 Fila e oferta de encaixe Selecionar interessados compatíveis com
+tempo restante, oferecer e reservar
+atomicamente quando houver aceite válido.
+CAP-FO-06-011 Medir ocupação recuperada Exibir encaixes efetivos, tempo recuperado e
+motivos de não aproveitamento. Receita
+depende de FI, fora do recorte.
+Atores: gestor publica regras; atendente gerencia fila, protege/libera horário e resolve conflitos; consumidor
+recebe aviso, confirma intenção, manifesta interesse e aceita oferta; worker executa disparos elegíveis.
+FO-06 é autoridade da agenda, ofertas e fila; FO-01 transporta mensagens, FO-02 identifica consumidor,
+FO-05 fornece serviço/duração, FO-03/04 encaminham respostas autorizadas; FO-10 consome indicadores
+quando integrado.
+REVISÃO FUNCIONAL E DE TESTES / B02
+Processos, regras e estados
+A regra RN-010 continua válida por padrão: silêncio ou falha de entrega não cancela nem registra ausência.
+RN-013 estende-se ao encaixe. Exclusão da fila em B01 v0.3 é substituída. Dez minutos são um exemplo
+configurável, não um valor fixo universal.
+ID Regra
+RN-FO-06-015 Política de encaixe desativada por padrão; habilitação por gestor, versão e comunicação
+prévia verificável. Sem comunicação confiável, não liberar automaticamente;
+encaminhar ao operador.
+RN-FO-06-016 A reserva sem confirmação pode ficar SUJEITA_A_ENCAIXE; continua ocupando
+recurso até liberação efetiva. Confirmação válida enquanto ativa remove a condição,
+sem modificar o horário.
+RN-FO-06-017 Liberação apenas se instante >= início + tolerância, política vigente da reserva permite,
+revisão atual, sem check-in e sem proteção manual. Modo manual requer operador
+autorizado; modo automático requer identidade de serviço e revalidação.
+RN-FO-06-018 Liberação registra motivo, ausência conforme política, histórico e evento
+atomicamente. Chegada/confirmacão concorrente e liberação serializam pelo mesmo
+registro/revisão; após liberação não restaurar ocupação por resposta tardia.
+RN-FO-06-019 Calcular janela residual a partir de agora e do próximo compromisso/bloqueio/fim da
+disponibilidade; duração + preparação + intervalos deve caber no recurso elegível. Não
+atrasar a agenda seguinte.
+01 / NEGÓCIO E PRODUTO SYNDES  /  FO‐06
+Engenharia v0.4 • p. 43 EDIÇÃO TEMÁTICA  /  012
+<PARSED TEXT FOR PAGE: 14 / 157>
+02 / ARQUITETURA · ARC-FO-06-001
+Posicionamento e fronteiras
+Consolidação de leitura do B06/B08; as setas indicam uso de portas e contratos, não deploy
+independente.
+* FO-10 conforme referência v0.4; a nomenclatura final deve ser confrontada com o catálogo global. CORE é transversal, não um
+décimo setor. As demais áreas OP, AD, PE, RE, FI, GO, TI e IN não integram o recorte inicial.
+Fronteira Responsabilidade e estágio
+FO-02 / FO-05 Dados de consumidor e serviço por referência. Fake → provedor real; sem
+duplicação de cadastro.
+FO-01 Entrega e callback; condicional à comunicação automatizada. Fake de
+comportamento → sandbox → real.
+FO-03 / FO-04 Consumidores de portas de agendamento. IA não decide exclusividade ou
+autorização.
+CORE / IAM Contexto/autoridade, relógio, eventos, IDs, erro, UoW e correlação. Mínimo
+implementado; IAM simulado até integração.
+Persistência In-memory L1/L2; PostgreSQL efêmero G03. Não construir SQLite intermediário
+salvo decisão justificada.
+FRONT OFFICE · FO (1 DE 9 SETORES)
+Shell / Applications
+operador, gestor, lab
+FO-06 · Agendamento
+autoridade da ocupação
+FO-02 / FO-05
+CRM / Catálogo
+FO-03 / FO-04
+Atendimento / IA
+FO-01
+Comunicação condicional
+FO-10
+consumidor de indicadores*
+CORE / IAM / Dados
+portas transversais e UoW
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 4 / 27
+02 / ARQUITETURA SYNDES  /  FO‐06
+Complementos v0.1 • p. 4 EDIÇÃO TEMÁTICA  /  014
+<PARSED TEXT FOR PAGE: 15 / 157>
+02 / ARQUITETURA · ARC-FO-06-002
+Composição dos nove módulos
+Booking é autoridade da ocupação. Os módulos fazem parte do monólito modular, não de nove
+serviços independentes.
+Módulo Responsabilidade Integração
+01 Resource Recursos exclusivos e vínculo a serviços CORE, FO-05; consumido por
+02/05
+02 Availability Calcular janelas consultáveis 01/04/03, sem promessa de
+reserva
+03 Booking Criar, cancelar, reagendar, liberar e recuperar 02/04, UoW, registro/outbox
+04 Policy Restrições e políticas vigentes 01/02/03/05/06–09
+05 Configuration Draft, revisão e publicação versionada 01/04 e validações
+06 Reminder Planejar e despachar; revalidar e reconciliar 03/07/09, FO-01
+07 Confirmation Intenção vinculada à revisão 03/06, canal por porta
+08 Attendance Chegada, ausência e correção 03, UoW e histórico
+09 Waitlist Fila, compatibilidade, oferta e encaixe 02/03/08; sem gravar Booking
+diretamente
+Vistas, preocupações e autoridade
+Interessado Preocupação Fonte / evidência
+Produto / operador Fluxo, política, uso correto B01/B02/B05/B10; VIEW e Stage Assembly
+Arquitetura / engenharia Dependências, fronteiras e
+transações
+B06/B07/B08/B09/B11; ADR e contratos
+Qualidade Efeitos, isolamento e recuperação B12; matriz TST e SHA
+Operação Implantação e recuperação B11; runbook e evidências G06/G07
+A descrição é lógica. A decisão de topologia efetiva, versões tecnológicas, disponibilidade e recuperação permanece
+condicionada à implantação e ao As-Built.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 5 / 27
+02 / ARQUITETURA SYNDES  /  FO‐06
+Complementos v0.1 • p. 5 EDIÇÃO TEMÁTICA  /  015
+Hierarquia lógica de agendamento multiprofissional
+Organization / Workspace autorizado ∙ FO‐06
+Profissional A ∙ Resource A
+Agenda individual
+Profissional B ∙ Resource B
+Agenda individual
+Ativo exclusivo ∙ Resource C
+Agenda individual
+User = identidade de acesso; Professional = prestador, com ou sem login; Resource = unidade agendável do FO‐06;
+Booking = compromisso de um consumidor com serviço e recurso. Vínculos e autoridade passam pelo CORE; o
+FO‐06 não duplica cadastro de pessoas. Visão consolidada deriva das reservas autorizadas. A herança de políticas e
+a identidade de um profissional em vários workspaces ainda exigem definição.
+<PARSED TEXT FOR PAGE: 16 / 157>
+Os roteiros complementares são propostas resumidas, não Stage Assemblies completos. Cobertura de
+transições, critérios temporais e detalhes multiator ainda requerem elicitação.
+B 0 6 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Arquitetura lógica
+Projeto lógico, independente de linguagem e fornecedor. Referências: V10, V11, V13, V15.
+Domínio responsável: agendamento. O CRM é autoridade dos consumidores e o catálogo é autoridade dos
+serviços. Agendamento é autoridade das reservas e das disponibilidades nativas. A interface e a IA solicitam
+operações; não gravam diretamente as entidades.
+Pattern proposto Aplicação
+Monólito modular Fronteiras de responsabilidade sem exigir um serviço de rede por módulo.
+Arquitetura hexagonal Casos de uso dependem de portas; adaptadores concretizam persistência e integrações.
+Repository Pattern Persistência encapsulada por interfaces de domínio/aplicação.
+Transactional Outbox Alteração e evento persistidos na mesma transação; publicação posterior.
+Anti-Corruption Layer Adaptadores traduzem contratos externos para conceitos internos.
+A dependência de código aponta da infraestrutura e apresentação para as abstrações internas. Regras de
+agendamento permanecem no domínio; controle de concorrência é garantido também pela persistência. O
+CORE fornece identidade, contexto e segurança. Não é necessário ativar o motor multidimensional completo
+no MVP.
+Condição de revisão: fronteiras, propriedade, invariantes e direções de dependência aprovadas; decisões
+registradas sem antecipar linguagem ou banco.
+Glossário local: pattern = padrão de solução de engenharia; porta = abstração de interação; adaptador =
+implementação de uma porta; outbox = registro transacional de eventos a publicar.
+Visão lógica de colaboração; as dependências de código dos adaptadores apontam para portas internas.
+Modos de operação
+Condição Permitido Bloqueado
+Normal Operações autorizadas, consulta e configuração Ações fora do recorte
+CRM/catálogo
+indisponível
+Consultas nativas já autorizadas quando
+independentes
+Novas operações que dependem de
+validação indisponível
+FO-01 indisponível Reserva, cancelamento e reagendamento nativos Entrega externa; sinalizar e reprocessar
+conforme política
+Banco indisponível Feedback de indisponibilidade e recuperação
+quando restabelecido
+Confirmação sem commit comprovado
+Shell / FO-03
+Apresentação
+Aplicação
+Casos de uso
+Domínio
+Políticas
+Portas
+Contratos
+Adaptadores
+SQL / eventos
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 12 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 12 / 42
+02 / ARQUITETURA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 12 EDIÇÃO TEMÁTICA  /  016
+<PARSED TEXT FOR PAGE: 17 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B06
+Arquitetura lógica
+A extensão permanece no monólito modular. O disparo temporal usa worker e outbox existentes; não
+pressupõe um microserviço, engine de processo ou broker novo.
+Booking
+revisão / outbox
+Worker / MOD-06
+job / revalidação
+Confirmation
+intenção / estado
+FO-01
+canal / entrega
+Resposta / status
+Attendance consulta Booking e mantém estado próprio; integração não escreve diretamente na agenda.
+Responsável Contrato / fronteira
+Booking (MOD-03) Publica bookingChanged; mantém identidade, revisão e estado da reserva.
+Reminder (MOD-06) Reutiliza planejamento temporal e dispatch; revalida elegibilidade e trata tentativas,
+sem interpretar intenção.
+Confirmation (MOD-07) Propriedade da confirmação, política e resposta; chama Booking por porta para
+alterações da reserva.
+Attendance (MOD-08) Registra chegada, ausência, correções e projeções de comparecimento.
+FO-01 Transporta mensagens/status; não é fonte de verdade da reserva nem da intenção.
+FO-03 / FO-04 Encaminham resposta vinculada. Botões e comandos conhecidos usam regra
+determinística; IA/humano para ambiguidade, sem bypass.
+Modos de operação
+Canal externo indisponível: reserva e check-in locais continuam; registrar pendência e falha, não fabricar
+confirmação. Worker indisponível: jobs persistidos recuperáveis; reavaliar elegibilidade após retomada. IA
+indisponível: botões determinísticos e operador continuam. Banco indisponível: não declarar novo estado
+sem commit comprovado.
+A integração com FO-01 torna-se obrigatória apenas para confirmação automatizada habilitada. Nenhuma
+dependência externa passa a ser obrigatória para o agendamento básico.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 29 / 42
+02 / ARQUITETURA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 29 EDIÇÃO TEMÁTICA  /  017
+<PARSED TEXT FOR PAGE: 18 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 48
+REVISÃO FUNCIONAL E DE TESTES / B06
+Arquitetura lógica e posicionamento
+SYNDES
+Shell / Applications
+FRONT OFFICE (FO) · 15 blocos
+FO-06 destacado abaixo
+FO-01
+Comunicação
+FO-02
+CRM
+FO-03
+Atendimento
+FO-04
+IA
+FO-05
+Catálogo
+FO-06
+Agendamento
+FO-07 a FO-15 · demais capacidades do setor
+OP · Operação AD · Administração PE · Pessoas RE · Recursos
+FI · Financeiro GO · Governança TI · Tecnologia IN · Inovação
+CORE / IAM / execução / informação / integração / inteligência / infraestrutura
+Figura 01 · Encaixe no catálogo de 107 blocos. CORE transversal; demais setores não são dependências diretas do FO-06.
+Três vistas complementares: (1) mapa geral dos 9 setores e destaque FO-06; (2) contexto com
+provedores/consumidores; (3) composição interna dos nove módulos. CORE transversal não é décimo setor.
+FO-06 vive no Front Office, mas usa capacidades transversais. Os 12 stacks lógicos e sete grupos de
+implantação permanecem. Nenhuma seta implica um microserviço, acesso direto a tabelas ou integração já
+implementada.
+02 / ARQUITETURA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 48 EDIÇÃO TEMÁTICA  /  018
+<PARSED TEXT FOR PAGE: 19 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 49
+Contexto e dependências do FO-06
+Shell / FO-03 / FO-04
+solicitam operações
+FO-06
+Autoridade de agenda,
+confirmação e encaixe
+FO-02 · CRM
+consulta consumidor
+FO-05 · Catálogo
+serviço e duração
+FO-01
+mensagens / callbacks
+FO-10
+indicadores / eventos
+CORE · IAM · dados · execução
+contexto, autoridade, UoW, clock, outbox
+comandos / consultas
+portas transversais
+Figura 02 · Contexto do FO-06. Setas tracejadas: fluxo de evento/callback; linhas sólidas: interação lógica.
+Relação Contrato/responsabilidade
+Shell / aplicações → FO-06 UI e comandos; domínio valida, sem gravação direta.
+FO-03 / FO-04 → FO-06 Atendimento/IA solicitam consulta e operações via portas; FO-06 decide regras.
+FO-06 → FO-02 / FO-05 Consultar consumidor, serviço e duração; não duplicar cadastro. Obrigatórios para
+reserva real.
+FO-06 ↔ FO-01 Envio, callback e reconciliação; condicional para comunicação automatizada.
+FO-06 → FO-10 Eventos/projeções de indicadores; integração consumidora opcional.
+FO-06 → CORE / IAM / execução
+/ dados
+Contexto, autoridade, relógio, UoW, outbox, evidência; mínimo por portas, sem motor
+completo.
+02 / ARQUITETURA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 49 EDIÇÃO TEMÁTICA  /  019
+<PARSED TEXT FOR PAGE: 20 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 50
+Composição interna e contratos de dependência
+01 · Resource 04 · Policy 05 · Configuration
+02 · Availability 03 · Booking
+ocupação oficial
+08 · Attendance
+06 · Reminder
+jobs e disparos
+07 · Confirmation 09 · Waitlist
+& Slot Optimization
+CORE · Unidade de trabalho, autorização, relógio, outbox
+Portas para CRM, catálogo e comunicação
+Portas / eventos · não são containers
+Figura 03 · Nove módulos lógicos; chamadas passam por portas e operações autorizadas.
+Composição: Resource (01) e Policy (04) alimentam Availability (02); Booking (03) é autoridade da ocupação
+e usa 02/04; Configuration (05) publica configuração validada; Reminder (06) agenda disparos; Confirmation
+(07) controla intenção e consulta 03; Attendance (08) registra chegada e ausência; Waitlist & Slot
+Optimization (09) seleciona candidatos, oferta e solicita liberação/booking pela operação autorizada de
+03/08. Outbox e jobs desacoplam notificação; 09 não grava Booking diretamente. A liberação sincroniza 03
+e 08 na mesma UoW; não adotar saga desnecessária para transação local. Canal ausente não interrompe
+reserva/check-in; oferta manual se autorizada. Dependência obrigatória ausente impede ação afetada, não
+autoriza resposta inventada.
+REVISÃO FUNCIONAL E DE TESTES / B07
+02 / ARQUITETURA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 50 EDIÇÃO TEMÁTICA  /  020
+<PARSED TEXT FOR PAGE: 22 / 157>
+03 / ENGENHARIA · ENG-FO-06-001
+Contrato e revisão da engenharia
+O conteúdo normativo permanece na especificação FO-06 v0.4 e V00-STD-001/002. Esta folha é
+uma referência de controle, não uma nova especificação.
+Mapa das fontes
+Assunto Fonte de verdade
+Necessidades, regras, RF/RNF B01–B04, catálogo e questões abertas.
+Jornada e comportamento B05, Stage Assembly v0.6, transições e exceções.
+Arquitetura e dados B06/B07, ARC, ENT, INV, EXEC.
+Contratos e módulos B08/B09, CTR, OP, MOD/CLS.
+Telas e temas B10 + DS-SYNDES-001 e fichas VIEW propostas deste caderno.
+Implementação, testes e aceite B11/B12, TST, PDC v0.2 e EAP/tasks v0.2.
+Ficha de fronteira — exemplo candidato
+Campo Exemplo
+Consumidor → provedor FO-06 → FO-02; consulta de consumidor por referência.
+Entrada Contexto autorizado e customerId; versão de contrato a confirmar em 1.2.2-04.
+Resposta Consumidor ativo/estado válido ou erro tipado; não enviar dados desnecessários.
+Semântica negativa Inexistente, inativo, negado, dependência indisponível; jamais criar cadastro
+fictício em produção.
+Oráculo Mesmos casos para fake e real; comparar efeito observável e erro, não
+implementação interna.
+Gate de troca Evidência CI, versão, regressão, aprovação e inventário; fake permanece no
+laboratório.
+Exemplo não aprova nomes de interfaces, payloads ou decisões de IAM. Resolver QST bloqueantes antes de fechar a
+baseline.
+SYNDES / COMPLEMENTOS DE CONSTRUÇÃO FO-06 · v0.1.0
+PROPOSTA PARA REVISÃO • CÓPIA DE TRABALHO 6 / 27
+03 / ENGENHARIA SYNDES  /  FO‐06
+Complementos v0.1 • p. 6 EDIÇÃO TEMÁTICA  /  022
+<PARSED TEXT FOR PAGE: 23 / 157>
+Estados propostos: CONFIRMADA → CANCELADA; reagendamento gera revisão de horário da mesma
+identidade, com registro de antes/depois. Não há estado de pré-reserva no recorte inicial. Novos estados de
+execução do serviço ficam para outro ciclo.
+Condição de revisão: regras revisadas por responsável do negócio, fluxos normais e alternativos acordados.
+Glossário local: BPM = processo de negócio; invariante = condição que deve permanecer verdadeira; intervalo
+semiaberto = inclui início e exclui fim.
+Processo de reserva. Conflito retorna à consulta; nenhuma reserva é criada antes da confirmação.
+Ciclo de vida persistente da reserva
+Origem Evento e guarda Destino / efeito
+Inexistente Criar · autorização + regras +
+commit
+CONFIRMADA · revisão inicial
+CONFIRMAD
+A
+Reagendar · intervalo válido e
+commit
+CONFIRMADA · revisão incrementada
+CONFIRMAD
+A
+Cancelar · autoridade e política CANCELADA · histórico preservado
+CANCELADA Reagendar/cancelar novamente Negar nova alteração; replay idempotente pode recuperar resultado
+anterior
+Invariantes e ponto de garantia
+ID candidato Obrigação Garantia / teste
+INV-FO-06-001 Sem sobreposição ativa no mesmo recurso exclusivo Domínio + transação/constraint · TST-002
+INV-FO-06-002 Início < fim; intervalos contíguos permitidos Validação + constraint · TST-001/011
+INV-FO-06-003 Reagendamento falho mantém reserva original Transação · TST-004
+INV-FO-06-004 Operação idempotente não duplica reserva Registro de operação · TST-003
+INV-FO-06-005 Sem acesso cruzado não autorizado IAM/contexto + persistência · TST-005
+Autoridade contextual (a validar com IAM)
+Operação Operador Gestor Consumidor / IA
+Consultar horários Escopo autorizado Escopo autorizado Canal ou delegação permitida
+Criar / cancelar / reagendar Autorizado + regras Se autorizado como operador Solicitação mediada; IA delegada
+Configurar / publicar Não por padrão Autorização específica Negado por padrão
+Consultar histórico Escopo e relação Escopo e relação Próprio / delegação restrita
+BPM-001
+Identificar
+Consulta
+Disponibilidade
+Comando
+Confirmar
+Transação
+Registrar
+Resultado
+Informar
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 5 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 5 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 5 EDIÇÃO TEMÁTICA  /  023
+<PARSED TEXT FOR PAGE: 24 / 157>
+O backend verifica tenant, organização, relação, estado e autoridade atual. Platform Manager não recebe
+acesso automático a dados do cliente. Regras de cancelamento, lead time, vigência e exceções de calendário
+permanecem abertas.
+B 0 3 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Requisitos funcionais
+Comportamento obrigatório e critérios observáveis. Referência: V06. Cada RF pertence a este volume; outros
+volumes referenciam seus IDs.
+ID O sistema deverá… Critério de aceitação
+RF￾FO-06-00
+1
+Configurar recursos e
+disponibilidade
+Gestor autorizado grava horários e bloqueios válidos; configuração
+inválida não é publicada.
+RF￾FO-06-00
+2
+Consultar horários disponíveis Retorna somente intervalos compatíveis com serviço, recurso e
+configuração no momento da consulta.
+RF￾FO-06-00
+3
+Criar reserva Persiste uma reserva identificável com consumidor, serviço, recurso e
+intervalo; conflito não persiste.
+RF￾FO-06-00
+4
+Cancelar reserva Registra cancelamento e histórico; libera horário conforme política.
+RF￾FO-06-00
+5
+Reagendar Atualiza intervalo sem perder a reserva original quando a operação falha.
+RF￾FO-06-00
+6
+Consultar agenda e histórico Exibe dados autorizados por período, recurso e situação.
+RF￾FO-06-00
+7
+Configurar o bloco por Wizard Permite rascunho, validação, revisão e publicação autorizada de
+configuração.
+RF￾FO-06-00
+8
+Emitir evento de confirmação
+ou mudança
+Evento durável associado à alteração confirmada, sem depender da
+entrega externa para concluir a reserva.
+RF￾FO-06-00
+9
+Disparar lembretes quando
+habilitados
+Agenda tentativa de envio autorizada e registra resultado; falha de envio
+não cancela reserva.
+RF-009 é uma capacidade condicional, fora da entrega mínima se FO-01 não estiver integrado. RF-008 permite
+essa extensão. Prioridade dos demais requisitos: primeira versão proposta. As permissões específicas serão
+detalhadas com IAM.
+Condição de revisão: RFs sem ambiguidade material, critérios verificáveis e vínculos com B02, B05 e B12.
+Glossário local: critério de aceitação = evidência observável de atendimento a um requisito; evento = registro
+de um fato ocorrido.
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 6 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 6 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 6 EDIÇÃO TEMÁTICA  /  024
+<PARSED TEXT FOR PAGE: 25 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.3.0 / REVISÃO
+REVISÃO FUNCIONAL / B02
+Processos, regras e estados
+As dimensões reserva, confirmação antecipada e comparecimento são independentes. O estado
+CONFIRMADA do texto-base continua significando reserva efetivamente registrada; não significa
+intenção de comparecer.
+Dimensão Estados e transições propostas
+Reserva CONFIRMADA → CANCELADA; CONFIRMADA → REALIZADA somente após registro
+autorizado de conclusão, se habilitado; reagendar mantém ID e incrementa revisão.
+Pré-confirmação NAO_SOLICITADA → PENDENTE → CONFIRMADA / RECUSADA / EXPIRADA. Uma
+nova revisão reinicia em NAO_SOLICITADA; evidências anteriores permanecem.
+Comparecimento AGUARDANDO → PRESENTE ou AUSENTE. Correção exige motivo, autoridade e trilha;
+canceladas ficam fora do cálculo.
+Regras adicionais (IDs preservam RN-001 a 007)
+ID Regra
+RN-FO-06-008 Política de envio habilitada e versionada; dia anterior, mesmo dia ou antecedência relativa.
+Nunca disparar solicitação em horário igual/posterior ao início.
+RN-FO-06-009 Só confirmar a revisão vigente, para consumidor/representante identificado; resposta antiga
+não modifica a reserva atual.
+RN-FO-06-010 Sem resposta, falha de entrega ou expiração: manter reserva por padrão; não marcar
+ausência.
+RN-FO-06-011 Reagendar invalida solicitação e confirmações anteriores; cancelar suprime futuros disparos.
+Não apagar evidências.
+RN-FO-06-012 Recusar, reagendar ou cancelar são intenções; somente o comando autorizado de
+cancelamento/reagendamento altera a reserva.
+RN-FO-06-013 Check-in registra chegada, instante e ator. Ausência somente após janela de tolerância e
+avaliação da política, sem check-in vigente.
+RN-FO-06-014 Reenvio/duplicação não gera nova confirmação nem nova presença; correções são
+auditadas.
+Invariantes
+INV-FO-06-006: confirmação válida pertence à revisão atual. INV-007: cancelamento não é inferido de
+silêncio. INV-008: presença e ausência mutuamente exclusivas por revisão. INV-009: cada disparo lógico
+tem chave única; eventos duplicados não multiplicam efeitos. INV-010: nenhum check-in/alteração sem
+autoridade vigente. IDs INV abreviados neste parágrafo pertencem ao FO-06.
+ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 24 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 24 EDIÇÃO TEMÁTICA  /  025
+<PARSED TEXT FOR PAGE: 26 / 157>
+SYNDES / ENGINEERING BASELINE FO-06 · v0.4.0 / REVISÃO
+Especificação em revisão · nenhum teste de runtime executado 44
+ID Regra
+RN-FO-06-020 Fila depende de manifestação de interesse válida, identidade, escopo, serviço, recursos
+e disponibilidade; seleção por ordem, compatibilidade ou intervenção autorizada, com
+desempate determinístico.
+RN-FO-06-021 Oferta expira e não reserva recurso. Aceite revalida prazo, elegibilidade, disponibilidade
+e autoridade; apenas uma reserva concorrente pode ocupar recurso exclusivo. Sem
+aceite, continuar conforme política, sem cobrança.
+RN-FO-06-022 Reagendamento/cancelamento/invalidação da janela suprime ofertas/jobs obsoletos.
+Chegada tardia após liberação: oferecer novo horário; correção auditada não
+restabelece automaticamente reserva.
+Dimensões independentes: Booking mantém CONFIRMADA/CANCELADA/REALIZADA e ganha
+LIBERADA_POR_AUSENCIA (terminal para ocupação); confirmação permanece
+NAO_SOLICITADA/PENDENTE/CONFIRMADA/RECUSADA/EXPIRADA; comparecimento
+AGUARDANDO/PRESENTE/AUSENTE; elegibilidade de encaixe PROTEGIDA/SUJEITA_A_ENCAIXE; fila
+ATIVA/ATENDIDA/RETIRADA/EXPIRADA; oferta
+PENDENTE/ACEITA/RECUSADA/EXPIRADA/INVALIDADA. Aceite só é ACEITA após commit de nova
+reserva; se falhar, não marcar como aceita. Estado de entrega e UNKNOWN do cliente não equivalem a
+estado de domínio.
+ID Invariante
+INV-FO-06-011 Reserva original ativa e encaixe confirmado nunca se sobrepõem para o mesmo recurso
+exclusivo. Elegibilidade não libera ocupação.
+INV-FO-06-012 Liberação por ausência não precede o limite temporal nem suplanta check-in vigente
+ou proteção manual.
+INV-FO-06-013 Cada oferta aceita referencia uma única nova reserva válida; revisão obsoleta,
+duplicação e atraso não produzem novo efeito.
+INV-FO-06-014 Histórico da reserva original e do encaixe é independente; não reusar ID ou
+sobrescrever consumidor.
+REVISÃO FUNCIONAL E DE TESTES / B03
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 44 EDIÇÃO TEMÁTICA  /  026
+<PARSED TEXT FOR PAGE: 27 / 157>
+Alocação funcional proposta
+RF Jornada / operação Módulo candidato Verificação
+001 UC-004 · publicar disponibilidade 01/02/05 TST-007
+002 UC-001/005 · consultar horários 02 TST-008/011
+003 UC-001 · criar 03/04 TST-001/002/003/005
+004 UC-002 · cancelar 03/04 TST-010
+005 UC-003 · reagendar 03/04 TST-004
+006 UC-005 · consultar 02/03 TST-010
+007 UC-004 · wizard 05 TST-007
+008 Mudança confirmada · evento 03 / CORE outbox TST-006
+009 Lembrete opcional 06 TST-009
+IDs abreviados referem-se a FO-06. Alocação candidata; os contratos e símbolos concretos serão reconciliados
+com o código.
+B 0 4 / 1 2 · E S P E C I F I C AÇ ÃO D O R E CO R T E
+Requisitos não funcionais
+Qualidades e restrições mensuráveis. Referência: V07. Metas quantitativas abaixo são candidatas, não
+compromissos de produção.
+ID Categoria e requisito Evidência de verificação
+RNF￾FO-06-
+SEC-001
+Isolamento e autorização: nenhuma
+leitura ou alteração indevida entre
+tenants ou perfis
+Testes negativos com dois tenants e perfis distintos; zero acesso
+indevido nos cenários.
+RNF￾FO-06-
+CON-001
+Consistência: zero reservas ativas
+sobrepostas para o mesmo recurso no
+conjunto de testes
+Teste com 20 solicitações distintas concorrentes ao mesmo
+horário; uma confirmada, demais rejeitadas.
+RNF￾FO-06-
+REL-001
+Repetição da mesma operação não
+pode duplicar reserva
+Repetir a chave de idempotência; retornar o mesmo resultado
+lógico.
+RNF￾FO-06-
+PER-001
+Meta candidata: p95 ≤ 500 ms na
+consulta local
+20 usuários concorrentes, 1.000 reservas de teste por tenant,
+intervalo de 7 dias, ambiente de staging identificado; medir sem
+latência de provedores externos.
+RNF￾FO-06-
+OBS-001
+Alterações relevantes rastreáveis por
+identidade, instante e correlação
+Inspeção de auditoria em criação, cancelamento, reagendamento
+e publicação.
+RNF￾FO-06-
+USA-001
+Fluxo básico operável por teclado e com
+erros compreensíveis
+Roteiro manual de navegação e validação; sem bloqueio crítico.
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 7 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 7 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 7 EDIÇÃO TEMÁTICA  /  027
+<PARSED TEXT FOR PAGE: 28 / 157>
+Metas de disponibilidade, retenção, recuperação e capacidade devem herdar os requisitos globais aprovados.
+Se não estiverem definidos, registrar pendência; não assumir conformidade. Dados de consumidores são
+minimizados nas mensagens e logs.
+Condição de revisão: metas, ambiente, método de teste e exceções aprovados; limites ainda abertos
+registrados.
+Glossário local: p95 = valor abaixo do qual ficam 95% das medições; idempotência = repetição segura de uma
+solicitação identificada; staging = ambiente de validação.
+Riscos e controles a especificar
+Risco Controle proposto Evidência esperada
+Exposição entre
+tenants
+Contexto derivado/validado no backend, escopo e
+negação padrão
+TST-005
+Dupla reserva Invariante transacional e teste concorrente TST-002
+Dados pessoais em
+logs
+Minimização e sanitização; política de retenção Revisão e teste negativo
+IA contornando
+regras
+Mesmas portas, autorização atual, sem gravação direta Teste de contrato e autorização
+Falha de
+recuperação
+Backup/restauração e metas globais a definir Teste de recuperação ainda a
+especificar
+Metas de disponibilidade, RPO/RTO, retenção de operações e orçamento de recursos não foram aprovadas. A
+meta p95 do piloto permanece candidata.
+SYNDES / ENGINEERING BASELINE FO-06 · v0.2.0
+ESPECIFICAÇÃO EM REVISÃO • NÃO COMPROVA IMPLEMENTAÇÃO 8 / 28 ESPECIFICAÇÃO EM REVISÃO | NÃO COMPROVA IMPLEMENTAÇÃO 8 / 42
+03 / ENGENHARIA SYNDES  /  FO‐06
+Engenharia v0.4 • p. 8 EDIÇÃO TEMÁTICA  /  028

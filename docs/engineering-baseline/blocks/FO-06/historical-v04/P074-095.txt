@@ -1,0 +1,968 @@
+# Recuperação textual histórica — páginas 74–95
+
+Fonte: Syndes_FO06_7_Volumes_Edicao_Integrada_v0.4.pdf, 01/12/2026, 157 páginas. Extração textual automática, não fonte editável original; preservada para reconciliação, sem precedência normativa sobre revisões vigentes. Gráficos, divisórias, estilos e imagens não recuperados; páginas textuais: 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95. Não substituir conteúdo canônico por texto extraído sem revisão.
+
+<PARSED TEXT FOR PAGE: 74 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+08 / CONTROLE DE PROJETO
+Riscos e mudanças
+Gestão de riscos desde o início, com avaliação qualitativa provisória. Rever a cada gate e quando surgir uma alteração relevante.
+Risco / impacto Prior.¹ Tratamento e responsável proposto
+R01 · QST de política, prazo, autoridade e
+no-show indefinidas; retrabalho ou regra errada.
+Alta Proprietário do produto: decidir o necessário antes do gate afetado,
+manter QST e fonte.
+R02 · CORE cresce para além da necessidade
+imediata; atraso no primeiro incremento.
+Alta Liderança técnica: limitar interfaces ao uso FO-06; nova capacidade só
+com justificativa de escopo.
+R03 · Fakes mascaram defeitos de contrato,
+SQL ou segurança; falso aceite.
+Alta Engenharia/QA: contratos comuns, cenários negativos, perfis separados,
+adapter PostgreSQL e L4/L5 futuro.
+R04 · Concorrência de reserva, presença,
+liberação e aceite de oferta.
+Alta Engenharia/dados: UoW e constraints testadas no CI com PostgreSQL
+real; corrida e replay controlados.
+R05 · Capacidade humana e custos de IA/CI
+desconhecidos.
+Alta Gestor: medir capacidade líquida e consumo em F01, redefinir previsão,
+limitar trabalho simultâneo.
+R06 · CI instável ou dependência externa
+indisponível.
+Média Engenharia: versões fixadas, fixtures reproduzíveis, isolamento de rede,
+falhas injetadas, logs e retentativas controladas.
+R07 · Expansão de escopo durante a
+construção.
+Alta Proprietário: preservar baseline; registrar proposta e impactos; não
+inserir silenciosamente na fase corrente.
+¹ Prioridades iniciais qualitativas, não resultado de análise quantitativa de risco. Probabilidade, impacto, gatilho, dono e resposta devem ser
+confirmados na abertura e revistos com evidência.
+Controle de mudança e replanejamento
+Toda alteração de escopo, contrato, duração ou gate deve ter ID de mudança, origem, decisão, justificativa e
+impactos em RF/RNF/INV, arquitetura, testes, prazo e custo. Avaliar opções: manter escopo, reduzir recorte com
+aprovação, consumir reserva ou replanejar. A versão anterior não é apagada.
+Controle do prazo: atualizar realizado e trabalho remanescente em cada revisão; recalcular previsão a partir da
+data de corte. Se previsão ultrapassar a baseline ou gate perder condição de aceite, escalar ao proprietário.
+Aprovar uma nova baseline somente quando necessário e documentar a diferença.
+O V00-STD-001 e o V00-STD-002 permanecem congelados. O plano é um artefato de gestão separado, versionado em
+relação à especificação, e não uma modificação dos 12 volumes.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+09 / 13
+R03 (complemento): divergência de comportamento fake/real é bloqueante da substituição. Revisar contrato, não a
+conveniência do simulador. Manter histórico da versão e perfil anterior; exigir regressão e decisão por fronteira.
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 9 EDIÇÃO TEMÁTICA  /  074
+<PARSED TEXT FOR PAGE: 75 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · 
+09 / DECISÃO E RASTREABILIDADE
+Governança e abertura
+Antes de decompor fases em tarefas, fechar apenas as condições mínimas para iniciar o trabalho.
+Ritmo de acompanhamento proposto
+Momento Decisão / registro
+Abertura (F00) Aprovar escopo v0.4 para construção, limites, donos, critérios, capacidade e data zero; deliberar
+política de persistência e orçamento.
+Revisão semanal Revisar realizado, evidências, desvio, previsão, custo/consumo e riscos; manter foco na próxima
+entrega. Atualizar painel e relatório.
+Transição de fase Revisar gate, aceitar ou devolver com divergências e responsável. Aceite parcial exige recorte
+explícito, nunca aprovação fictícia.
+Conclusão G06 Consolidar versão, SHA, artefatos de teste, riscos residuais e integrações pendentes. G07 só
+inicia quando dependências externas estiverem disponíveis.
+Registro de aprovação inicial (preenchível)
+Versão de escopo aprovada / ressalvas
+Data de início / decisão Capacidade humana e orçamento
+Decisão de persistência e restrições (memória → PostgreSQL; SQLite opcional)
+Aprovador / responsável técnico Baseline de cronograma / decisão
+Referências e limites
+Interna: Syndes FO-06, Especificação de Engenharia v0.4.0 (30/11/2026), especialmente B06 (pp. 48–50), B11 (pp. 53–54) e B12
+(pp. 54–56). Padrões V00-STD-001/002. Documentação do bloco no GitHub.
+Gerenciamento: GAO Schedule Assessment Guide (GAO-16-89G) — dependências, baseline, caminho crítico, risco e atualização
+com progresso real. Aplicação em nível macro; não se declara aderência formal nem cronograma detalhado validado.
+Viabilidade técnica: GitHub Docs — contêineres de serviço PostgreSQL. O uso depende de runner Linux/Docker, configuração,
+permissões e limites do ambiente.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO
+v0.2.0
+10 / 13
+Próximo passo: aprovar o plano macro e detalhar F00 ou F01. A regra de construção e os gates adicionais estão nas pp.
+11–13. Nenhuma tarefa foi criada, nenhum workflow foi instalado ou executado.
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 10 EDIÇÃO TEMÁTICA  /  075
+<PARSED TEXT FOR PAGE: 76 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · v0.2.0
+10 / REGRA CONSTRUTIVA TRANSVERSAL
+Contratos antes dos componentes
+DEC-PDC-FO-06-001 · Integração incremental por contrato. Aplicável a toda nova fronteira entre blocos ou
+módulos, desde F01. Não cria novas fases nem amplia V00.
+A especificação aprovada é a fonte de verdade. O simulador é uma implementação temporária da semântica
+observável do contrato, não um modelo obrigatório de sua estrutura interna. O provedor real pode ter
+implementação diferente, mas deve satisfazer as mesmas garantias.
+1 · CONTRATO VERSIONADO
+Dados, comandos, consultas, eventos, estados, erros e efeitos
+2 · SIMULADOR + CONSUMIDOR REAL
+Fixtures determinísticas, falhas controladas, UI/API e domínio reais
+3 · PROVEDOR REAL + MESMA SUÍTE
+Conformidade de ambos; integração, regressão e troca de adapter
+Conteúdo mínimo do contrato
+Dimensão Obrigação verificável
+Semântica e dados Schema, versão, entradas/saídas, identidade, tenant, pré/pós-condições, autoridade e
+limites.
+Comportamento Comandos e consultas, transições, eventos e entrega, invariantes, erros, timeout e estado
+observado versus real.
+Efeitos e evolução Persistência observável, idempotência, concorrência, ordem/temporalidade, compatibilidade,
+exemplos positivos e negativos.
+Implementar apenas a porção do provedor exigida pelo consumidor atual. Fakes permanecem disponíveis para testes
+de laboratório; não podem ser carregados no perfil produtivo. Sem contrato aprovado, registrar pendência e não
+homologar a fronteira.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO 11 / 13
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 11 EDIÇÃO TEMÁTICA  /  076
+<PARSED TEXT FOR PAGE: 77 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · v0.2.0
+11 / GATES DE CONFORMIDADE
+Substituição a cada incremento
+A troca é uma condição de aceite da integração afetada, e não um lote de trabalho reservado à F07. Não altera o
+aceite isolado quando o provedor real ainda não existe.
+Marco / oportunidade Condição adicional de aceite
+G00 · enquadramento Aprovar regra contract-first e recorte da integração; registrar contratos candidatos e
+responsáveis a definir.
+G01 · fundação Portas versionadas, composition root, fakes com comportamento e estados, fixtures/clock
+e primeira suíte contratual no CI.
+G02–G05 · construção Para cada módulo ou fronteira nova: contrato e simulador verificados; consumidor real; se
+provedor real disponível, homologar troca e regressão antes de ativá-lo.
+G03 · persistência Reutilizar suíte de contrato no adapter real PostgreSQL efêmero e no fake; executar
+testes adicionais SQL, locks, constraints e recuperação.
+G06 · aceite isolado Nove módulos reais no recorte, interfaces e testes aplicáveis, registro das dependências
+ainda simuladas e das substituições aprovadas.
+G07 · aceite integrado Consolidar substituições restantes, L4/L5 aplicáveis, segurança e operação reais. Não
+adiar troca viável até esta fase.
+Procedimento recorrente de homologação
+1. Fixar contrato e versão, cenários/oráculos e identidade do consumidor/provedor; revisar impactos de mudança.
+2. Executar a mesma suíte contratual contra simulador e provedor real. Comparar resultados observáveis, não
+implementação interna nem IDs/instantes aleatórios.
+3. Executar integração real e regressão do consumidor, inclusive eventos, autorização, erros, repetição e
+concorrência quando aplicáveis. Registrar evidência por SHA/perfil.
+4. Aprovar a troca no composition root. Se divergência ou falha: manter perfil anterior no laboratório, abrir
+correção/revisão do contrato; não ajustar o oráculo para passar.
+CI oficial: GitHub Actions. PASS, FAIL, SKIP justificado e não executado são distintos. Equivalência contratual
+não prova desempenho, segurança de infraestrutura ou atomicidade real; testes adicionais permanecem
+obrigatórios quando aplicáveis.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO 12 / 13
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 12 EDIÇÃO TEMÁTICA  /  077
+<PARSED TEXT FOR PAGE: 78 / 157>
+SYNDES / PLANEJAMENTO E CONTROLE FO-06 · PDC-001 · v0.2.0
+12 / REGISTRO DE ACOMPANHAMENTO
+Ficha de substituição de adapter
+Uma ficha por fronteira e revisão. Salvar cópia por decisão ou transição de fase. Campos manuais; não calcula status
+automaticamente.
+Consumidor / bloco ou módulo Provedor / bloco ou módulo
+ID / versão do contrato Simulador → implementação real
+SHA / execução GitHub Actions / baseline
+Suíte comum: simulador / real (PASS, FAIL, SKIP, N/E)
+Integração real e regressão do consumidor / evidências
+Divergências, limitações, riscos e pendências
+Decisão: pendente / aprovada / rejeitada / revertida
+Responsável / aprovador Data / fase / gate
+Perfil anterior / recuperação e condição de reversão
+A substituição só é considerada aprovada com contrato versionado, suíte comum, integração/regressão aplicáveis e decisão
+registrada. O fake continua disponível para testes isolados.
+MODELO REFERENCIAL / NÃO REPRESENTA PRAZO APROVADO 13 / 13
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+Plano Diretor v0.2 • p. 13 EDIÇÃO TEMÁTICA  /  078
+<PARSED TEXT FOR PAGE: 79 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+CADERNO DE EXECUÇÃO / FO-06
+EAP e tarefas integradas
+Central de Agendamento
+Um único documento de trabalho, organizado por fase, pacote e task. Preserva os identificadores e a semântica
+das duas fontes originais.
+7
+GRUPOS
+29
+PACOTES
+98
+TASKS
+Controle Identificação
+Documento EAP-FO-06-001 + PDC-T-FO-06-001
+Edição v0.2.0 · 01/12/2026 · Proposta consolidada
+Referências EAP v0.1; Catálogo de Tasks v0.1; PDC v0.2; FO-06 v0.4
+Fronteira Construção a partir do zero até G06. F07 fora da baseline de aceite isolado.
+Metodologia V00-STD-001/002 e Stage Assembly v0.6 preservados.
+Planejamento 16 semanas referenciais + 2 de reserva; sem estimativas por task ou sprints
+aprovados.
+Como utilizar o caderno
+Consulte o mapa nas páginas 2–3. Cada pacote tem uma folha própria com escopo, dependências, critérios de
+aceite, tasks e campos para anotações. O repositório permanece a fonte de verdade; o papel é a cópia de
+acompanhamento.
+Responsável pelo caderno / data de abertura
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 01 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 1 EDIÇÃO TEMÁTICA  /  079
+<PARSED TEXT FOR PAGE: 80 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+MAPA HIERÁRQUICO / 1 DE 2
+Estrutura do projeto
+1 — Construção do FO-06 até o aceite isolado
+1.1 — Governança e baseline · F00 → G00 · 9 tasks
+1.1.1 — Baseline do recorte · 3 tasks 5
+1.1.2 — Baseline de planejamento · 3 tasks 6
+1.1.3 — Controle do projeto e configuração · 3 tasks 7
+1.2 — Fundação mínima e laboratório · F01 → G01 · 18 tasks
+1.2.1 — Repositório construtivo e CI · 3 tasks 8
+1.2.2 — Contratos transversais do CORE · 4 tasks 9
+1.2.3 — Biblioteca de simuladores · 5 tasks 10
+1.2.4 — Host de laboratório e composição · 3 tasks 11
+1.2.5 — Base de verificação reutilizável · 3 tasks 12
+1.3 — Agenda e reserva essencial · F02 → G02 · 19 tasks
+1.3.1 — Recursos e serviços vinculados · 3 tasks 13
+1.3.2 — Disponibilidade consultável · 3 tasks 14
+1.3.3 — Políticas e configuração publicável · 4 tasks 15
+1.3.4 — Ciclo de reserva e histórico · 5 tasks 16
+1.3.5 — Agenda e jornadas essenciais integradas · 4 tasks 17
+1.4 — Persistência de engenharia · F03 → G03 · 12 tasks
+1.4.1 — Modelo físico e migrações · 3 tasks 18
+1.4.2 — Adaptador de repositórios e UoW · 3 tasks 19
+1.4.3 — Registro idempotente e outbox duráveis · 3 tasks 20
+1.4.4 — Perfil de dados homologado · 3 tasks 21
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 02 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 2 EDIÇÃO TEMÁTICA  /  080
+<PARSED TEXT FOR PAGE: 81 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+MAPA HIERÁRQUICO / 2 DE 2
+Estrutura do projeto
+1 — Construção do FO-06 até o aceite isolado
+1.5 — Confirmação e comparecimento · F04 → G04 · 15 tasks
+1.5.1 — Políticas temporais e Reminder · 4 tasks 22
+1.5.2 — Confirmação antecipada · 4 tasks 23
+1.5.3 — Check-in e classificação · 4 tasks 24
+1.5.4 — Incremento de comparecimento integrado · 3 tasks 25
+1.6 — Ocupação e encaixes · F05 → G05 · 14 tasks
+1.6.1 — Política de encaixe e liberação · 3 tasks 26
+1.6.2 — Fila e seleção compatível · 3 tasks 27
+1.6.3 — Oferta e reserva substituta · 4 tasks 28
+1.6.4 — Ocupação integrada e indicadores · 4 tasks 29
+1.7 — Homologação isolada e entrega · F06 → G06 · 11 tasks
+1.7.1 — Pacote de conformidade técnica · 3 tasks 30
+1.7.2 — Regressão do bloco completo · 3 tasks 31
+1.7.3 — Artefato reproduzível de entrega · 3 tasks 32
+1.7.4 — Registro de aceite e transição · 2 tasks 33
+Páginas de referência
+04 — Regras de trabalho e conclusão
+34 — Marcos de aceite e controle do projeto
+O controle 1.1.3 acompanha todas as fases até G06. As fases são agrupamentos de entrega; a precedência efetiva é definida
+nas fichas e nos gates.
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 03 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 3 EDIÇÃO TEMÁTICA  /  081
+<PARSED TEXT FOR PAGE: 82 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+REGRAS TRANSVERSAIS
+Como executar e homologar
+EAP orientada a entregas, regra dos 100% do recorte, sem duplicação. Contrato aprovado é fonte de verdade. Fakes de
+comportamento, suíte comum, provedor real, integração/regressão e gate de substituição quando disponível. F07 não é
+pré-requisito de G06. 1.1.3 é transversal; em G00 inicia o controle, em G06 encerra. Cada pacote inclui suas evidências de
+teste e documentação próprias; F06 consolida/regrede, não recria entregas. Sem mudança em V00-STD-001/002 ou Stage
+Assembly.
+Identidade e unidade de trabalho
+ID completo PDC-T-FO-06-001/<ID curto>. Cada task tem um resultado verificável, papel herdado do pacote
+e dependências mínimas. Subdividir apenas após estimar, preservando ID e rastreabilidade; nenhuma
+estimativa, data ou sprint aprovada.
+Contrato primeiro
+Definir fronteiras, versão, dados, estados, erros, eventos, autorização e oráculos antes de construir consumidor.
+Fake obedece ao contrato; lógica do bloco é real. Quando provedor real disponível: mesma suíte, testes
+específicos e regressão, ficha de substituição e decisão antes de ativar; nunca fake em produção.
+Evidência e conclusão
+Para código: implementação, teste aplicável e revisão aprovados no Actions, SHA, perfil, versão de contrato e
+evidência registrados. Para documentos: revisão e decisão registrada. A aceitação do pacote exige todas as
+tasks aplicáveis e seu critério da EAP. Tasks de homologação consolidam/regredem, não repetem construção.
+Dependências e gates
+IDs curtos são precedências mínimas; G00–G06 são decisões de aceite, não tasks adicionais. Dependência
+explicitamente de contrato pode ser satisfeita pela interface/fake verificado; não exige provedor real. G00
+requer instalação de 1.1.3, não seu encerramento. 1.1.3-02 é recorrente; o encerramento administrativo ocorre
+em G06. Rede acíclica verificada; caminho crítico e datas dependem de estimativas e recursos.
+Limites de homologação
+L0–L3 e L4-dados aplicáveis no GitHub Actions; sem teste local obrigatório. In-memory para semântica,
+PostgreSQL efêmero para garantias físicas. Fakes não provam IAM, canal ou segurança operacional reais.
+TST-008/desempenho e L4/L5 externos ficam pendentes justificados para F07; SKIP não é PASS.
+Controle de progresso
+NI não iniciado; ED em desenvolvimento; BL bloqueado; RV em revisão; AC aceito. Contagem de tasks aceitas
+é contagem, não percentual de esforço. Registrar estimativa, responsável nominal e sprint apenas na etapa
+seguinte. Aprovação da regra de construção não significa aceite de execução.
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 04 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 4 EDIÇÃO TEMÁTICA  /  082
+<PARSED TEXT FOR PAGE: 83 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.1.1 / F00 → G00 / 3 TASKS
+Baseline do recorte
+Grupo 1.1: Governança e baseline · Escopo e referência de construção aprovados; controle iniciado, não encerrado.
+Papel responsável: Produto | Pré-requisitos: —
+Referências: B01–B12; PDC v0.2
+Escopo do pacote: Especificação FO-06 v0.4 reconciliada, 23 RF, 36 TST, 9 módulos; exclusões e QST com
+disposição.
+Aceite do pacote: Versão e decisão de recorte; bloqueantes de início resolvidos ou recorte explicitamente
+autorizado; demais pendências com responsável e gate.
+Task / precedência Entregável / condição de conclusão Aceite
+1.1.1-01 — Reconciliar a especificação
+vigente
+Dep.: —
+Matriz de alterações v0.4, 23 RF, 36 TST, nove módulos e
+exclusões; conflitos do texto-base resolvidos ou assinalados.
+[ ]
+NI
+1.1.1-02 — Dispor questões abertas e
+fronteiras
+Dep.: 1.1.1-01
+QST e dependências externas classificados: bloqueante,
+decisão do recorte ou pendente com responsável/gate; não
+inventar políticas.
+[ ]
+NI
+1.1.1-03 — Registrar aprovação do
+recorte
+Dep.: 1.1.1-02
+Versão de referência e decisão de Produto registradas;
+pendências que impedem começar resolvidas ou exclusões
+autorizadas.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 05 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 5 EDIÇÃO TEMÁTICA  /  083
+<PARSED TEXT FOR PAGE: 84 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.1.2 / F00 → G00 / 3 TASKS
+Baseline de planejamento
+Grupo 1.1: Governança e baseline · Escopo e referência de construção aprovados; controle iniciado, não encerrado.
+Papel responsável: Gestão | Pré-requisitos: 1.1.1
+Referências: PDC F00; G00
+Escopo do pacote: EAP, critérios de aceite, capacidade líquida, calendário, premissas, decisão de persistência e
+referência de custo.
+Aceite do pacote: EAP aprovada e parâmetros autorizados; cronograma detalhado permanece a elaborar após
+decomposição e estimativas.
+Task / precedência Entregável / condição de conclusão Aceite
+1.1.2-01 — Revisar e aprovar EAP e
+catálogo de tasks
+Dep.: 1.1.1-03
+29 pacotes e suas tasks reconciliados; cada item tem dono
+por papel, saída e aceite; mudanças explícitas.
+[ ]
+NI
+1.1.2-02 — Definir premissas de
+execução
+Dep.: 1.1.2-01
+Capacidade líquida, calendário, custo-limite, acesso ao repo
+e Actions, escolha de persistência e critérios de prioridade
+registrados.
+[ ]
+NI
+1.1.2-03 — Estimar e estabelecer
+baseline executiva
+Dep.: 1.1.2-02
+Estimativas e rede de precedência revisadas, sprints e
+marcos aprovados em etapa posterior de planejamento;
+datas não impostas pelas 16 semanas referenciais.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 06 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 6 EDIÇÃO TEMÁTICA  /  084
+<PARSED TEXT FOR PAGE: 85 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.1.3 / F00 → G00 / 3 TASKS
+Controle do projeto e configuração
+Grupo 1.1: Governança e baseline · Escopo e referência de construção aprovados; controle iniciado, não encerrado.
+Papel responsável: Gestão | Pré-requisitos: 1.1.2 (início)
+Referências: PDC pp. 7–13; V00-STD-001
+Escopo do pacote: Registro contínuo de riscos, mudanças, versões, decisões, progresso, dependências e
+substituições de adapters. Entrega gerencial transversal até G06.
+Aceite do pacote: Em G00: controles definidos; durante execução: registros atualizados; em G06: histórico
+reconciliado e desvios tratados.
+Task / precedência Entregável / condição de conclusão Aceite
+1.1.3-01 — Instalar controles de projeto
+Dep.: 1.1.2-03
+Registros de risco, mudança, decisão, versão, dependências,
+aprovação e evidência definidos; G00 usa este resultado,
+não o encerramento.
+[ ]
+NI
+1.1.3-02 — Manter controles por
+incremento
+Dep.: 1.1.3-01
+Recorrente
+Registro periódico de avanço, desvios, substituições, riscos e
+decisões atualizado por SHA; atividade recorrente até G06,
+sem bloquear todos os pacotes.
+[ ]
+NI
+1.1.3-03 — Reconciliar e encerrar
+controles
+Dep.: 1.7.3-03, 1.1.3-02
+Histórico completo até o candidato a G06, desvios
+resolvidos ou aceitos; fechamento administrativo após
+decisão final registrado em 1.7.4.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 07 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 7 EDIÇÃO TEMÁTICA  /  085
+<PARSED TEXT FOR PAGE: 86 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.2.1 / F01 → G01 / 3 TASKS
+Repositório construtivo e CI
+Grupo 1.2: Fundação mínima e laboratório · Runner executa prova vertical real e registra resultado; contratos e perfis de
+laboratório disponíveis.
+Papel responsável: DevOps | Pré-requisitos: G00
+Referências: B11/B12; L0–L3
+Escopo do pacote: Estrutura nova de código, configuração versionada, build/test, runner efêmero e artefatos
+de evidência. Não migrar runtime legado.
+Aceite do pacote: Execução reproduzível no GitHub Actions por SHA, build e teste de fumaça; relatório e falha
+observáveis.
+Task / precedência Entregável / condição de conclusão Aceite
+1.2.1-01 — Criar estrutura limpa do
+projeto
+Dep.: G00
+Estrutura de apps, domínio e contratos com TS,
+Next.js/NestJS e lockfile; sem reaproveitar runtime legado
+automaticamente.
+[ ]
+NI
+1.2.1-02 — Configurar build e
+ambientes
+Dep.: 1.2.1-01
+Configuração validada por perfil, secrets ausentes do repo;
+builds de frontend e backend reproduzíveis.
+[ ]
+NI
+1.2.1-03 — Criar pipeline inicial de CI
+Dep.: 1.2.1-02
+Actions em runner efêmero executa instalação,
+lint/typecheck, build e smoke; falhas encerram job e
+evidência associa SHA.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 08 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 8 EDIÇÃO TEMÁTICA  /  086
+<PARSED TEXT FOR PAGE: 87 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.2.2 / F01 → G01 / 4 TASKS
+Contratos transversais do CORE
+Grupo 1.2: Fundação mínima e laboratório · Runner executa prova vertical real e registra resultado; contratos e perfis de
+laboratório disponíveis.
+Papel responsável: Arquitetura | Pré-requisitos: G00
+Referências: B06/B08/B11
+Escopo do pacote: ExecutionContext, identidade/autoridade, erros, clock, IDs, UoW, repos, eventos e
+correlação; portas mínimas necessárias.
+Aceite do pacote: Interfaces versionadas, semântica positiva/negativa e exemplos; domínio independente de
+adapters e tecnologia.
+Task / precedência Entregável / condição de conclusão Aceite
+1.2.2-01 — Especificar contexto e
+autoridade
+Dep.: G00
+ExecutionContext, IdentityPort e AuthorizationPort com
+identidade, tenant, organização, workspace, negação e
+exemplos versionados.
+[ ]
+NI
+1.2.2-02 — Especificar erros e serviços
+transversais
+Dep.: 1.2.2-01
+Contratos de erro, ClockPort, IdGenerator e TraceContext;
+distinção UNKNOWN/erro de negócio e correlação
+documentadas.
+[ ]
+NI
+1.2.2-03 — Especificar persistência e
+eventos
+Dep.: 1.2.2-01, 1.2.2-02
+RepositoryPort, UnitOfWork e EventPublisherPort com
+fronteira, replay, revisão e efeitos observáveis; nenhuma
+dependência de ORM no domínio.
+[ ]
+NI
+1.2.2-04 — Revisar portas externas
+mínimas
+Dep.: 1.2.2-01, 1.2.2-02, 1.2.2-03
+Contratos candidatos de CRM, catálogo, comunicação e
+consumidores restritos ao recorte; fixtures e oráculos
+positivos/negativos aprováveis.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 09 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 9 EDIÇÃO TEMÁTICA  /  087
+<PARSED TEXT FOR PAGE: 88 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.2.3 / F01 → G01 / 5 TASKS
+Biblioteca de simuladores
+Grupo 1.2: Fundação mínima e laboratório · Runner executa prova vertical real e registra resultado; contratos e perfis de
+laboratório disponíveis.
+Papel responsável: Engenharia | Pré-requisitos: 1.2.2
+Referências: B08/B11; L1/L2
+Escopo do pacote: Fakes comportamentais de IAM/Core, CRM, catálogo, comunicação e consumidores; dados
+sintéticos, relógio, falhas e suíte comum.
+Aceite do pacote: Tenants A/B, negação, estados/eventos/erros e deduplicação observáveis; contrato e fake
+verificados.
+Task / precedência Entregável / condição de conclusão Aceite
+1.2.3-01 — Implementar fake de
+contexto e IAM
+Dep.: 1.2.2-04
+Identidades sintéticas A/B, papéis, deny e revogação
+determinística; contrato comum passa sem autenticação
+real.
+[ ]
+NI
+1.2.3-02 — Implementar fakes de CRM
+e catálogo
+Dep.: 1.2.2-04
+Consumidores, serviços e duração, inexistência, contexto
+incorreto e dependência indisponível reproduzíveis.
+[ ]
+NI
+1.2.3-03 — Implementar fake de
+comunicação e eventos
+Dep.: 1.2.2-04
+Envio/callback, observação de chamadas, duplicação, falha e
+timeout antes/depois de efeito; sem rede real.
+[ ]
+NI
+1.2.3-04 — Implementar fakes
+transversais com estado
+Dep.: 1.2.2-04
+Clock avançável, IDs, repositório/UoW inicial, rollback
+lógico, fila/outbox e coletor; sem alegar durabilidade física.
+[ ]
+NI
+1.2.3-05 — Verificar simuladores contra
+contratos
+Dep.: 1.2.3-01, 1.2.3-02, 1.2.3-03,
+1.2.3-04
+Suíte comum inicial com resultados positivos/negativos,
+reset determinístico e divergências registradas; contrato
+prevalece sobre fake.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 10 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 10 EDIÇÃO TEMÁTICA  /  088
+<PARSED TEXT FOR PAGE: 89 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.2.4 / F01 → G01 / 3 TASKS
+Host de laboratório e composição
+Grupo 1.2: Fundação mínima e laboratório · Runner executa prova vertical real e registra resultado; contratos e perfis de
+laboratório disponíveis.
+Papel responsável: Engenharia | Pré-requisitos: 1.2.1, 1.2.2, 1.2.3
+Referências: B06/B10/B11; L3
+Escopo do pacote: Shell, UI e API mínimas reais; composition root, perfis lab e real, seletor de contexto
+exclusivo do lab.
+Aceite do pacote: Prova vertical HTTP/UI com dados simulados; perfil real rejeita fake/identidade arbitrária.
+Task / precedência Entregável / condição de conclusão Aceite
+1.2.4-01 — Montar composition root e
+perfis
+Dep.: 1.2.1-03, 1.2.2-04, 1.2.3-05
+Injeção de adapters lab-memory e real; perfil real falha
+fechado se dependências definitivas ausentes ou fake
+habilitado.
+[ ]
+NI
+1.2.4-02 — Construir Shell de
+laboratório
+Dep.: 1.2.4-01
+Next.js com seletor exclusivo do lab, contexto/ator/cenário
+sintéticos; sem login, gerenciamento global ou exposição no
+perfil real.
+[ ]
+NI
+1.2.4-03 — Executar prova vertical de
+integração
+Dep.: 1.2.4-02
+UI e API NestJS reais trafegam contexto, dados e erro
+controlado; verificações HTTP negativas impedem uso
+indevido de identidade fake.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 11 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 11 EDIÇÃO TEMÁTICA  /  089
+<PARSED TEXT FOR PAGE: 90 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.2.5 / F01 → G01 / 3 TASKS
+Base de verificação reutilizável
+Grupo 1.2: Fundação mínima e laboratório · Runner executa prova vertical real e registra resultado; contratos e perfis de
+laboratório disponíveis.
+Papel responsável: Qualidade | Pré-requisitos: 1.2.1–1.2.4
+Referências: B12; L0–L3; PDC p.12
+Escopo do pacote: Harness unitário, componente, contratos e browser; fixtures isoladas, evidências e
+execução CI. Sem criar framework genérico de testes.
+Aceite do pacote: Suíte inicial positiva/negativa e relatório por perfil/SHA; fake substituível; repetição
+determinística.
+Task / precedência Entregável / condição de conclusão Aceite
+1.2.5-01 — Configurar harness unitário
+e de componente
+Dep.: 1.2.1-03, 1.2.2-04, 1.2.3-05
+Framework escolhido e fixtures independentes; relógio sem
+sleeps, oráculos contratuais reutilizáveis e perfis separados.
+[ ]
+NI
+1.2.5-02 — Configurar harness HTTP e
+browser
+Dep.: 1.2.4-03, 1.2.5-01
+Supertest ou equivalente e Playwright executam prova
+vertical real, cenários positivos/negativos e reset.
+[ ]
+NI
+1.2.5-03 — Integrar evidências ao CI e
+aceitar fundação
+Dep.: 1.2.5-02
+L0–L3 disponíveis, relatório por SHA/perfil,
+traces/screenshots quando falha; execução GitHub Actions
+comprovada e decisão G01 proposta.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 12 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 12 EDIÇÃO TEMÁTICA  /  090
+<PARSED TEXT FOR PAGE: 91 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.3.1 / F02 → G02 / 3 TASKS
+Recursos e serviços vinculados
+Grupo 1.3: Agenda e reserva essencial · Incremento vertical real MOD-01–05; funcionalidades de agenda essenciais
+verificadas em laboratório.
+Papel responsável: Engenharia | Pré-requisitos: G01
+Referências: RF-001; MOD-01; TST-005/007/011
+Escopo do pacote: MOD-01 Resource: cadastro/referência de recurso, contexto, vínculo autorizado a serviços
+e duração. FO-05 permanece simulado.
+Aceite do pacote: Recursos isolados por contexto; referências inválidas e indisponibilidade tratadas; contratos
+verificados.
+Task / precedência Entregável / condição de conclusão Aceite
+1.3.1-01 — Formalizar fronteira
+Resource
+Dep.: G01
+Contratos de recurso e referência a serviço, contexto,
+restrições e exemplos; fake de fronteira se necessário e
+suíte comum.
+[ ]
+NI
+1.3.1-02 — Implementar Resource e
+persistência em memória
+Dep.: 1.3.1-01
+Cadastro/consulta de recurso, vínculo a serviço e duração,
+autorização e revisão; referência inválida negada.
+[ ]
+NI
+1.3.1-03 — Verificar Resource e
+publicar interface
+Dep.: 1.3.1-02
+Testes de tenant, recurso indisponível e referência inválida;
+TST-005/007/011 no recorte, suíte e interface versionadas.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 13 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 13 EDIÇÃO TEMÁTICA  /  091
+<PARSED TEXT FOR PAGE: 92 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.3.2 / F02 → G02 / 3 TASKS
+Disponibilidade consultável
+Grupo 1.3: Agenda e reserva essencial · Incremento vertical real MOD-01–05; funcionalidades de agenda essenciais
+verificadas em laboratório.
+Papel responsável: Engenharia | Pré-requisitos: 1.3.1, 1.3.3
+Referências: RF-002/006; MOD-02; TST-011
+Escopo do pacote: MOD-02 Availability: regras de disponibilidade, bloqueios, intervalos e cálculo de horários
+compatíveis.
+Aceite do pacote: Horários válidos, vazio, conflito e ambiguidade temporal tratados; consulta não reserva.
+Task / precedência Entregável / condição de conclusão Aceite
+1.3.2-01 — Formalizar contrato de
+disponibilidade
+Dep.: 1.3.1-03, 1.3.3-01
+Intervalos, regras, zona, bloqueios e vazio/erro; consulta
+sem efeito de reserva, oráculos independentes.
+[ ]
+NI
+1.3.2-02 — Implementar cálculo de
+horários
+Dep.: 1.3.2-01, 1.3.3-03
+Algoritmo real calcula intervalos válidos e duração total;
+restrições e bloqueios respeitados, sem sobreposição de
+intervalos ocupados.
+[ ]
+NI
+1.3.2-03 — Expor consulta e verificar
+Availability
+Dep.: 1.3.2-02
+Porta/API e testes de vazio, indisponibilidade e horário
+ambíguo; TST-011; sem alegar p95 de produção.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 14 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 14 EDIÇÃO TEMÁTICA  /  092
+<PARSED TEXT FOR PAGE: 93 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.3.3 / F02 → G02 / 4 TASKS
+Políticas e configuração publicável
+Grupo 1.3: Agenda e reserva essencial · Incremento vertical real MOD-01–05; funcionalidades de agenda essenciais
+verificadas em laboratório.
+Papel responsável: Engenharia | Pré-requisitos: G01; 1.3.1 (contrato)
+Referências: RF-001/007; MOD-04/05; TST-007
+Escopo do pacote: MOD-04 Policy e MOD-05 Configuration: regras essenciais, wizard draft/publicação,
+revisão e validade; interfaces de configuração.
+Aceite do pacote: Políticas vigentes e versões coerentes; configuração inválida/obsoleta não é publicada
+parcialmente.
+Task / precedência Entregável / condição de conclusão Aceite
+1.3.3-01 — Formalizar contratos
+Policy/Configuration
+Dep.: G01, 1.3.1-01
+Regras, precedência, publicação e revisão; sem exigir
+Resource real para definir contrato.
+[ ]
+NI
+1.3.3-02 — Implementar regras de
+política vigentes
+Dep.: 1.3.3-01
+Policy avalia escopo, vigência, bloqueios e condições
+determinísticas; políticas inválidas rejeitadas.
+[ ]
+NI
+1.3.3-03 — Implementar draft,
+validação e publicação
+Dep.: 1.3.3-02
+Configuration mantém rascunho, versão-base e publicação
+atômica lógica; conflito obsoleto preserva versão vigente.
+[ ]
+NI
+1.3.3-04 — Verificar wizard e
+configuração
+Dep.: 1.3.3-03, 1.3.1-03
+Contrato e testes TST-007; retomada, conflito e falha sem
+estado parcial; UI final em 1.3.5.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 15 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 15 EDIÇÃO TEMÁTICA  /  093
+<PARSED TEXT FOR PAGE: 94 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.3.4 / F02 → G02 / 5 TASKS
+Ciclo de reserva e histórico
+Grupo 1.3: Agenda e reserva essencial · Incremento vertical real MOD-01–05; funcionalidades de agenda essenciais
+verificadas em laboratório.
+Papel responsável: Engenharia | Pré-requisitos: 1.3.1–1.3.3
+Referências: RF-003–006/008; TST-001–006/010
+Escopo do pacote: MOD-03 Booking: criar, cancelar, reagendar, histórico, evento e idempotência via fake
+UoW/repositório.
+Aceite do pacote: Reserva exclusiva; falha de reagendamento preserva original; replay/UNKNOWN não
+duplica; contexto negado sem vazamento.
+Task / precedência Entregável / condição de conclusão Aceite
+1.3.4-01 — Formalizar contrato e
+invariantes Booking
+Dep.: 1.3.1-03, 1.3.2-03, 1.3.3-04
+Comandos e consultas CTR aplicáveis, estados, autoridade,
+chave/fingerprint, conflito e recuperação definidos e
+testáveis.
+[ ]
+NI
+1.3.4-02 — Implementar criação e
+exclusividade
+Dep.: 1.3.4-01
+Use case real revalida horário e grava
+reserva/histórico/operação/evento via fake UoW; rejeição
+e concorrência simulada determinística.
+[ ]
+NI
+1.3.4-03 — Implementar cancelamento
+e reagendamento
+Dep.: 1.3.4-02
+Revisão e regras autorizadas; reagendamento falho mantém
+reserva; histórico e evento preservados; cancelamento
+libera intervalo.
+[ ]
+NI
+1.3.4-04 — Implementar consulta e
+recuperação de operação
+Dep.: 1.3.4-03
+Histórico autorizado, mesma chave recupera resultado,
+conteúdo diferente rejeitado; UNKNOWN não equivale a
+rollback.
+[ ]
+NI
+1.3.4-05 — Verificar Booking no perfil
+em memória
+Dep.: 1.3.4-04
+TST-001–006/010 aplicáveis com falhas, barreiras e
+oráculos; relatório distingue semântica simulada de
+garantias SQL.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 16 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 16 EDIÇÃO TEMÁTICA  /  094
+<PARSED TEXT FOR PAGE: 95 / 157>
+SYNDES / PROJECT ENGINEERING EAP + TASKS / v0.2.0
+FICHA 1.3.5 / F02 → G02 / 4 TASKS
+Agenda e jornadas essenciais integradas
+Grupo 1.3: Agenda e reserva essencial · Incremento vertical real MOD-01–05; funcionalidades de agenda essenciais
+verificadas em laboratório.
+Papel responsável: Qualidade | Pré-requisitos: 1.3.1–1.3.4
+Referências: B05/B10; RF-001–008; TST-012
+Escopo do pacote: UI e API reais: agenda, detalhe, wizard e jornadas UC-001–005, incluindo erros e
+alternativas; composição MOD-01–05.
+Aceite do pacote: L1–L3 aplicáveis; browser mostra estados/ações reais; navegação por teclado; evidências
+por SHA, sem alegação SQL.
+Task / precedência Entregável / condição de conclusão Aceite
+1.3.5-01 — Compor APIs reais da
+agenda
+Dep.: 1.3.1-03, 1.3.2-03, 1.3.3-04,
+1.3.4-05
+Resource/Availability/Booking/Policy/Configuration
+conectados; DTOs e erros conferidos, sem lógica de negócio
+duplicada no controller.
+[ ]
+NI
+1.3.5-02 — Construir Agenda e detalhe
+da reserva
+Dep.: 1.3.5-01
+UI real consulta horários e histórico, cria/cancela/reagenda
+por API; estados loading, erro, conflito e UNKNOWN
+coerentes.
+[ ]
+NI
+1.3.5-03 — Construir wizard e jornadas
+essenciais
+Dep.: 1.3.5-01, 1.3.5-02
+UC-001–005 completos no recorte, draft/publicação e
+alternativas do Stage Assembly; navegação por teclado e
+feedback.
+[ ]
+NI
+1.3.5-04 — Homologar incremento
+essencial
+Dep.: 1.3.5-03
+L1–L3 aplicáveis no Actions, TST-012 e regressão
+RF-001–008; contrato/substituição registrados e decisão
+G02 proposta.
+[ ]
+NI
+Acompanhamento do pacote
+Campo Registro manual
+Responsável nominal / início
+Estimativa / sprint / previsão
+SHA / execução Actions / evidência
+Bloqueio / divergência / decisão
+Data de aceite / aprovador
+Anotações
+Marcar aceite após evidência verificável. NI = não iniciado; os demais estados estão nas regras (p. 4).
+PROPOSTA PARA APROVAÇÃO · CÓPIA DE TRABALHO 17 / 34
+05 / GERENCIAMENTO SYNDES  /  FO‐06
+EAP + Tasks v0.2 • p. 17 EDIÇÃO TEMÁTICA  /  095
